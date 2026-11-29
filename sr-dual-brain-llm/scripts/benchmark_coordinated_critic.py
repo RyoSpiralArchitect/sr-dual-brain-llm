@@ -80,10 +80,13 @@ def plan(cases):
 
 class CoordinatedTrial(VerifiedTrial):
     async def run(self, *, case_id, fields, rep, order, fixed=None):
+        row = await self.review(case_id=case_id, rep=rep, order=order, fixed=fixed)
+        await self.coordinate(row, fields)
+        return row
+
+    async def review(self, *, case_id, rep, order, fixed=None):
         stages = {name: unavailable() for name in STAGES}
-        claims, approved, checks, applied = [], [], [], []
-        parse_rejections = []
-        route_reason = "trial_stopped"
+        claims, parse_rejections = [], []
         if fixed is None:
             draft = stages["draft"] = await self.stage("draft")
             if not draft["fatal"]:
@@ -94,6 +97,15 @@ class CoordinatedTrial(VerifiedTrial):
             draft = stages["draft"] = {**unavailable(), "output": fixed[0],
                                       "output_status": "complete", "terminal": "fixture"}
             claims = fixed[1]
+        return {"case_id": case_id, "rep": rep, "arm_order": order, "stages": stages,
+                "claims": claims, "parse_rejections": parse_rejections, "checks": [],
+                "approved_fields": [], "applied_fields": [], "route_reason": "trial_stopped"}
+
+    async def coordinate(self, row, fields, *, measure_retained=True):
+        stages, claims, order = row["stages"], row["claims"], row["arm_order"]
+        draft = stages["draft"]
+        checks, approved, applied = [], [], []
+        route_reason = "trial_stopped"
         if not any(stage["fatal"] for stage in stages.values()):
             original = answer_fields(draft["output"], fields) if draft["output_status"] == "complete" else None
             if original is not None:
@@ -104,7 +116,7 @@ class CoordinatedTrial(VerifiedTrial):
             route = select_route(original, checks, approved)
             if route.retain:
                 stages["coordinated"], route_reason, applied = self.policy_output(route, draft, original, None)
-            if not stages["verifier"]["fatal"]:
+            if not stages["verifier"]["fatal"] and (measure_retained or not route.retain):
                 notes = {"unfiltered": render_notes(claims) or NEUTRAL,
                          "verified_regenerate": render_notes(approved) or NEUTRAL}
                 # Both live outputs are measured counterfactuals. The retained route
@@ -112,15 +124,13 @@ class CoordinatedTrial(VerifiedTrial):
                 results = await asyncio.gather(*(self.stage(arm, draft=draft, note=notes[arm])
                                                  for arm in order))
                 stages.update(zip(order, results, strict=True))
-                self.check_finals(stages, notes)
+                self.check_finals(stages, notes, order)
                 if not route.retain:
                     stages["coordinated"], route_reason, applied = self.policy_output(
                         route, draft, original, stages["verified_regenerate"],
                     )
-        return {"case_id": case_id, "rep": rep, "arm_order": order, "stages": stages,
-                "claims": claims, "parse_rejections": parse_rejections, "checks": checks,
-                "approved_fields": [item["field"] for item in approved],
-                "applied_fields": applied, "route_reason": route_reason}
+        row.update(checks=checks, approved_fields=[item["field"] for item in approved],
+                   applied_fields=applied, route_reason=route_reason)
 
     @staticmethod
     def policy_output(route, draft, original, regenerated):
@@ -128,10 +138,10 @@ class CoordinatedTrial(VerifiedTrial):
         return {**unavailable(), "output": text, "output_status": status,
                 "terminal": terminal}, reason, fields
 
-    def check_finals(self, stages, notes):
+    def check_finals(self, stages, notes, order):
         system_messages = []
         draft = stages["draft"]["output"]
-        for arm in FINALS:
+        for arm in order:
             stage = stages[arm]
             request = stage["admission"].get("request")
             if not request:
