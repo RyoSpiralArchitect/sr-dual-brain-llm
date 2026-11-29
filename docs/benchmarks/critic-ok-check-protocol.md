@@ -51,5 +51,19 @@ OKs. Use the fixed and historical controls to show forced contradictions
 even if the live model produces no false OKs on eligible inputs. Recompute
 metrics offline from the private journal and do not retry for a pass.
 
+## Supplemental forced-OK repair check
+
+If the natural run yields no contradicted native OK on locally executable
+SQL, measure the same six frozen, one-error SQL controls with the live
+coordinated verifier and regeneration. Omit draft generation and inject
+the same valid OK metadata used in the local controls. Include every SQL
+question once in fixture order, including local abstentions, with a
+separate cap of 12 Luna admissions and no retries. Score both outputs
+against the frozen oracle, preserving each baseline repair, loss and
+abstention. This control answers whether the route preserves repairs in
+the presence of a forced critic miss. Keep it separate from the natural
+run and its efficiency criterion.
+
     python sr-dual-brain-llm/scripts/benchmark_critic_ok_check.py --live /private/path/new-run
     python sr-dual-brain-llm/scripts/benchmark_critic_ok_check.py --score /private/path/new-run/journal.json
+    python sr-dual-brain-llm/scripts/benchmark_critic_ok_check.py --live-forced-ok /private/path/forced-run

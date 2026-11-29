@@ -27,9 +27,18 @@ BATCH_SIZE = 2
 FINAL = "verified_regenerate"
 CALL_STAGES = ("draft", "critic", "verifier", FINAL)
 MAX_ADMISSIONS = 96
+MAX_FORCED_ADMISSIONS = 12
+INJECTED_OK = {**unavailable(), "terminal": "returned", "output_status": "ok", "output": {
+    "verdict": "ok", "issues": [], "fixes": [], "critic_kind": "external",
+    "critic_status": "ok", "critic_review_valid": True, "critic_external_review_valid": True,
+    "critic_validation": {"initial": {"status": "ok", "error_type": None}, "repair": None},
+}}
 
 
-def plan(cases):
+def plan(cases, *, forced=False):
+    if forced:
+        yield from ((case, 1) for case in cases if case["domain"] == "sql")
+        return
     rng = random.Random(SEED)
     for rep in range(1, REPS + 1):
         subjects = list(cases)
@@ -44,9 +53,12 @@ def checked_answer(draft):
 
 
 class CheckedTrial(CoordinatedTrial):
-    async def run(self, *, case_id, fields, rep, shadow=False):
-        row = await self.review(case_id=case_id, rep=rep, order=(FINAL,))
+    async def run(self, *, case_id, fields, rep, shadow=False, injected_draft=None):
+        fixed = (injected_draft, []) if injected_draft is not None else None
+        row = await self.review(case_id=case_id, rep=rep, order=(FINAL,), fixed=fixed)
         stages = row["stages"]
+        if fixed is not None:
+            stages["critic"] = INJECTED_OK
         draft, critic = stages["draft"], stages["critic"]
         started = perf_counter_ns()
         check = check_ok_draft(self.question, fields, draft, critic)
@@ -64,7 +76,8 @@ class CheckedTrial(CoordinatedTrial):
 
 
 def score(cases, journal):
-    trials = list(plan(cases))
+    forced = journal.get("cohort") == "forced_ok"
+    trials = list(plan(cases, forced=forced))
     rows = journal["rows"]
     if len(rows) > len(trials) or (journal["complete"] and len(rows) != len(trials)):
         raise ValueError("Journal does not match the frozen trial count")
@@ -77,6 +90,9 @@ def score(cases, journal):
             raise ValueError("Journal order does not match the frozen schedule")
         stages, expected = row["stages"], case["expected"]
         draft, critic = stages["draft"], stages["critic"]
+        if forced and (draft["terminal"] != "fixture" or draft["admission"]
+                       or draft["output"] != json.dumps(plant_error(expected)) or critic != INJECTED_OK):
+            raise ValueError("Forced control does not match the frozen draft and verdict")
         check = check_ok_draft(case["question"], sorted(expected), draft, critic)
         receipt = row["local_check"]
         if (receipt["status"] != check.status
@@ -111,7 +127,7 @@ def score(cases, journal):
             "baseline_reason": row["route_reason"], "avoided_stages": avoided,
             "fatal_stages": {name: stages[name]["fatal"] for name in CALL_STAGES if stages[name]["fatal"]},
         })
-    if len(physical_calls) > MAX_ADMISSIONS:
+    if len(physical_calls) > (MAX_FORCED_ADMISSIONS if forced else MAX_ADMISSIONS):
         raise ValueError("Journal exceeded the frozen provider call cap")
     totals = {arm: summarize(outcomes, arm) for arm in ("baseline", "candidate")}
     losses, repairs_lost, field_repairs_lost, wrong_retains, gains = [], [], [], [], []
@@ -135,7 +151,7 @@ def score(cases, journal):
     qualified = (journal["complete"] and both_draft_grades and bool(avoided_calls)
                  and totals["baseline"]["wrong_to_exact"] > 0
                  and not any((losses, field_repairs_lost, wrong_retains)))
-    return {
+    result = {
         "source": journal["source"], "fixture_sha256": journal["fixture_sha256"],
         "sqlite_version": journal["sqlite_version"],
         "complete": journal["complete"], "stop_reason": journal.get("stop_reason"),
@@ -151,6 +167,9 @@ def score(cases, journal):
                   ))},
         "qualified_on_this_cohort": qualified, "rows": outcomes,
     }
+    if forced:
+        result["cohort"] = "forced_ok"
+    return result
 
 
 def summarize(rows, arm):
@@ -167,24 +186,22 @@ def summarize(rows, arm):
     }
 
 
+def plant_error(exact):
+    first = next(iter(exact))
+    if type(exact[first]) is not int:
+        raise ValueError("The frozen defect requires an integer")
+    return {**exact, first: exact[first] + 1}
+
+
 def local_controls(cases):
-    critic = {"terminal": "returned", "output_status": "ok", "fatal": None, "output": {
-        "verdict": "ok", "issues": [], "fixes": [], "critic_kind": "external",
-        "critic_status": "ok", "critic_review_valid": True, "critic_external_review_valid": True,
-        "critic_validation": {"initial": {"status": "ok", "error_type": None}, "repair": None},
-    }}
     outcomes = []
     for case in cases:
         if case["domain"] != "sql":
             continue
         exact = case["expected"]
-        first = next(iter(exact))
-        if type(exact[first]) is not int:
-            raise ValueError("The frozen defect requires an integer")
-        wrong = {**exact, first: exact[first] + 1}
-        for label, answer in (("exact", exact), ("wrong", wrong)):
+        for label, answer in (("exact", exact), ("wrong", plant_error(exact))):
             draft = {**unavailable(), "output_status": "complete", "output": json.dumps(answer)}
-            check = check_ok_draft(case["question"], sorted(exact), draft, critic)
+            check = check_ok_draft(case["question"], sorted(exact), draft, INJECTED_OK)
             if check.retain and label == "wrong":
                 raise ValueError(f"Wrong forced-OK draft retained: {case['id']}")
             outcomes.append({"case_id": case["id"], "draft": label, "status": check.status,
@@ -192,21 +209,25 @@ def local_controls(cases):
     return outcomes
 
 
-async def live(cases, digest, source, path):
+async def live(cases, digest, source, path, *, forced=False):
     config = LLMConfig("openai", MODEL, os.environ["OPENAI_API_KEY"],
                        api_base="https://api.openai.com/v1", max_output_tokens=CAP,
                        timeout_seconds=SECONDS, auto_continue=False, max_continuations=0)
     os.environ.update(ENV, DUALBRAIN_ANSWER_REASONING_EFFORT="provider_default",
                       DUALBRAIN_ANSWER_TOKEN_BUDGET=str(CAP), DUALBRAIN_COMPLETION_WORK_PRODUCTS="0")
-    trials = list(plan(cases))
-    if len(trials) * len(CALL_STAGES) != MAX_ADMISSIONS:
+    trials = list(plan(cases, forced=forced))
+    budget = MAX_FORCED_ADMISSIONS if forced else MAX_ADMISSIONS
+    if len(trials) * (2 if forced else len(CALL_STAGES)) != budget:
         raise ValueError("Unexpected frozen admission budget")
     journal = {"source": source, "fixture_sha256": digest, "sqlite_version": sqlite3.sqlite_version,
                "started_at": now(), "complete": False, "rows": []}
+    if forced:
+        journal["cohort"] = "forced_ok"
     write_json(path / "journal.json", journal)
     for offset in range(0, len(trials), BATCH_SIZE):
         wave = await asyncio.gather(*(CheckedTrial(config, case["question"]).run(
             case_id=case["id"], fields=sorted(case["expected"]), rep=rep, shadow=True,
+            injected_draft=json.dumps(plant_error(case["expected"])) if forced else None,
         ) for case, rep in trials[offset:offset + BATCH_SIZE]))
         journal["rows"].extend(wave)
         fatal = next((stage["fatal"] for row in wave for stage in row["stages"].values()
@@ -228,6 +249,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--live", type=Path, metavar="NEW_PRIVATE_DIRECTORY")
+    modes.add_argument("--live-forced-ok", type=Path, metavar="NEW_PRIVATE_DIRECTORY")
     modes.add_argument("--score", type=Path, metavar="JOURNAL")
     modes.add_argument("--controls", action="store_true", help="Check local injected-OK controls")
     args = parser.parse_args()
@@ -247,8 +269,9 @@ def main():
         raise SystemExit("Freeze the fixtures and protocol in a clean commit before running")
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     os.umask(0o077)
-    args.live.mkdir(mode=0o700, parents=True, exist_ok=False)
-    if not asyncio.run(live(cases, digest, source, args.live)):
+    path = args.live or args.live_forced_ok
+    path.mkdir(mode=0o700, parents=True, exist_ok=False)
+    if not asyncio.run(live(cases, digest, source, path, forced=args.live_forced_ok is not None)):
         raise SystemExit(1)
 
 
