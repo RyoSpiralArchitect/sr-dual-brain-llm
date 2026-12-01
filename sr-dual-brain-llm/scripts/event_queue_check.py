@@ -7,7 +7,7 @@ import re
 
 _RULES = (
     "A fictional queue starts empty. Process the events in written order, including equal times.\n"
-    "Before every event remove all pending jobs whose expiry is {expiry} the event time.\n"
+    "{phase} every event remove all pending jobs whose expiry is {expiry} the event time.\n"
     "put NAME PRIORITY EXPIRY adds one job if NAME is not currently pending; otherwise count a failure.\n"
     "serve removes the job with lowest numerical priority, breaking ties by alphabetically {tie} name.\n"
     "A serve with no pending job counts a failure. Expiration is not a failure.\n"
@@ -18,13 +18,33 @@ _RULES = (
 )
 _EXPIRY_CLAUSES = {"strict": "strictly less than", "inclusive": "less than or equal to"}
 _TIE_ORDERS = ("earliest", "latest")
-_STANDARD_RULES = _RULES.format(expiry=_EXPIRY_CLAUSES["strict"], tie="earliest")
-_PROFILES = {
-    _RULES.format(expiry=clause, tie=tie): (f"{expiry}_{tie}", expiry == "inclusive", tie == "latest")
-    for expiry, clause in _EXPIRY_CLAUSES.items()
-    for tie in _TIE_ORDERS
+
+
+@dataclass(frozen=True)
+class QueueRuleProfile:
+    name: str
+    expires_inclusively: bool
+    latest_first: bool
+    expires_after_action: bool
+
+
+_BEFORE = "Before"
+_AFTER = "After"
+_PROFILES_BY_PHASE = {
+    phase: {
+        _RULES.format(phase=phase, expiry=clause, tie=tie): QueueRuleProfile(
+            f"{prefix}{expiry}_{tie}", expiry == "inclusive", tie == "latest", phase == _AFTER,
+        )
+        for expiry, clause in _EXPIRY_CLAUSES.items()
+        for tie in _TIE_ORDERS
+    }
+    for phase, prefix in ((_BEFORE, ""), (_AFTER, "after_"))
 }
-_STANDARD_PROFILES = {_STANDARD_RULES: _PROFILES[_STANDARD_RULES]}
+_STANDARD_BY_PHASE = {
+    phase: {rules: profile for rules, profile in profiles.items()
+            if not profile.expires_inclusively and not profile.latest_first}
+    for phase, profiles in _PROFILES_BY_PHASE.items()
+}
 _FIELDS = frozenset({"served", "successes", "expired", "ignored", "pending"})
 _FOOTER = re.compile(
     r"Return only one JSON object\. Use exactly these keys in any order: "
@@ -45,7 +65,14 @@ class QueueDerivation:
     answer: dict[str, int | str]
 
 
-def derive_queue(question: str, fields, *, rule_variants=False) -> QueueDerivation | None:
+def _prune_expired(pending, time, expires):
+    expired_names = [name for name, (_, expiry) in pending.items() if expires(expiry, time)]
+    for name in expired_names:
+        del pending[name]
+    return len(expired_names)
+
+
+def derive_queue(question: str, fields, *, rule_variants=False, post_event_expiry=False) -> QueueDerivation | None:
     """Identify the complete rule profile before interpreting a bounded inline trace."""
     names = tuple(fields)
     if len(question) > _MAX_QUESTION or len(names) != len(_FIELDS) or set(names) != _FIELDS:
@@ -54,7 +81,10 @@ def derive_queue(question: str, fields, *, rule_variants=False) -> QueueDerivati
     match = _FOOTER.fullmatch(footer)
     if match is None or set(match["fields"].split(", ")) != _FIELDS:
         return None
-    profiles = _PROFILES if rule_variants else _STANDARD_PROFILES
+    by_phase = _PROFILES_BY_PHASE if rule_variants else _STANDARD_BY_PHASE
+    profiles = by_phase[_BEFORE]
+    if post_event_expiry:
+        profiles = profiles | by_phase[_AFTER]
     rules = next((header for header in profiles if body.startswith(header)), None)
     if rules is None:
         return None
@@ -65,9 +95,9 @@ def derive_queue(question: str, fields, *, rule_variants=False) -> QueueDerivati
     if len(lines) > _MAX_EVENTS:
         return None
 
-    rule_profile, inclusive, latest_first = profiles[rules]
-    expires = le if inclusive else lt
-    tie_winner = max if latest_first else min
+    profile = profiles[rules]
+    expires = le if profile.expires_inclusively else lt
+    tie_winner = max if profile.latest_first else min
     pending = {}
     served = []
     expired = ignored = 0
@@ -76,33 +106,33 @@ def derive_queue(question: str, fields, *, rule_variants=False) -> QueueDerivati
         if event is None:
             return None
         time = int(event["time"])
-        expired_names = [name for name, (_, expiry) in pending.items() if expires(expiry, time)]
-        expired += len(expired_names)
-        for expired_name in expired_names:
-            del pending[expired_name]
+        if not profile.expires_after_action:
+            expired += _prune_expired(pending, time, expires)
 
         name = event["name"]
         if name is None:
-            if not pending:
+            if pending:
+                priority = min(priority for priority, _ in pending.values())
+                first = tie_winner(name for name, (rank, _) in pending.items() if rank == priority)
+                served.append(first)
+                del pending[first]
+            else:
                 ignored += 1
-                continue
-            priority = min(priority for priority, _ in pending.values())
-            first = tie_winner(name for name, (rank, _) in pending.items() if rank == priority)
-            served.append(first)
-            del pending[first]
         elif name in pending:
             ignored += 1
         else:
-            # Expiration happens only before an event, never after insertion.
             pending[name] = (int(event["priority"]), int(event["expiry"]))
+        if profile.expires_after_action:
+            expired += _prune_expired(pending, time, expires)
 
-    return QueueDerivation(rule_profile, {
+    return QueueDerivation(profile.name, {
         "served": "".join(served), "successes": len(served), "expired": expired,
         "ignored": ignored, "pending": len(pending),
     })
 
 
-def derive_queue_answer(question: str, fields, *, rule_variants=False) -> dict[str, int | str] | None:
+def derive_queue_answer(question: str, fields, *, rule_variants=False,
+                        post_event_expiry=False) -> dict[str, int | str] | None:
     """Derive the answer, using only the standard rules unless explicitly enabled."""
-    result = derive_queue(question, fields, rule_variants=rule_variants)
+    result = derive_queue(question, fields, rule_variants=rule_variants, post_event_expiry=post_event_expiry)
     return result.answer if result is not None else None

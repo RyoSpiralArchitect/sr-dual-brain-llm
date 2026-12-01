@@ -19,8 +19,8 @@ class RuleTrial(SourceTrial):
                                  source_repairs=True, rule_variants=True)
 
 
-def score(cases, journal):
-    metrics = score_source(cases, journal, trial_type=RuleTrial, budgets=BUDGET,
+def score(cases, journal, *, trial_type=RuleTrial):
+    metrics = score_source(cases, journal, trial_type=trial_type, budgets=BUDGET,
                            include_rule_profile=True)
     by_id = {case["id"]: case for case in cases}
     profiles = Counter()
