@@ -16,6 +16,7 @@ from time import perf_counter_ns
 from benchmark_coordinated_critic import CoordinatedTrial
 from benchmark_critic_e2e import unavailable
 from benchmark_critic_reviewer_only import CAP, ENV, MODEL, ROOT, SECONDS, now, write_json
+from coordinated_receipt import validate_coordinated_row
 from core.llm_client import LLMConfig
 from critic_e2e_score import _stage_metrics, _stage_summary, grade
 from ok_check_cases import load_cases
@@ -85,14 +86,17 @@ def score(cases, journal):
         raise ValueError("A stopped journal cannot qualify")
     outcomes = []
     physical_calls, candidate_calls, avoided_calls = [], [], []
+    response_ids = set()
     for row, (case, rep) in zip(rows, trials):
         if (row["case_id"], row["rep"]) != (case["id"], rep):
             raise ValueError("Journal order does not match the frozen schedule")
         stages, expected = row["stages"], case["expected"]
         draft, critic = stages["draft"], stages["critic"]
-        if forced and (draft["terminal"] != "fixture" or draft["admission"]
-                       or draft["output"] != json.dumps(plant_error(expected)) or critic != INJECTED_OK):
+        if forced and (draft != {**unavailable(), "terminal": "fixture", "output_status": "complete",
+                                 "output": json.dumps(plant_error(expected))} or critic != INJECTED_OK):
             raise ValueError("Forced control does not match the frozen draft and verdict")
+        validate_coordinated_row(row, case["question"], expected, injected=forced,
+                                 complete=journal["complete"], response_ids=response_ids)
         check = check_ok_draft(case["question"], sorted(expected), draft, critic)
         receipt = row["local_check"]
         if (receipt["status"] != check.status
@@ -101,12 +105,6 @@ def score(cases, journal):
         baseline, candidate = stages["coordinated"], stages["local_checked"]
         if candidate != (checked_answer(draft) if check.retain else baseline):
             raise ValueError("Candidate did not keep the draft or match the existing route")
-        if journal["complete"] and (baseline["terminal"] == "not_attempted" or any(
-            stages[name]["fatal"] for name in CALL_STAGES
-        )):
-            raise ValueError("Complete comparison lacks a baseline route")
-        if stages[FINAL]["admission"] and baseline["terminal"] == "retain_confirmed":
-            raise ValueError("Retained baseline draft admitted an unnecessary final call")
         avoided = []
         for name in CALL_STAGES:
             measured = _stage_metrics(stages[name])

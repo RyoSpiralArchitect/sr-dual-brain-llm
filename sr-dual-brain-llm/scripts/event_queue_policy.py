@@ -25,10 +25,11 @@ def check_queue_draft(question, fields, draft_stage, critic_stage):
     raw = draft_stage.get("output")
     if not isinstance(raw, str) or len(raw) > 8192:
         return QueueDecision("invalid_draft")
-    original = answer_fields(raw, fields)
+    names = tuple(fields)
+    original = answer_fields(raw, names)
     if original is None:
         return QueueDecision("invalid_draft")
-    derived = derive_queue_answer(question, original)
+    derived = derive_queue_answer(question, names)
     if derived is None:
         return QueueDecision("unsupported_question")
     changes = {field: value for field, value in derived.items() if not _equal(original[field], value)}

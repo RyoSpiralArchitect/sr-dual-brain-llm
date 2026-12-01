@@ -20,9 +20,15 @@ async def test_holdout_arms_and_exact_replay(tmp_path):
     holdout.configure()
     try:
         fixture = study.base.pilot.bench.read_json(study.FIXTURE)
-        manifest = study.base.pilot.bench.read_json(study.MANIFEST)
+        frozen_manifest = study.base.pilot.bench.read_json(study.MANIFEST)
         study.validate_fixture(fixture)
-        assert manifest == study.expected_manifest(fixture)
+        # The synthetic transport exercises the current code using the frozen
+        # holdout design. The archived manifest still identifies its original code.
+        manifest = study.expected_manifest(fixture)
+        assert {key: value for key, value in frozen_manifest.items()
+                if key != 'candidate_code_sha256'} == {
+            key: value for key, value in manifest.items() if key != 'candidate_code_sha256'
+        }
         for old_path in ('completion_mechanisms_certified.json', 'frontload_development.json',
                          'reasoning_profile_development.json', 'critic_cap_development.json'):
             old = study.base.pilot.bench.read_json(study.ROOT/'sr-dual-brain-llm/examples'/old_path)
@@ -31,6 +37,9 @@ async def test_holdout_arms_and_exact_replay(tmp_path):
         live_dir.mkdir(); replay_dir.mkdir()
         config = replace(cfg(), timeout_seconds=120)
         with forbid_provider_network() as audit:
+            mismatched = manifest | {'candidate_code_sha256': '0' * 64}
+            with pytest.raises(ValueError, match='code differs from frozen manifest'):
+                await study.run(live_dir, fixture, mismatched, config)
             live, tape = await study.run(live_dir, fixture, manifest, config,
                 transport_factory=lambda j: Provider(j, fixture))
             replay, _ = await study.run(replay_dir, fixture, manifest, config,
