@@ -6,7 +6,7 @@ import re
 import sqlite3
 
 from coordinated_policy import answer_fields
-from critic_claim_gate import _equal, _scalar
+from critic_claim_gate import _equal, _scalar, native_review_verdict
 
 
 _CURRENT_HEADER = (
@@ -58,19 +58,6 @@ class OkCheck:
     @property
     def retain(self):
         return self.status == "confirmed"
-
-
-def _native_ok(critic_stage):
-    result = critic_stage.get("output")
-    if (critic_stage.get("terminal") != "returned" or critic_stage.get("fatal") is not None
-            or critic_stage.get("output_status") != "ok" or not isinstance(result, dict)):
-        return False
-    validation = result.get("critic_validation")
-    return (result.get("verdict") == "ok" and result.get("issues") == []
-            and result.get("fixes") == [] and result.get("critic_kind") == "external"
-            and result.get("critic_status") == "ok" and result.get("critic_review_valid") is True
-            and result.get("critic_external_review_valid") is True
-            and validation == {"initial": {"status": "ok", "error_type": None}, "repair": None})
 
 
 def _query(question, names):
@@ -139,7 +126,7 @@ def check_ok_draft(question, fields, draft_stage, critic_stage):
     No benchmark truth or critic calculation is used. Every status other than
     confirmed leaves the existing coordinated route responsible for the answer.
     """
-    if not _native_ok(critic_stage):
+    if native_review_verdict(critic_stage) != "ok":
         return OkCheck("critic_not_native_ok")
     names = tuple(fields)
     if not 1 <= len(names) <= _MAX_FIELDS or len(set(names)) != len(names):

@@ -61,6 +61,27 @@ def _equal(left, right):
     return type(left) is type(right) and left == right
 
 
+def native_review_verdict(stage):
+    """Accept a complete, unrepaired external review with the benchmark contract."""
+    result = stage.get("output")
+    if (stage.get("terminal") != "returned" or stage.get("fatal") is not None
+            or stage.get("output_status") != "ok" or not isinstance(result, dict)
+            or result.get("critic_kind") != "external" or result.get("critic_status") != "ok"
+            or result.get("critic_review_valid") is not True
+            or result.get("critic_external_review_valid") is not True
+            or result.get("critic_validation") != {
+                "initial": {"status": "ok", "error_type": None}, "repair": None,
+            } or result.get("fixes") != []):
+        return None
+    verdict, issues = result.get("verdict"), result.get("issues")
+    if verdict == "ok" and issues == []:
+        return verdict
+    if (verdict == "issues" and isinstance(issues, list) and issues
+            and all(isinstance(issue, str) and issue.strip() for issue in issues)):
+        return verdict
+    return None
+
+
 def parse_claims(draft_text, critic_dict):
     """Return admissible atomic proposals and rejection receipts in critic order."""
     if (not isinstance(critic_dict, dict)
