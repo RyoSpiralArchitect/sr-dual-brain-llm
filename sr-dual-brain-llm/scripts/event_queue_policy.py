@@ -15,7 +15,7 @@ class QueueDecision:
     mismatched_fields: tuple[str, ...] = ()
 
 
-def check_queue_draft(question, fields, draft_stage, critic_stage):
+def check_queue_draft(question, fields, draft_stage, critic_stage, *, source_repairs=False):
     """Keep a proven draft or commit only independently corroborated claims."""
     verdict = native_review_verdict(critic_stage)
     if verdict is None:
@@ -38,9 +38,11 @@ def check_queue_draft(question, fields, draft_stage, critic_stage):
     mismatches = tuple(sorted(changes))
     claims, _ = parse_claims(raw, critic_stage["output"])
     replacements = {item["field"]: item["replacement"] for item in claims}
-    if any(field not in replacements or not _equal(replacements[field], value)
-           for field, value in changes.items()):
+    covered = all(field in replacements and _equal(replacements[field], value)
+                  for field, value in changes.items())
+    if not covered and not source_repairs:
         return QueueDecision("uncovered_queue_discrepancy", mismatched_fields=mismatches)
-    return QueueDecision("commit_queue_claims",
+    status = "commit_queue_claims" if covered else "commit_queue_source"
+    return QueueDecision(status,
                          json.dumps({**original, **changes}, ensure_ascii=False, separators=(",", ":")),
                          mismatches)
