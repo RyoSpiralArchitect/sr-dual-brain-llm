@@ -93,6 +93,14 @@ async def test_scoring_rejects_fabricated_or_unbound_baselines(module):
         module.score(cases, forged)
 
     forged = deepcopy(journal)
+    forged["rows"][0]["stages"][sql.FINAL] = {
+        **unavailable(), "terminal": "owner_deadline", "output_status": "owner_deadline",
+        "generation_status": "owner_deadline",
+    }
+    with pytest.raises(ValueError, match="Missing verified_regenerate admission without fatal marker"):
+        module.score(cases, forged)
+
+    forged = deepcopy(journal)
     forged["rows"][0]["stages"]["coordinated"]["output"] = '{"spoofed":true}'
     with pytest.raises(ValueError, match="Recorded coordinated baseline does not reproduce"):
         module.score(cases, forged)

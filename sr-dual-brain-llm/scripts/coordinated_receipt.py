@@ -139,6 +139,8 @@ def validate_coordinated_row(row, question, fields, *, injected, complete, respo
     notes = render_notes(approved) or NEUTRAL
     prompt = (f"User message:\n{question}\n\nDraft answer:\n{draft['output']}\n\n"
               f"Internal collaborator notes (do not output directly):\n{notes}\n\nFinal answer:")
+    if regenerates and not final["admission"] and not final["fatal"]:
+        raise ValueError("Missing verified_regenerate admission without fatal marker")
     text = _check_call(final, FINAL, prompt=prompt if regenerates else None,
                        system=f"{_SYSTEM_GUARDRAILS}\n\n{_INTEGRATION_GUARDRAILS}",
                        response_ids=response_ids)
