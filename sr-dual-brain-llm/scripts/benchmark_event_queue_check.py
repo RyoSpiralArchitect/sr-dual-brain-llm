@@ -175,14 +175,14 @@ def score(cases, journal):
 
 
 async def live(cases, digest, source, cohort, path, *,
-               trial_type=QueueTrial, fixed_builder=fixed_inputs, scorer=score):
+               trial_type=QueueTrial, fixed_builder=fixed_inputs, scorer=score, budgets=BUDGET):
     config = LLMConfig("openai", MODEL, os.environ["OPENAI_API_KEY"],
                        api_base="https://api.openai.com/v1", max_output_tokens=CAP,
                        timeout_seconds=SECONDS, auto_continue=False, max_continuations=0)
     os.environ.update(ENV, DUALBRAIN_ANSWER_REASONING_EFFORT="provider_default",
                       DUALBRAIN_ANSWER_TOKEN_BUDGET=str(CAP), DUALBRAIN_COMPLETION_WORK_PRODUCTS="0")
     trials = schedule(cases, cohort)
-    if len(trials) * (2 if cohort == "fixed" else 4) != BUDGET[cohort]:
+    if len(trials) * (2 if cohort == "fixed" else 4) != budgets[cohort]:
         raise ValueError("Unexpected frozen admission budget")
     journal = {"source": source, "fixture_sha256": digest, "cohort": cohort,
                "started_at": now(), "complete": False, "rows": []}

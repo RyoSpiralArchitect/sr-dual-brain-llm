@@ -30,6 +30,12 @@ def fixed_review(case, variant):
 
 
 class SourceTrial(CoordinatedTrial):
+    reference_check = staticmethod(check_queue_draft)
+
+    @staticmethod
+    def candidate_check(question, fields, draft, critic):
+        return check_queue_draft(question, fields, draft, critic, source_repairs=True)
+
     async def run(self, *, case_id, fields, variant, fixed=None, shadow=False):
         prepared = None
         if fixed is not None:
@@ -43,12 +49,12 @@ class SourceTrial(CoordinatedTrial):
             stages["critic"] = review
             row["parse_rejections"] = rejections
         draft, critic = stages["draft"], stages["critic"]
-        source = check_queue_draft(self.question, fields, draft, critic, source_repairs=True)
+        source = self.candidate_check(self.question, fields, draft, critic)
         if source.output is not None:
             stages["source"] = local_answer(source)
             if not shadow:
                 return row
-        reference = check_queue_draft(self.question, fields, draft, critic)
+        reference = self.reference_check(self.question, fields, draft, critic)
         if reference.output is None:
             await self.coordinate(row, fields, measure_retained=False)
             stages["reference"] = stages["coordinated"]
@@ -59,7 +65,7 @@ class SourceTrial(CoordinatedTrial):
         return row
 
 
-def score(cases, journal):
+def score(cases, journal, *, trial_type=SourceTrial, budgets=BUDGET, include_rule_profile=False):
     cohort = journal["cohort"]
     trials = schedule(cases, cohort)
     raw = journal["rows"]
@@ -80,8 +86,8 @@ def score(cases, journal):
             text, review = fixed_review(case, variant)
             if draft["output"] != text or critic != review or draft["admission"]:
                 raise ValueError("Journal does not match the frozen controls")
-        reference = check_queue_draft(case["question"], sorted(expected), draft, critic)
-        source = check_queue_draft(case["question"], sorted(expected), draft, critic, source_repairs=True)
+        reference = trial_type.reference_check(case["question"], sorted(expected), draft, critic)
+        source = trial_type.candidate_check(case["question"], sorted(expected), draft, critic)
         validate_coordinated_row(raw_row, case["question"], sorted(expected), injected=variant != "natural",
                                  complete=journal["complete"], response_ids=response_ids,
                                  coordinated=reference.output is None)
@@ -117,7 +123,9 @@ def score(cases, journal):
             "baseline_reason": raw_row["route_reason"], "source_route": source.status,
             "mismatched_fields": list(source.mismatched_fields), "avoided_stages": skipped,
         })
-    if len(observed) > BUDGET[cohort]:
+        if include_rule_profile:
+            rows[-1]["rule_profile"] = source.rule_profile
+    if len(observed) > budgets[cohort]:
         raise ValueError("Run exceeded the frozen provider call cap")
     outcomes = {arm: summarize(rows, arm) for arm in ("baseline", "candidate")}
     no_regression = journal["complete"] and not any((losses, field_losses, incorrect_source_outputs))
@@ -138,19 +146,19 @@ def score(cases, journal):
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("cohort", choices=BUDGET)
+def run_experiment(description, load_fixture, trial_type, scorer, *, budgets=BUDGET):
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("cohort", choices=budgets)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--live", type=Path, metavar="NEW_PRIVATE_DIRECTORY")
     modes.add_argument("--score", type=Path, metavar="JOURNAL")
     args = parser.parse_args()
-    cases, digest = load_cases()
+    cases, digest = load_fixture()
     if args.score:
         journal = json.loads(args.score.read_bytes())
         if journal["cohort"] != args.cohort or journal["fixture_sha256"] != digest:
             raise SystemExit("Journal does not match frozen input")
-        print(json.dumps(score(cases, journal), ensure_ascii=False, indent=2))
+        print(json.dumps(scorer(cases, journal), ensure_ascii=False, indent=2))
         return
     if not os.environ.get("OPENAI_API_KEY"):
         raise SystemExit("OPENAI_API_KEY is not configured")
@@ -160,8 +168,12 @@ def main():
     os.umask(0o077)
     args.live.mkdir(mode=0o700, parents=True, exist_ok=False)
     if not asyncio.run(live(cases, digest, source, args.cohort, args.live,
-                            trial_type=SourceTrial, fixed_builder=fixed_review, scorer=score)):
+                            trial_type=trial_type, fixed_builder=fixed_review, scorer=scorer, budgets=budgets)):
         raise SystemExit(1)
+
+
+def main():
+    run_experiment(__doc__, load_cases, SourceTrial, score)
 
 
 if __name__ == "__main__":
