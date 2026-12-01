@@ -13,6 +13,7 @@ import subprocess
 from benchmark_coordinated_critic import CoordinatedTrial
 from benchmark_event_queue_check import BUDGET, CALL_STAGES, FINAL, fixed_inputs, live, local_answer, schedule, summarize
 from benchmark_critic_reviewer_only import ROOT
+from coordinated_receipt import validate_coordinated_row
 from critic_claim_gate import parse_claims
 from critic_e2e_score import _stage_metrics, _stage_summary, grade
 from event_queue_policy import check_queue_draft
@@ -68,6 +69,7 @@ def score(cases, journal):
         raise ValueError("Journal does not match the frozen trial count")
     rows, observed, avoided, logical = [], [], [], []
     gains, losses, field_losses, incorrect_source_outputs = [], [], [], []
+    response_ids = set()
     for raw_row, (case, variant) in zip(raw, trials):
         key = [case["id"], variant]
         if [raw_row["case_id"], raw_row["variant"]] != key:
@@ -80,15 +82,13 @@ def score(cases, journal):
                 raise ValueError("Journal does not match the frozen controls")
         reference = check_queue_draft(case["question"], sorted(expected), draft, critic)
         source = check_queue_draft(case["question"], sorted(expected), draft, critic, source_repairs=True)
+        validate_coordinated_row(raw_row, case["question"], sorted(expected), injected=variant != "natural",
+                                 complete=journal["complete"], response_ids=response_ids,
+                                 coordinated=reference.output is None)
         baseline = stages["coordinated"] if reference.output is None else local_answer(reference)
         candidate = baseline if source.output is None else local_answer(source)
         if stages["reference"] != baseline or stages["source"] != candidate:
             raise ValueError("Recorded control or candidate does not reproduce")
-        if journal["complete"] and (baseline["terminal"] == "not_attempted"
-                                    or any(stages[name]["fatal"] for name in CALL_STAGES)):
-            raise ValueError("Complete comparison lacks a baseline route")
-        if reference.output is not None and any(stages[k]["admission"] for k in ("verifier", FINAL)):
-            raise ValueError("Locally resolved control requested a fallback")
         skipped = []
         for name in CALL_STAGES:
             item = _stage_metrics(stages[name])

@@ -88,7 +88,8 @@ def _check_output(stage, name, text, *, retained=None):
             raise ValueError(f"Unmatched retained {name} output")
 
 
-def validate_coordinated_row(row, question, fields, *, injected, complete, response_ids):
+def validate_coordinated_row(row, question, fields, *, injected, complete, response_ids,
+                             coordinated=True):
     """Bind comparison output and reported savings to the matched baseline stages."""
     stages = row["stages"]
     if tuple(row["arm_order"]) != (FINAL,) or stages["unfiltered"] != unavailable():
@@ -125,7 +126,7 @@ def validate_coordinated_row(row, question, fields, *, injected, complete, respo
     if row["claims"] != claims or row["parse_rejections"] != rejected:
         raise ValueError("Recorded critic claims do not reproduce")
 
-    started = not draft["fatal"] and not critic["fatal"]
+    started = coordinated and not draft["fatal"] and not critic["fatal"]
     original = answer_fields(draft["output"], fields) if started and draft["output_status"] == "complete" else None
     text = _check_call(verifier, "verifier", prompt=verify_prompt(question, sorted(fields)) if original is not None else None,
                        system=VERIFIER_SYSTEM, response_ids=response_ids)
@@ -151,7 +152,7 @@ def validate_coordinated_row(row, question, fields, *, injected, complete, respo
             or row["checks"] != checks or row["applied_fields"] != applied
             or row["approved_fields"] != [item["field"] for item in approved]):
         raise ValueError("Recorded coordinated baseline does not reproduce")
-    if complete and (baseline["terminal"] == "not_attempted" or any(
+    if complete and ((coordinated and baseline["terminal"] == "not_attempted") or any(
         stage["fatal"] for stage in (draft, critic, verifier, final)
     )):
         raise ValueError("Complete comparison lacks a baseline route")
