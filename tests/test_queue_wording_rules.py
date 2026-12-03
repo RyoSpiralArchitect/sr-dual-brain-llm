@@ -78,6 +78,30 @@ def test_order_and_boundary_compositions(phase, tie):
     assert result.answer == EXPECTED
 
 
+@pytest.mark.parametrize("phase,strict_v1,archived_v1,strict_v2,archived_v2", [
+    ("Once all events in every consecutive group with equal timestamps have been processed,", False, True, False, True),
+    ("After processing all events in each contiguous block of equal-time events,", False, True, False, True),
+    ("Once all events in a consecutive block with equal timestamps have been completed,", True, False, True, False),
+    ("After each consecutive block of equal-time events,", True, True, True, True),
+    ("After a consecutive block of equal-time events,", False, False, False, False),
+    ("Once every event in every consecutive equal-time group has run,", False, False, False, True),
+    ("Once every event in each consecutive equal-time group has run,", False, False, False, True),
+    ("Once every event in a consecutive equal-time group has run,", False, False, True, True),
+    ("Once every event in some consecutive equal-time group has run,", False, False, False, False),
+])
+def test_archived_group_scope_preserves_each_wording_policy(phase, strict_v1, archived_v1, strict_v2, archived_v2):
+    prompt = question(phase=phase)
+    draft = {"output_status": "complete", "output": json.dumps(EXPECTED)}
+    for extended, archived, supported in (
+        (False, False, strict_v1), (False, True, archived_v1),
+        (True, False, strict_v2), (True, True, archived_v2),
+    ):
+        flags = {**FLAGS, "wording_extension": extended, "archived_group_scope": archived}
+        assert derive_queue_answer(prompt, FIELDS, **flags) == (EXPECTED if supported else None)
+        decision = check_queue_draft(prompt, FIELDS, draft, INJECTED_OK, **flags)
+        assert decision.status == ("retain_queue_confirmed" if supported else "unsupported_question")
+
+
 @pytest.mark.parametrize("phase", [
     "After each group of events sharing a timestamp,",  # Could collect nonadjacent events.
     "Once the first event in each consecutive group with matching timestamps has been processed,",

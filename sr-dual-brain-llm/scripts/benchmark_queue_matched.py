@@ -27,7 +27,9 @@ SELF_REFINE_NOTE = (
 MAX_PHYSICAL_CALLS = 70
 EXACT_POLICY = "exact-v1"
 WORDING_POLICY = "bounded-wording-v1"
-TRANSFER_POLICY = "bounded-wording-v2-transfer"
+ARCHIVED_TRANSFER_POLICY = "bounded-wording-v2-transfer"
+TRANSFER_POLICY = "bounded-wording-v3-transfer"
+TRANSFER_POLICIES = (ARCHIVED_TRANSFER_POLICY, TRANSFER_POLICY)
 
 
 def next_revision_input(previous, revision):
@@ -115,10 +117,12 @@ class MatchedTrial(QueueOrderTrial):
 
 class QueueWordingTrial(MatchedTrial):
     rule_wording = True
+    archived_group_scope = True
 
 
 class QueueTransferTrial(QueueWordingTrial):
     wording_extension = True
+    archived_group_scope = False
 
     async def run_pair(self, case_id):
         from queue_transfer_stages import record_previous_route
@@ -128,14 +132,19 @@ class QueueTransferTrial(QueueWordingTrial):
         return row
 
 
+class ArchivedQueueTransferTrial(QueueTransferTrial):
+    archived_group_scope = True
+
+
 TRIAL_BY_POLICY = {
     EXACT_POLICY: MatchedTrial, WORDING_POLICY: QueueWordingTrial, TRANSFER_POLICY: QueueTransferTrial,
+    ARCHIVED_TRANSFER_POLICY: ArchivedQueueTransferTrial,
 }
 
 
 def experiment_stop_reason(row, policy):
     reason = row_stop_reason(row)
-    if reason or policy != TRANSFER_POLICY:
+    if reason or policy not in TRANSFER_POLICIES:
         return reason
     from queue_transfer_stages import shadow_stop_reason
 
@@ -218,7 +227,7 @@ def main():
         parser.error("policy selection applies only to --live; replay uses the journal's policy")
     journal = json.loads(args.score.read_bytes()) if args.score else None
     policy = journal.get("queue_policy", EXACT_POLICY) if journal is not None else args.live_policy or WORDING_POLICY
-    cases, digest = load_transfer_cases() if policy == TRANSFER_POLICY else load_matched_cases()
+    cases, digest = load_transfer_cases() if policy in TRANSFER_POLICIES else load_matched_cases()
     if args.score:
         with forbid_provider_network():
             if journal["fixture_sha256"] != digest or journal["cohort"] != "natural":

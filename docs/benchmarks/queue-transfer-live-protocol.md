@@ -5,6 +5,11 @@ equivalent questions on the coordinated fallback route. Treat all five as
 development examples now. Preserve the earlier parser under its original
 policy ID. Test its successor on the same fixed controls before calling Luna.
 
+The original live run used `bounded-wording-v2-transfer`. The current service
+and `--transfer --live` use the stricter group-scope check (v3). Scoring an
+archived journal selects its recorded policy. The v1 shadow also uses its
+original interpretation of group scope.
+
 ## Questions and arms
 
 Freeze ten new, distinct event traces and their answers before the run. Five

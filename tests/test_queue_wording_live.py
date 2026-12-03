@@ -15,6 +15,22 @@ from critic_claim_gate import VERIFIER_SYSTEM
 from offline_provider_guard import forbid_provider_network
 from queue_matched_cases import load_cases
 from queue_matched_score import score
+from benchmark_critic_ok_check import INJECTED_OK
+from event_queue_cases import RULES, FOOTER
+
+
+@pytest.mark.parametrize("phase,recognized", [
+    ("Once all events in every consecutive block of equal-timestamp events have been processed,",
+     {bench.WORDING_POLICY, bench.ARCHIVED_TRANSFER_POLICY}),
+    ("Once every event in every consecutive equal-time group has run,", {bench.ARCHIVED_TRANSFER_POLICY}),
+    ("Once all events in a consecutive block of equal-timestamp events have been processed,", {bench.TRANSFER_POLICY}),
+])
+def test_journal_policy_id_selects_the_frozen_scope(phase, recognized):
+    question = RULES.replace("Before every event", phase) + "\n\n1 put x 0 1\n2 serve\n\n" + FOOTER
+    draft = {"output_status": "complete", "output": json.dumps(dict(served="x", successes=1, expired=0, ignored=0, pending=0))}
+    for policy, trial in bench.TRIAL_BY_POLICY.items():
+        decision = trial.candidate_check(question, bench.FIELDS, draft, INJECTED_OK)
+        assert (decision.output is not None) == (policy in recognized), policy
 
 
 @pytest.mark.asyncio

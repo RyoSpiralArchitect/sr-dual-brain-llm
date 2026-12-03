@@ -6,7 +6,7 @@ from benchmark_critic_reviewer_only import CAP, MODEL, SECONDS, canonical, sha
 from benchmark_event_queue_check import BATCH_SIZE, CALL_STAGES, local_answer, schedule, summarize
 from benchmark_queue_matched import (
     EFFORT, EXACT_POLICY, FIELDS, MAX_PHYSICAL_CALLS, SELF_REFINE_NOTE, TRIAL_BY_POLICY,
-    TRANSFER_POLICY, WORDING_POLICY, experiment_stop_reason, next_revision_input, row_stop_reason,
+    TRANSFER_POLICIES, WORDING_POLICY, experiment_stop_reason, next_revision_input, row_stop_reason,
 )
 from coordinated_receipt import validate_coordinated_row, validate_revision
 from critic_e2e_score import _stage_metrics, _stage_summary, grade
@@ -169,7 +169,7 @@ def score(cases, journal):
                   "by_stage": {name: _cost(stages) for name, stages in by_stage.items()}},
         "wording_replay": compare_wording(cases, raw), "rows": rows,
     }
-    if policy == TRANSFER_POLICY:
+    if policy in TRANSFER_POLICIES:
         from queue_transfer_stages import audit_stages
 
         metrics["previous_policy_comparison"] = audit_stages(cases, journal, metrics)

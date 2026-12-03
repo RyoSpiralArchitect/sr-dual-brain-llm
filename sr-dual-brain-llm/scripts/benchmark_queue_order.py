@@ -13,6 +13,7 @@ class QueueOrderTrial(PostExpiryTrial):
     reference_check = staticmethod(PostExpiryTrial.candidate_check)
     rule_wording = False
     wording_extension = False
+    archived_group_scope = False
 
     @classmethod
     def candidate_check(cls, question, fields, draft, critic):
@@ -20,6 +21,7 @@ class QueueOrderTrial(PostExpiryTrial):
             question, fields, draft, critic, source_repairs=True, rule_variants=True,
             post_event_expiry=True, insertion_order=True, timestamp_expiry=True,
             rule_wording=cls.rule_wording, wording_extension=cls.wording_extension,
+            archived_group_scope=cls.archived_group_scope,
         )
 
 

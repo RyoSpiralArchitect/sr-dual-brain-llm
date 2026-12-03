@@ -95,14 +95,18 @@ _TIMESTAMP_END = re.compile(
 )
 # Finishing every event in one contiguous same-time group sets its sweep point.
 _TIMESTAMP_EXTENSION = re.compile(
-    rf"(?:Once|When|After) (?:each|every) event in a {_ADJACENT} "
+    rf"(?:Once|When|After) (?:each|every) event in (?P<article>a|each|every) {_ADJACENT} "
     rf"(?:same|equal)-(?:time|timestamp) (?P<group>{_GROUP}) "
     rf"has (?:run|finished|been {_COMPLETED})"
     rf"(?:, including (?:in )?the (?:last|final) (?P=group))?,"
 )
 
 
-def _is_timestamp_end(phase):
+def _is_timestamp_end(phase, wording_extension, archived_group_scope):
+    if wording_extension:
+        extension = _TIMESTAMP_EXTENSION.fullmatch(phase)
+        if extension is not None:
+            return archived_group_scope or extension["article"] == "a"
     boundary = _TIMESTAMP_END.fullmatch(phase)
     if boundary is None:
         return False
@@ -110,8 +114,9 @@ def _is_timestamp_end(phase):
     if span is None or not (span["outer_adj"] or span["inner_adj"]):
         return False
     # "All events in every group" can defer the sweep until the whole trace ends.
-    all_events = bool(boundary["after_all"] or boundary["all_events"])
-    if all_events != (span["article"] == "a"):
+    # Archived policies admitted only "each/every" spans, even under "all events".
+    requires_singular = not archived_group_scope and bool(boundary["after_all"] or boundary["all_events"])
+    if requires_singular != (span["article"] == "a"):
         return False
     return boundary["final_group"] in (None, span["group"])
 
@@ -155,7 +160,7 @@ class QueueDerivation:
     answer: dict[str, int | str]
 
 
-def _rule_profile(rules, rule_wording, wording_extension):
+def _rule_profile(rules, rule_wording, wording_extension, archived_group_scope):
     profile = _PROFILES.get(rules)
     if profile is not None or not rule_wording:
         return profile
@@ -166,8 +171,7 @@ def _rule_profile(rules, rule_wording, wording_extension):
     if (_FIFO_WORDING.fullmatch(clauses["tie"])
             or wording_extension and _FIFO_EXTENSION.fullmatch(clauses["tie"])):
         clauses["tie"] = _TIE_CLAUSES["fifo"]
-    if (_is_timestamp_end(clauses["phase"])
-            or wording_extension and _TIMESTAMP_EXTENSION.fullmatch(clauses["phase"])):
+    if _is_timestamp_end(clauses["phase"], wording_extension, archived_group_scope):
         clauses["phase"] = _PHASE_CLAUSES["timestamp"]
     return _PROFILES.get(_RULES.format(**clauses))
 
@@ -181,7 +185,7 @@ def _prune_expired(pending, time, expires):
 
 def derive_queue(question: str, fields, *, rule_variants=False, post_event_expiry=False,
                  insertion_order=False, timestamp_expiry=False, rule_wording=False,
-                 wording_extension=False) -> QueueDerivation | None:
+                 wording_extension=False, archived_group_scope=False) -> QueueDerivation | None:
     """Identify the complete rule profile before interpreting a bounded inline trace."""
     names = tuple(fields)
     if len(question) > _MAX_QUESTION or len(names) != len(_FIELDS) or set(names) != _FIELDS:
@@ -191,7 +195,7 @@ def derive_queue(question: str, fields, *, rule_variants=False, post_event_expir
     if match is None or set(match["fields"].split(", ")) != _FIELDS:
         return None
     rules, marker, trace = body.partition(_TRACE_START)
-    profile = _rule_profile(rules, rule_wording, wording_extension)
+    profile = _rule_profile(rules, rule_wording, wording_extension, archived_group_scope)
     if not marker or profile is None:
         return None
     if not rule_variants and (profile.expires_inclusively or profile.tie == "latest"):
@@ -249,11 +253,12 @@ def derive_queue(question: str, fields, *, rule_variants=False, post_event_expir
 def derive_queue_answer(question: str, fields, *, rule_variants=False,
                         post_event_expiry=False, insertion_order=False,
                         timestamp_expiry=False, rule_wording=False,
-                        wording_extension=False) -> dict[str, int | str] | None:
+                        wording_extension=False, archived_group_scope=False) -> dict[str, int | str] | None:
     """Derive the answer, using only the standard rules unless explicitly enabled."""
     result = derive_queue(question, fields, rule_variants=rule_variants, post_event_expiry=post_event_expiry,
                           insertion_order=insertion_order, timestamp_expiry=timestamp_expiry,
-                          rule_wording=rule_wording, wording_extension=wording_extension)
+                          rule_wording=rule_wording, wording_extension=wording_extension,
+                          archived_group_scope=archived_group_scope)
     return result.answer if result is not None else None
 
 
