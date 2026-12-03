@@ -59,6 +59,37 @@ def test_equivalent_clauses_select_the_same_queue_semantics(phase, tie):
         assert derive_queue(q, FIELDS, **{**FLAGS, required_flag: False}) is None
 
 
+@pytest.mark.parametrize("tie", [
+    "which of the tied jobs still pending was added to the queue earliest",
+    "taking the tied job that joined the queue first",
+    "the earliest insertion among the pending jobs",
+    "the insertion order of the pending tied jobs, oldest first",
+    "the order in which the currently pending jobs entered the queue",
+])
+@pytest.mark.parametrize("phase", [
+    "After the final event in each run of contiguous events sharing a timestamp,",
+    "Once all events in every consecutive block of equal-timestamp events have been processed,",
+    "When the last event in each adjacent group with matching timestamps has been completed, "
+    "including at the end of input,",
+])
+def test_order_and_boundary_compositions(phase, tie):
+    result = derive_queue(question(phase, tie), FIELDS, **FLAGS)
+    assert result.rule_profile == "timestamp_inclusive_fifo"
+    assert result.answer == EXPECTED
+
+
+@pytest.mark.parametrize("phase", [
+    "After each group of events sharing a timestamp,",  # Could collect nonadjacent events.
+    "Once the first event in each consecutive group with matching timestamps has been processed,",
+    "Before the final event in each run of consecutive events sharing a timestamp,",
+    "After each run of consecutive events with different times,",
+    "After every contiguous block of events with the same time, including the final run,",
+    "After every contiguous block of events with the same time, except at end of input,",
+])
+def test_phase_requires_a_completed_local_equal_time_span(phase):
+    assert derive_queue(question(phase=phase), FIELDS, **FLAGS) is None
+
+
 @pytest.mark.parametrize("original,replacement", [
     ("inserted first", "inserted last"),
     ("inserted first", "not inserted first"),
@@ -98,6 +129,11 @@ def test_policy_uses_recognized_clauses_and_preserves_exact_draft_bytes():
     "the oldest successful insertion among currently pending jobs of that priority, unless reinserted",
     "selecting the pending tied job that entered the queue last",
     "insertion order among currently pending tied jobs, latest first",
+    "the order in which the currently pending jobs were first submitted, even before reinsertion",
+    "the order in which the tied jobs left the queue",
+    "the reverse insertion order of the pending jobs, oldest first",
+    "which tied job was added earliest among those already served",
+    "which tied job was added earliest unless the latest entry has a shorter name",
 ])
 def test_current_insertion_semantics_exclude_lifo_and_name_history(tie):
     assert derive_queue(question(tie=tie), FIELDS, **FLAGS) is None

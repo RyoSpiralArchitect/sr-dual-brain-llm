@@ -36,23 +36,65 @@ _RULE_HEADER = re.compile("".join(
     re.escape(literal) + (rf"(?P<{slot}>[^\n]+)" if slot else "")
     for literal, slot, _, _ in Formatter().parse(_RULES)
 ))
+# The surrounding serve clause already restricts the choice to a priority tie.
+# These constituents refer to the pending entries and their queue admission.
+_PENDING = r"(?:(?:still|currently)[ -])?pending"
+_CANDIDATES = (
+    rf"(?:the )?(?:{_PENDING} (?:tied )?jobs(?: of that priority)?|tied {_PENDING} jobs"
+    rf"|(?:tied jobs|jobs|those) (?:that are )?{_PENDING}|tied jobs)"
+)
+_JOB = rf"(?:{_PENDING} (?:tied )?|tied (?:{_PENDING} )?)?job"
+_ADMITTED = (
+    r"(?:inserted(?: into the queue)?|added(?: to the queue)?|enqueued"
+    r"|(?:put|placed) (?:in|into) the queue)"
+)
+_ENTERED = r"(?:entered|joined) the queue"
+_FIRST = r"(?:first|earliest)"
+_RANK = r"(?:first|earliest|oldest)"
+_SELECT = r"(?:choosing|selecting|serving|taking|picking)"
+_ORDER_DIRECTION = r"(?:, (?:earliest|oldest|first inserted) first)?"
 _FIFO_WORDING = re.compile(
-    r"which tied job was (?:inserted|enqueued) first among (?:those still pending|the pending jobs)"
-    r"|the (?:earliest|first)[ -](?:inserted|enqueued) job among the tied pending jobs"
-    r"|which of the tied pending jobs was (?:inserted|enqueued) first"
-    r"|(?:choosing|selecting|serving) the (?:currently |still )?pending tied job "
-    r"(?:that|which) (?:entered the queue|was inserted|was enqueued) (?:first|earliest)"
-    r"|(?:the )?(?:earliest|oldest) (?:successful )?insertion among (?:the )?"
-    r"(?:currently pending|still-pending) (?:tied jobs|jobs of that priority)"
-    r"|(?:the )?(?:earliest|oldest) (?:still-pending|currently pending) insertion"
-    r"|insertion order among (?:the )?(?:currently pending|still-pending) "
-    r"(?:tied jobs|jobs of that priority), (?:earliest|oldest) first"
+    # Which entry was admitted first? Only a current candidate can win.
+    rf"(?:which (?:{_JOB}|of {_CANDIDATES})|(?:{_SELECT} )?the {_JOB} (?:that|which)) "
+    rf"(?:was {_ADMITTED}|{_ENTERED}) {_FIRST}(?: among {_CANDIDATES})?"
+    rf"|(?:{_SELECT} )?the {_FIRST}[ -](?:inserted|enqueued|added) job among {_CANDIDATES}"
+    # Nominal forms identify either the winning insertion or natural insertion order.
+    rf"|(?:the )?{_RANK} (?:successful )?insertion among {_CANDIDATES}"
+    rf"|(?:the )?{_RANK} {_PENDING} insertion"
+    rf"|(?:the )?insertion order (?:among|of) {_CANDIDATES}{_ORDER_DIRECTION}"
+    rf"|(?:the )?order in which {_CANDIDATES} (?:were {_ADMITTED}|{_ENTERED}){_ORDER_DIRECTION}"
 )
-_TIMESTAMP_WORDING = re.compile(
-    r"(?:After|At the end of|After (?:processing|completing) the (?:last|final) event (?:in|of)) "
-    r"(?:each|every) consecutive (?P<group>run|group) of events (?:with|at) the same (?:time|timestamp)"
-    r"(?:, including the (?:final|last) (?P=group))?,"
+
+_FINISH_EVENT = r"the (?:last|final) event (?:in|of)"
+_FINISH_ALL = r"all (?:the )?events in"
+_COMPLETED = r"(?:processed|completed)"
+_GROUP = r"(?:run|group|block|sequence|stretch)"
+_ADJACENT = r"(?:consecutive|contiguous|adjacent)"
+_SHARED_TIME = (
+    r"(?:(?:with|at|sharing) (?:the same|a common|a shared) (?:time|timestamp)"
+    r"|(?:sharing|that share) (?:one|a) timestamp|with (?:equal|identical|matching) (?:times|timestamps))"
 )
+_TIMESTAMP_SPAN = re.compile(
+    rf"(?:each|every) (?:(?P<outer_adj>{_ADJACENT}) )?(?P<group>{_GROUP})"
+    rf"(?: of (?:(?P<inner_adj>{_ADJACENT}) )?"
+    rf"(?:events {_SHARED_TIME}|(?:same|equal)-(?:time|timestamp) events)| {_SHARED_TIME})"
+)
+_TIMESTAMP_END = re.compile(
+    rf"(?:(?:At the end of|After(?: (?:processing|completing))?(?: (?:{_FINISH_EVENT}|{_FINISH_ALL}))?) "
+    rf"(?P<after>[^,]+)|(?:Once|When) (?:{_FINISH_EVENT} (?P<last>[^,]+) has been {_COMPLETED}"
+    rf"|{_FINISH_ALL} (?P<all_events>[^,]+) have been {_COMPLETED}))"
+    rf"(?:, including (?:the (?:last|final) (?P<final_group>{_GROUP})|at (?:the )?end of input))?,"
+)
+
+
+def _is_timestamp_end(phase):
+    boundary = _TIMESTAMP_END.fullmatch(phase)
+    if boundary is None:
+        return False
+    span = _TIMESTAMP_SPAN.fullmatch(boundary["after"] or boundary["last"] or boundary["all_events"])
+    if span is None or not (span["outer_adj"] or span["inner_adj"]):
+        return False
+    return boundary["final_group"] in (None, span["group"])
 
 
 @dataclass(frozen=True)
@@ -104,7 +146,7 @@ def _rule_profile(rules, rule_wording):
     clauses = header.groupdict()
     if _FIFO_WORDING.fullmatch(clauses["tie"]):
         clauses["tie"] = _TIE_CLAUSES["fifo"]
-    if _TIMESTAMP_WORDING.fullmatch(clauses["phase"]):
+    if _is_timestamp_end(clauses["phase"]):
         clauses["phase"] = _PHASE_CLAUSES["timestamp"]
     return _PROFILES.get(_RULES.format(**clauses))
 
