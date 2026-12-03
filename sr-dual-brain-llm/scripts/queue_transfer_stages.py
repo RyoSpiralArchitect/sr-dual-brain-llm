@@ -95,6 +95,17 @@ def _admissions(stages):
     return {name: int(bool(stages[name]["admission"])) for name in DOWNSTREAM}
 
 
+def _incomplete_reason(stages, final_grade):
+    for name in CALL_STAGES:
+        if name in stages and stages[name]["fatal"]:
+            return f"{name}:{stages[name]['fatal']}"
+    if final_grade is None:
+        return "route_unobserved"
+    if final_grade["grade"] == "unavailable":
+        return "final_unavailable"
+    return None
+
+
 def audit_stages(cases, journal, metrics):
     """Audit native shadow calls after the matched scorer validates the primary pairs."""
     from benchmark_queue_matched import MAX_PHYSICAL_CALLS
@@ -122,27 +133,42 @@ def audit_stages(cases, journal, metrics):
             raise ValueError("Missing or unexpected previous policy shadow")
         actual = _admissions(row["stages"])
         primary.extend(scored["stages"].values())
+        previous_stages = _shared_stages(row)
         if present:
-            stages = _validate_shadow(row, case["question"], journal["complete"], seen)
-            extra.extend(_observed(stages[name]) for name in DOWNSTREAM if stages[name]["terminal"] != "not_attempted")
-            previous, origin, final = _admissions(stages), "measured_shadow", stages["coordinated"]
+            previous_stages = _validate_shadow(row, case["question"], journal["complete"], seen)
+            extra.extend(_observed(previous_stages[name]) for name in DOWNSTREAM
+                         if previous_stages[name]["terminal"] != "not_attempted")
+            previous, origin, final = _admissions(previous_stages), "measured_shadow", previous_stages["coordinated"]
         elif divergent:
             previous, origin, final = None, "unobserved_after_primary_failure", None
         elif old.output is None:
+            previous_stages = row["stages"]
             previous, origin, final = actual.copy(), "shared_fallback", row["stages"]["coordinated"]
         else:
             previous, origin, final = dict.fromkeys(DOWNSTREAM, 0), "previous_local", local_answer(old)
         physical_count = sum(s["admitted"] for s in scored["stages"].values()) + (sum(previous.values()) if present else 0)
         if physical_count > 2 * len(CALL_STAGES) - 1:
             raise ValueError("Physical provider admissions exceed the per-question cap")
-        rows.append({
+        previous_grade = grade(case["expected"], final) if final is not None else None
+        result = {
             "case_id": row["case_id"], "previous_decision": old.status, "extended_decision": scored["candidate_route"],
             "previous_stage_source": origin, "previous_downstream": previous, "extended_downstream": actual,
-            "draft": scored["draft"], "previous_final": grade(case["expected"], final) if final is not None else None,
+            "draft": scored["draft"], "previous_final": previous_grade,
             "extended_final": scored["candidate"], "physical_admissions": physical_count,
-        })
+        }
+        # A failed verifier still incurred a call. Its receipt does not say
+        # whether regeneration would have been admitted on a completed route.
+        for arm, stages, final_grade in (("previous", previous_stages, previous_grade),
+                                         ("extended", row["stages"], scored["candidate"])):
+            reason = _incomplete_reason(stages, final_grade)
+            if reason is not None:
+                result.setdefault("incomplete_comparison", {})[arm] = {
+                    "reason": reason, "observed_downstream": result[f"{arm}_downstream"],
+                }
+                result[f"{arm}_downstream"] = None
+        rows.append(result)
 
-    comparable = [r for r in rows if r["previous_downstream"] is not None]
+    comparable = [r for r in rows if "incomplete_comparison" not in r]
     previous = {n: sum(r["previous_downstream"][n] for r in comparable) for n in DOWNSTREAM}
     current = {n: sum(r["extended_downstream"][n] for r in comparable) for n in DOWNSTREAM}
     physical = _cost(primary + extra)
