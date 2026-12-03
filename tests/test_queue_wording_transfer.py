@@ -1,7 +1,13 @@
-"""Final blind transfer panel for FIFO and expiry at the end of a timestamp run."""
+"""Frozen transfer panel, also used to regress the subsequent grammar extension."""
+import argparse
+import json
+
+import pytest
+
 from test_queue_wording_controls import (
-    AFTER, ALPHA, FIFO, FOOTER, GROUP, KNOWN_FIFO, KNOWN_GROUP, RULES, classify, probe_digest,
+    AFTER, ALPHA, FIELDS, FIFO, FOOTER, GROUP, KNOWN_FIFO, KNOWN_GROUP, RULES, classify, probe_digest,
 )
+from core.event_queue import queue_corrections
 
 TRACE = """-2 put lime 1 8
 -2 put ant 1 8
@@ -83,15 +89,51 @@ def test_final_wording_transfer():
     assert probe_digest(rows) == "964395e7bafeb44962658a3af6642163151d755f9a947f194e68c61737fdae1c"
     accepted_at_first_evaluation = {"fifo_4", "fifo_5", "fifo_6", "group_1", "group_3", "composed_2"}
     for name, group, prompt, expected in rows:
-        outcome = classify(prompt, expected)
-        if group == "near_miss":
-            assert outcome == "abstained", name
-        elif group == "different_known" or name in accepted_at_first_evaluation:
-            assert outcome == "accepted", name
+        previous = group == "different_known" or name in accepted_at_first_evaluation
+        assert classify(prompt, expected) == ("accepted" if previous else "abstained"), name
+        extended = classify(prompt, expected, wording_extension=True)
+        assert extended == ("abstained" if group == "near_miss" else "accepted"), name
+
+
+@pytest.mark.parametrize("tie", [
+    "latest entry into the queue among the tied pending jobs",
+    "earliest entry into the queue among all jobs ever added",
+    "earliest entry into the queue among the tied pending jobs unless a job was reinserted",
+    "whichever of the tied jobs still pending was inserted last",
+    "whichever of the tied jobs still pending was not inserted first",
+    "which pending job in the tie was first created",
+    "which pending job in the tie was enqueued first before its most recent removal",
+])
+def test_extended_fifo_rejects_direction_scope_and_history_changes(tie):
+    assert classify(question(AFTER, tie), AFTER_FIFO, wording_extension=True) == "abstained"
+
+
+@pytest.mark.parametrize("phase", [
+    "Once any event in a consecutive equal-time group has run, including in the last group,",
+    "Before every event in a consecutive equal-time group has run, including in the last group,",
+    "Once every event in an equal-time group has run, including in the last group,",
+    "Once every event in a consecutive equal-time group has run, except in the last group,",
+    "Once every event in a consecutive equal-priority group has run, including in the last group,",
+])
+def test_extended_boundary_requires_completion_of_the_whole_adjacent_group(phase):
+    assert classify(question(phase, ALPHA), GROUP_ALPHA, wording_extension=True) == "abstained"
+
+
+def test_service_uses_the_extended_wording():
+    phase = "When each event in a contiguous same-time block has finished, including the final block,"
+    tie = "whichever one of the tied pending jobs joined the queue earliest"
+    prompt = question(phase, tie)
+    expected = dict(zip(FIELDS, GROUP_FIFO, strict=True))
+    assert queue_corrections(prompt, json.dumps(expected)) == {}
+    wrong = {**expected, "served": ""}
+    assert queue_corrections(prompt, json.dumps(wrong)) == {"served": expected["served"]}
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--extended", action="store_true", help="exercise the extended wording grammar")
+    args = parser.parse_args()
     rows = list(transfer())
     print(f"Fixture SHA-256 {probe_digest(rows)}")
     for name, group, prompt, expected in rows:
-        print(group, name, classify(prompt, expected))
+        print(group, name, classify(prompt, expected, wording_extension=args.extended))

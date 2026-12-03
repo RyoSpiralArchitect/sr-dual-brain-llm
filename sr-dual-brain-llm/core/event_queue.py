@@ -64,6 +64,14 @@ _FIFO_WORDING = re.compile(
     rf"|(?:the )?insertion order (?:among|of) {_CANDIDATES}{_ORDER_DIRECTION}"
     rf"|(?:the )?order in which {_CANDIDATES} (?:were {_ADMITTED}|{_ENTERED}){_ORDER_DIRECTION}"
 )
+# Alternate ways to name the admission or identify a member of the tie.
+# Keep the candidate set and the direction attached to the admission itself.
+_FIFO_EXTENSION = re.compile(
+    rf"(?:the )?{_RANK} (?:entry into|admission to) the queue among {_CANDIDATES}"
+    rf"|(?:the )?{_RANK} queue entry among {_CANDIDATES}"
+    rf"|(?:whichever (?:one )?of {_CANDIDATES}|whichever {_JOB}|(?:which|whichever) {_JOB} in the tie) "
+    rf"(?:was {_ADMITTED}|{_ENTERED}) {_FIRST}(?: among {_CANDIDATES})?"
+)
 
 _FINISH_EVENT = r"the (?:last|final) event (?:in|of)"
 _FINISH_ALL = r"all (?:the )?events in"
@@ -84,6 +92,13 @@ _TIMESTAMP_END = re.compile(
     rf"(?P<after>[^,]+)|(?:Once|When) (?:{_FINISH_EVENT} (?P<last>[^,]+) has been {_COMPLETED}"
     rf"|{_FINISH_ALL} (?P<all_events>[^,]+) have been {_COMPLETED}))"
     rf"(?:, including (?:the (?:last|final) (?P<final_group>{_GROUP})|at (?:the )?end of input))?,"
+)
+# Finishing every event in one contiguous same-time group sets its sweep point.
+_TIMESTAMP_EXTENSION = re.compile(
+    rf"(?:Once|When|After) (?:each|every) event in (?:a|each|every) {_ADJACENT} "
+    rf"(?:same|equal)-(?:time|timestamp) (?P<group>{_GROUP}) "
+    rf"has (?:run|finished|been {_COMPLETED})"
+    rf"(?:, including (?:in )?the (?:last|final) (?P=group))?,"
 )
 
 
@@ -136,7 +151,7 @@ class QueueDerivation:
     answer: dict[str, int | str]
 
 
-def _rule_profile(rules, rule_wording):
+def _rule_profile(rules, rule_wording, wording_extension):
     profile = _PROFILES.get(rules)
     if profile is not None or not rule_wording:
         return profile
@@ -144,9 +159,11 @@ def _rule_profile(rules, rule_wording):
     if header is None:
         return None
     clauses = header.groupdict()
-    if _FIFO_WORDING.fullmatch(clauses["tie"]):
+    if (_FIFO_WORDING.fullmatch(clauses["tie"])
+            or wording_extension and _FIFO_EXTENSION.fullmatch(clauses["tie"])):
         clauses["tie"] = _TIE_CLAUSES["fifo"]
-    if _is_timestamp_end(clauses["phase"]):
+    if (_is_timestamp_end(clauses["phase"])
+            or wording_extension and _TIMESTAMP_EXTENSION.fullmatch(clauses["phase"])):
         clauses["phase"] = _PHASE_CLAUSES["timestamp"]
     return _PROFILES.get(_RULES.format(**clauses))
 
@@ -159,7 +176,8 @@ def _prune_expired(pending, time, expires):
 
 
 def derive_queue(question: str, fields, *, rule_variants=False, post_event_expiry=False,
-                 insertion_order=False, timestamp_expiry=False, rule_wording=False) -> QueueDerivation | None:
+                 insertion_order=False, timestamp_expiry=False, rule_wording=False,
+                 wording_extension=False) -> QueueDerivation | None:
     """Identify the complete rule profile before interpreting a bounded inline trace."""
     names = tuple(fields)
     if len(question) > _MAX_QUESTION or len(names) != len(_FIELDS) or set(names) != _FIELDS:
@@ -169,7 +187,7 @@ def derive_queue(question: str, fields, *, rule_variants=False, post_event_expir
     if match is None or set(match["fields"].split(", ")) != _FIELDS:
         return None
     rules, marker, trace = body.partition(_TRACE_START)
-    profile = _rule_profile(rules, rule_wording)
+    profile = _rule_profile(rules, rule_wording, wording_extension)
     if not marker or profile is None:
         return None
     if not rule_variants and (profile.expires_inclusively or profile.tie == "latest"):
@@ -226,11 +244,12 @@ def derive_queue(question: str, fields, *, rule_variants=False, post_event_expir
 
 def derive_queue_answer(question: str, fields, *, rule_variants=False,
                         post_event_expiry=False, insertion_order=False,
-                        timestamp_expiry=False, rule_wording=False) -> dict[str, int | str] | None:
+                        timestamp_expiry=False, rule_wording=False,
+                        wording_extension=False) -> dict[str, int | str] | None:
     """Derive the answer, using only the standard rules unless explicitly enabled."""
     result = derive_queue(question, fields, rule_variants=rule_variants, post_event_expiry=post_event_expiry,
                           insertion_order=insertion_order, timestamp_expiry=timestamp_expiry,
-                          rule_wording=rule_wording)
+                          rule_wording=rule_wording, wording_extension=wording_extension)
     return result.answer if result is not None else None
 
 
@@ -253,7 +272,8 @@ def queue_corrections(question: str, draft: str) -> dict[str, int | str] | None:
     if not isinstance(original, dict) or original.keys() != _FIELDS:
         return None
     expected = derive_queue_answer(question, original.keys(), rule_variants=True, post_event_expiry=True,
-                                   insertion_order=True, timestamp_expiry=True, rule_wording=True)
+                                   insertion_order=True, timestamp_expiry=True, rule_wording=True,
+                                   wording_extension=True)
     if expected is None or any(type(original[key]) is not type(value) for key, value in expected.items()):
         return None
     return {key: value for key, value in expected.items() if original[key] != value}

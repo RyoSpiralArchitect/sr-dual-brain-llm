@@ -92,7 +92,7 @@ def probes():
         yield name, "near_miss", base.replace(old, new), GROUP_FIFO
 
 
-def classify(question, expected_values):
+def classify(question, expected_values, *, wording_extension=False):
     from event_queue_policy import check_queue_draft
 
     expected = dict(zip(FIELDS, expected_values, strict=True))
@@ -103,7 +103,7 @@ def classify(question, expected_values):
         draft = {"fatal": None, "output_status": "complete", "output": text}
         decision = check_queue_draft(question, FIELDS, draft, INJECTED_OK, source_repairs=True,
                                      rule_variants=True, post_event_expiry=True, insertion_order=True,
-                                     timestamp_expiry=True, rule_wording=True)
+                                     timestamp_expiry=True, rule_wording=True, wording_extension=wording_extension)
         statuses.append(decision.status)
         if decision.output is not None:
             assert json.loads(decision.output) == expected
