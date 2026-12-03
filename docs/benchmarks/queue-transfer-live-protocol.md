@@ -61,6 +61,15 @@ Run once from a clean frozen commit. Store native requests and responses in
 a new private directory. Verify the fixture digest, reproduced route,
 requested budget and response identity before publishing aggregate metrics.
 
+New runs also keep write-once files under `checkpoints/`, identified by
+schedule index and call number. A `before` file records intent immediately
+before transport. Without an `after` file, remote execution and billing
+remain unknown. An `after` file records the native response or the observed
+transport failure or cancellation. Each completed pair has a separate
+`row` file, including a sibling that finished out of schedule order.
+After interruption, inspect these files alongside the contiguous rows in
+`journal.json`. The runner refuses to reuse that directory or retry its calls.
+
 ```sh
 python tests/test_queue_wording_transfer.py --extended
 python sr-dual-brain-llm/scripts/benchmark_queue_matched.py --transfer --live /private/path/new-run

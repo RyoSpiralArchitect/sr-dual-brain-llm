@@ -14,9 +14,9 @@ from pathlib import Path
 import random
 import subprocess
 
-from benchmark_critic_e2e import NEUTRAL, Trial, unavailable
+from benchmark_critic_e2e import NEUTRAL, Trial, unavailable, wait_for_stage
 from benchmark_critic_reviewer_only import (
-    CAP, ENV, MODEL, ROOT, SECONDS, SingleCallClient, now, write_json,
+    CAP, ENV, MODEL, ROOT, SECONDS, now, write_json,
 )
 from core.answer_generation import reasoning_profile
 from core.llm_client import LLMConfig
@@ -75,7 +75,7 @@ class VerifiedTrial(Trial):
         return {"output": result, "output_status": result["critic_status"], "generation_status": None}
 
     async def verify(self, fields):
-        client = SingleCallClient(self.config, self.effort)
+        client = self.make_client("verifier")
         clock = asyncio.get_running_loop().time
         prompt = verify_prompt(self.question, fields)
         started = clock()
@@ -84,7 +84,7 @@ class VerifiedTrial(Trial):
                 prompt, system=VERIFIER_SYSTEM, max_output_tokens=CAP, timeout_seconds=SECONDS,
                 require_complete=True, allow_continuation=False,
             ))
-        done, _ = await asyncio.wait({task}, timeout=SECONDS)
+        done = await wait_for_stage(task, SECONDS)
         elapsed = clock() - started
         output = ""
         if task not in done or elapsed >= SECONDS:

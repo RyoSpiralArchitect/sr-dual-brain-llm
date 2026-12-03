@@ -108,6 +108,15 @@ class SingleCallClient(LLMClient):
         self.effort = effort
         self.receipt = {}
         self.fatal = None
+        self.record_receipt = None
+
+    def _checkpoint(self, phase):
+        if self.record_receipt is not None:
+            try:
+                self.record_receipt(phase, self.receipt)
+            except Exception:
+                self.fatal = "receipt_checkpoint_failed"
+                raise
 
     async def _post_json(self, url, payload, headers, *, timeout_seconds=None):
         if self.receipt:
@@ -127,10 +136,12 @@ class SingleCallClient(LLMClient):
             raise RuntimeError("Critic request does not match the frozen contract")
         self.receipt.update(request=payload, requested_at=now(),
                             http_timeout_seconds=timeout_seconds)
+        self._checkpoint("before")
         try:
             response = await super()._post_json(url, payload, headers, timeout_seconds=timeout_seconds)
         except asyncio.CancelledError:
             self.receipt["transport"] = "cancelled"
+            self._checkpoint("after")
             raise
         except Exception as exc:
             self.receipt["transport"] = type(exc).__name__
@@ -139,10 +150,12 @@ class SingleCallClient(LLMClient):
                 self.receipt["http_status"] = int(status[1])
             if self.receipt.get("http_status") in {400, 401, 403, 404}:
                 self.fatal = f"http_{self.receipt['http_status']}"
+            self._checkpoint("after")
             # Keep the transport type in the receipt. The runner permits only
             # one admission, including rate-limit or network failures.
             raise RuntimeError("Single critic request failed") from None
         self.receipt.update(transport="returned", response=response)
+        self._checkpoint("after")
         return response
 
 

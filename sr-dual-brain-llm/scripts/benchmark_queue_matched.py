@@ -15,6 +15,7 @@ from benchmark_event_queue_check import BATCH_SIZE, CALL_STAGES, FINAL, local_an
 from benchmark_queue_order import QueueOrderTrial
 from core.llm_client import LLMConfig
 from offline_provider_guard import forbid_provider_network
+from queue_run_evidence import QueueRunEvidence
 
 EFFORT = "medium"
 FIELDS = ("expired", "ignored", "pending", "served", "successes")
@@ -49,6 +50,28 @@ def require_admission(stage, name):
 
 class MatchedTrial(QueueOrderTrial):
     effort = EFFORT
+    evidence = None
+
+    def make_client(self, name):
+        client = super().make_client(name)
+        if self.evidence is not None:
+            self.call_count += 1
+            prefix = f"{self.schedule_index:02d}-{self.call_count:02d}"
+
+            def checkpoint(phase, receipt):
+                self.evidence.write(f"{prefix}-{phase}.json", {
+                    "case_id": self.case_id, "stage": name, "phase": phase, "receipt": receipt,
+                })
+
+            client.record_receipt = checkpoint
+        return client
+
+    async def record_pair(self, index, case_id, evidence):
+        self.schedule_index, self.case_id = index, case_id
+        self.evidence, self.call_count = evidence, 0
+        row = await self.run_pair(case_id)
+        evidence.write(f"{index:02d}-row.json", row)
+        return row
 
     async def stage(self, name, *, draft=None, note=None):
         result = await super().stage(name, draft=draft, note=note)
@@ -133,12 +156,33 @@ async def live(cases, digest, source, path, *, policy=WORDING_POLICY):
                       DUALBRAIN_ANSWER_TOKEN_BUDGET=str(CAP), DUALBRAIN_COMPLETION_WORK_PRODUCTS="0")
     journal = {"source": source, "fixture_sha256": digest, "cohort": "natural", "queue_policy": policy,
                "started_at": now(), "complete": False, "rows": []}
+    evidence = QueueRunEvidence(path)
     write_json(path / "journal.json", journal)
     for offset in range(0, len(trials), BATCH_SIZE):
-        wave = await asyncio.gather(*(
-            trial_type(config, case["question"]).run_pair(case["id"])
-            for case, _ in trials[offset:offset + BATCH_SIZE]
-        ))
+        tasks = [
+            asyncio.create_task(trial_type(config, case["question"]).record_pair(index, case["id"], evidence))
+            for index, (case, _) in enumerate(trials[offset:offset + BATCH_SIZE], start=offset)
+        ]
+        try:
+            wave = await asyncio.gather(*tasks)
+        except BaseException as exc:
+            for task in tasks:
+                task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+            # The scorer consumes a schedule prefix; completed later siblings
+            # already have their complete, individually indexed row on disk.
+            prefix = []
+            for task in tasks:
+                if task.cancelled() or task.exception() is not None:
+                    break
+                prefix.append(task.result())
+            journal["rows"].extend(prefix)
+            fatal = next((reason for row in prefix if (reason := experiment_stop_reason(row, policy))), None)
+            if fatal:
+                journal["stop_reason"] = fatal
+            journal["interrupted"] = {"wave_offset": offset, "type": type(exc).__name__, "at": now()}
+            write_json(path / "journal.json", journal)
+            raise
         journal["rows"].extend(wave)
         fatal = next((reason for row in wave if (reason := experiment_stop_reason(row, policy))), None)
         if fatal:
