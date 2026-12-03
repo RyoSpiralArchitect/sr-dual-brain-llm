@@ -71,7 +71,19 @@ def unavailable():
             "generation_status": "not_attempted", "latency_ms": None, "admission": {}, "fatal": None}
 
 
+async def wait_for_stage(task, timeout):
+    try:
+        done, _ = await asyncio.wait({task}, timeout=timeout)
+        return done
+    except asyncio.CancelledError:
+        task.cancel()
+        await asyncio.gather(task, return_exceptions=True)
+        raise
+
+
 class Trial:
+    effort = "provider_default"
+
     def __init__(self, config, question):
         self.config = config
         self.question = question
@@ -79,6 +91,9 @@ class Trial:
 
     def log(self, *_args, **_kwargs):
         pass
+
+    def make_client(self, name):
+        return SingleCallClient(self.config, self.effort)
 
     @guard_answer_generation
     async def ordinary(self, client, *, draft=None, note=None):
@@ -100,21 +115,21 @@ class Trial:
     async def critic(self, client, draft):
         model = RightBrainModel(self.config)
         model._llm_client = client
-        with reasoning_profile("provider_default"):
+        with reasoning_profile(self.effort):
             result = await model.criticise_reasoning(
                 "critic-e2e", self.question, draft["output"], allow_micro_fallback=False,
             )
         return {"output": result, "output_status": result["critic_status"], "generation_status": None}
 
     async def stage(self, name, *, draft=None, note=None):
-        client = SingleCallClient(self.config, "provider_default")
+        client = self.make_client(name)
         clock = asyncio.get_running_loop().time
         started = clock()
         call = self.critic(client, draft) if name == "critic" else self.ordinary(
             client, draft=draft, note=note,
         )
         task = asyncio.create_task(call)
-        done, _ = await asyncio.wait({task}, timeout=SECONDS)
+        done = await wait_for_stage(task, SECONDS)
         elapsed = clock() - started
         if task not in done or elapsed >= SECONDS:
             terminal = "owner_deadline"

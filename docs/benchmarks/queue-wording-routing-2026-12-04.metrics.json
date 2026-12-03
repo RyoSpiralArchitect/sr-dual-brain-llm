@@ -1,0 +1,507 @@
+{
+  "journal_sha256": "73044dc8db711a2a926d9261a77d4d5fa91811716e6cf3b9f8fc09489d7315dc",
+  "original_metrics_sha256": "d764d6ad6d7fd3d5f6c1647748cbe576197b1df4fd3b45542030e26dc42d21f1",
+  "original_source": "8fc63f1ddd528d1b72c65251c01bcfbba7b2d7e8",
+  "new_provider_calls": 0,
+  "blocked_provider_attempts": 0,
+  "previous": {
+    "exact_finals": 9,
+    "wrong_drafts": 6,
+    "wrong_to_exact": 5,
+    "exact_drafts": 4,
+    "exact_to_nonexact": 0,
+    "draft_grades": {
+      "exact": 4,
+      "semantic_wrong": 6
+    },
+    "final_grades": {
+      "exact": 9,
+      "semantic_wrong": 1
+    }
+  },
+  "replayed": {
+    "exact_finals": 10,
+    "wrong_drafts": 6,
+    "wrong_to_exact": 6,
+    "exact_drafts": 4,
+    "exact_to_nonexact": 0,
+    "draft_grades": {
+      "exact": 4,
+      "semantic_wrong": 6
+    },
+    "final_grades": {
+      "exact": 10
+    }
+  },
+  "paired_gains": [
+    "budget_fifo_tail_reworded"
+  ],
+  "paired_losses": [],
+  "lost_field_repairs": {},
+  "equal_budget_prefix_comparison": {
+    "solo": {
+      "exact_finals": 4,
+      "wrong_drafts": 6,
+      "wrong_to_exact": 1,
+      "exact_drafts": 4,
+      "exact_to_nonexact": 1,
+      "draft_grades": {
+        "exact": 4,
+        "semantic_wrong": 6
+      },
+      "final_grades": {
+        "exact": 4,
+        "semantic_wrong": 6
+      }
+    },
+    "calls": {
+      "solo": {
+        "slots": 24,
+        "admissions": 24,
+        "terminal_counts": {
+          "returned": 24
+        },
+        "generation_status_counts": {
+          "complete": 24
+        },
+        "observed_latency_count": 24,
+        "median_latency_ms": 6908.08,
+        "max_latency_ms": 17083.3,
+        "usage": {
+          "input_tokens": {
+            "known_total": 13972,
+            "missing_admissions": 0
+          },
+          "output_tokens": {
+            "known_total": 18613,
+            "missing_admissions": 0
+          },
+          "reasoning_tokens": {
+            "known_total": 17583,
+            "missing_admissions": 0
+          }
+        },
+        "completion_token_allowance": 98304,
+        "owner_time_allowance_seconds": 576,
+        "serial_stage_latency_ms": 192475.19,
+        "min_http_timeout_seconds": 24.0,
+        "max_http_timeout_seconds": 24.0,
+        "finish_reasons": {
+          "stop": 24
+        }
+      },
+      "replayed_candidate": {
+        "slots": 24,
+        "admissions": 24,
+        "terminal_counts": {
+          "returned": 24
+        },
+        "generation_status_counts": {
+          "complete": 14,
+          "not_recorded": 10
+        },
+        "observed_latency_count": 24,
+        "median_latency_ms": 6526.51,
+        "max_latency_ms": 17083.3,
+        "usage": {
+          "input_tokens": {
+            "known_total": 15402,
+            "missing_admissions": 0
+          },
+          "output_tokens": {
+            "known_total": 20830,
+            "missing_admissions": 0
+          },
+          "reasoning_tokens": {
+            "known_total": 17914,
+            "missing_admissions": 0
+          }
+        },
+        "completion_token_allowance": 98304,
+        "owner_time_allowance_seconds": 576,
+        "serial_stage_latency_ms": 181179.34,
+        "min_http_timeout_seconds": 23.999952124999254,
+        "max_http_timeout_seconds": 24.0,
+        "finish_reasons": {
+          "stop": 24
+        }
+      }
+    },
+    "candidate_only_exact": [
+      "budget_group_return",
+      "budget_fifo_tail_reworded",
+      "budget_pre_boundary",
+      "budget_group_return_reworded",
+      "budget_fifo_tail",
+      "budget_post_reopen"
+    ],
+    "solo_only_exact": []
+  },
+  "previous_candidate_admissions": 28,
+  "replay_candidate_admissions": 24,
+  "skipped_reasoning_tokens": 3229,
+  "skipped_input_tokens": 2787,
+  "skipped_completion_tokens": 4531,
+  "skipped_serial_stage_ms": 35210.99,
+  "rows": [
+    {
+      "case_id": "budget_last_pending",
+      "draft": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "previous": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "replayed": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "previous_route": "unsupported_question",
+      "replayed_route": "unsupported_question",
+      "replayed_profile": null,
+      "changed_fields": [],
+      "skipped_stages": [],
+      "solo_prefix": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "matched_admissions_per_arm": 4
+    },
+    {
+      "case_id": "budget_group_return",
+      "draft": {
+        "grade": "semantic_wrong",
+        "matched_fields": 4,
+        "wrong_fields": [
+          "served"
+        ]
+      },
+      "previous": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "replayed": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "previous_route": "commit_queue_source",
+      "replayed_route": "commit_queue_source",
+      "replayed_profile": "timestamp_inclusive_latest",
+      "changed_fields": [
+        "served"
+      ],
+      "skipped_stages": [],
+      "solo_prefix": {
+        "grade": "semantic_wrong",
+        "matched_fields": 4,
+        "wrong_fields": [
+          "served"
+        ]
+      },
+      "matched_admissions_per_arm": 2
+    },
+    {
+      "case_id": "budget_fifo_tail_reworded",
+      "draft": {
+        "grade": "semantic_wrong",
+        "matched_fields": 1,
+        "wrong_fields": [
+          "expired",
+          "ignored",
+          "served",
+          "successes"
+        ]
+      },
+      "previous": {
+        "grade": "semantic_wrong",
+        "matched_fields": 1,
+        "wrong_fields": [
+          "expired",
+          "ignored",
+          "served",
+          "successes"
+        ]
+      },
+      "replayed": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "previous_route": "unsupported_question",
+      "replayed_route": "commit_queue_source",
+      "replayed_profile": "after_strict_fifo",
+      "changed_fields": [
+        "expired",
+        "ignored",
+        "served",
+        "successes"
+      ],
+      "skipped_stages": [
+        "verifier",
+        "verified_regenerate"
+      ],
+      "solo_prefix": {
+        "grade": "semantic_wrong",
+        "matched_fields": 1,
+        "wrong_fields": [
+          "expired",
+          "ignored",
+          "served",
+          "successes"
+        ]
+      },
+      "matched_admissions_per_arm": 2
+    },
+    {
+      "case_id": "budget_pre_boundary",
+      "draft": {
+        "grade": "semantic_wrong",
+        "matched_fields": 4,
+        "wrong_fields": [
+          "expired"
+        ]
+      },
+      "previous": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "replayed": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "previous_route": "commit_queue_source",
+      "replayed_route": "commit_queue_source",
+      "replayed_profile": "strict_earliest",
+      "changed_fields": [
+        "expired"
+      ],
+      "skipped_stages": [],
+      "solo_prefix": {
+        "grade": "semantic_wrong",
+        "matched_fields": 4,
+        "wrong_fields": [
+          "expired"
+        ]
+      },
+      "matched_admissions_per_arm": 2
+    },
+    {
+      "case_id": "budget_group_return_reworded",
+      "draft": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "previous": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "replayed": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "previous_route": "unsupported_question",
+      "replayed_route": "retain_queue_confirmed",
+      "replayed_profile": "timestamp_inclusive_latest",
+      "changed_fields": [],
+      "skipped_stages": [
+        "verifier",
+        "verified_regenerate"
+      ],
+      "solo_prefix": {
+        "grade": "semantic_wrong",
+        "matched_fields": 2,
+        "wrong_fields": [
+          "ignored",
+          "served",
+          "successes"
+        ]
+      },
+      "matched_admissions_per_arm": 2
+    },
+    {
+      "case_id": "budget_first_group",
+      "draft": {
+        "grade": "semantic_wrong",
+        "matched_fields": 4,
+        "wrong_fields": [
+          "expired"
+        ]
+      },
+      "previous": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "replayed": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "previous_route": "unsupported_question",
+      "replayed_route": "unsupported_question",
+      "replayed_profile": null,
+      "changed_fields": [],
+      "skipped_stages": [],
+      "solo_prefix": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "matched_admissions_per_arm": 4
+    },
+    {
+      "case_id": "budget_pre_reinsert",
+      "draft": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "previous": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "replayed": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "previous_route": "retain_queue_confirmed",
+      "replayed_route": "retain_queue_confirmed",
+      "replayed_profile": "inclusive_latest",
+      "changed_fields": [],
+      "skipped_stages": [],
+      "solo_prefix": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "matched_admissions_per_arm": 2
+    },
+    {
+      "case_id": "budget_group_fifo",
+      "draft": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "previous": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "replayed": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "previous_route": "retain_queue_confirmed",
+      "replayed_route": "retain_queue_confirmed",
+      "replayed_profile": "timestamp_strict_fifo",
+      "changed_fields": [],
+      "skipped_stages": [],
+      "solo_prefix": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "matched_admissions_per_arm": 2
+    },
+    {
+      "case_id": "budget_fifo_tail",
+      "draft": {
+        "grade": "semantic_wrong",
+        "matched_fields": 2,
+        "wrong_fields": [
+          "expired",
+          "served",
+          "successes"
+        ]
+      },
+      "previous": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "replayed": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "previous_route": "commit_queue_source",
+      "replayed_route": "commit_queue_source",
+      "replayed_profile": "after_strict_fifo",
+      "changed_fields": [
+        "expired",
+        "served",
+        "successes"
+      ],
+      "skipped_stages": [],
+      "solo_prefix": {
+        "grade": "semantic_wrong",
+        "matched_fields": 2,
+        "wrong_fields": [
+          "expired",
+          "served",
+          "successes"
+        ]
+      },
+      "matched_admissions_per_arm": 2
+    },
+    {
+      "case_id": "budget_post_reopen",
+      "draft": {
+        "grade": "semantic_wrong",
+        "matched_fields": 1,
+        "wrong_fields": [
+          "expired",
+          "ignored",
+          "served",
+          "successes"
+        ]
+      },
+      "previous": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "replayed": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "previous_route": "commit_queue_source",
+      "replayed_route": "commit_queue_source",
+      "replayed_profile": "after_inclusive_earliest",
+      "changed_fields": [
+        "expired",
+        "ignored",
+        "served",
+        "successes"
+      ],
+      "skipped_stages": [],
+      "solo_prefix": {
+        "grade": "semantic_wrong",
+        "matched_fields": 3,
+        "wrong_fields": [
+          "expired",
+          "served"
+        ]
+      },
+      "matched_admissions_per_arm": 2
+    }
+  ]
+}

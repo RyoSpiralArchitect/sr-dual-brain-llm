@@ -33,6 +33,7 @@ from dataclasses import dataclass
 from typing import Any, Optional
 
 from .constraint_checks import CheckReport, check_constraints, literal_requested
+from .event_queue import queue_corrections
 from .source_completion import source_completion_required
 
 
@@ -229,6 +230,18 @@ def _critic_payload(*, domain: str, issues: list[str], fixes: list[str], confide
         critic_sum="\n".join(lines).strip() or f"[micro:{domain}] ok",
         confidence_r=float(max(0.0, min(1.0, confidence))),
         domain=domain,
+    )
+
+
+def _micro_event_queue(question: str, draft: str) -> Optional[MicroCriticResult]:
+    corrections = queue_corrections(question, draft)
+    if corrections is None:
+        return None
+    return _critic_payload(
+        domain="event_queue",
+        issues=[f"The {key} field disagrees with the queue trace." for key in corrections],
+        fixes=[f"Set {key} to {value!r}." for key, value in corrections.items()],
+        confidence=0.95,
     )
 
 
@@ -2019,6 +2032,7 @@ def micro_criticise_reasoning(question: str, draft: str) -> Optional[MicroCritic
         return _constraint_payload(report)
 
     detectors = (
+        _micro_event_queue,
         _micro_code_review_avg,
         _micro_causal_triage_plan,
         _micro_logic_all_some_inference,

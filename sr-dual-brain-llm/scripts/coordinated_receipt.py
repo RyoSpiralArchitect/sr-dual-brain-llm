@@ -27,7 +27,7 @@ def _completion(response):
     return content.strip() if isinstance(content, str) and content.strip() else None
 
 
-def _check_call(stage, name, *, prompt=None, system=None, response_ids):
+def _check_call(stage, name, *, prompt=None, system=None, response_ids, reasoning_effort=None):
     if prompt is None:
         if stage != unavailable():
             raise ValueError(f"Unexpected {name} stage")
@@ -44,6 +44,8 @@ def _check_call(stage, name, *, prompt=None, system=None, response_ids):
     expected = {"model": MODEL, "max_completion_tokens": CAP, "messages": [
         {"role": "system", "content": system}, {"role": "user", "content": prompt},
     ]}
+    if reasoning_effort is not None:
+        expected["reasoning_effort"] = reasoning_effort
     timeout = admission.get("http_timeout_seconds")
     transport = admission.get("transport")
     if (admission.get("request") != expected or type(timeout) not in (int, float)
@@ -88,8 +90,16 @@ def _check_output(stage, name, text, *, retained=None):
             raise ValueError(f"Unmatched retained {name} output")
 
 
+def validate_revision(stage, name, question, draft, notes, *, response_ids, reasoning_effort=None):
+    prompt = (f"User message:\n{question}\n\nDraft answer:\n{draft['output']}\n\n"
+              f"Internal collaborator notes (do not output directly):\n{notes}\n\nFinal answer:")
+    text = _check_call(stage, name, prompt=prompt, system=f"{_SYSTEM_GUARDRAILS}\n\n{_INTEGRATION_GUARDRAILS}",
+                       response_ids=response_ids, reasoning_effort=reasoning_effort)
+    _check_output(stage, name, text, retained=draft)
+
+
 def validate_coordinated_row(row, question, fields, *, injected, complete, response_ids,
-                             coordinated=True):
+                             coordinated=True, reasoning_effort=None):
     """Bind comparison output and reported savings to the matched baseline stages."""
     stages = row["stages"]
     if tuple(row["arm_order"]) != (FINAL,) or stages["unfiltered"] != unavailable():
@@ -97,7 +107,7 @@ def validate_coordinated_row(row, question, fields, *, injected, complete, respo
     draft, critic, verifier, final = (stages[name] for name in ("draft", "critic", "verifier", FINAL))
     if not injected:
         text = _check_call(draft, "draft", prompt=question, system=_SYSTEM_GUARDRAILS,
-                           response_ids=response_ids)
+                           response_ids=response_ids, reasoning_effort=reasoning_effort)
         _check_output(draft, "draft", text)
         critic_prompt = (
             f"User question:\n{question}\n\nDraft answer (review for correctness):\n"
@@ -105,7 +115,7 @@ def validate_coordinated_row(row, question, fields, *, injected, complete, respo
         )
         text = _check_call(critic, "critic", prompt=critic_prompt if not draft["fatal"] else None,
                            system=f"{_RIGHT_CRITIC_GUARDRAILS}\n\nContext:\n{CRITIC_CONTEXT}",
-                           response_ids=response_ids)
+                           response_ids=response_ids, reasoning_effort=reasoning_effort)
         review = critic["output"]
         parsed, _ = _validated_critic_response(text) if text is not None else (None, None)
         if parsed is not None and critic["output_status"] == "ok":
@@ -129,23 +139,20 @@ def validate_coordinated_row(row, question, fields, *, injected, complete, respo
     started = coordinated and not draft["fatal"] and not critic["fatal"]
     original = answer_fields(draft["output"], fields) if started and draft["output_status"] == "complete" else None
     text = _check_call(verifier, "verifier", prompt=verify_prompt(question, sorted(fields)) if original is not None else None,
-                       system=VERIFIER_SYSTEM, response_ids=response_ids)
+                       system=VERIFIER_SYSTEM, response_ids=response_ids, reasoning_effort=reasoning_effort)
     if original is not None:
         _check_output(verifier, "verifier", text)
     checks = inspect_draft(question, original, verifier["output"] if verifier["output_status"] == "complete" else None) if original is not None else []
     approved = supported_claims(claims, checks)
     route = select_route(original, checks, approved)
     regenerates = started and not verifier["fatal"] and not route.retain
-    notes = render_notes(approved) or NEUTRAL
-    prompt = (f"User message:\n{question}\n\nDraft answer:\n{draft['output']}\n\n"
-              f"Internal collaborator notes (do not output directly):\n{notes}\n\nFinal answer:")
     if regenerates and not final["admission"] and not final["fatal"]:
         raise ValueError("Missing verified_regenerate admission without fatal marker")
-    text = _check_call(final, FINAL, prompt=prompt if regenerates else None,
-                       system=f"{_SYSTEM_GUARDRAILS}\n\n{_INTEGRATION_GUARDRAILS}",
-                       response_ids=response_ids)
     if regenerates:
-        _check_output(final, FINAL, text, retained=draft)
+        validate_revision(final, FINAL, question, draft, render_notes(approved) or NEUTRAL,
+                          response_ids=response_ids, reasoning_effort=reasoning_effort)
+    else:
+        _check_call(final, FINAL, response_ids=response_ids)
     baseline, reason, applied = unavailable(), "trial_stopped", []
     if started and (regenerates or route.retain):
         terminal, reason, text, status, applied = select_answer(route, draft, original, final)
