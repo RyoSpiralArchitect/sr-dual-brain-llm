@@ -174,22 +174,23 @@ def score(cases, journal):
     }
 
 
-async def live(cases, digest, source, cohort, path):
+async def live(cases, digest, source, cohort, path, *,
+               trial_type=QueueTrial, fixed_builder=fixed_inputs, scorer=score, budgets=BUDGET):
     config = LLMConfig("openai", MODEL, os.environ["OPENAI_API_KEY"],
                        api_base="https://api.openai.com/v1", max_output_tokens=CAP,
                        timeout_seconds=SECONDS, auto_continue=False, max_continuations=0)
     os.environ.update(ENV, DUALBRAIN_ANSWER_REASONING_EFFORT="provider_default",
                       DUALBRAIN_ANSWER_TOKEN_BUDGET=str(CAP), DUALBRAIN_COMPLETION_WORK_PRODUCTS="0")
     trials = schedule(cases, cohort)
-    if len(trials) * (2 if cohort == "fixed" else 4) != BUDGET[cohort]:
+    if len(trials) * (2 if cohort == "fixed" else 4) != budgets[cohort]:
         raise ValueError("Unexpected frozen admission budget")
     journal = {"source": source, "fixture_sha256": digest, "cohort": cohort,
                "started_at": now(), "complete": False, "rows": []}
     write_json(path / "journal.json", journal)
     for offset in range(0, len(trials), BATCH_SIZE):
-        wave = await asyncio.gather(*(QueueTrial(config, case["question"]).run(
+        wave = await asyncio.gather(*(trial_type(config, case["question"]).run(
             case_id=case["id"], fields=sorted(case["expected"]), variant=variant, shadow=True,
-            fixed=None if variant == "natural" else fixed_inputs(case, variant),
+            fixed=None if variant == "natural" else fixed_builder(case, variant),
         ) for case, variant in trials[offset:offset + BATCH_SIZE]))
         journal["rows"].extend(wave)
         fatal = next((stage["fatal"] for row in wave for stage in row["stages"].values()
@@ -203,7 +204,7 @@ async def live(cases, digest, source, cohort, path):
     journal["complete"] = len(journal["rows"]) == len(trials) and "stop_reason" not in journal
     journal["finished_at"] = now()
     write_json(path / "journal.json", journal)
-    write_json(path / "metrics.json", score(cases, journal))
+    write_json(path / "metrics.json", scorer(cases, journal))
     return journal["complete"]
 
 
