@@ -67,7 +67,7 @@ class VerifiedTrial(Trial):
     async def critic(self, client, draft):
         model = RightBrainModel(self.config)
         model._llm_client = client
-        with reasoning_profile("provider_default"):
+        with reasoning_profile(self.effort):
             result = await model.criticise_reasoning(
                 "verified-critic", self.question, draft["output"], context=CRITIC_CONTEXT,
                 allow_micro_fallback=False,
@@ -75,11 +75,11 @@ class VerifiedTrial(Trial):
         return {"output": result, "output_status": result["critic_status"], "generation_status": None}
 
     async def verify(self, fields):
-        client = SingleCallClient(self.config, "provider_default")
+        client = SingleCallClient(self.config, self.effort)
         clock = asyncio.get_running_loop().time
         prompt = verify_prompt(self.question, fields)
         started = clock()
-        with reasoning_profile("provider_default"):
+        with reasoning_profile(self.effort):
             task = asyncio.create_task(client.complete(
                 prompt, system=VERIFIER_SYSTEM, max_output_tokens=CAP, timeout_seconds=SECONDS,
                 require_complete=True, allow_continuation=False,
