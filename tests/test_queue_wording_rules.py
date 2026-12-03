@@ -68,7 +68,7 @@ def test_equivalent_clauses_select_the_same_queue_semantics(phase, tie):
 ])
 @pytest.mark.parametrize("phase", [
     "After the final event in each run of contiguous events sharing a timestamp,",
-    "Once all events in every consecutive block of equal-timestamp events have been processed,",
+    "Once all events in a consecutive block of equal-timestamp events have been processed,",
     "When the last event in each adjacent group with matching timestamps has been completed, "
     "including at the end of input,",
 ])

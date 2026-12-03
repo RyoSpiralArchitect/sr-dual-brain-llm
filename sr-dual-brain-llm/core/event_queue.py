@@ -83,19 +83,19 @@ _SHARED_TIME = (
     r"|(?:sharing|that share) (?:one|a) timestamp|with (?:equal|identical|matching) (?:times|timestamps))"
 )
 _TIMESTAMP_SPAN = re.compile(
-    rf"(?:each|every) (?:(?P<outer_adj>{_ADJACENT}) )?(?P<group>{_GROUP})"
+    rf"(?P<article>a|each|every) (?:(?P<outer_adj>{_ADJACENT}) )?(?P<group>{_GROUP})"
     rf"(?: of (?:(?P<inner_adj>{_ADJACENT}) )?"
     rf"(?:events {_SHARED_TIME}|(?:same|equal)-(?:time|timestamp) events)| {_SHARED_TIME})"
 )
 _TIMESTAMP_END = re.compile(
-    rf"(?:(?:At the end of|After(?: (?:processing|completing))?(?: (?:{_FINISH_EVENT}|{_FINISH_ALL}))?) "
+    rf"(?:(?:At the end of|After(?: (?:processing|completing))?(?: (?:{_FINISH_EVENT}|(?P<after_all>{_FINISH_ALL})))?) "
     rf"(?P<after>[^,]+)|(?:Once|When) (?:{_FINISH_EVENT} (?P<last>[^,]+) has been {_COMPLETED}"
     rf"|{_FINISH_ALL} (?P<all_events>[^,]+) have been {_COMPLETED}))"
     rf"(?:, including (?:the (?:last|final) (?P<final_group>{_GROUP})|at (?:the )?end of input))?,"
 )
 # Finishing every event in one contiguous same-time group sets its sweep point.
 _TIMESTAMP_EXTENSION = re.compile(
-    rf"(?:Once|When|After) (?:each|every) event in (?:a|each|every) {_ADJACENT} "
+    rf"(?:Once|When|After) (?:each|every) event in a {_ADJACENT} "
     rf"(?:same|equal)-(?:time|timestamp) (?P<group>{_GROUP}) "
     rf"has (?:run|finished|been {_COMPLETED})"
     rf"(?:, including (?:in )?the (?:last|final) (?P=group))?,"
@@ -108,6 +108,10 @@ def _is_timestamp_end(phase):
         return False
     span = _TIMESTAMP_SPAN.fullmatch(boundary["after"] or boundary["last"] or boundary["all_events"])
     if span is None or not (span["outer_adj"] or span["inner_adj"]):
+        return False
+    # "All events in every group" can defer the sweep until the whole trace ends.
+    all_events = bool(boundary["after_all"] or boundary["all_events"])
+    if all_events != (span["article"] == "a"):
         return False
     return boundary["final_group"] in (None, span["group"])
 

@@ -119,6 +119,18 @@ def test_extended_boundary_requires_completion_of_the_whole_adjacent_group(phase
     assert classify(question(phase, ALPHA), GROUP_ALPHA, wording_extension=True) == "abstained"
 
 
+@pytest.mark.parametrize("phase", [
+    "Once every event in every consecutive equal-time group has run,",
+    "When each event in each consecutive equal-time group has finished,",
+    "Once all events in every consecutive block of equal-timestamp events have been processed,",
+    "After processing all events in each consecutive group of events with the same timestamp,",
+])
+def test_service_abstains_when_expiration_could_wait_for_the_whole_trace(phase):
+    prompt = question(phase, ALPHA).replace(TRACE, "1 put x 0 1\n2 serve")
+    end_of_trace = {"served": "x", "successes": 1, "expired": 0, "ignored": 0, "pending": 0}
+    assert queue_corrections(prompt, json.dumps(end_of_trace)) is None
+
+
 def test_service_uses_the_extended_wording():
     phase = "When each event in a contiguous same-time block has finished, including the final block,"
     tie = "whichever one of the tied pending jobs joined the queue earliest"

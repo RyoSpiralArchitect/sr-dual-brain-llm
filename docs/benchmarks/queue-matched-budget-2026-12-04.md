@@ -72,7 +72,7 @@ and critique fixed repaired all four wrong fields. The same replay on the
 timestamp-end paraphrase preserved its already exact draft.
 
 Together those two paraphrases used two verifier and two regeneration calls,
-3,229 reasoning tokens and 35.22 seconds of serial stage time. Both replays
+3,229 reasoning tokens and 35.21 seconds of serial stage time. Both replays
 returned a local answer. Handling these two known phrasings would have removed
 those four calls on the recorded paths. Generalization to unseen phrasings
 requires a new test.
