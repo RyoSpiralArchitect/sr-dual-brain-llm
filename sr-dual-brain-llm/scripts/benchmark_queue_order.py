@@ -11,12 +11,14 @@ from queue_order_cases import load_cases
 
 class QueueOrderTrial(PostExpiryTrial):
     reference_check = staticmethod(PostExpiryTrial.candidate_check)
+    rule_wording = False
 
-    @staticmethod
-    def candidate_check(question, fields, draft, critic):
+    @classmethod
+    def candidate_check(cls, question, fields, draft, critic):
         return check_queue_draft(
             question, fields, draft, critic, source_repairs=True, rule_variants=True,
             post_event_expiry=True, insertion_order=True, timestamp_expiry=True,
+            rule_wording=cls.rule_wording,
         )
 
 

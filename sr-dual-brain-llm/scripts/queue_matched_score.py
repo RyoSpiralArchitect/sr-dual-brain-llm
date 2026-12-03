@@ -5,9 +5,9 @@ import math
 from benchmark_critic_reviewer_only import CAP, MODEL, SECONDS, canonical, sha
 from benchmark_event_queue_check import BATCH_SIZE, CALL_STAGES, local_answer, schedule, summarize
 from benchmark_queue_matched import (
-    EFFORT, FIELDS, MAX_PHYSICAL_CALLS, SELF_REFINE_NOTE, next_revision_input, row_stop_reason,
+    EFFORT, EXACT_POLICY, FIELDS, MAX_PHYSICAL_CALLS, SELF_REFINE_NOTE, TRIAL_BY_POLICY,
+    WORDING_POLICY, next_revision_input, row_stop_reason,
 )
-from benchmark_queue_order import QueueOrderTrial
 from coordinated_receipt import validate_coordinated_row, validate_revision
 from critic_e2e_score import _stage_metrics, _stage_summary, grade
 from queue_matched_wording import compare_wording
@@ -49,7 +49,7 @@ def _quality(rows):
     return {arm: summarize(rows, arm) for arm in ("baseline", "candidate")}
 
 
-def _replay(case, row, *, complete, response_ids):
+def _replay(case, row, *, complete, response_ids, trial_type, expected_profile):
     if (row["case_id"] != case["id"] or row["variant"] != "natural" or type(row["rep"]) is not int or row["rep"] != 1
             or sorted(case["expected"]) != list(FIELDS)):
         raise ValueError("Journal does not match the frozen schedule and fields")
@@ -57,7 +57,7 @@ def _replay(case, row, *, complete, response_ids):
     if set(stages) != {*CALL_STAGES, "unfiltered", "coordinated", "candidate"}:
         raise ValueError("Unexpected candidate stages")
     draft, critic = stages["draft"], stages["critic"]
-    decision = QueueOrderTrial.candidate_check(case["question"], FIELDS, draft, critic)
+    decision = trial_type.candidate_check(case["question"], FIELDS, draft, critic)
     validate_coordinated_row(row, case["question"], FIELDS, injected=False, complete=complete,
                              coordinated=decision.output is None, reasoning_effort=EFFORT,
                              response_ids=response_ids)
@@ -96,7 +96,6 @@ def _replay(case, row, *, complete, response_ids):
     baseline_count = int(observed["draft"]["admitted"]) + sum(bool(s["admission"]) for s in revisions)
     if candidate_count > 4 or (not stop and candidate_count != baseline_count):
         raise ValueError("Unequal or excessive admitted budget")
-    expected_profile = case["profile"]
     missed_profile = ((decision.status == "unsupported_question" and expected_profile is not None) or
                       (decision.output is not None and decision.rule_profile != expected_profile))
     result = {
@@ -123,8 +122,19 @@ def score(cases, journal):
             len({c["id"] for c in cases}) != len(cases) or not 0 < len(trials) <= 10 or
             len(raw) > len(trials) or (complete and (len(raw) != len(trials) or journal.get("stop_reason")))):
         raise ValueError("Journal does not match the frozen comparison")
+    policy = journal.get("queue_policy", EXACT_POLICY)
+    if policy not in TRIAL_BY_POLICY:
+        raise ValueError("Unknown queue policy in journal")
+    # Expected profiles are evaluator-only. The live route gets no pair or case labels.
+    profiles = {c["id"]: c["profile"] for c in cases}
+    if policy == WORDING_POLICY:
+        paired_profiles = {c["pair_id"]: c["profile"] for c in cases if c["group"] == "canonical" and c.get("pair_id")}
+        for case in cases:
+            if case["group"] == "paraphrase":
+                profiles[case["id"]] = paired_profiles[case["pair_id"]]
     seen = set()
-    rows = [_replay(case, row, complete=complete, response_ids=seen)
+    rows = [_replay(case, row, complete=complete, response_ids=seen,
+                    trial_type=TRIAL_BY_POLICY[policy], expected_profile=profiles[case["id"]])
             for (case, _), row in zip(trials, raw)]
     for index, row in enumerate(rows):
         if row["stop_reason"] and (complete or len(rows) > (index // BATCH_SIZE + 1) * BATCH_SIZE):
@@ -146,6 +156,7 @@ def score(cases, journal):
     gains = [r["case_id"] for r in matched if r["baseline"]["grade"] != "exact" and r["candidate"]["grade"] == "exact"]
     losses = [r["case_id"] for r in matched if r["baseline"]["grade"] == "exact" and r["candidate"]["grade"] != "exact"]
     return {
+        **({"queue_policy": policy} if "queue_policy" in journal else {}),
         "source": journal["source"], "fixture_sha256": journal["fixture_sha256"], "model": MODEL, "effort": EFFORT,
         "complete": complete, "stop_reason": first_fatal, "planned": len(trials), "recorded": len(rows),
         "matched_pairs": len(matched), "arms": _quality(matched), "paired_gains": gains, "paired_losses": losses,

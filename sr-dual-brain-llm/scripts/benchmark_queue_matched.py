@@ -24,6 +24,8 @@ SELF_REFINE_NOTE = (
     "and return your best final answer in the requested format."
 )
 MAX_PHYSICAL_CALLS = 70
+EXACT_POLICY = "exact-v1"
+WORDING_POLICY = "bounded-wording-v1"
 
 
 def next_revision_input(previous, revision):
@@ -87,9 +89,17 @@ class MatchedTrial(QueueOrderTrial):
         return row
 
 
-async def live(cases, digest, source, path):
+class QueueWordingTrial(MatchedTrial):
+    rule_wording = True
+
+
+TRIAL_BY_POLICY = {EXACT_POLICY: MatchedTrial, WORDING_POLICY: QueueWordingTrial}
+
+
+async def live(cases, digest, source, path, *, policy=WORDING_POLICY):
     from queue_matched_score import score
 
+    trial_type = TRIAL_BY_POLICY[policy]
     trials = schedule(cases, "natural")
     if len(trials) * (2 * len(CALL_STAGES) - 1) != MAX_PHYSICAL_CALLS:
         raise ValueError("Unexpected cohort size for the frozen physical admission limit")
@@ -98,12 +108,12 @@ async def live(cases, digest, source, path):
                        timeout_seconds=SECONDS, auto_continue=False, max_continuations=0)
     os.environ.update(ENV, DUALBRAIN_ANSWER_REASONING_EFFORT=EFFORT,
                       DUALBRAIN_ANSWER_TOKEN_BUDGET=str(CAP), DUALBRAIN_COMPLETION_WORK_PRODUCTS="0")
-    journal = {"source": source, "fixture_sha256": digest, "cohort": "natural",
+    journal = {"source": source, "fixture_sha256": digest, "cohort": "natural", "queue_policy": policy,
                "started_at": now(), "complete": False, "rows": []}
     write_json(path / "journal.json", journal)
     for offset in range(0, len(trials), BATCH_SIZE):
         wave = await asyncio.gather(*(
-            MatchedTrial(config, case["question"]).run_pair(case["id"])
+            trial_type(config, case["question"]).run_pair(case["id"])
             for case, _ in trials[offset:offset + BATCH_SIZE]
         ))
         journal["rows"].extend(wave)
@@ -130,7 +140,10 @@ def main():
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--live", type=Path, metavar="NEW_PRIVATE_DIRECTORY")
     modes.add_argument("--score", type=Path, metavar="JOURNAL")
+    parser.add_argument("--exact-rules", action="store_true", help="use the original exact-wording policy for a live run")
     args = parser.parse_args()
+    if args.exact_rules and args.score:
+        parser.error("--exact-rules applies only to --live; replay uses the journal's policy")
     cases, digest = load_cases()
     if args.score:
         with forbid_provider_network():
@@ -146,7 +159,8 @@ def main():
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     os.umask(0o077)
     args.live.mkdir(mode=0o700, parents=True, exist_ok=False)
-    if not asyncio.run(live(cases, digest, source, args.live)):
+    if not asyncio.run(live(cases, digest, source, args.live,
+                            policy=EXACT_POLICY if args.exact_rules else WORDING_POLICY)):
         raise SystemExit(1)
 
 
