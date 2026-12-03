@@ -50,6 +50,7 @@ def test_http_clients_honor_proxy_environment_without_disabling_tls(monkeypatch,
 
 
 def test_load_llm_config_prefers_scoped_and_provider_base(monkeypatch):
+    monkeypatch.delenv("RIGHT_BRAIN_API_KEY", raising=False)
     monkeypatch.setenv("RIGHT_BRAIN_PROVIDER", "mistral")
     monkeypatch.setenv("RIGHT_BRAIN_MODEL", "mistral-large")
     monkeypatch.setenv("MISTRAL_API_KEY", "abc")
@@ -58,20 +59,24 @@ def test_load_llm_config_prefers_scoped_and_provider_base(monkeypatch):
     assert cfg is not None
     assert cfg.provider == "mistral"
     assert cfg.model == "mistral-large"
-    assert cfg.api_key == "abc"
+    key_matches_fixture = cfg.api_key == "abc"
+    assert key_matches_fixture, "Expected the fixture provider key"
     assert cfg.api_base == "https://example.mistral.ai/v1"
 
 
 def test_load_llm_config_supports_shared_env(monkeypatch):
     monkeypatch.delenv("RIGHT_BRAIN_PROVIDER", raising=False)
     monkeypatch.delenv("RIGHT_BRAIN_MODEL", raising=False)
+    monkeypatch.delenv("RIGHT_BRAIN_API_KEY", raising=False)
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.setenv("LLM_PROVIDER", "anthropic")
     monkeypatch.setenv("LLM_MODEL_ID", "claude-3-haiku-20240307")
     monkeypatch.setenv("LLM_API_KEY", "shared-key")
     cfg = load_llm_config("RIGHT_BRAIN")
     assert cfg is not None
     assert cfg.provider == "anthropic"
-    assert cfg.api_key == "shared-key"
+    key_matches_fixture = cfg.api_key == "shared-key"
+    assert key_matches_fixture, "Expected the fixture shared key"
 
 
 def test_default_bases_cover_supported_providers():
