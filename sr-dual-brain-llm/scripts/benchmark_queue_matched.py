@@ -152,6 +152,21 @@ def experiment_stop_reason(row, policy):
 
 
 async def live(cases, digest, source, path, *, policy=WORDING_POLICY):
+    settings = {**ENV, "DUALBRAIN_ANSWER_REASONING_EFFORT": EFFORT,
+                "DUALBRAIN_ANSWER_TOKEN_BUDGET": str(CAP), "DUALBRAIN_COMPLETION_WORK_PRODUCTS": "0"}
+    previous = {key: os.environ.get(key) for key in settings}
+    try:
+        os.environ.update(settings)
+        return await _run_pairs(cases, digest, source, path, policy)
+    finally:
+        for key, value in previous.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
+
+
+async def _run_pairs(cases, digest, source, path, policy):
     from queue_matched_score import score
 
     trial_type = TRIAL_BY_POLICY[policy]
@@ -161,8 +176,6 @@ async def live(cases, digest, source, path, *, policy=WORDING_POLICY):
     config = LLMConfig("openai", MODEL, os.environ["OPENAI_API_KEY"],
                        api_base="https://api.openai.com/v1", max_output_tokens=CAP,
                        timeout_seconds=SECONDS, auto_continue=False, max_continuations=0)
-    os.environ.update(ENV, DUALBRAIN_ANSWER_REASONING_EFFORT=EFFORT,
-                      DUALBRAIN_ANSWER_TOKEN_BUDGET=str(CAP), DUALBRAIN_COMPLETION_WORK_PRODUCTS="0")
     journal = {"source": source, "fixture_sha256": digest, "cohort": "natural", "queue_policy": policy,
                "started_at": now(), "complete": False, "rows": []}
     evidence = QueueRunEvidence(path)

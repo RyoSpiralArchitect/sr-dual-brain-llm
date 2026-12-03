@@ -1,6 +1,7 @@
 """Incomplete matched waves keep their private per-call and per-pair evidence."""
 import asyncio
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -56,6 +57,8 @@ async def test_interrupted_wave_keeps_inflight_call_and_completed_later_sibling(
         return result
 
     monkeypatch.setenv("OPENAI_API_KEY", "unused-interruption-fixture")
+    monkeypatch.delenv("DUALBRAIN_CRITIC_JSON_REPAIR_CALL", raising=False)
+    monkeypatch.setenv("DUALBRAIN_ANSWER_REASONING_EFFORT", "low")
     monkeypatch.setattr(QueueRunEvidence, "write", record)
     monkeypatch.setattr(LLMClient, "_post_json", post)
     monkeypatch.setattr(bench.QueueWordingTrial, "stage", staged)
@@ -70,6 +73,8 @@ async def test_interrupted_wave_keeps_inflight_call_and_completed_later_sibling(
             with pytest.raises(ValueError, match="simulated runner failure"):
                 await run
         journal_bytes = (tmp_path / "journal.json").read_bytes()
+        assert "DUALBRAIN_CRITIC_JSON_REPAIR_CALL" not in os.environ
+        assert os.environ["DUALBRAIN_ANSWER_REASONING_EFFORT"] == "low"
         journal = json.loads(journal_bytes)
         assert journal["rows"] == [] and not journal["complete"]
         assert journal["interrupted"]["wave_offset"] == 0
