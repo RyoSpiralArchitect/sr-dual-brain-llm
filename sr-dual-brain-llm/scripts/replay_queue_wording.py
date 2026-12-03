@@ -4,12 +4,12 @@ import hashlib
 import json
 from pathlib import Path
 
-from benchmark_event_queue_check import FINAL, local_answer, summarize
+from benchmark_event_queue_check import CALL_STAGES, FINAL, local_answer, summarize
 from benchmark_queue_matched import FIELDS, QueueWordingTrial
 from critic_e2e_score import grade
 from offline_provider_guard import forbid_provider_network
 from queue_matched_cases import load_cases
-from queue_matched_score import score
+from queue_matched_score import _cost, score
 
 
 JOURNAL_SHA256 = "73044dc8db711a2a926d9261a77d4d5fa91811716e6cf3b9f8fc09489d7315dc"
@@ -36,6 +36,20 @@ def replay_row(case, native, observed):
     }
 
 
+def funded_solo_prefix(observed, funded_calls):
+    """Use the recorded baseline state after its funded revisions, including draft retention."""
+    grades = observed["baseline_after_revisions"]
+    original_calls = observed["admissions"]["baseline"]
+    if (original_calls != observed["admissions"]["candidate"] or original_calls != 1 + len(grades)
+            or not 1 <= funded_calls <= original_calls):
+        raise ValueError("No equally funded solo prefix in the archived pair")
+    count = funded_calls - 1  # Both arms charge the same shared draft.
+    stages = [observed["stages"]["draft"]] + [observed["stages"][f"revision_{i}"] for i in range(1, count + 1)]
+    if not all(s["admitted"] for s in stages):
+        raise ValueError("Solo prefix contains an unadmitted stage")
+    return (grades[count - 1] if count else observed["draft"]), stages
+
+
 def replay(journal_path):
     with forbid_provider_network() as audit:
         raw = journal_path.read_bytes()
@@ -49,11 +63,19 @@ def replay(journal_path):
         if (json.dumps(previous, ensure_ascii=False, indent=2) + "\n").encode() != published:
             raise ValueError("Archived score does not reproduce byte for byte")
         by_id = {case["id"]: case for case in cases}
-        rows, skipped = [], []
+        rows, skipped, solo_calls, candidate_calls = [], [], [], []
         for native, observed in zip(journal["rows"], previous["rows"], strict=True):
             row = replay_row(by_id[native["case_id"]], native, observed)
-            rows.append(row)
             skipped.extend(observed["stages"][name] for name in row["skipped_stages"])
+            kept = [observed["stages"][name] for name in CALL_STAGES if name in observed["stages"]
+                    and observed["stages"][name]["admitted"] and name not in row["skipped_stages"]]
+            if len(kept) + len(row["skipped_stages"]) != observed["admissions"]["candidate"]:
+                raise ValueError("Candidate admissions do not reconcile with the archived pair")
+            row["solo_prefix"], revisions = funded_solo_prefix(observed, len(kept))
+            row["matched_admissions_per_arm"] = len(kept)
+            solo_calls.extend(revisions)
+            candidate_calls.extend(kept)
+            rows.append(row)
 
     previous_calls = previous["calls"]["candidate"]["admissions"]
     lost_field_repairs = {}
@@ -72,6 +94,14 @@ def replay(journal_path):
         "paired_losses": [r["case_id"] for r in rows if r["previous"]["grade"] == "exact"
                           and r["replayed"]["grade"] != "exact"],
         "lost_field_repairs": lost_field_repairs,
+        "equal_budget_prefix_comparison": {
+            "solo": summarize(rows, "solo_prefix"),
+            "calls": {"solo": _cost(solo_calls), "replayed_candidate": _cost(candidate_calls)},
+            "candidate_only_exact": [r["case_id"] for r in rows if r["solo_prefix"]["grade"] != "exact"
+                                     and r["replayed"]["grade"] == "exact"],
+            "solo_only_exact": [r["case_id"] for r in rows if r["solo_prefix"]["grade"] == "exact"
+                                and r["replayed"]["grade"] != "exact"],
+        },
         "previous_candidate_admissions": previous_calls, "replay_candidate_admissions": previous_calls - len(skipped),
         "skipped_reasoning_tokens": sum(s["reasoning_tokens"] for s in skipped),
         "skipped_input_tokens": sum(s["input_tokens"] for s in skipped),

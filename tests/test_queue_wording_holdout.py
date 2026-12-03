@@ -67,10 +67,10 @@ def test_second_wording_holdout():
     assert probe_digest(rows) == "f19dd60cad6526a945ab80bafac8ca7fae302c39ec1da2b7476cdb4ca89e1d1f"
     for name, group, prompt, expected in rows:
         outcome = classify(prompt, expected)
-        if name == "group_1":
-            assert outcome == "accepted", name
-        elif group == "near_miss":
+        if group == "near_miss":
             assert outcome == "abstained", name
+        else:
+            assert outcome == "accepted", name
 
 
 if __name__ == "__main__":

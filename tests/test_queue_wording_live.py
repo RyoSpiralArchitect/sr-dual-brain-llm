@@ -2,13 +2,15 @@
 import json
 from pathlib import Path
 import sys
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sr-dual-brain-llm/scripts"))
 import benchmark_queue_matched as bench
 from core.llm_client import LLMClient
-from core.models import _RIGHT_CRITIC_GUARDRAILS
+from core.models import RightBrainModel, _RIGHT_CRITIC_GUARDRAILS
 from critic_claim_gate import VERIFIER_SYSTEM
 from offline_provider_guard import forbid_provider_network
 from queue_matched_cases import load_cases
@@ -57,3 +59,23 @@ async def test_live_journals_and_rescores_the_active_policy(monkeypatch, tmp_pat
         journal["queue_policy"] = "unknown"
         with pytest.raises(ValueError, match="Unknown queue policy"):
             score(cases, journal)
+
+
+@pytest.mark.asyncio
+async def test_service_catches_a_wrong_fifo_sequence_after_external_ok(monkeypatch):
+    monkeypatch.setenv("DUALBRAIN_CRITIC_MICRO_FALLBACK", "1")
+    monkeypatch.setenv("DUALBRAIN_CRITIC_MICRO_SANITY_OVERRIDE", "1")
+    monkeypatch.setattr("core.models.load_llm_config", lambda *args: None)
+    model = RightBrainModel()
+    complete = AsyncMock(return_value='{"verdict":"ok","issues":[],"fixes":[]}')
+    model._llm_client = SimpleNamespace(complete=complete)
+    model.llm_config = SimpleNamespace(timeout_seconds=24)
+    cases, _ = load_cases()
+    case = next(case for case in cases if case["id"] == "budget_fifo_tail_reworded")
+    draft = json.dumps({**case["expected"], "served": ""})
+    result = await model.criticise_reasoning("fifo", case["question"], draft)
+    complete.assert_awaited_once()
+    assert result["critic_external_review_valid"] and result["critic_kind"] == "micro_sanity_override"
+    assert result["verdict"] == "issues"
+    assert len(result["fixes"]) == 1
+    assert "served" in result["fixes"][0] and case["expected"]["served"] in result["fixes"][0]

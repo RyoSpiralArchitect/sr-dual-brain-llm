@@ -79,5 +79,11 @@ Use the following measurements to identify bottlenecks.
 Verify frozen fixture and journal hashes, reconstruct the routes and matched
 requests, and reproduce the metrics byte for byte with provider access blocked.
 
+At the frozen revision `8fc63f1`, the commands below use exact rule wording.
+On the current branch, add `--exact-rules` to the live command to reproduce
+that policy. The live default now checks equivalent wording. Scoring reads
+the policy recorded in the journal and uses the original policy for journals
+from the frozen revision. See the [wording experiment](queue-wording-routing-2026-12-04.md).
+
     python sr-dual-brain-llm/scripts/benchmark_queue_matched.py --live /private/path/new-run
     python sr-dual-brain-llm/scripts/benchmark_queue_matched.py --score /private/path/new-run/journal.json

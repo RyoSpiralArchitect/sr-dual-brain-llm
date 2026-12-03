@@ -81,11 +81,12 @@ def transfer():
 def test_final_wording_transfer():
     rows = list(transfer())
     assert probe_digest(rows) == "964395e7bafeb44962658a3af6642163151d755f9a947f194e68c61737fdae1c"
+    accepted_at_first_evaluation = {"fifo_4", "fifo_5", "fifo_6", "group_1", "group_3", "composed_2"}
     for name, group, prompt, expected in rows:
         outcome = classify(prompt, expected)
         if group == "near_miss":
             assert outcome == "abstained", name
-        elif group == "different_known":
+        elif group == "different_known" or name in accepted_at_first_evaluation:
             assert outcome == "accepted", name
 
 

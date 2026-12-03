@@ -125,11 +125,10 @@ def test_wording_controls():
     assert probe_digest(rows) == "e5e441eb50a7b95caa7ca03d8c7e8961198affe097668993644ee63067364d03"
     for name, group, question, expected in rows:
         decision = classify(question, expected)
-        # These two held-out spellings were accepted in the frozen evaluation.
-        if group == "known" or name in {"group_1", "group_2"}:
-            assert decision == "accepted", name
-        elif group == "near_miss":
+        if group == "near_miss":
             assert decision == "abstained", name
+        else:
+            assert decision == "accepted", name
 
 
 if __name__ == "__main__":
