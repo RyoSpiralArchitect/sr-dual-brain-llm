@@ -6,7 +6,7 @@ from benchmark_critic_reviewer_only import CAP, MODEL, SECONDS, canonical, sha
 from benchmark_event_queue_check import BATCH_SIZE, CALL_STAGES, local_answer, schedule, summarize
 from benchmark_queue_matched import (
     EFFORT, EXACT_POLICY, FIELDS, MAX_PHYSICAL_CALLS, SELF_REFINE_NOTE, TRIAL_BY_POLICY,
-    WORDING_POLICY, next_revision_input, row_stop_reason,
+    TRANSFER_POLICY, WORDING_POLICY, experiment_stop_reason, next_revision_input, row_stop_reason,
 )
 from coordinated_receipt import validate_coordinated_row, validate_revision
 from critic_e2e_score import _stage_metrics, _stage_summary, grade
@@ -136,10 +136,11 @@ def score(cases, journal):
     rows = [_replay(case, row, complete=complete, response_ids=seen,
                     trial_type=TRIAL_BY_POLICY[policy], expected_profile=profiles[case["id"]])
             for (case, _), row in zip(trials, raw)]
-    for index, row in enumerate(rows):
-        if row["stop_reason"] and (complete or len(rows) > (index // BATCH_SIZE + 1) * BATCH_SIZE):
+    stops = [experiment_stop_reason(row, policy) for row in raw]
+    for index, reason in enumerate(stops):
+        if reason and (complete or len(rows) > (index // BATCH_SIZE + 1) * BATCH_SIZE):
             raise ValueError("Journal continued beyond a fatal wave")
-    first_fatal = next((row["stop_reason"] for row in rows if row["stop_reason"]), None)
+    first_fatal = next((reason for reason in stops if reason), None)
     if journal.get("stop_reason") != first_fatal:
         raise ValueError("Journal stop reason does not reproduce")
     matched = [row for row in rows if row["matched"]]
@@ -155,7 +156,7 @@ def score(cases, journal):
                       for s in stages]
     gains = [r["case_id"] for r in matched if r["baseline"]["grade"] != "exact" and r["candidate"]["grade"] == "exact"]
     losses = [r["case_id"] for r in matched if r["baseline"]["grade"] == "exact" and r["candidate"]["grade"] != "exact"]
-    return {
+    metrics = {
         **({"queue_policy": policy} if "queue_policy" in journal else {}),
         "source": journal["source"], "fixture_sha256": journal["fixture_sha256"], "model": MODEL, "effort": EFFORT,
         "complete": complete, "stop_reason": first_fatal, "planned": len(trials), "recorded": len(rows),
@@ -168,3 +169,9 @@ def score(cases, journal):
                   "by_stage": {name: _cost(stages) for name, stages in by_stage.items()}},
         "wording_replay": compare_wording(cases, raw), "rows": rows,
     }
+    if policy == TRANSFER_POLICY:
+        from queue_transfer_stages import audit_stages
+
+        metrics["previous_policy_comparison"] = audit_stages(cases, journal, metrics)
+        metrics["all_recorded_arms"] = _quality(rows)
+    return metrics

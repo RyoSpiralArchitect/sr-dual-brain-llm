@@ -26,6 +26,7 @@ SELF_REFINE_NOTE = (
 MAX_PHYSICAL_CALLS = 70
 EXACT_POLICY = "exact-v1"
 WORDING_POLICY = "bounded-wording-v1"
+TRANSFER_POLICY = "bounded-wording-v2-transfer"
 
 
 def next_revision_input(previous, revision):
@@ -93,7 +94,29 @@ class QueueWordingTrial(MatchedTrial):
     rule_wording = True
 
 
-TRIAL_BY_POLICY = {EXACT_POLICY: MatchedTrial, WORDING_POLICY: QueueWordingTrial}
+class QueueTransferTrial(QueueWordingTrial):
+    wording_extension = True
+
+    async def run_pair(self, case_id):
+        from queue_transfer_stages import record_previous_route
+
+        row = await super().run_pair(case_id)
+        await record_previous_route(self, row)
+        return row
+
+
+TRIAL_BY_POLICY = {
+    EXACT_POLICY: MatchedTrial, WORDING_POLICY: QueueWordingTrial, TRANSFER_POLICY: QueueTransferTrial,
+}
+
+
+def experiment_stop_reason(row, policy):
+    reason = row_stop_reason(row)
+    if reason or policy != TRANSFER_POLICY:
+        return reason
+    from queue_transfer_stages import shadow_stop_reason
+
+    return shadow_stop_reason(row)
 
 
 async def live(cases, digest, source, path, *, policy=WORDING_POLICY):
@@ -117,7 +140,7 @@ async def live(cases, digest, source, path, *, policy=WORDING_POLICY):
             for case, _ in trials[offset:offset + BATCH_SIZE]
         ))
         journal["rows"].extend(wave)
-        fatal = next((reason for row in wave if (reason := row_stop_reason(row))), None)
+        fatal = next((reason for row in wave if (reason := experiment_stop_reason(row, policy))), None)
         if fatal:
             journal["stop_reason"] = fatal
         write_json(path / "journal.json", journal)
@@ -133,21 +156,27 @@ async def live(cases, digest, source, path, *, policy=WORDING_POLICY):
 
 
 def main():
-    from queue_matched_cases import load_cases
+    from queue_matched_cases import load_cases as load_matched_cases
+    from queue_transfer_cases import load_cases as load_transfer_cases
     from queue_matched_score import score
 
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--live", type=Path, metavar="NEW_PRIVATE_DIRECTORY")
     modes.add_argument("--score", type=Path, metavar="JOURNAL")
-    parser.add_argument("--exact-rules", action="store_true", help="use the original exact-wording policy for a live run")
+    policies = parser.add_mutually_exclusive_group()
+    policies.add_argument("--exact-rules", dest="live_policy", action="store_const", const=EXACT_POLICY,
+                          help="use exact wording on the original cohort")
+    policies.add_argument("--transfer", dest="live_policy", action="store_const", const=TRANSFER_POLICY,
+                          help="run the extended grammar on the fresh transfer cohort")
     args = parser.parse_args()
-    if args.exact_rules and args.score:
-        parser.error("--exact-rules applies only to --live; replay uses the journal's policy")
-    cases, digest = load_cases()
+    if args.live_policy and args.score:
+        parser.error("policy selection applies only to --live; replay uses the journal's policy")
+    journal = json.loads(args.score.read_bytes()) if args.score else None
+    policy = journal.get("queue_policy", EXACT_POLICY) if journal is not None else args.live_policy or WORDING_POLICY
+    cases, digest = load_transfer_cases() if policy == TRANSFER_POLICY else load_matched_cases()
     if args.score:
         with forbid_provider_network():
-            journal = json.loads(args.score.read_bytes())
             if journal["fixture_sha256"] != digest or journal["cohort"] != "natural":
                 raise SystemExit("Journal does not match frozen input")
             print(json.dumps(score(cases, journal), ensure_ascii=False, indent=2))
@@ -159,8 +188,7 @@ def main():
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     os.umask(0o077)
     args.live.mkdir(mode=0o700, parents=True, exist_ok=False)
-    if not asyncio.run(live(cases, digest, source, args.live,
-                            policy=EXACT_POLICY if args.exact_rules else WORDING_POLICY)):
+    if not asyncio.run(live(cases, digest, source, args.live, policy=policy)):
         raise SystemExit(1)
 
 
