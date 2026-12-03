@@ -7,7 +7,6 @@ from event_queue_policy import check_queue_draft
 from queue_rule_cases import load_cases
 
 BUDGET = {"fixed": 40, "natural": 40}
-LOCAL_ROUTES = {"retain_queue_confirmed", "commit_queue_claims", "commit_queue_source"}
 
 
 class RuleTrial(SourceTrial):
@@ -29,10 +28,18 @@ def score(cases, journal, *, trial_type=RuleTrial):
         case = by_id[row["case_id"]]
         expected = case["profile"] if case["supported"] else None
         actual = row["rule_profile"]
-        if actual is not None or row["source_route"] in LOCAL_ROUTES:
+        route = row["source_route"]
+        if actual is not None:
             profiles[actual] += 1
-            if actual != expected or actual is None:
-                profile_mismatches.append([row["case_id"], row["variant"]])
+        if route in {"critic_unavailable", "invalid_draft"}:
+            # These checks exit before attempting to recognize the question.
+            mismatch = actual is not None
+        elif route == "unsupported_question":
+            mismatch = case["supported"] or actual is not None
+        else:
+            mismatch = actual is None or actual != expected
+        if mismatch:
+            profile_mismatches.append([row["case_id"], row["variant"]])
     metrics.update(rule_profile_counts=dict(profiles), profile_mismatches=profile_mismatches)
     if profile_mismatches:
         metrics["quality_advantage"] = False

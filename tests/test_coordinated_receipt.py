@@ -10,6 +10,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sr-dual-brain-llm/scripts"))
 import benchmark_critic_ok_check as sql
 import benchmark_event_queue_check as queue
+import benchmark_queue_source as source
 from benchmark_critic_e2e import NEUTRAL, unavailable
 from benchmark_critic_reviewer_only import CAP, MODEL, SECONDS
 from core.models import _INTEGRATION_GUARDRAILS, _SYSTEM_GUARDRAILS
@@ -49,6 +50,28 @@ def scripted_trial(base, identifier, expected):
                             f"{_SYSTEM_GUARDRAILS}\n\n{_INTEGRATION_GUARDRAILS}", prompt)
 
     return Trial
+
+
+@pytest.mark.asyncio
+async def test_source_score_requires_the_complete_injected_draft_stage():
+    cases, digest = source.load_cases()
+    case = next(case for case in cases if not case["supported"])
+    rows = []
+    for _, variant in source.schedule([case], "fixed"):
+        trial = scripted_trial(source.SourceTrial, variant, case["expected"])(None, case["question"])
+        rows.append(await trial.run(case_id=case["id"], fields=sorted(case["expected"]), variant=variant,
+                                    fixed=source.fixed_review(case, variant), shadow=True))
+    journal = {"cohort": "fixed", "source": "test-only", "complete": True, "fixture_sha256": digest,
+               "rows": rows}
+    assert source.score([case], journal)["arms"]["baseline"]["wrong_drafts"] == 1
+    draft = next(row["stages"]["draft"] for row in rows if row["variant"] == "wrong")
+    for field, value in (("terminal", "owner_deadline"), ("output_status", "owner_deadline"),
+                         ("generation_status", "complete"), ("latency_ms", 1)):
+        original = draft[field]
+        draft[field] = value
+        with pytest.raises(ValueError, match="frozen controls"):
+            source.score([case], journal)
+        draft[field] = original
 
 
 @pytest.mark.asyncio

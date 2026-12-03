@@ -11,6 +11,7 @@ from pathlib import Path
 import subprocess
 
 from benchmark_coordinated_critic import CoordinatedTrial
+from benchmark_critic_e2e import unavailable
 from benchmark_event_queue_check import BUDGET, CALL_STAGES, FINAL, fixed_inputs, live, local_answer, schedule, summarize
 from benchmark_critic_reviewer_only import ROOT
 from coordinated_receipt import validate_coordinated_row
@@ -84,7 +85,9 @@ def score(cases, journal, *, trial_type=SourceTrial, budgets=BUDGET, include_rul
         draft, critic = stages["draft"], stages["critic"]
         if variant != "natural":
             text, review = fixed_review(case, variant)
-            if draft["output"] != text or critic != review or draft["admission"]:
+            expected_draft = {**unavailable(), "terminal": "fixture", "output_status": "complete",
+                              "output": text}
+            if draft != expected_draft or critic != review:
                 raise ValueError("Journal does not match the frozen controls")
         reference = trial_type.reference_check(case["question"], sorted(expected), draft, critic)
         source = trial_type.candidate_check(case["question"], sorted(expected), draft, critic)
