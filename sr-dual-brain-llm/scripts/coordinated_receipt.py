@@ -2,11 +2,12 @@
 
 from benchmark_critic_e2e import NEUTRAL, unavailable
 from benchmark_critic_reviewer_only import CAP, MODEL, SECONDS
-from coordinated_policy import answer_fields, inspect_verification, select_answer, select_route
+from coordinated_policy import answer_fields
 from core.models import (
     _INTEGRATION_GUARDRAILS, _RIGHT_CRITIC_GUARDRAILS, _SYSTEM_GUARDRAILS, _validated_critic_response,
 )
-from critic_claim_gate import CRITIC_CONTEXT, VERIFIER_SYSTEM, parse_claims, render_notes, verify_prompt
+from critic_claim_gate import CRITIC_CONTEXT, VERIFIER_SYSTEM, parse_claims, verify_prompt
+from queue_coordination import plan_coordination
 
 FINAL = "verified_regenerate"
 
@@ -100,7 +101,8 @@ def validate_revision(stage, name, question, draft, notes, *, response_ids, reas
 
 def validate_coordinated_row(row, question, fields, *, injected, complete, response_ids,
                              coordinated=True, reasoning_effort=None,
-                             retain_incomplete_without_approval=False, verifier_normalizer=None):
+                             retain_incomplete_without_approval=False, verifier_normalizer=None,
+                             reconcile_queue_fields=False):
     """Bind comparison output and reported savings to the matched baseline stages."""
     stages = row["stages"]
     if tuple(row["arm_order"]) != (FINAL,) or stages["unfiltered"] != unavailable():
@@ -144,26 +146,26 @@ def validate_coordinated_row(row, question, fields, *, injected, complete, respo
     if original is not None:
         _check_output(verifier, "verifier", text)
     verifier_text = verifier["output"] if verifier["output_status"] == "complete" else None
-    checks, approved = inspect_verification(question, original, verifier_text, claims, normalize=verifier_normalizer)
-    route = select_route(
-        original, checks, approved,
-        retain_incomplete_without_approval=retain_incomplete_without_approval and not verifier["fatal"],
+    coordination = plan_coordination(
+        question, original, verifier_text, claims, normalize=verifier_normalizer,
+        retain_incomplete=retain_incomplete_without_approval and not verifier["fatal"],
+        reconcile_queue_fields=reconcile_queue_fields and not verifier["fatal"],
     )
-    regenerates = started and not verifier["fatal"] and not route.retain
+    regenerates = started and not verifier["fatal"] and not coordination.route.retain
     if regenerates and not final["admission"] and not final["fatal"]:
         raise ValueError("Missing verified_regenerate admission without fatal marker")
     if regenerates:
-        validate_revision(final, FINAL, question, draft, render_notes(approved) or NEUTRAL,
+        validate_revision(final, FINAL, question, draft, coordination.notes or NEUTRAL,
                           response_ids=response_ids, reasoning_effort=reasoning_effort)
     else:
         _check_call(final, FINAL, response_ids=response_ids)
     baseline, reason, applied = unavailable(), "trial_stopped", []
-    if started and (regenerates or route.retain):
-        terminal, reason, text, status, applied = select_answer(route, draft, original, final)
+    if started and (regenerates or coordination.route.retain):
+        terminal, reason, text, status, applied = coordination.deliver(draft, original, final)
         baseline.update(terminal=terminal, output=text, output_status=status)
     if (stages["coordinated"] != baseline or row["route_reason"] != reason
-            or row["checks"] != checks or row["applied_fields"] != applied
-            or row["approved_fields"] != [item["field"] for item in approved]):
+            or row["checks"] != coordination.checks or row["applied_fields"] != applied
+            or row["approved_fields"] != [item["field"] for item in coordination.approved]):
         raise ValueError("Recorded coordinated baseline does not reproduce")
     if complete and ((coordinated and baseline["terminal"] == "not_attempted") or any(
         stage["fatal"] for stage in (draft, critic, verifier, final)
