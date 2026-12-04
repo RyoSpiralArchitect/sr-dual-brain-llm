@@ -5,7 +5,7 @@ import math
 from benchmark_critic_reviewer_only import CAP, MODEL, SECONDS, canonical, sha
 from benchmark_event_queue_check import BATCH_SIZE, CALL_STAGES, local_answer, schedule, summarize
 from benchmark_queue_matched import (
-    EFFORT, EXACT_POLICY, FIELDS, MAX_PHYSICAL_CALLS, SELF_REFINE_NOTE, TRIAL_BY_POLICY,
+    EFFORT, EXACT_POLICY, FIELDS, MAX_PHYSICAL_CALLS, RETAIN_INCOMPLETE_POLICY, SELF_REFINE_NOTE, TRIAL_BY_POLICY,
     TRANSFER_POLICIES, WORDING_POLICY, experiment_stop_reason, next_revision_input, row_stop_reason,
 )
 from coordinated_receipt import validate_coordinated_row, validate_revision
@@ -60,7 +60,8 @@ def _replay(case, row, *, complete, response_ids, trial_type, expected_profile):
     decision = trial_type.candidate_check(case["question"], FIELDS, draft, critic)
     validate_coordinated_row(row, case["question"], FIELDS, injected=False, complete=complete,
                              coordinated=decision.output is None, reasoning_effort=EFFORT,
-                             response_ids=response_ids)
+                             response_ids=response_ids,
+                             retain_incomplete_without_approval=trial_type.retain_incomplete_without_approval)
     local = row["local_check"]
     if (local["status"] != decision.status or local["rule_profile"] != decision.rule_profile or
             local["mismatched_fields"] != list(decision.mismatched_fields) or
@@ -174,4 +175,8 @@ def score(cases, journal):
 
         metrics["previous_policy_comparison"] = audit_stages(cases, journal, metrics)
         metrics["all_recorded_arms"] = _quality(rows)
+    if policy == RETAIN_INCOMPLETE_POLICY:
+        from queue_incomplete_retention_score import compare_v3
+
+        metrics["v3_comparison"] = compare_v3(cases, journal, metrics, seen)
     return metrics

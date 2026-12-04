@@ -22,6 +22,8 @@ def admitted_stages(row):
     if "previous_route_shadow" in row:
         for name in DOWNSTREAM:
             yield name, row["previous_route_shadow"]["stages"][name]
+    if "previous_regeneration" in row:
+        yield FINAL, row["previous_regeneration"]["stage"]
 
 
 def _record_id(receipt, identifiers):

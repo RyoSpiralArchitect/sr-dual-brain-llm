@@ -99,7 +99,8 @@ def validate_revision(stage, name, question, draft, notes, *, response_ids, reas
 
 
 def validate_coordinated_row(row, question, fields, *, injected, complete, response_ids,
-                             coordinated=True, reasoning_effort=None):
+                             coordinated=True, reasoning_effort=None,
+                             retain_incomplete_without_approval=False):
     """Bind comparison output and reported savings to the matched baseline stages."""
     stages = row["stages"]
     if tuple(row["arm_order"]) != (FINAL,) or stages["unfiltered"] != unavailable():
@@ -144,7 +145,10 @@ def validate_coordinated_row(row, question, fields, *, injected, complete, respo
         _check_output(verifier, "verifier", text)
     checks = inspect_draft(question, original, verifier["output"] if verifier["output_status"] == "complete" else None) if original is not None else []
     approved = supported_claims(claims, checks)
-    route = select_route(original, checks, approved)
+    route = select_route(
+        original, checks, approved,
+        retain_incomplete_without_approval=retain_incomplete_without_approval and not verifier["fatal"],
+    )
     regenerates = started and not verifier["fatal"] and not route.retain
     if regenerates and not final["admission"] and not final["fatal"]:
         raise ValueError("Missing verified_regenerate admission without fatal marker")

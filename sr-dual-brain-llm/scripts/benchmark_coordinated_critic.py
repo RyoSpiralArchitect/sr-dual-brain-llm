@@ -79,6 +79,8 @@ def plan(cases):
 
 
 class CoordinatedTrial(VerifiedTrial):
+    retain_incomplete_without_approval = False
+
     async def run(self, *, case_id, fields, rep, order, fixed=None):
         row = await self.review(case_id=case_id, rep=rep, order=order, fixed=fixed)
         await self.coordinate(row, fields)
@@ -113,7 +115,12 @@ class CoordinatedTrial(VerifiedTrial):
                 text = verifier["output"] if verifier["output_status"] == "complete" else None
                 checks = inspect_draft(self.question, original, text)
                 approved = supported_claims(claims, checks)
-            route = select_route(original, checks, approved)
+            route = select_route(
+                original, checks, approved,
+                retain_incomplete_without_approval=(
+                    self.retain_incomplete_without_approval and not stages["verifier"]["fatal"]
+                ),
+            )
             if route.retain:
                 stages["coordinated"], route_reason, applied = self.policy_output(route, draft, original, None)
             if not stages["verifier"]["fatal"] and (measure_retained or not route.retain):

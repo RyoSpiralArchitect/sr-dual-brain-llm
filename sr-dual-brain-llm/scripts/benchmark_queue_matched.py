@@ -30,6 +30,7 @@ WORDING_POLICY = "bounded-wording-v1"
 ARCHIVED_TRANSFER_POLICY = "bounded-wording-v2-transfer"
 TRANSFER_POLICY = "bounded-wording-v3-transfer"
 TRANSFER_POLICIES = (ARCHIVED_TRANSFER_POLICY, TRANSFER_POLICY)
+RETAIN_INCOMPLETE_POLICY = "bounded-wording-v3-retain-incomplete"
 
 
 def next_revision_input(previous, revision):
@@ -136,7 +137,21 @@ class ArchivedQueueTransferTrial(QueueTransferTrial):
     archived_group_scope = True
 
 
+class QueueIncompleteRetentionTrial(QueueWordingTrial):
+    wording_extension = True
+    archived_group_scope = False
+    retain_incomplete_without_approval = True
+
+    async def run_pair(self, case_id):
+        from queue_incomplete_retention_score import record_previous_regeneration
+
+        row = await super().run_pair(case_id)
+        await record_previous_regeneration(self, row)
+        return row
+
+
 TRIAL_BY_POLICY = {
+    RETAIN_INCOMPLETE_POLICY: QueueIncompleteRetentionTrial,
     EXACT_POLICY: MatchedTrial, WORDING_POLICY: QueueWordingTrial, TRANSFER_POLICY: QueueTransferTrial,
     ARCHIVED_TRANSFER_POLICY: ArchivedQueueTransferTrial,
 }
@@ -144,11 +159,17 @@ TRIAL_BY_POLICY = {
 
 def experiment_stop_reason(row, policy):
     reason = row_stop_reason(row)
-    if reason or policy not in TRANSFER_POLICIES:
+    if reason:
         return reason
-    from queue_transfer_stages import shadow_stop_reason
+    if policy == RETAIN_INCOMPLETE_POLICY:
+        from queue_incomplete_retention_score import old_regeneration_stop_reason
 
-    return shadow_stop_reason(row)
+        return old_regeneration_stop_reason(row)
+    if policy in TRANSFER_POLICIES:
+        from queue_transfer_stages import shadow_stop_reason
+
+        return shadow_stop_reason(row)
+    return None
 
 
 async def live(cases, digest, source, path, *, policy=WORDING_POLICY):
