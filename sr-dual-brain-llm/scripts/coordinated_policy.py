@@ -6,6 +6,7 @@ import json
 from critic_claim_gate import _decode, _equal, _scalar, decisions
 
 CHECKED = {"accepted", "verify_disagrees"}
+RETAIN_INCOMPLETE_REASON = "verification_incomplete_no_approved_changes"
 
 
 def answer_fields(text, names):
@@ -39,14 +40,16 @@ class Route:
 
     @property
     def retain(self):
-        return self.reason == "all_fields_confirmed"
+        return self.reason in {"all_fields_confirmed", RETAIN_INCOMPLETE_REASON}
 
 
-def select_route(draft, checks, approved):
+def select_route(draft, checks, approved, *, retain_incomplete_without_approval=False):
     if draft is None:
         return Route("draft_unavailable_or_bad_shape", {})
     values = usable_values(checks)
     if len(checks) != len(draft) or set(values) != set(draft):
+        if retain_incomplete_without_approval and not approved:
+            return Route(RETAIN_INCOMPLETE_REASON, {})
         return Route("verification_incomplete", {})
     changes = {field: value for field, value in values.items()
                if not _equal(value, draft[field])}
@@ -62,7 +65,8 @@ def select_route(draft, checks, approved):
 def select_answer(route, draft_stage, draft, regenerated):
     """Return the logical coordinated result; use the matched generation where needed."""
     if route.retain:
-        return ("retain_confirmed", route.reason, draft_stage["output"],
+        terminal = "retain_inconclusive" if route.reason == RETAIN_INCOMPLETE_REASON else "retain_confirmed"
+        return (terminal, route.reason, draft_stage["output"],
                 draft_stage["output_status"], [])
     if route.changes and regenerated["output_status"] == "complete":
         final = answer_fields(regenerated["output"], draft)
