@@ -62,7 +62,8 @@ def _replay(case, row, *, complete, response_ids, trial_type, expected_profile):
                              coordinated=decision.output is None, reasoning_effort=EFFORT,
                              response_ids=response_ids,
                              retain_incomplete_without_approval=trial_type.retain_incomplete_without_approval,
-                             verifier_normalizer=trial_type.verifier_normalizer)
+                             verifier_normalizer=trial_type.verifier_normalizer,
+                             reconcile_queue_fields=trial_type.reconcile_queue_fields)
     local = row["local_check"]
     if (local["status"] != decision.status or local["rule_profile"] != decision.rule_profile or
             local["mismatched_fields"] != list(decision.mismatched_fields) or
