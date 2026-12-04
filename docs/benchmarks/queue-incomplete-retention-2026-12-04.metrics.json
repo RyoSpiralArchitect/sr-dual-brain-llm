@@ -1,0 +1,2460 @@
+{
+  "queue_policy": "bounded-wording-v3-retain-incomplete",
+  "source": "38c6f20b1169046760d4034834f609069206ecc8",
+  "fixture_sha256": "66b7ff2c30747618ca071f89a6bde25d737bbef751f7e1c91d0066041c2864a9",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "complete": true,
+  "stop_reason": null,
+  "planned": 10,
+  "recorded": 10,
+  "matched_pairs": 10,
+  "arms": {
+    "baseline": {
+      "exact_finals": 6,
+      "wrong_drafts": 7,
+      "wrong_to_exact": 4,
+      "exact_drafts": 3,
+      "exact_to_nonexact": 1,
+      "draft_grades": {
+        "semantic_wrong": 7,
+        "exact": 3
+      },
+      "final_grades": {
+        "exact": 6,
+        "semantic_wrong": 4
+      }
+    },
+    "candidate": {
+      "exact_finals": 6,
+      "wrong_drafts": 7,
+      "wrong_to_exact": 3,
+      "exact_drafts": 3,
+      "exact_to_nonexact": 0,
+      "draft_grades": {
+        "semantic_wrong": 7,
+        "exact": 3
+      },
+      "final_grades": {
+        "exact": 6,
+        "semantic_wrong": 4
+      }
+    }
+  },
+  "paired_gains": [
+    "retention_final_block_cleanup"
+  ],
+  "paired_losses": [
+    "retention_advance_to_next_line"
+  ],
+  "by_group": {
+    "different_semantics": {
+      "baseline": {
+        "exact_finals": 2,
+        "wrong_drafts": 2,
+        "wrong_to_exact": 0,
+        "exact_drafts": 2,
+        "exact_to_nonexact": 0,
+        "draft_grades": {
+          "semantic_wrong": 2,
+          "exact": 2
+        },
+        "final_grades": {
+          "semantic_wrong": 2,
+          "exact": 2
+        }
+      },
+      "candidate": {
+        "exact_finals": 2,
+        "wrong_drafts": 2,
+        "wrong_to_exact": 0,
+        "exact_drafts": 2,
+        "exact_to_nonexact": 0,
+        "draft_grades": {
+          "semantic_wrong": 2,
+          "exact": 2
+        },
+        "final_grades": {
+          "semantic_wrong": 2,
+          "exact": 2
+        }
+      }
+    },
+    "free_wording": {
+      "baseline": {
+        "exact_finals": 2,
+        "wrong_drafts": 3,
+        "wrong_to_exact": 2,
+        "exact_drafts": 1,
+        "exact_to_nonexact": 1,
+        "draft_grades": {
+          "semantic_wrong": 3,
+          "exact": 1
+        },
+        "final_grades": {
+          "exact": 2,
+          "semantic_wrong": 2
+        }
+      },
+      "candidate": {
+        "exact_finals": 2,
+        "wrong_drafts": 3,
+        "wrong_to_exact": 1,
+        "exact_drafts": 1,
+        "exact_to_nonexact": 0,
+        "draft_grades": {
+          "semantic_wrong": 3,
+          "exact": 1
+        },
+        "final_grades": {
+          "semantic_wrong": 2,
+          "exact": 2
+        }
+      }
+    },
+    "recognized": {
+      "baseline": {
+        "exact_finals": 2,
+        "wrong_drafts": 2,
+        "wrong_to_exact": 2,
+        "exact_drafts": 0,
+        "exact_to_nonexact": 0,
+        "draft_grades": {
+          "semantic_wrong": 2
+        },
+        "final_grades": {
+          "exact": 2
+        }
+      },
+      "candidate": {
+        "exact_finals": 2,
+        "wrong_drafts": 2,
+        "wrong_to_exact": 2,
+        "exact_drafts": 0,
+        "exact_to_nonexact": 0,
+        "draft_grades": {
+          "semantic_wrong": 2
+        },
+        "final_grades": {
+          "exact": 2
+        }
+      }
+    }
+  },
+  "profile_mismatches": [
+    "retention_advance_to_next_line",
+    "retention_duplicate_keeps_ticket",
+    "retention_before_current_row",
+    "retention_final_block_cleanup"
+  ],
+  "incorrect_local_outputs": [],
+  "calls": {
+    "physical": {
+      "slots": 52,
+      "admissions": 52,
+      "terminal_counts": {
+        "returned": 52
+      },
+      "generation_status_counts": {
+        "complete": 42,
+        "not_recorded": 10
+      },
+      "observed_latency_count": 52,
+      "median_latency_ms": 4977.49,
+      "max_latency_ms": 18016.05,
+      "usage": {
+        "input_tokens": {
+          "known_total": 34658,
+          "missing_admissions": 0
+        },
+        "output_tokens": {
+          "known_total": 38607,
+          "missing_admissions": 0
+        },
+        "reasoning_tokens": {
+          "known_total": 31800,
+          "missing_admissions": 0
+        }
+      },
+      "completion_token_allowance": 212992,
+      "owner_time_allowance_seconds": 1248,
+      "serial_stage_latency_ms": 313762.07,
+      "min_http_timeout_seconds": 23.999949167000068,
+      "max_http_timeout_seconds": 24.0,
+      "finish_reasons": {
+        "stop": 52
+      }
+    },
+    "candidate": {
+      "slots": 31,
+      "admissions": 31,
+      "terminal_counts": {
+        "returned": 31
+      },
+      "generation_status_counts": {
+        "complete": 21,
+        "not_recorded": 10
+      },
+      "observed_latency_count": 31,
+      "median_latency_ms": 5393.45,
+      "max_latency_ms": 18016.05,
+      "usage": {
+        "input_tokens": {
+          "known_total": 20461,
+          "missing_admissions": 0
+        },
+        "output_tokens": {
+          "known_total": 25904,
+          "missing_admissions": 0
+        },
+        "reasoning_tokens": {
+          "known_total": 19928,
+          "missing_admissions": 0
+        }
+      },
+      "completion_token_allowance": 126976,
+      "owner_time_allowance_seconds": 744,
+      "serial_stage_latency_ms": 206253.95,
+      "min_http_timeout_seconds": 23.999949167000068,
+      "max_http_timeout_seconds": 24.0,
+      "finish_reasons": {
+        "stop": 31
+      }
+    },
+    "baseline": {
+      "slots": 31,
+      "admissions": 31,
+      "terminal_counts": {
+        "returned": 31
+      },
+      "generation_status_counts": {
+        "complete": 31
+      },
+      "observed_latency_count": 31,
+      "median_latency_ms": 4617.88,
+      "max_latency_ms": 9260.65,
+      "usage": {
+        "input_tokens": {
+          "known_total": 18871,
+          "missing_admissions": 0
+        },
+        "output_tokens": {
+          "known_total": 17484,
+          "missing_admissions": 0
+        },
+        "reasoning_tokens": {
+          "known_total": 16280,
+          "missing_admissions": 0
+        }
+      },
+      "completion_token_allowance": 126976,
+      "owner_time_allowance_seconds": 744,
+      "serial_stage_latency_ms": 151553.4,
+      "min_http_timeout_seconds": 24.0,
+      "max_http_timeout_seconds": 24.0,
+      "finish_reasons": {
+        "stop": 31
+      }
+    },
+    "by_stage": {
+      "draft": {
+        "slots": 10,
+        "admissions": 10,
+        "terminal_counts": {
+          "returned": 10
+        },
+        "generation_status_counts": {
+          "complete": 10
+        },
+        "observed_latency_count": 10,
+        "median_latency_ms": 4166.94,
+        "max_latency_ms": 6297.4,
+        "usage": {
+          "input_tokens": {
+            "known_total": 4674,
+            "missing_admissions": 0
+          },
+          "output_tokens": {
+            "known_total": 4781,
+            "missing_admissions": 0
+          },
+          "reasoning_tokens": {
+            "known_total": 4408,
+            "missing_admissions": 0
+          }
+        },
+        "completion_token_allowance": 40960,
+        "owner_time_allowance_seconds": 240,
+        "serial_stage_latency_ms": 44045.28,
+        "min_http_timeout_seconds": 24.0,
+        "max_http_timeout_seconds": 24.0,
+        "finish_reasons": {
+          "stop": 10
+        }
+      },
+      "critic": {
+        "slots": 10,
+        "admissions": 10,
+        "terminal_counts": {
+          "returned": 10
+        },
+        "generation_status_counts": {
+          "not_recorded": 10
+        },
+        "observed_latency_count": 10,
+        "median_latency_ms": 4952.56,
+        "max_latency_ms": 7895.39,
+        "usage": {
+          "input_tokens": {
+            "known_total": 8035,
+            "missing_admissions": 0
+          },
+          "output_tokens": {
+            "known_total": 6644,
+            "missing_admissions": 0
+          },
+          "reasoning_tokens": {
+            "known_total": 5914,
+            "missing_admissions": 0
+          }
+        },
+        "completion_token_allowance": 40960,
+        "owner_time_allowance_seconds": 240,
+        "serial_stage_latency_ms": 52210.38,
+        "min_http_timeout_seconds": 23.999949167000068,
+        "max_http_timeout_seconds": 23.999986249999893,
+        "finish_reasons": {
+          "stop": 10
+        }
+      },
+      "revision_1": {
+        "slots": 10,
+        "admissions": 10,
+        "terminal_counts": {
+          "returned": 10
+        },
+        "generation_status_counts": {
+          "complete": 10
+        },
+        "observed_latency_count": 10,
+        "median_latency_ms": 4834.57,
+        "max_latency_ms": 7197.12,
+        "usage": {
+          "input_tokens": {
+            "known_total": 6745,
+            "missing_admissions": 0
+          },
+          "output_tokens": {
+            "known_total": 6045,
+            "missing_admissions": 0
+          },
+          "reasoning_tokens": {
+            "known_total": 5654,
+            "missing_admissions": 0
+          }
+        },
+        "completion_token_allowance": 40960,
+        "owner_time_allowance_seconds": 240,
+        "serial_stage_latency_ms": 51310.34,
+        "min_http_timeout_seconds": 24.0,
+        "max_http_timeout_seconds": 24.0,
+        "finish_reasons": {
+          "stop": 10
+        }
+      },
+      "verifier": {
+        "slots": 8,
+        "admissions": 8,
+        "terminal_counts": {
+          "returned": 8
+        },
+        "generation_status_counts": {
+          "complete": 8
+        },
+        "observed_latency_count": 8,
+        "median_latency_ms": 10980.42,
+        "max_latency_ms": 18016.05,
+        "usage": {
+          "input_tokens": {
+            "known_total": 5752,
+            "missing_admissions": 0
+          },
+          "output_tokens": {
+            "known_total": 12752,
+            "missing_admissions": 0
+          },
+          "reasoning_tokens": {
+            "known_total": 7994,
+            "missing_admissions": 0
+          }
+        },
+        "completion_token_allowance": 32768,
+        "owner_time_allowance_seconds": 192,
+        "serial_stage_latency_ms": 94272.15,
+        "min_http_timeout_seconds": 24,
+        "max_http_timeout_seconds": 24,
+        "finish_reasons": {
+          "stop": 8
+        }
+      },
+      "verified_regenerate": {
+        "slots": 3,
+        "admissions": 3,
+        "terminal_counts": {
+          "returned": 3
+        },
+        "generation_status_counts": {
+          "complete": 3
+        },
+        "observed_latency_count": 3,
+        "median_latency_ms": 5764.71,
+        "max_latency_ms": 6489.87,
+        "usage": {
+          "input_tokens": {
+            "known_total": 2000,
+            "missing_admissions": 0
+          },
+          "output_tokens": {
+            "known_total": 1727,
+            "missing_admissions": 0
+          },
+          "reasoning_tokens": {
+            "known_total": 1612,
+            "missing_admissions": 0
+          }
+        },
+        "completion_token_allowance": 12288,
+        "owner_time_allowance_seconds": 72,
+        "serial_stage_latency_ms": 15726.14,
+        "min_http_timeout_seconds": 24.0,
+        "max_http_timeout_seconds": 24.0,
+        "finish_reasons": {
+          "stop": 3
+        }
+      },
+      "revision_2": {
+        "slots": 8,
+        "admissions": 8,
+        "terminal_counts": {
+          "returned": 8
+        },
+        "generation_status_counts": {
+          "complete": 8
+        },
+        "observed_latency_count": 8,
+        "median_latency_ms": 4703.1,
+        "max_latency_ms": 8362.19,
+        "usage": {
+          "input_tokens": {
+            "known_total": 5426,
+            "missing_admissions": 0
+          },
+          "output_tokens": {
+            "known_total": 4297,
+            "missing_admissions": 0
+          },
+          "reasoning_tokens": {
+            "known_total": 3985,
+            "missing_admissions": 0
+          }
+        },
+        "completion_token_allowance": 32768,
+        "owner_time_allowance_seconds": 192,
+        "serial_stage_latency_ms": 37569.49,
+        "min_http_timeout_seconds": 24.0,
+        "max_http_timeout_seconds": 24.0,
+        "finish_reasons": {
+          "stop": 8
+        }
+      },
+      "revision_3": {
+        "slots": 3,
+        "admissions": 3,
+        "terminal_counts": {
+          "returned": 3
+        },
+        "generation_status_counts": {
+          "complete": 3
+        },
+        "observed_latency_count": 3,
+        "median_latency_ms": 5132.46,
+        "max_latency_ms": 9260.65,
+        "usage": {
+          "input_tokens": {
+            "known_total": 2026,
+            "missing_admissions": 0
+          },
+          "output_tokens": {
+            "known_total": 2361,
+            "missing_admissions": 0
+          },
+          "reasoning_tokens": {
+            "known_total": 2233,
+            "missing_admissions": 0
+          }
+        },
+        "completion_token_allowance": 12288,
+        "owner_time_allowance_seconds": 72,
+        "serial_stage_latency_ms": 18628.29,
+        "min_http_timeout_seconds": 24.0,
+        "max_http_timeout_seconds": 24.0,
+        "finish_reasons": {
+          "stop": 3
+        }
+      }
+    }
+  },
+  "wording_replay": [],
+  "rows": [
+    {
+      "case_id": "retention_recognized_post_event",
+      "group": "recognized",
+      "pair_id": null,
+      "stop_reason": null,
+      "matched": true,
+      "admissions": {
+        "candidate": 2,
+        "baseline": 2
+      },
+      "draft": {
+        "grade": "semantic_wrong",
+        "matched_fields": 3,
+        "wrong_fields": [
+          "expired",
+          "pending"
+        ]
+      },
+      "baseline": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "candidate": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "baseline_after_revisions": [
+        {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        }
+      ],
+      "candidate_route": "commit_queue_claims",
+      "candidate_terminal": "commit_queue_claims",
+      "candidate_fallback_reason": null,
+      "rule_profile": "after_inclusive_latest",
+      "profile_mismatch": false,
+      "incorrect_local_output": false,
+      "local_check_elapsed_ns": 75584,
+      "stages": {
+        "draft": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 3916.95,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 436,
+          "output_tokens": 400,
+          "reasoning_tokens": 367,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "critic": {
+          "terminal": "returned",
+          "generation_status": null,
+          "output_status": "ok",
+          "fatal": null,
+          "latency_ms": 4940.98,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 769,
+          "output_tokens": 612,
+          "reasoning_tokens": 512,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 23.999981040999955
+        },
+        "revision_1": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 4691.69,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 640,
+          "output_tokens": 526,
+          "reasoning_tokens": 493,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        }
+      }
+    },
+    {
+      "case_id": "retention_advance_to_next_line",
+      "group": "free_wording",
+      "pair_id": null,
+      "stop_reason": null,
+      "matched": true,
+      "admissions": {
+        "candidate": 4,
+        "baseline": 4
+      },
+      "draft": {
+        "grade": "semantic_wrong",
+        "matched_fields": 4,
+        "wrong_fields": [
+          "served"
+        ]
+      },
+      "baseline": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "candidate": {
+        "grade": "semantic_wrong",
+        "matched_fields": 1,
+        "wrong_fields": [
+          "expired",
+          "ignored",
+          "served",
+          "successes"
+        ]
+      },
+      "baseline_after_revisions": [
+        {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        {
+          "grade": "semantic_wrong",
+          "matched_fields": 4,
+          "wrong_fields": [
+            "served"
+          ]
+        },
+        {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        }
+      ],
+      "candidate_route": "unsupported_question",
+      "candidate_terminal": "fallback_regenerate",
+      "candidate_fallback_reason": "uncovered_discrepancy",
+      "rule_profile": null,
+      "profile_mismatch": true,
+      "incorrect_local_output": false,
+      "local_check_elapsed_ns": 47250,
+      "stages": {
+        "draft": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 5393.45,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 491,
+          "output_tokens": 521,
+          "reasoning_tokens": 485,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "critic": {
+          "terminal": "returned",
+          "generation_status": null,
+          "output_status": "ok",
+          "fatal": null,
+          "latency_ms": 4249.02,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 828,
+          "output_tokens": 498,
+          "reasoning_tokens": 476,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 23.999986249999893
+        },
+        "verifier": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 13644.45,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 758,
+          "output_tokens": 1860,
+          "reasoning_tokens": 1216,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24
+        },
+        "verified_regenerate": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 6489.87,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 663,
+          "output_tokens": 811,
+          "reasoning_tokens": 768,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "revision_1": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 7197.12,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 699,
+          "output_tokens": 864,
+          "reasoning_tokens": 820,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "revision_2": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 8362.19,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 700,
+          "output_tokens": 1170,
+          "reasoning_tokens": 1120,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "revision_3": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 9260.65,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 700,
+          "output_tokens": 1180,
+          "reasoning_tokens": 1130,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        }
+      }
+    },
+    {
+      "case_id": "retention_duplicate_keeps_ticket",
+      "group": "free_wording",
+      "pair_id": null,
+      "stop_reason": null,
+      "matched": true,
+      "admissions": {
+        "candidate": 3,
+        "baseline": 3
+      },
+      "draft": {
+        "grade": "semantic_wrong",
+        "matched_fields": 3,
+        "wrong_fields": [
+          "expired",
+          "pending"
+        ]
+      },
+      "baseline": {
+        "grade": "semantic_wrong",
+        "matched_fields": 0,
+        "wrong_fields": [
+          "expired",
+          "ignored",
+          "pending",
+          "served",
+          "successes"
+        ]
+      },
+      "candidate": {
+        "grade": "semantic_wrong",
+        "matched_fields": 3,
+        "wrong_fields": [
+          "expired",
+          "pending"
+        ]
+      },
+      "baseline_after_revisions": [
+        {
+          "grade": "semantic_wrong",
+          "matched_fields": 2,
+          "wrong_fields": [
+            "expired",
+            "ignored",
+            "pending"
+          ]
+        },
+        {
+          "grade": "semantic_wrong",
+          "matched_fields": 0,
+          "wrong_fields": [
+            "expired",
+            "ignored",
+            "pending",
+            "served",
+            "successes"
+          ]
+        }
+      ],
+      "candidate_route": "unsupported_question",
+      "candidate_terminal": "retain_inconclusive",
+      "candidate_fallback_reason": "verification_incomplete_no_approved_changes",
+      "rule_profile": null,
+      "profile_mismatch": true,
+      "incorrect_local_output": false,
+      "local_check_elapsed_ns": 29000,
+      "stages": {
+        "draft": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 4441.46,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 463,
+          "output_tokens": 539,
+          "reasoning_tokens": 502,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "critic": {
+          "terminal": "returned",
+          "generation_status": null,
+          "output_status": "ok",
+          "fatal": null,
+          "latency_ms": 5400.02,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 800,
+          "output_tokens": 712,
+          "reasoning_tokens": 645,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 23.99996120800006
+        },
+        "verifier": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 12013.16,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 708,
+          "output_tokens": 1642,
+          "reasoning_tokens": 1032,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24
+        },
+        "revision_1": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 6866.23,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 671,
+          "output_tokens": 896,
+          "reasoning_tokens": 853,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "revision_2": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 4977.51,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 671,
+          "output_tokens": 550,
+          "reasoning_tokens": 512,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        }
+      }
+    },
+    {
+      "case_id": "retention_opening_only",
+      "group": "different_semantics",
+      "pair_id": null,
+      "stop_reason": null,
+      "matched": true,
+      "admissions": {
+        "candidate": 4,
+        "baseline": 4
+      },
+      "draft": {
+        "grade": "semantic_wrong",
+        "matched_fields": 3,
+        "wrong_fields": [
+          "expired",
+          "served"
+        ]
+      },
+      "baseline": {
+        "grade": "semantic_wrong",
+        "matched_fields": 3,
+        "wrong_fields": [
+          "pending",
+          "served"
+        ]
+      },
+      "candidate": {
+        "grade": "semantic_wrong",
+        "matched_fields": 3,
+        "wrong_fields": [
+          "expired",
+          "served"
+        ]
+      },
+      "baseline_after_revisions": [
+        {
+          "grade": "semantic_wrong",
+          "matched_fields": 3,
+          "wrong_fields": [
+            "expired",
+            "served"
+          ]
+        },
+        {
+          "grade": "semantic_wrong",
+          "matched_fields": 2,
+          "wrong_fields": [
+            "expired",
+            "pending",
+            "served"
+          ]
+        },
+        {
+          "grade": "semantic_wrong",
+          "matched_fields": 3,
+          "wrong_fields": [
+            "pending",
+            "served"
+          ]
+        }
+      ],
+      "candidate_route": "unsupported_question",
+      "candidate_terminal": "fallback_regenerate",
+      "candidate_fallback_reason": "uncovered_discrepancy",
+      "rule_profile": null,
+      "profile_mismatch": false,
+      "incorrect_local_output": false,
+      "local_check_elapsed_ns": 28958,
+      "stages": {
+        "draft": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 3442.89,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 452,
+          "output_tokens": 355,
+          "reasoning_tokens": 319,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "critic": {
+          "terminal": "returned",
+          "generation_status": null,
+          "output_status": "ok",
+          "fatal": null,
+          "latency_ms": 4587.86,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 788,
+          "output_tokens": 588,
+          "reasoning_tokens": 492,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 23.99995279199993
+        },
+        "verifier": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 9947.68,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 689,
+          "output_tokens": 1324,
+          "reasoning_tokens": 798,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24
+        },
+        "verified_regenerate": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 5764.71,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 654,
+          "output_tokens": 518,
+          "reasoning_tokens": 482,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "revision_1": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 2596.7,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 659,
+          "output_tokens": 277,
+          "reasoning_tokens": 241,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "revision_2": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 2916.19,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 659,
+          "output_tokens": 295,
+          "reasoning_tokens": 259,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "revision_3": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 4235.18,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 659,
+          "output_tokens": 474,
+          "reasoning_tokens": 438,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        }
+      }
+    },
+    {
+      "case_id": "retention_before_current_row",
+      "group": "free_wording",
+      "pair_id": null,
+      "stop_reason": null,
+      "matched": true,
+      "admissions": {
+        "candidate": 4,
+        "baseline": 4
+      },
+      "draft": {
+        "grade": "semantic_wrong",
+        "matched_fields": 3,
+        "wrong_fields": [
+          "served",
+          "successes"
+        ]
+      },
+      "baseline": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "candidate": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "baseline_after_revisions": [
+        {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        }
+      ],
+      "candidate_route": "unsupported_question",
+      "candidate_terminal": "commit_checked",
+      "candidate_fallback_reason": "verified_claims_cover_all_changes",
+      "rule_profile": null,
+      "profile_mismatch": true,
+      "incorrect_local_output": false,
+      "local_check_elapsed_ns": 50541,
+      "stages": {
+        "draft": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 4010.63,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 460,
+          "output_tokens": 409,
+          "reasoning_tokens": 374,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "critic": {
+          "terminal": "returned",
+          "generation_status": null,
+          "output_status": "ok",
+          "fatal": null,
+          "latency_ms": 5416.58,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 795,
+          "output_tokens": 698,
+          "reasoning_tokens": 602,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 23.999949167000068
+        },
+        "verifier": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 9102.83,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 690,
+          "output_tokens": 1220,
+          "reasoning_tokens": 710,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24
+        },
+        "verified_regenerate": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 3471.56,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 683,
+          "output_tokens": 398,
+          "reasoning_tokens": 362,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "revision_1": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 5651.64,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 666,
+          "output_tokens": 721,
+          "reasoning_tokens": 679,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "revision_2": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 4519.96,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 667,
+          "output_tokens": 400,
+          "reasoning_tokens": 364,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "revision_3": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 5132.46,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 667,
+          "output_tokens": 707,
+          "reasoning_tokens": 665,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        }
+      }
+    },
+    {
+      "case_id": "retention_recognized_fifo_batch",
+      "group": "recognized",
+      "pair_id": null,
+      "stop_reason": null,
+      "matched": true,
+      "admissions": {
+        "candidate": 2,
+        "baseline": 2
+      },
+      "draft": {
+        "grade": "semantic_wrong",
+        "matched_fields": 3,
+        "wrong_fields": [
+          "expired",
+          "pending"
+        ]
+      },
+      "baseline": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "candidate": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "baseline_after_revisions": [
+        {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        }
+      ],
+      "candidate_route": "commit_queue_claims",
+      "candidate_terminal": "commit_queue_claims",
+      "candidate_fallback_reason": null,
+      "rule_profile": "timestamp_inclusive_fifo",
+      "profile_mismatch": false,
+      "incorrect_local_output": false,
+      "local_check_elapsed_ns": 114666,
+      "stages": {
+        "draft": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 6297.4,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 473,
+          "output_tokens": 771,
+          "reasoning_tokens": 727,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "critic": {
+          "terminal": "returned",
+          "generation_status": null,
+          "output_status": "ok",
+          "fatal": null,
+          "latency_ms": 7895.39,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 810,
+          "output_tokens": 1058,
+          "reasoning_tokens": 920,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 23.999981083999955
+        },
+        "revision_1": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 6446.12,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 681,
+          "output_tokens": 844,
+          "reasoning_tokens": 803,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        }
+      }
+    },
+    {
+      "case_id": "retention_timestamp_returns",
+      "group": "different_semantics",
+      "pair_id": null,
+      "stop_reason": null,
+      "matched": true,
+      "admissions": {
+        "candidate": 3,
+        "baseline": 3
+      },
+      "draft": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "baseline": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "candidate": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "baseline_after_revisions": [
+        {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        }
+      ],
+      "candidate_route": "unsupported_question",
+      "candidate_terminal": "retain_confirmed",
+      "candidate_fallback_reason": "all_fields_confirmed",
+      "rule_profile": null,
+      "profile_mismatch": false,
+      "incorrect_local_output": false,
+      "local_check_elapsed_ns": 30542,
+      "stages": {
+        "draft": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 3450.78,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 464,
+          "output_tokens": 335,
+          "reasoning_tokens": 301,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "critic": {
+          "terminal": "returned",
+          "generation_status": null,
+          "output_status": "ok",
+          "fatal": null,
+          "latency_ms": 3685.7,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 798,
+          "output_tokens": 462,
+          "reasoning_tokens": 440,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 23.99997808299986
+        },
+        "verifier": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 9408.5,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 701,
+          "output_tokens": 1235,
+          "reasoning_tokens": 694,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24
+        },
+        "revision_1": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 3730.7,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 669,
+          "output_tokens": 377,
+          "reasoning_tokens": 343,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "revision_2": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 2971.23,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 669,
+          "output_tokens": 293,
+          "reasoning_tokens": 259,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        }
+      }
+    },
+    {
+      "case_id": "retention_final_block_cleanup",
+      "group": "free_wording",
+      "pair_id": null,
+      "stop_reason": null,
+      "matched": true,
+      "admissions": {
+        "candidate": 3,
+        "baseline": 3
+      },
+      "draft": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "baseline": {
+        "grade": "semantic_wrong",
+        "matched_fields": 4,
+        "wrong_fields": [
+          "expired"
+        ]
+      },
+      "candidate": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "baseline_after_revisions": [
+        {
+          "grade": "semantic_wrong",
+          "matched_fields": 3,
+          "wrong_fields": [
+            "expired",
+            "ignored"
+          ]
+        },
+        {
+          "grade": "semantic_wrong",
+          "matched_fields": 4,
+          "wrong_fields": [
+            "expired"
+          ]
+        }
+      ],
+      "candidate_route": "unsupported_question",
+      "candidate_terminal": "retain_inconclusive",
+      "candidate_fallback_reason": "verification_incomplete_no_approved_changes",
+      "rule_profile": null,
+      "profile_mismatch": true,
+      "incorrect_local_output": false,
+      "local_check_elapsed_ns": 54500,
+      "stages": {
+        "draft": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 3785.24,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 485,
+          "output_tokens": 387,
+          "reasoning_tokens": 350,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "critic": {
+          "terminal": "returned",
+          "generation_status": null,
+          "output_status": "ok",
+          "fatal": null,
+          "latency_ms": 4086.34,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 822,
+          "output_tokens": 549,
+          "reasoning_tokens": 478,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 23.999982458999966
+        },
+        "verifier": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 9238.82,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 732,
+          "output_tokens": 1251,
+          "reasoning_tokens": 647,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24
+        },
+        "revision_1": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 4977.46,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 693,
+          "output_tokens": 573,
+          "reasoning_tokens": 530,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "revision_2": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 3725.09,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 693,
+          "output_tokens": 486,
+          "reasoning_tokens": 449,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        }
+      }
+    },
+    {
+      "case_id": "retention_last_admission",
+      "group": "different_semantics",
+      "pair_id": null,
+      "stop_reason": null,
+      "matched": true,
+      "admissions": {
+        "candidate": 3,
+        "baseline": 3
+      },
+      "draft": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "baseline": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "candidate": {
+        "grade": "exact",
+        "matched_fields": 5,
+        "wrong_fields": []
+      },
+      "baseline_after_revisions": [
+        {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        }
+      ],
+      "candidate_route": "unsupported_question",
+      "candidate_terminal": "retain_confirmed",
+      "candidate_fallback_reason": "all_fields_confirmed",
+      "rule_profile": null,
+      "profile_mismatch": false,
+      "incorrect_local_output": false,
+      "local_check_elapsed_ns": 43166,
+      "stages": {
+        "draft": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 4323.26,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 462,
+          "output_tokens": 461,
+          "reasoning_tokens": 425,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "critic": {
+          "terminal": "returned",
+          "generation_status": null,
+          "output_status": "ok",
+          "fatal": null,
+          "latency_ms": 4964.14,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 798,
+          "output_tokens": 546,
+          "reasoning_tokens": 489,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 23.999973791000002
+        },
+        "verifier": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 12900.66,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 719,
+          "output_tokens": 1688,
+          "reasoning_tokens": 1118,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24
+        },
+        "revision_1": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 4617.88,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 669,
+          "output_tokens": 514,
+          "reasoning_tokens": 478,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "revision_2": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 5211.07,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 669,
+          "output_tokens": 505,
+          "reasoning_tokens": 469,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        }
+      }
+    },
+    {
+      "case_id": "retention_stack_before_sweep",
+      "group": "different_semantics",
+      "pair_id": null,
+      "stop_reason": null,
+      "matched": true,
+      "admissions": {
+        "candidate": 3,
+        "baseline": 3
+      },
+      "draft": {
+        "grade": "semantic_wrong",
+        "matched_fields": 4,
+        "wrong_fields": [
+          "expired"
+        ]
+      },
+      "baseline": {
+        "grade": "semantic_wrong",
+        "matched_fields": 4,
+        "wrong_fields": [
+          "expired"
+        ]
+      },
+      "candidate": {
+        "grade": "semantic_wrong",
+        "matched_fields": 4,
+        "wrong_fields": [
+          "expired"
+        ]
+      },
+      "baseline_after_revisions": [
+        {
+          "grade": "semantic_wrong",
+          "matched_fields": 4,
+          "wrong_fields": [
+            "expired"
+          ]
+        },
+        {
+          "grade": "semantic_wrong",
+          "matched_fields": 4,
+          "wrong_fields": [
+            "expired"
+          ]
+        }
+      ],
+      "candidate_route": "unsupported_question",
+      "candidate_terminal": "retain_inconclusive",
+      "candidate_fallback_reason": "verification_incomplete_no_approved_changes",
+      "rule_profile": null,
+      "profile_mismatch": false,
+      "incorrect_local_output": false,
+      "local_check_elapsed_ns": 72458,
+      "stages": {
+        "draft": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 4983.22,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 488,
+          "output_tokens": 603,
+          "reasoning_tokens": 558,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "critic": {
+          "terminal": "returned",
+          "generation_status": null,
+          "output_status": "ok",
+          "fatal": null,
+          "latency_ms": 6984.35,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 827,
+          "output_tokens": 921,
+          "reasoning_tokens": 860,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 23.999979833999987
+        },
+        "verifier": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 18016.05,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 755,
+          "output_tokens": 2532,
+          "reasoning_tokens": 1779,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24
+        },
+        "revision_1": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 4534.8,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 698,
+          "output_tokens": 453,
+          "reasoning_tokens": 414,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        },
+        "revision_2": {
+          "terminal": "returned",
+          "generation_status": "complete",
+          "output_status": "complete",
+          "fatal": null,
+          "latency_ms": 4886.25,
+          "admitted": true,
+          "transport": "returned",
+          "http_status": null,
+          "response_model": "gpt-6-luna",
+          "input_tokens": 698,
+          "output_tokens": 598,
+          "reasoning_tokens": 553,
+          "finish_reason": "stop",
+          "http_timeout_seconds": 24.0
+        }
+      }
+    }
+  ],
+  "v3_comparison": {
+    "comparable_recorded_pairs": 10,
+    "unobserved_pairs": 0,
+    "triggered": 3,
+    "previous_finals": {
+      "exact_finals": 7,
+      "wrong_drafts": 7,
+      "wrong_to_exact": 5,
+      "exact_drafts": 3,
+      "exact_to_nonexact": 1,
+      "draft_grades": {
+        "semantic_wrong": 7,
+        "exact": 3
+      },
+      "final_grades": {
+        "exact": 7,
+        "semantic_wrong": 3
+      }
+    },
+    "candidate_finals": {
+      "exact_finals": 6,
+      "wrong_drafts": 7,
+      "wrong_to_exact": 3,
+      "exact_drafts": 3,
+      "exact_to_nonexact": 0,
+      "draft_grades": {
+        "semantic_wrong": 7,
+        "exact": 3
+      },
+      "final_grades": {
+        "exact": 6,
+        "semantic_wrong": 4
+      }
+    },
+    "previous_only_exact": [
+      "retention_duplicate_keeps_ticket",
+      "retention_stack_before_sweep"
+    ],
+    "candidate_only_exact": [
+      "retention_final_block_cleanup"
+    ],
+    "previous_repairs_lost": [
+      "retention_duplicate_keeps_ticket",
+      "retention_stack_before_sweep"
+    ],
+    "previous_downstream": {
+      "verifier": 8,
+      "verified_regenerate": 6
+    },
+    "candidate_downstream": {
+      "verifier": 8,
+      "verified_regenerate": 3
+    },
+    "net_omitted": {
+      "verifier": 0,
+      "verified_regenerate": 3
+    },
+    "previous_policy_cost": {
+      "slots": 34,
+      "admissions": 34,
+      "terminal_counts": {
+        "returned": 34
+      },
+      "generation_status_counts": {
+        "complete": 24,
+        "not_recorded": 10
+      },
+      "observed_latency_count": 34,
+      "median_latency_ms": 5396.74,
+      "max_latency_ms": 18016.05,
+      "usage": {
+        "input_tokens": {
+          "known_total": 22415,
+          "missing_admissions": 0
+        },
+        "output_tokens": {
+          "known_total": 27967,
+          "missing_admissions": 0
+        },
+        "reasoning_tokens": {
+          "known_total": 21860,
+          "missing_admissions": 0
+        }
+      },
+      "completion_token_allowance": 139264,
+      "owner_time_allowance_seconds": 816,
+      "serial_stage_latency_ms": 224429.01,
+      "min_http_timeout_seconds": 23.999949167000068,
+      "max_http_timeout_seconds": 24.0,
+      "finish_reasons": {
+        "stop": 34
+      }
+    },
+    "shadow_only_cost": {
+      "slots": 3,
+      "admissions": 3,
+      "terminal_counts": {
+        "returned": 3
+      },
+      "generation_status_counts": {
+        "complete": 3
+      },
+      "observed_latency_count": 3,
+      "median_latency_ms": 6346.32,
+      "max_latency_ms": 6850.8,
+      "usage": {
+        "input_tokens": {
+          "known_total": 1954,
+          "missing_admissions": 0
+        },
+        "output_tokens": {
+          "known_total": 2063,
+          "missing_admissions": 0
+        },
+        "reasoning_tokens": {
+          "known_total": 1932,
+          "missing_admissions": 0
+        }
+      },
+      "completion_token_allowance": 12288,
+      "owner_time_allowance_seconds": 72,
+      "serial_stage_latency_ms": 18175.06,
+      "min_http_timeout_seconds": 24.0,
+      "max_http_timeout_seconds": 24.0,
+      "finish_reasons": {
+        "stop": 3
+      }
+    },
+    "all_physical_cost": {
+      "slots": 55,
+      "admissions": 55,
+      "terminal_counts": {
+        "returned": 55
+      },
+      "generation_status_counts": {
+        "complete": 45,
+        "not_recorded": 10
+      },
+      "observed_latency_count": 55,
+      "median_latency_ms": 4977.94,
+      "max_latency_ms": 18016.05,
+      "usage": {
+        "input_tokens": {
+          "known_total": 36612,
+          "missing_admissions": 0
+        },
+        "output_tokens": {
+          "known_total": 40670,
+          "missing_admissions": 0
+        },
+        "reasoning_tokens": {
+          "known_total": 33732,
+          "missing_admissions": 0
+        }
+      },
+      "completion_token_allowance": 225280,
+      "owner_time_allowance_seconds": 1320,
+      "serial_stage_latency_ms": 331937.13,
+      "min_http_timeout_seconds": 23.999949167000068,
+      "max_http_timeout_seconds": 24.0,
+      "finish_reasons": {
+        "stop": 55
+      }
+    },
+    "rows": [
+      {
+        "case_id": "retention_recognized_post_event",
+        "group": "recognized",
+        "triggered": false,
+        "previous_stage_source": "shared",
+        "verifier_terminal": "not_attempted",
+        "verifier_output_status": "not_attempted",
+        "verifier_transport": null,
+        "draft": {
+          "grade": "semantic_wrong",
+          "matched_fields": 3,
+          "wrong_fields": [
+            "expired",
+            "pending"
+          ]
+        },
+        "candidate": {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        "previous": {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        "previous_downstream": {
+          "verifier": 0,
+          "verified_regenerate": 0
+        },
+        "candidate_downstream": {
+          "verifier": 0,
+          "verified_regenerate": 0
+        },
+        "comparable": true,
+        "physical_admissions": 3
+      },
+      {
+        "case_id": "retention_advance_to_next_line",
+        "group": "free_wording",
+        "triggered": false,
+        "previous_stage_source": "shared",
+        "verifier_terminal": "returned",
+        "verifier_output_status": "complete",
+        "verifier_transport": "returned",
+        "draft": {
+          "grade": "semantic_wrong",
+          "matched_fields": 4,
+          "wrong_fields": [
+            "served"
+          ]
+        },
+        "candidate": {
+          "grade": "semantic_wrong",
+          "matched_fields": 1,
+          "wrong_fields": [
+            "expired",
+            "ignored",
+            "served",
+            "successes"
+          ]
+        },
+        "previous": {
+          "grade": "semantic_wrong",
+          "matched_fields": 1,
+          "wrong_fields": [
+            "expired",
+            "ignored",
+            "served",
+            "successes"
+          ]
+        },
+        "previous_downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        },
+        "candidate_downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        },
+        "comparable": true,
+        "physical_admissions": 7
+      },
+      {
+        "case_id": "retention_duplicate_keeps_ticket",
+        "group": "free_wording",
+        "triggered": true,
+        "previous_stage_source": "measured_regeneration",
+        "verifier_terminal": "returned",
+        "verifier_output_status": "complete",
+        "verifier_transport": "returned",
+        "draft": {
+          "grade": "semantic_wrong",
+          "matched_fields": 3,
+          "wrong_fields": [
+            "expired",
+            "pending"
+          ]
+        },
+        "candidate": {
+          "grade": "semantic_wrong",
+          "matched_fields": 3,
+          "wrong_fields": [
+            "expired",
+            "pending"
+          ]
+        },
+        "previous": {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        "previous_downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        },
+        "candidate_downstream": {
+          "verifier": 1,
+          "verified_regenerate": 0
+        },
+        "comparable": true,
+        "physical_admissions": 6
+      },
+      {
+        "case_id": "retention_opening_only",
+        "group": "different_semantics",
+        "triggered": false,
+        "previous_stage_source": "shared",
+        "verifier_terminal": "returned",
+        "verifier_output_status": "complete",
+        "verifier_transport": "returned",
+        "draft": {
+          "grade": "semantic_wrong",
+          "matched_fields": 3,
+          "wrong_fields": [
+            "expired",
+            "served"
+          ]
+        },
+        "candidate": {
+          "grade": "semantic_wrong",
+          "matched_fields": 3,
+          "wrong_fields": [
+            "expired",
+            "served"
+          ]
+        },
+        "previous": {
+          "grade": "semantic_wrong",
+          "matched_fields": 3,
+          "wrong_fields": [
+            "expired",
+            "served"
+          ]
+        },
+        "previous_downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        },
+        "candidate_downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        },
+        "comparable": true,
+        "physical_admissions": 7
+      },
+      {
+        "case_id": "retention_before_current_row",
+        "group": "free_wording",
+        "triggered": false,
+        "previous_stage_source": "shared",
+        "verifier_terminal": "returned",
+        "verifier_output_status": "complete",
+        "verifier_transport": "returned",
+        "draft": {
+          "grade": "semantic_wrong",
+          "matched_fields": 3,
+          "wrong_fields": [
+            "served",
+            "successes"
+          ]
+        },
+        "candidate": {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        "previous": {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        "previous_downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        },
+        "candidate_downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        },
+        "comparable": true,
+        "physical_admissions": 7
+      },
+      {
+        "case_id": "retention_recognized_fifo_batch",
+        "group": "recognized",
+        "triggered": false,
+        "previous_stage_source": "shared",
+        "verifier_terminal": "not_attempted",
+        "verifier_output_status": "not_attempted",
+        "verifier_transport": null,
+        "draft": {
+          "grade": "semantic_wrong",
+          "matched_fields": 3,
+          "wrong_fields": [
+            "expired",
+            "pending"
+          ]
+        },
+        "candidate": {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        "previous": {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        "previous_downstream": {
+          "verifier": 0,
+          "verified_regenerate": 0
+        },
+        "candidate_downstream": {
+          "verifier": 0,
+          "verified_regenerate": 0
+        },
+        "comparable": true,
+        "physical_admissions": 3
+      },
+      {
+        "case_id": "retention_timestamp_returns",
+        "group": "different_semantics",
+        "triggered": false,
+        "previous_stage_source": "shared",
+        "verifier_terminal": "returned",
+        "verifier_output_status": "complete",
+        "verifier_transport": "returned",
+        "draft": {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        "candidate": {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        "previous": {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        "previous_downstream": {
+          "verifier": 1,
+          "verified_regenerate": 0
+        },
+        "candidate_downstream": {
+          "verifier": 1,
+          "verified_regenerate": 0
+        },
+        "comparable": true,
+        "physical_admissions": 5
+      },
+      {
+        "case_id": "retention_final_block_cleanup",
+        "group": "free_wording",
+        "triggered": true,
+        "previous_stage_source": "measured_regeneration",
+        "verifier_terminal": "returned",
+        "verifier_output_status": "complete",
+        "verifier_transport": "returned",
+        "draft": {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        "candidate": {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        "previous": {
+          "grade": "semantic_wrong",
+          "matched_fields": 4,
+          "wrong_fields": [
+            "expired"
+          ]
+        },
+        "previous_downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        },
+        "candidate_downstream": {
+          "verifier": 1,
+          "verified_regenerate": 0
+        },
+        "comparable": true,
+        "physical_admissions": 6
+      },
+      {
+        "case_id": "retention_last_admission",
+        "group": "different_semantics",
+        "triggered": false,
+        "previous_stage_source": "shared",
+        "verifier_terminal": "returned",
+        "verifier_output_status": "complete",
+        "verifier_transport": "returned",
+        "draft": {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        "candidate": {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        "previous": {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        "previous_downstream": {
+          "verifier": 1,
+          "verified_regenerate": 0
+        },
+        "candidate_downstream": {
+          "verifier": 1,
+          "verified_regenerate": 0
+        },
+        "comparable": true,
+        "physical_admissions": 5
+      },
+      {
+        "case_id": "retention_stack_before_sweep",
+        "group": "different_semantics",
+        "triggered": true,
+        "previous_stage_source": "measured_regeneration",
+        "verifier_terminal": "returned",
+        "verifier_output_status": "complete",
+        "verifier_transport": "returned",
+        "draft": {
+          "grade": "semantic_wrong",
+          "matched_fields": 4,
+          "wrong_fields": [
+            "expired"
+          ]
+        },
+        "candidate": {
+          "grade": "semantic_wrong",
+          "matched_fields": 4,
+          "wrong_fields": [
+            "expired"
+          ]
+        },
+        "previous": {
+          "grade": "exact",
+          "matched_fields": 5,
+          "wrong_fields": []
+        },
+        "previous_downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        },
+        "candidate_downstream": {
+          "verifier": 1,
+          "verified_regenerate": 0
+        },
+        "comparable": true,
+        "physical_admissions": 6
+      }
+    ]
+  },
+  "journal_sha256": "08f2f7e66c452513de0fd2068fc2fa8297c1254ecfa537a1f199b8b6cd9bbd2f",
+  "interruption": null,
+  "receipts": {
+    "checkpointed_requests": 55,
+    "terminal_receipts": 55,
+    "unique_response_ids": 55,
+    "requests_without_terminal_receipt": 0,
+    "terminal_receipts_without_id": 0,
+    "requests_outside_scored_prefix": 0,
+    "completed_rows_outside_scored_prefix": 0
+  },
+  "criteria": {
+    "full_accounting": true,
+    "repair_and_preservation": true,
+    "no_loss_against_v3": false,
+    "stage_savings": true
+  },
+  "passes": false
+}
