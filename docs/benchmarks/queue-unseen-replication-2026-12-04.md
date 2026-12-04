@@ -31,6 +31,10 @@ Both versions recognized the same three recombined questions. The fourth asked f
 
 The damaged draft occurred on the group-start expiry control, `replication_opening_sweep`, in round 2. The draft had all five fields correct. The verifier returned, but the route reported `verification_incomplete`. No field change was approved or applied. The policy delivered the fallback regeneration, which changed `expired`, `ignored`, `served` and `successes` to incorrect values. The shared fallback affected v1 and v3 alike. This saved pair gives a concrete test case for retaining a correct draft when verification is inconclusive.
 
+## Exploratory replay of the damaged-draft condition
+
+After scoring, we examined every recorded regeneration with `verification_incomplete` and zero approved fields. Four draws qualified. Returning the saved draft would have preserved two already-correct finals (round 1 LIFO, round 3 free combined rule), prevented the one damaged final (round 2 group-start), and left one wrong final wrong (round 2 recombined FIFO and group-end rule). Across these same records that substitution would give 27/30, preserve all 17 correct drafts, maintain the ten observed repairs and omit four regenerations. The condition was selected after inspecting the failure. A fresh paired run would need to rematch the solo call allowance for this shorter route.
+
 ## Actual calls and usage
 
 The policy comparison uses v1 and v3 on the same native draft and critique. On the seven shared fallback routes in each round the same downstream responses supply both scores. The three other questions per round resolved locally under both policies. The previous policy therefore also scored 26/30 and required zero additional shadow calls in this replication.
