@@ -18,9 +18,13 @@ async def record_previous_regeneration(trial, row):
         return
     # The old policy uses the same draft/critic/verifier and no approved notes.
     # Delay this measurement until both equally funded primary arms have finished.
+    await record_shadow_regeneration(trial, row, NEUTRAL)
+
+
+async def record_shadow_regeneration(trial, row, notes):
     started_at = now()
-    final = await trial.stage(FINAL, draft=row["stages"]["draft"], note=NEUTRAL)
-    trial.check_finals({"draft": row["stages"]["draft"], FINAL: final}, {FINAL: NEUTRAL}, (FINAL,))
+    final = await trial.stage(FINAL, draft=row["stages"]["draft"], note=notes)
+    trial.check_finals({"draft": row["stages"]["draft"], FINAL: final}, {FINAL: notes}, (FINAL,))
     row["previous_regeneration"] = {"started_at": started_at, "stage": final}
 
 
@@ -31,12 +35,12 @@ def old_regeneration_stop_reason(row):
     return None
 
 
-def _audit_regeneration(row, case, response_ids):
+def _audit_regeneration(row, case, response_ids, *, notes=NEUTRAL):
     shadow = row["previous_regeneration"]
     if set(shadow) != {"started_at", "stage"}:
         raise ValueError("Unexpected v3 regeneration record")
     stage = shadow["stage"]
-    validate_revision(stage, FINAL, case["question"], row["stages"]["draft"], NEUTRAL,
+    validate_revision(stage, FINAL, case["question"], row["stages"]["draft"], notes,
                       response_ids=response_ids, reasoning_effort=EFFORT)
     if not stage["admission"] and not stage["fatal"]:
         raise ValueError("Missing v3 regeneration admission without fatal marker")

@@ -47,7 +47,7 @@ def prior_ids(paths):
     return identifiers
 
 
-def _audit_receipts(path, cases, journal, identifiers):
+def _audit_receipts(path, cases, journal, identifiers, *, max_per_case=7):
     """Bind each scored admission to both checkpoints, including shadow calls."""
     checks = path / "checkpoints"
     if not checks.is_dir():
@@ -63,7 +63,7 @@ def _audit_receipts(path, cases, journal, identifiers):
         index, sequence = int(parts[0]), int(parts[1])
         before = json.loads(p.read_bytes())
         if (not 0 <= index < CASES or before["case_id"] != schedule_ids[index] or before["phase"] != "before"
-                or sequence != len(grouped[index]) + 1 or sequence > 7):
+                or sequence != len(grouped[index]) + 1 or sequence > max_per_case):
             raise ValueError("Checkpoint sequence differs from frozen schedule or cap")
         receipt = before["receipt"]
         request = receipt["request"]

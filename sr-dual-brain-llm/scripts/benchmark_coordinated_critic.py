@@ -16,7 +16,7 @@ from benchmark_critic_e2e import NEUTRAL, unavailable
 from benchmark_critic_reviewer_only import CAP, ENV, MODEL, ROOT, SECONDS, now, write_json
 from benchmark_fixed_claims import draft_text, frozen_claims
 from benchmark_verified_critic import VerifiedTrial
-from coordinated_policy import answer_fields, inspect_draft, select_answer, select_route, supported_claims
+from coordinated_policy import answer_fields, inspect_verification, select_answer, select_route
 from core.llm_client import LLMConfig
 from critic_claim_gate import _equal, _scalar, parse_claims, render_notes
 from coordinated_score import score
@@ -80,6 +80,7 @@ def plan(cases):
 
 class CoordinatedTrial(VerifiedTrial):
     retain_incomplete_without_approval = False
+    verifier_normalizer = None
 
     async def run(self, *, case_id, fields, rep, order, fixed=None):
         row = await self.review(case_id=case_id, rep=rep, order=order, fixed=fixed)
@@ -113,8 +114,9 @@ class CoordinatedTrial(VerifiedTrial):
             if original is not None:
                 verifier = stages["verifier"] = await self.verify(sorted(fields))
                 text = verifier["output"] if verifier["output_status"] == "complete" else None
-                checks = inspect_draft(self.question, original, text)
-                approved = supported_claims(claims, checks)
+                checks, approved = inspect_verification(
+                    self.question, original, text, claims, normalize=self.verifier_normalizer,
+                )
             route = select_route(
                 original, checks, approved,
                 retain_incomplete_without_approval=(
