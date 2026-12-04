@@ -6,7 +6,7 @@ from benchmark_critic_reviewer_only import CAP, MODEL, SECONDS, canonical, sha
 from benchmark_event_queue_check import BATCH_SIZE, CALL_STAGES, local_answer, schedule, summarize
 from benchmark_queue_matched import (
     EFFORT, EXACT_POLICY, FIELDS, MAX_PHYSICAL_CALLS, RETAIN_INCOMPLETE_POLICY, SELF_REFINE_NOTE, TRIAL_BY_POLICY,
-    TRANSFER_POLICIES, WORDING_POLICY, experiment_stop_reason, next_revision_input, row_stop_reason,
+    TRANSFER_POLICIES, VERIFIER_JSON_POLICY, WORDING_POLICY, experiment_stop_reason, next_revision_input, row_stop_reason,
 )
 from coordinated_receipt import validate_coordinated_row, validate_revision
 from critic_e2e_score import _stage_metrics, _stage_summary, grade
@@ -61,7 +61,8 @@ def _replay(case, row, *, complete, response_ids, trial_type, expected_profile):
     validate_coordinated_row(row, case["question"], FIELDS, injected=False, complete=complete,
                              coordinated=decision.output is None, reasoning_effort=EFFORT,
                              response_ids=response_ids,
-                             retain_incomplete_without_approval=trial_type.retain_incomplete_without_approval)
+                             retain_incomplete_without_approval=trial_type.retain_incomplete_without_approval,
+                             verifier_normalizer=trial_type.verifier_normalizer)
     local = row["local_check"]
     if (local["status"] != decision.status or local["rule_profile"] != decision.rule_profile or
             local["mismatched_fields"] != list(decision.mismatched_fields) or
@@ -179,4 +180,8 @@ def score(cases, journal):
         from queue_incomplete_retention_score import compare_v3
 
         metrics["v3_comparison"] = compare_v3(cases, journal, metrics, seen)
+    if policy == VERIFIER_JSON_POLICY:
+        from queue_verifier_json_score import compare_strict
+
+        metrics["v3_comparison"] = compare_strict(cases, journal, metrics, seen)
     return metrics

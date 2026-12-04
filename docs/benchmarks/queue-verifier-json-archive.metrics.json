@@ -1,0 +1,149 @@
+{
+  "archives": {
+    "replication-1": {
+      "journal_sha256": "f92a28511cfd9bf4956dc1e201c67b72e5fb062bd7de35c7614f703cd15633a2",
+      "fixture_sha256": "6cd0fda378542a72aedafef321b892221981e7b01ca4b524869fd2009e807653",
+      "pairs": 10,
+      "strict_exact": 9
+    },
+    "replication-2": {
+      "journal_sha256": "f878d57cb2f1f6899b7bcc429c08da6d0cee25f95c2b72b5db8ad37c98a6d4fd",
+      "fixture_sha256": "6cd0fda378542a72aedafef321b892221981e7b01ca4b524869fd2009e807653",
+      "pairs": 10,
+      "strict_exact": 8
+    },
+    "replication-3": {
+      "journal_sha256": "1d4f92d65ddfca78730a236fa2876c882f4f079714c37f498bc980929a0cdada",
+      "fixture_sha256": "6cd0fda378542a72aedafef321b892221981e7b01ca4b524869fd2009e807653",
+      "pairs": 10,
+      "strict_exact": 9
+    },
+    "retention": {
+      "journal_sha256": "08f2f7e66c452513de0fd2068fc2fa8297c1254ecfa537a1f199b8b6cd9bbd2f",
+      "fixture_sha256": "66b7ff2c30747618ca071f89a6bde25d737bbef751f7e1c91d0066041c2864a9",
+      "pairs": 10,
+      "strict_exact": 7
+    }
+  },
+  "total_pairs": 40,
+  "normalized_responses": 6,
+  "unknown_candidate_finals": 1,
+  "strict_exact_on_observed": 32,
+  "candidate_exact_on_observed": 32,
+  "rows": [
+    {
+      "archive": "replication-1",
+      "case_id": "replication_reverse_age",
+      "usable_fields": 4,
+      "oracle_exact_fields": [
+        "expired",
+        "ignored",
+        "pending",
+        "served"
+      ],
+      "approved_fields": [],
+      "oracle_exact_approved_fields": [],
+      "draft_grade": "exact",
+      "strict_v3_grade": "exact",
+      "candidate_grade": "exact",
+      "route": "verification_incomplete",
+      "final_source": "reuse_v3_regeneration"
+    },
+    {
+      "archive": "replication-2",
+      "case_id": "replication_opening_sweep",
+      "usable_fields": 5,
+      "oracle_exact_fields": [
+        "expired",
+        "ignored",
+        "pending",
+        "served",
+        "successes"
+      ],
+      "approved_fields": [],
+      "oracle_exact_approved_fields": [],
+      "draft_grade": "exact",
+      "strict_v3_grade": "semantic_wrong",
+      "candidate_grade": "semantic_wrong",
+      "route": "verification_incomplete",
+      "final_source": "reuse_v3_regeneration"
+    },
+    {
+      "archive": "replication-2",
+      "case_id": "replication_reinsert_after_batch",
+      "usable_fields": 5,
+      "oracle_exact_fields": [
+        "expired",
+        "ignored",
+        "pending",
+        "served",
+        "successes"
+      ],
+      "approved_fields": [],
+      "oracle_exact_approved_fields": [],
+      "draft_grade": "semantic_wrong",
+      "strict_v3_grade": "semantic_wrong",
+      "candidate_grade": "semantic_wrong",
+      "route": "verification_incomplete",
+      "final_source": "reuse_v3_regeneration"
+    },
+    {
+      "archive": "retention",
+      "case_id": "retention_duplicate_keeps_ticket",
+      "usable_fields": 5,
+      "oracle_exact_fields": [
+        "ignored",
+        "served",
+        "successes"
+      ],
+      "approved_fields": [],
+      "oracle_exact_approved_fields": [],
+      "draft_grade": "semantic_wrong",
+      "strict_v3_grade": "exact",
+      "candidate_grade": "exact",
+      "route": "verification_incomplete",
+      "final_source": "reuse_v3_regeneration"
+    },
+    {
+      "archive": "retention",
+      "case_id": "retention_final_block_cleanup",
+      "usable_fields": 5,
+      "oracle_exact_fields": [
+        "expired",
+        "ignored",
+        "pending",
+        "successes"
+      ],
+      "approved_fields": [],
+      "oracle_exact_approved_fields": [],
+      "draft_grade": "exact",
+      "strict_v3_grade": "semantic_wrong",
+      "candidate_grade": "semantic_wrong",
+      "route": "verification_incomplete",
+      "final_source": "reuse_v3_regeneration"
+    },
+    {
+      "archive": "retention",
+      "case_id": "retention_stack_before_sweep",
+      "usable_fields": 5,
+      "oracle_exact_fields": [
+        "expired",
+        "ignored",
+        "pending",
+        "served",
+        "successes"
+      ],
+      "approved_fields": [
+        "expired"
+      ],
+      "oracle_exact_approved_fields": [
+        "expired"
+      ],
+      "draft_grade": "semantic_wrong",
+      "strict_v3_grade": "exact",
+      "candidate_grade": null,
+      "route": "verified_claims_cover_all_changes",
+      "final_source": "unobserved_changed_notes"
+    }
+  ]
+}

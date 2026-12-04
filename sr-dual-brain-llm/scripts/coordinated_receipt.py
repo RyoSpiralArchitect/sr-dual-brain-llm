@@ -2,7 +2,7 @@
 
 from benchmark_critic_e2e import NEUTRAL, unavailable
 from benchmark_critic_reviewer_only import CAP, MODEL, SECONDS
-from coordinated_policy import answer_fields, inspect_draft, select_answer, select_route, supported_claims
+from coordinated_policy import answer_fields, inspect_verification, select_answer, select_route
 from core.models import (
     _INTEGRATION_GUARDRAILS, _RIGHT_CRITIC_GUARDRAILS, _SYSTEM_GUARDRAILS, _validated_critic_response,
 )
@@ -100,7 +100,7 @@ def validate_revision(stage, name, question, draft, notes, *, response_ids, reas
 
 def validate_coordinated_row(row, question, fields, *, injected, complete, response_ids,
                              coordinated=True, reasoning_effort=None,
-                             retain_incomplete_without_approval=False):
+                             retain_incomplete_without_approval=False, verifier_normalizer=None):
     """Bind comparison output and reported savings to the matched baseline stages."""
     stages = row["stages"]
     if tuple(row["arm_order"]) != (FINAL,) or stages["unfiltered"] != unavailable():
@@ -143,8 +143,8 @@ def validate_coordinated_row(row, question, fields, *, injected, complete, respo
                        system=VERIFIER_SYSTEM, response_ids=response_ids, reasoning_effort=reasoning_effort)
     if original is not None:
         _check_output(verifier, "verifier", text)
-    checks = inspect_draft(question, original, verifier["output"] if verifier["output_status"] == "complete" else None) if original is not None else []
-    approved = supported_claims(claims, checks)
+    verifier_text = verifier["output"] if verifier["output_status"] == "complete" else None
+    checks, approved = inspect_verification(question, original, verifier_text, claims, normalize=verifier_normalizer)
     route = select_route(
         original, checks, approved,
         retain_incomplete_without_approval=retain_incomplete_without_approval and not verifier["fatal"],

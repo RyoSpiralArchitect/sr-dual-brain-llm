@@ -31,6 +31,8 @@ ARCHIVED_TRANSFER_POLICY = "bounded-wording-v2-transfer"
 TRANSFER_POLICY = "bounded-wording-v3-transfer"
 TRANSFER_POLICIES = (ARCHIVED_TRANSFER_POLICY, TRANSFER_POLICY)
 RETAIN_INCOMPLETE_POLICY = "bounded-wording-v3-retain-incomplete"
+VERIFIER_JSON_POLICY = "bounded-wording-v3-verifier-json"
+VERIFIER_JSON_CAP = 80
 
 
 def next_revision_input(previous, revision):
@@ -150,7 +152,26 @@ class QueueIncompleteRetentionTrial(QueueWordingTrial):
         return row
 
 
+class QueueVerifierJSONTrial(QueueWordingTrial):
+    wording_extension = True
+    archived_group_scope = False
+
+    @staticmethod
+    def verifier_normalizer(text):
+        from queue_verifier_response import normalize_verifier_response
+
+        return normalize_verifier_response(text)
+
+    async def run_pair(self, case_id):
+        from queue_verifier_json_score import record_strict_regeneration
+
+        row = await super().run_pair(case_id)
+        await record_strict_regeneration(self, row)
+        return row
+
+
 TRIAL_BY_POLICY = {
+    VERIFIER_JSON_POLICY: QueueVerifierJSONTrial,
     RETAIN_INCOMPLETE_POLICY: QueueIncompleteRetentionTrial,
     EXACT_POLICY: MatchedTrial, WORDING_POLICY: QueueWordingTrial, TRANSFER_POLICY: QueueTransferTrial,
     ARCHIVED_TRANSFER_POLICY: ArchivedQueueTransferTrial,
@@ -161,7 +182,7 @@ def experiment_stop_reason(row, policy):
     reason = row_stop_reason(row)
     if reason:
         return reason
-    if policy == RETAIN_INCOMPLETE_POLICY:
+    if policy in (RETAIN_INCOMPLETE_POLICY, VERIFIER_JSON_POLICY):
         from queue_incomplete_retention_score import old_regeneration_stop_reason
 
         return old_regeneration_stop_reason(row)
