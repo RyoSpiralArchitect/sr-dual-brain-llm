@@ -54,6 +54,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Deque, Dict, Iterable, List, Optional, Sequence, Tuple
 
+from .selective_echo import HarvestCandidate, admit_echo
 from .schema import (
     ArchetypeActivation,
     AttentionBiasEntry,
@@ -1056,6 +1057,7 @@ class UnconsciousField:
         embedder: Optional[TextEmbedder] = None,
         recall_mode: str = "question",
         semantic_index=None,
+        selective_echo: bool = False,
     ) -> None:
         if registry is None:
             registry = ArchetypeRegistry(prototypes)
@@ -1068,7 +1070,10 @@ class UnconsciousField:
         self.pipeline = Archetopos(self.prototypes, self.config, embedder=embedder)
         if recall_mode not in {"question", "legacy_payload"}:
             raise ValueError("Unknown recall mode")
+        if type(selective_echo) is not bool or (selective_echo and recall_mode != "question"):
+            raise ValueError("Selective echo requires a boolean flag and question recall")
         self.recall_mode = recall_mode
+        self.selective_echo = selective_echo
         self.semantic_index = semantic_index
         self.recall_scope_resolver = None
         self.recall_query = None
@@ -1097,6 +1102,7 @@ class UnconsciousField:
         return {
             "scope": "unconscious_cache_and_sampler",
             "recall_mode": self.recall_mode,
+            **({"selective_echo": True} if self.selective_echo else {}),
             "question_embedding": {"kind": "deterministic_hash", "dim": self._question_embedder.dim,
                                    "seed": self._question_embedder.seed},
             "semantic_index": self.semantic_index.snapshot() if self.semantic_index is not None else None,
@@ -1130,21 +1136,25 @@ class UnconsciousField:
         attempts: List[HarvestAttemptModel] = []
         survivors: List[LatentSeed] = []
         question_vector = self._question_embedder.encode([question])[0] if self.recall_mode == "question" else None
+        candidates: List[HarvestCandidate] = []
         for seed in self._seed_cache:
             similarity = cosine(vector, seed.vector)
             similarity_source = "legacy_payload"
             if self.recall_mode == "question" and seed.question_vector is not None:
                 similarity = cosine(question_vector, seed.question_vector)
                 similarity_source = "question_hash"
-            incubation = seed.exposures + 1
             threshold = 0.68 + 0.12 * min(1.0, seed.novelty)
             scope_allowed = True
             source_scope = None
+            source_content = seed.question
             if self.recall_mode == "question" and self.recall_scope_resolver is not None:
                 resolver = self.recall_scope_resolver
                 source = resolver.source_for_seed(seed.question, seed.seed_id, seed.source_qid)
                 scope_allowed = resolver.compatible(resolver.query(question), source)
                 source_scope = next(iter(source.scopes)) if len(source.scopes) == 1 else None
+                if self.selective_echo:
+                    source_content = source.content
+            semantic = None
             if self.recall_mode == "question" and self.semantic_index is not None:
                 semantic = self.semantic_index.similarity(question, seed.question, source_scope=source_scope)
                 semantic_threshold = self.semantic_index.threshold_for(question, seed.question, source_scope=source_scope)
@@ -1155,16 +1165,30 @@ class UnconsciousField:
                     similarity_source = "question_semantic"
             support_allowed = (self.recall_evidence_allowlist is None
                                or (seed.seed_id, seed.source_qid) in self.recall_evidence_allowlist)
-            similarity_pass = similarity >= threshold and scope_allowed and support_allowed
+            candidates.append(HarvestCandidate(
+                seed, similarity, threshold, similarity_source, scope_allowed, support_allowed,
+                semantic is not None, source_content,
+            ))
+        if self.selective_echo:
+            admit_echo(question, candidates, self.recall_scope_resolver)
+        for candidate in candidates:
+            seed = candidate.seed
+            similarity, threshold = candidate.similarity, candidate.threshold
+            similarity_source = candidate.similarity_source
+            incubation = seed.exposures + 1
+            similarity_pass = (similarity >= threshold and candidate.scope_allowed
+                               and candidate.support_allowed and not candidate.veto)
             incubation_pass = incubation >= 2
             intensity_pass = seed.intensity >= 0.08
             emerged = similarity_pass and incubation_pass and intensity_pass
             failure_reasons: List[str] = []
-            if not scope_allowed:
+            if not candidate.scope_allowed:
                 failure_reasons.append("scope_mismatch_or_ambiguity")
-            if not support_allowed:
+            if not candidate.support_allowed:
                 failure_reasons.append("evidence_support_not_approved")
-            if not similarity_pass:
+            if candidate.veto:
+                failure_reasons.append(candidate.veto)
+            if similarity < threshold or (not self.selective_echo and not similarity_pass):
                 failure_reasons.append("similarity_below_threshold")
             if not incubation_pass:
                 failure_reasons.append("insufficient_incubation")

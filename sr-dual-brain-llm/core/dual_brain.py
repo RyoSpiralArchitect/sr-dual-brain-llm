@@ -3378,6 +3378,16 @@ class DualBrainController:
                         and self.prefrontal_cortex.should_include_long_term_memory(question)))
                     and (relay is None or relay.keep_long_term_memory))
 
+    def _echo_sources(self, question: str, relay, control) -> tuple:
+        """Snapshot resident, currently supported records without preparing new evidence."""
+        selector = getattr(self.memory, "retrieve_related_traces", None)
+        if (not callable(selector) or not callable(getattr(self.memory, "scope_resolver", None))
+                or not self._allow_recalled_evidence(question, relay, control)):
+            return ()
+        gate = getattr(self.memory, "answerability_gate", None)
+        return tuple(t for t in selector(question, gate.candidate_limit if gate is not None else 3)
+                     if t.seed_id and t.qid)
+
     def _build_consult_request(
         self,
         *,
@@ -5711,7 +5721,11 @@ class DualBrainController:
                 prepared[metric] = after - before if type(before) is int and type(after) is int else None
             prepared["latency_ms"] = (time.perf_counter() - prepare_started) * 1000
             self.telemetry.log("memory_semantic_preparation", qid=qid_value, **prepared)
-        if hasattr(self.unconscious_field, "recall_evidence_allowlist"):
+        echo_sources = None
+        if getattr(self.unconscious_field, "selective_echo", False):
+            echo_sources = self._echo_sources(question, None, None)
+            self.unconscious_field.recall_evidence_allowlist = frozenset((t.seed_id, t.qid) for t in echo_sources)
+        elif hasattr(self.unconscious_field, "recall_evidence_allowlist"):
             gate = getattr(self.memory, "answerability_gate", None)
             self.unconscious_field.recall_evidence_allowlist = (
                 frozenset((t.seed_id, t.qid) for t in self.memory.retrieve_related_traces(question, gate.candidate_limit)
@@ -6088,6 +6102,15 @@ class DualBrainController:
             except Exception:  # pragma: no cover - defensive guard
                 neural_activity = None
         
+        if echo_sources is not None:
+            # A reset, expiry or policy change while drafting may withdraw a
+            # record. A late arrival (even with recycled IDs) cannot replace it.
+            current = self._echo_sources(question, thalamic_relay, director_control)
+            resolver = getattr(self.memory, "scope_resolver", None)
+            self.unconscious_field.recall_scope_resolver = resolver() if callable(resolver) else None
+            self.unconscious_field.recall_evidence_allowlist = frozenset(
+                (t.seed_id, t.qid) for t in current if any(t is original for original in echo_sources)
+            )
         unconscious_stage = self._run_unconscious_resonance_stage(
             question=question,
             draft=draft,
