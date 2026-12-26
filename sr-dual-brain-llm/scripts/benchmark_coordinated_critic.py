@@ -16,10 +16,11 @@ from benchmark_critic_e2e import NEUTRAL, unavailable
 from benchmark_critic_reviewer_only import CAP, ENV, MODEL, ROOT, SECONDS, now, write_json
 from benchmark_fixed_claims import draft_text, frozen_claims
 from benchmark_verified_critic import VerifiedTrial
-from coordinated_policy import answer_fields, inspect_draft, select_answer, select_route, supported_claims
+from coordinated_policy import answer_fields
 from core.llm_client import LLMConfig
 from critic_claim_gate import _equal, _scalar, parse_claims, render_notes
 from coordinated_score import score
+from queue_coordination import plan_coordination
 
 FIXTURES = {
     "fixed": ROOT / "examples/coordinated_critic_fixed.json",
@@ -79,6 +80,10 @@ def plan(cases):
 
 
 class CoordinatedTrial(VerifiedTrial):
+    retain_incomplete_without_approval = False
+    verifier_normalizer = None
+    reconcile_queue_fields = False
+
     async def run(self, *, case_id, fields, rep, order, fixed=None):
         row = await self.review(case_id=case_id, rep=rep, order=order, fixed=fixed)
         await self.coordinate(row, fields)
@@ -109,32 +114,36 @@ class CoordinatedTrial(VerifiedTrial):
         if not any(stage["fatal"] for stage in stages.values()):
             original = answer_fields(draft["output"], fields) if draft["output_status"] == "complete" else None
             if original is not None:
-                verifier = stages["verifier"] = await self.verify(sorted(fields))
-                text = verifier["output"] if verifier["output_status"] == "complete" else None
-                checks = inspect_draft(self.question, original, text)
-                approved = supported_claims(claims, checks)
-            route = select_route(original, checks, approved)
-            if route.retain:
-                stages["coordinated"], route_reason, applied = self.policy_output(route, draft, original, None)
-            if not stages["verifier"]["fatal"] and (measure_retained or not route.retain):
+                stages["verifier"] = await self.verify(sorted(fields))
+            verifier = stages["verifier"]
+            text = verifier["output"] if verifier["output_status"] == "complete" else None
+            coordination = plan_coordination(
+                self.question, original, text, claims, normalize=self.verifier_normalizer,
+                retain_incomplete=self.retain_incomplete_without_approval and not verifier["fatal"],
+                reconcile_queue_fields=self.reconcile_queue_fields and not verifier["fatal"],
+            )
+            checks, approved = coordination.checks, coordination.approved
+            if coordination.route.retain:
+                stages["coordinated"], route_reason, applied = self.policy_output(coordination, draft, original, None)
+            if not verifier["fatal"] and (measure_retained or not coordination.route.retain):
                 notes = {"unfiltered": render_notes(claims) or NEUTRAL,
-                         "verified_regenerate": render_notes(approved) or NEUTRAL}
+                         "verified_regenerate": coordination.notes or NEUTRAL}
                 # Both live outputs are measured counterfactuals. The retained route
                 # above returns before reading either of these generation results.
                 results = await asyncio.gather(*(self.stage(arm, draft=draft, note=notes[arm])
                                                  for arm in order))
                 stages.update(zip(order, results, strict=True))
                 self.check_finals(stages, notes, order)
-                if not route.retain:
+                if not coordination.route.retain:
                     stages["coordinated"], route_reason, applied = self.policy_output(
-                        route, draft, original, stages["verified_regenerate"],
+                        coordination, draft, original, stages["verified_regenerate"],
                     )
         row.update(checks=checks, approved_fields=[item["field"] for item in approved],
                    applied_fields=applied, route_reason=route_reason)
 
     @staticmethod
-    def policy_output(route, draft, original, regenerated):
-        terminal, reason, text, status, fields = select_answer(route, draft, original, regenerated)
+    def policy_output(coordination, draft, original, regenerated):
+        terminal, reason, text, status, fields = coordination.deliver(draft, original, regenerated)
         return {**unavailable(), "output": text, "output_status": status,
                 "terminal": terminal}, reason, fields
 

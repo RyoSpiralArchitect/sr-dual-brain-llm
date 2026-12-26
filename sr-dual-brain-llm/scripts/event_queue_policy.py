@@ -19,7 +19,7 @@ class QueueDecision:
 def check_queue_draft(question, fields, draft_stage, critic_stage, *,
                       source_repairs=False, rule_variants=False, post_event_expiry=False,
                       insertion_order=False, timestamp_expiry=False, rule_wording=False,
-                      wording_extension=False, archived_group_scope=False):
+                      wording_extension=False, archived_group_scope=False, extended_semantics=False):
     """Keep an agreed draft or apply independently derived changes on supported rules."""
     verdict = native_review_verdict(critic_stage)
     if verdict is None:
@@ -36,7 +36,7 @@ def check_queue_draft(question, fields, draft_stage, critic_stage, *,
     derived = derive_queue(question, names, rule_variants=rule_variants, post_event_expiry=post_event_expiry,
                            insertion_order=insertion_order, timestamp_expiry=timestamp_expiry,
                            rule_wording=rule_wording, wording_extension=wording_extension,
-                           archived_group_scope=archived_group_scope)
+                           archived_group_scope=archived_group_scope, extended_semantics=extended_semantics)
     if derived is None:
         return QueueDecision("unsupported_question")
     rule_profile = derived.rule_profile

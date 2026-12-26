@@ -1,0 +1,4419 @@
+{
+  "source": "9f8c92add6918c765f77f9a0ad4ef15e42cc0b6e",
+  "fixture_sha256": "6cd0fda378542a72aedafef321b892221981e7b01ca4b524869fd2009e807653",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "policy": "bounded-wording-v3-transfer",
+  "rounds_planned": 3,
+  "complete": true,
+  "criteria": {
+    "repair_and_preservation": false,
+    "stage_savings": false,
+    "accuracy_advantage": true
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "complete",
+      "stop_reason": null,
+      "interruption": null,
+      "journal_sha256": "f92a28511cfd9bf4956dc1e201c67b72e5fb062bd7de35c7614f703cd15633a2",
+      "source": "9f8c92add6918c765f77f9a0ad4ef15e42cc0b6e",
+      "fixture_sha256": "6cd0fda378542a72aedafef321b892221981e7b01ca4b524869fd2009e807653",
+      "receipts": {
+        "checkpointed_requests": 50,
+        "terminal_receipts": 50,
+        "unique_response_ids": 50,
+        "requests_without_terminal_receipt": 0,
+        "terminal_receipts_without_id": 0,
+        "requests_outside_scored_prefix": 0,
+        "completed_rows_outside_scored_prefix": 0
+      },
+      "planned": 10,
+      "not_recorded": 0,
+      "recorded": 10,
+      "matched": 10,
+      "unmatched": 0,
+      "v1_comparable": 10,
+      "v1_unknown": 0,
+      "candidate": {
+        "exact_finals": 9,
+        "wrong_drafts": 4,
+        "wrong_to_exact": 3,
+        "exact_drafts": 6,
+        "exact_to_nonexact": 0,
+        "draft_grades": {
+          "exact": 6,
+          "semantic_wrong": 4
+        },
+        "final_grades": {
+          "exact": 9,
+          "semantic_wrong": 1
+        }
+      },
+      "solo": {
+        "exact_finals": 6,
+        "wrong_drafts": 4,
+        "wrong_to_exact": 2,
+        "exact_drafts": 6,
+        "exact_to_nonexact": 2,
+        "draft_grades": {
+          "exact": 6,
+          "semantic_wrong": 4
+        },
+        "final_grades": {
+          "semantic_wrong": 4,
+          "exact": 6
+        }
+      },
+      "all_recorded_candidate": {
+        "exact_finals": 9,
+        "wrong_drafts": 4,
+        "wrong_to_exact": 3,
+        "exact_drafts": 6,
+        "exact_to_nonexact": 0,
+        "draft_grades": {
+          "exact": 6,
+          "semantic_wrong": 4
+        },
+        "final_grades": {
+          "exact": 9,
+          "semantic_wrong": 1
+        }
+      },
+      "all_recorded_solo": {
+        "exact_finals": 6,
+        "wrong_drafts": 4,
+        "wrong_to_exact": 2,
+        "exact_drafts": 6,
+        "exact_to_nonexact": 2,
+        "draft_grades": {
+          "exact": 6,
+          "semantic_wrong": 4
+        },
+        "final_grades": {
+          "semantic_wrong": 4,
+          "exact": 6
+        }
+      },
+      "v1": {
+        "exact_finals": 9,
+        "wrong_drafts": 4,
+        "wrong_to_exact": 3,
+        "exact_drafts": 6,
+        "exact_to_nonexact": 0,
+        "draft_grades": {
+          "exact": 6,
+          "semantic_wrong": 4
+        },
+        "final_grades": {
+          "exact": 9,
+          "semantic_wrong": 1
+        }
+      },
+      "candidate_only_exact": 4,
+      "solo_only_exact": 1,
+      "local_answers": 3,
+      "fallbacks": 7,
+      "by_group": {
+        "compositional": {
+          "recorded": 4,
+          "matched": 4,
+          "unmatched": 0,
+          "v1_comparable": 4,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 4,
+            "wrong_drafts": 3,
+            "wrong_to_exact": 3,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 3,
+              "exact": 1
+            },
+            "final_grades": {
+              "exact": 4
+            }
+          },
+          "solo": {
+            "exact_finals": 2,
+            "wrong_drafts": 3,
+            "wrong_to_exact": 1,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 3,
+              "exact": 1
+            },
+            "final_grades": {
+              "exact": 2,
+              "semantic_wrong": 2
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 4,
+            "wrong_drafts": 3,
+            "wrong_to_exact": 3,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 3,
+              "exact": 1
+            },
+            "final_grades": {
+              "exact": 4
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 2,
+            "wrong_drafts": 3,
+            "wrong_to_exact": 1,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 3,
+              "exact": 1
+            },
+            "final_grades": {
+              "exact": 2,
+              "semantic_wrong": 2
+            }
+          },
+          "v1": {
+            "exact_finals": 4,
+            "wrong_drafts": 3,
+            "wrong_to_exact": 3,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 3,
+              "exact": 1
+            },
+            "final_grades": {
+              "exact": 4
+            }
+          },
+          "candidate_only_exact": 2,
+          "solo_only_exact": 0,
+          "local_answers": 3,
+          "fallbacks": 1
+        },
+        "free": {
+          "recorded": 4,
+          "matched": 4,
+          "unmatched": 0,
+          "v1_comparable": 4,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 4,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 4,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 4
+            },
+            "final_grades": {
+              "exact": 4
+            }
+          },
+          "solo": {
+            "exact_finals": 3,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 4,
+            "exact_to_nonexact": 1,
+            "draft_grades": {
+              "exact": 4
+            },
+            "final_grades": {
+              "exact": 3,
+              "semantic_wrong": 1
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 4,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 4,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 4
+            },
+            "final_grades": {
+              "exact": 4
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 3,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 4,
+            "exact_to_nonexact": 1,
+            "draft_grades": {
+              "exact": 4
+            },
+            "final_grades": {
+              "exact": 3,
+              "semantic_wrong": 1
+            }
+          },
+          "v1": {
+            "exact_finals": 4,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 4,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 4
+            },
+            "final_grades": {
+              "exact": 4
+            }
+          },
+          "candidate_only_exact": 1,
+          "solo_only_exact": 0,
+          "local_answers": 0,
+          "fallbacks": 4
+        },
+        "unsupported": {
+          "recorded": 2,
+          "matched": 2,
+          "unmatched": 0,
+          "v1_comparable": 2,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 0,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1,
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1,
+              "semantic_wrong": 1
+            }
+          },
+          "solo": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 1,
+            "draft_grades": {
+              "exact": 1,
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "semantic_wrong": 1,
+              "exact": 1
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 0,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1,
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1,
+              "semantic_wrong": 1
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 1,
+            "draft_grades": {
+              "exact": 1,
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "semantic_wrong": 1,
+              "exact": 1
+            }
+          },
+          "v1": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 0,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1,
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1,
+              "semantic_wrong": 1
+            }
+          },
+          "candidate_only_exact": 1,
+          "solo_only_exact": 1,
+          "local_answers": 0,
+          "fallbacks": 2
+        }
+      },
+      "by_route": {
+        "commit_queue_claims": {
+          "recorded": 1,
+          "matched": 1,
+          "unmatched": 0,
+          "v1_comparable": 1,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "solo": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "v1": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "candidate_only_exact": 0,
+          "solo_only_exact": 0,
+          "local_answers": 1,
+          "fallbacks": 0
+        },
+        "commit_queue_source": {
+          "recorded": 1,
+          "matched": 1,
+          "unmatched": 0,
+          "v1_comparable": 1,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "solo": {
+            "exact_finals": 0,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 0,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "semantic_wrong": 1
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 0,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 0,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "semantic_wrong": 1
+            }
+          },
+          "v1": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "candidate_only_exact": 1,
+          "solo_only_exact": 0,
+          "local_answers": 1,
+          "fallbacks": 0
+        },
+        "retain_queue_confirmed": {
+          "recorded": 1,
+          "matched": 1,
+          "unmatched": 0,
+          "v1_comparable": 1,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "solo": {
+            "exact_finals": 1,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 1,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "v1": {
+            "exact_finals": 1,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "candidate_only_exact": 0,
+          "solo_only_exact": 0,
+          "local_answers": 1,
+          "fallbacks": 0
+        },
+        "unsupported_question": {
+          "recorded": 7,
+          "matched": 7,
+          "unmatched": 0,
+          "v1_comparable": 7,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 6,
+            "wrong_drafts": 2,
+            "wrong_to_exact": 1,
+            "exact_drafts": 5,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 5,
+              "semantic_wrong": 2
+            },
+            "final_grades": {
+              "exact": 6,
+              "semantic_wrong": 1
+            }
+          },
+          "solo": {
+            "exact_finals": 4,
+            "wrong_drafts": 2,
+            "wrong_to_exact": 1,
+            "exact_drafts": 5,
+            "exact_to_nonexact": 2,
+            "draft_grades": {
+              "exact": 5,
+              "semantic_wrong": 2
+            },
+            "final_grades": {
+              "semantic_wrong": 3,
+              "exact": 4
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 6,
+            "wrong_drafts": 2,
+            "wrong_to_exact": 1,
+            "exact_drafts": 5,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 5,
+              "semantic_wrong": 2
+            },
+            "final_grades": {
+              "exact": 6,
+              "semantic_wrong": 1
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 4,
+            "wrong_drafts": 2,
+            "wrong_to_exact": 1,
+            "exact_drafts": 5,
+            "exact_to_nonexact": 2,
+            "draft_grades": {
+              "exact": 5,
+              "semantic_wrong": 2
+            },
+            "final_grades": {
+              "semantic_wrong": 3,
+              "exact": 4
+            }
+          },
+          "v1": {
+            "exact_finals": 6,
+            "wrong_drafts": 2,
+            "wrong_to_exact": 1,
+            "exact_drafts": 5,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 5,
+              "semantic_wrong": 2
+            },
+            "final_grades": {
+              "exact": 6,
+              "semantic_wrong": 1
+            }
+          },
+          "candidate_only_exact": 3,
+          "solo_only_exact": 1,
+          "local_answers": 0,
+          "fallbacks": 7
+        }
+      },
+      "previous_downstream": {
+        "verifier": 7,
+        "verified_regenerate": 3
+      },
+      "extended_downstream": {
+        "verifier": 7,
+        "verified_regenerate": 3
+      },
+      "net_omitted": {
+        "verifier": 0,
+        "verified_regenerate": 0
+      },
+      "calls": {
+        "candidate": {
+          "admissions": 30,
+          "usage": {
+            "reasoning_tokens": {
+              "known_total": 14371,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 19316,
+              "missing_admissions": 0
+            },
+            "input_tokens": {
+              "known_total": 19032,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 122880
+        },
+        "baseline": {
+          "admissions": 30,
+          "usage": {
+            "reasoning_tokens": {
+              "known_total": 11083,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 12132,
+              "missing_admissions": 0
+            },
+            "input_tokens": {
+              "known_total": 17687,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 122880
+        },
+        "shadow_only_cost": {
+          "admissions": 0,
+          "usage": {
+            "reasoning_tokens": {
+              "known_total": 0,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 0,
+              "missing_admissions": 0
+            },
+            "input_tokens": {
+              "known_total": 0,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 0
+        },
+        "all_physical_cost": {
+          "admissions": 50,
+          "usage": {
+            "reasoning_tokens": {
+              "known_total": 21807,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 27453,
+              "missing_admissions": 0
+            },
+            "input_tokens": {
+              "known_total": 32218,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 204800
+        }
+      },
+      "criteria": {
+        "repair_and_preservation": true,
+        "stage_savings": false,
+        "accuracy_advantage": true
+      },
+      "rows": [
+        {
+          "case_id": "replication_reverse_age",
+          "group": "unsupported",
+          "matched": true,
+          "admissions": {
+            "candidate": 4,
+            "baseline": 4
+          },
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "expired",
+              "pending",
+              "served"
+            ]
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "verification_incomplete",
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        },
+        {
+          "case_id": "rep_free_first_in_line",
+          "group": "free",
+          "matched": true,
+          "admissions": {
+            "candidate": 3,
+            "baseline": 3
+          },
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "all_fields_confirmed",
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        },
+        {
+          "case_id": "rep_free_second_admission",
+          "group": "free",
+          "matched": true,
+          "admissions": {
+            "candidate": 3,
+            "baseline": 3
+          },
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "all_fields_confirmed",
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        },
+        {
+          "case_id": "replication_repeat_name",
+          "group": "compositional",
+          "matched": true,
+          "admissions": {
+            "candidate": 2,
+            "baseline": 2
+          },
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "served"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate_route": "commit_queue_claims",
+          "candidate_fallback_reason": null,
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "extended_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "previous_stage_source": "previous_local",
+          "local": true,
+          "comparable": true
+        },
+        {
+          "case_id": "rep_free_place_after_return",
+          "group": "free",
+          "matched": true,
+          "admissions": {
+            "candidate": 3,
+            "baseline": 3
+          },
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "all_fields_confirmed",
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        },
+        {
+          "case_id": "replication_opening_sweep",
+          "group": "unsupported",
+          "matched": true,
+          "admissions": {
+            "candidate": 4,
+            "baseline": 4
+          },
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "expired",
+              "ignored"
+            ]
+          },
+          "candidate": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "ignored"
+            ]
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "uncovered_discrepancy",
+          "previous_final": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "ignored"
+            ]
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        },
+        {
+          "case_id": "replication_equal_deadline",
+          "group": "compositional",
+          "matched": true,
+          "admissions": {
+            "candidate": 2,
+            "baseline": 2
+          },
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "expired",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "expired",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate_route": "commit_queue_source",
+          "candidate_fallback_reason": null,
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "extended_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "previous_stage_source": "previous_local",
+          "local": true,
+          "comparable": true
+        },
+        {
+          "case_id": "rep_free_return_to_seven",
+          "group": "free",
+          "matched": true,
+          "admissions": {
+            "candidate": 3,
+            "baseline": 3
+          },
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "ignored",
+              "pending",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "all_fields_confirmed",
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        },
+        {
+          "case_id": "replication_two_stale_contenders",
+          "group": "compositional",
+          "matched": true,
+          "admissions": {
+            "candidate": 2,
+            "baseline": 2
+          },
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate_route": "retain_queue_confirmed",
+          "candidate_fallback_reason": null,
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "extended_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "previous_stage_source": "previous_local",
+          "local": true,
+          "comparable": true
+        },
+        {
+          "case_id": "replication_reinsert_after_batch",
+          "group": "compositional",
+          "matched": true,
+          "admissions": {
+            "candidate": 4,
+            "baseline": 4
+          },
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "served"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "verified_claims_cover_all_changes",
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "status": "complete",
+      "stop_reason": null,
+      "interruption": null,
+      "journal_sha256": "f878d57cb2f1f6899b7bcc429c08da6d0cee25f95c2b72b5db8ad37c98a6d4fd",
+      "source": "9f8c92add6918c765f77f9a0ad4ef15e42cc0b6e",
+      "fixture_sha256": "6cd0fda378542a72aedafef321b892221981e7b01ca4b524869fd2009e807653",
+      "receipts": {
+        "checkpointed_requests": 52,
+        "terminal_receipts": 52,
+        "unique_response_ids": 52,
+        "requests_without_terminal_receipt": 0,
+        "terminal_receipts_without_id": 0,
+        "requests_outside_scored_prefix": 0,
+        "completed_rows_outside_scored_prefix": 0
+      },
+      "planned": 10,
+      "not_recorded": 0,
+      "recorded": 10,
+      "matched": 10,
+      "unmatched": 0,
+      "v1_comparable": 10,
+      "v1_unknown": 0,
+      "candidate": {
+        "exact_finals": 8,
+        "wrong_drafts": 4,
+        "wrong_to_exact": 3,
+        "exact_drafts": 6,
+        "exact_to_nonexact": 1,
+        "draft_grades": {
+          "exact": 6,
+          "semantic_wrong": 4
+        },
+        "final_grades": {
+          "exact": 8,
+          "semantic_wrong": 2
+        }
+      },
+      "solo": {
+        "exact_finals": 5,
+        "wrong_drafts": 4,
+        "wrong_to_exact": 2,
+        "exact_drafts": 6,
+        "exact_to_nonexact": 3,
+        "draft_grades": {
+          "exact": 6,
+          "semantic_wrong": 4
+        },
+        "final_grades": {
+          "semantic_wrong": 5,
+          "exact": 5
+        }
+      },
+      "all_recorded_candidate": {
+        "exact_finals": 8,
+        "wrong_drafts": 4,
+        "wrong_to_exact": 3,
+        "exact_drafts": 6,
+        "exact_to_nonexact": 1,
+        "draft_grades": {
+          "exact": 6,
+          "semantic_wrong": 4
+        },
+        "final_grades": {
+          "exact": 8,
+          "semantic_wrong": 2
+        }
+      },
+      "all_recorded_solo": {
+        "exact_finals": 5,
+        "wrong_drafts": 4,
+        "wrong_to_exact": 2,
+        "exact_drafts": 6,
+        "exact_to_nonexact": 3,
+        "draft_grades": {
+          "exact": 6,
+          "semantic_wrong": 4
+        },
+        "final_grades": {
+          "semantic_wrong": 5,
+          "exact": 5
+        }
+      },
+      "v1": {
+        "exact_finals": 8,
+        "wrong_drafts": 4,
+        "wrong_to_exact": 3,
+        "exact_drafts": 6,
+        "exact_to_nonexact": 1,
+        "draft_grades": {
+          "exact": 6,
+          "semantic_wrong": 4
+        },
+        "final_grades": {
+          "exact": 8,
+          "semantic_wrong": 2
+        }
+      },
+      "candidate_only_exact": 4,
+      "solo_only_exact": 1,
+      "local_answers": 3,
+      "fallbacks": 7,
+      "by_group": {
+        "compositional": {
+          "recorded": 4,
+          "matched": 4,
+          "unmatched": 0,
+          "v1_comparable": 4,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 3,
+            "wrong_drafts": 3,
+            "wrong_to_exact": 2,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1,
+              "semantic_wrong": 3
+            },
+            "final_grades": {
+              "exact": 3,
+              "semantic_wrong": 1
+            }
+          },
+          "solo": {
+            "exact_finals": 2,
+            "wrong_drafts": 3,
+            "wrong_to_exact": 1,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1,
+              "semantic_wrong": 3
+            },
+            "final_grades": {
+              "exact": 2,
+              "semantic_wrong": 2
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 3,
+            "wrong_drafts": 3,
+            "wrong_to_exact": 2,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1,
+              "semantic_wrong": 3
+            },
+            "final_grades": {
+              "exact": 3,
+              "semantic_wrong": 1
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 2,
+            "wrong_drafts": 3,
+            "wrong_to_exact": 1,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1,
+              "semantic_wrong": 3
+            },
+            "final_grades": {
+              "exact": 2,
+              "semantic_wrong": 2
+            }
+          },
+          "v1": {
+            "exact_finals": 3,
+            "wrong_drafts": 3,
+            "wrong_to_exact": 2,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1,
+              "semantic_wrong": 3
+            },
+            "final_grades": {
+              "exact": 3,
+              "semantic_wrong": 1
+            }
+          },
+          "candidate_only_exact": 2,
+          "solo_only_exact": 1,
+          "local_answers": 3,
+          "fallbacks": 1
+        },
+        "free": {
+          "recorded": 4,
+          "matched": 4,
+          "unmatched": 0,
+          "v1_comparable": 4,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 4,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 3,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 3,
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 4
+            }
+          },
+          "solo": {
+            "exact_finals": 3,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 3,
+            "exact_to_nonexact": 1,
+            "draft_grades": {
+              "exact": 3,
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 3,
+              "semantic_wrong": 1
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 4,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 3,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 3,
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 4
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 3,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 3,
+            "exact_to_nonexact": 1,
+            "draft_grades": {
+              "exact": 3,
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 3,
+              "semantic_wrong": 1
+            }
+          },
+          "v1": {
+            "exact_finals": 4,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 3,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 3,
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 4
+            }
+          },
+          "candidate_only_exact": 1,
+          "solo_only_exact": 0,
+          "local_answers": 0,
+          "fallbacks": 4
+        },
+        "unsupported": {
+          "recorded": 2,
+          "matched": 2,
+          "unmatched": 0,
+          "v1_comparable": 2,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 2,
+            "exact_to_nonexact": 1,
+            "draft_grades": {
+              "exact": 2
+            },
+            "final_grades": {
+              "exact": 1,
+              "semantic_wrong": 1
+            }
+          },
+          "solo": {
+            "exact_finals": 0,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 2,
+            "exact_to_nonexact": 2,
+            "draft_grades": {
+              "exact": 2
+            },
+            "final_grades": {
+              "semantic_wrong": 2
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 2,
+            "exact_to_nonexact": 1,
+            "draft_grades": {
+              "exact": 2
+            },
+            "final_grades": {
+              "exact": 1,
+              "semantic_wrong": 1
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 0,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 2,
+            "exact_to_nonexact": 2,
+            "draft_grades": {
+              "exact": 2
+            },
+            "final_grades": {
+              "semantic_wrong": 2
+            }
+          },
+          "v1": {
+            "exact_finals": 1,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 2,
+            "exact_to_nonexact": 1,
+            "draft_grades": {
+              "exact": 2
+            },
+            "final_grades": {
+              "exact": 1,
+              "semantic_wrong": 1
+            }
+          },
+          "candidate_only_exact": 1,
+          "solo_only_exact": 0,
+          "local_answers": 0,
+          "fallbacks": 2
+        }
+      },
+      "by_route": {
+        "commit_queue_claims": {
+          "recorded": 1,
+          "matched": 1,
+          "unmatched": 0,
+          "v1_comparable": 1,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "solo": {
+            "exact_finals": 0,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 0,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "semantic_wrong": 1
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 0,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 0,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "semantic_wrong": 1
+            }
+          },
+          "v1": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "candidate_only_exact": 1,
+          "solo_only_exact": 0,
+          "local_answers": 1,
+          "fallbacks": 0
+        },
+        "commit_queue_source": {
+          "recorded": 1,
+          "matched": 1,
+          "unmatched": 0,
+          "v1_comparable": 1,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "solo": {
+            "exact_finals": 0,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 0,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "semantic_wrong": 1
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 0,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 0,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "semantic_wrong": 1
+            }
+          },
+          "v1": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "candidate_only_exact": 1,
+          "solo_only_exact": 0,
+          "local_answers": 1,
+          "fallbacks": 0
+        },
+        "retain_queue_confirmed": {
+          "recorded": 1,
+          "matched": 1,
+          "unmatched": 0,
+          "v1_comparable": 1,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "solo": {
+            "exact_finals": 1,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 1,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "v1": {
+            "exact_finals": 1,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "candidate_only_exact": 0,
+          "solo_only_exact": 0,
+          "local_answers": 1,
+          "fallbacks": 0
+        },
+        "unsupported_question": {
+          "recorded": 7,
+          "matched": 7,
+          "unmatched": 0,
+          "v1_comparable": 7,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 5,
+            "wrong_drafts": 2,
+            "wrong_to_exact": 1,
+            "exact_drafts": 5,
+            "exact_to_nonexact": 1,
+            "draft_grades": {
+              "exact": 5,
+              "semantic_wrong": 2
+            },
+            "final_grades": {
+              "exact": 5,
+              "semantic_wrong": 2
+            }
+          },
+          "solo": {
+            "exact_finals": 4,
+            "wrong_drafts": 2,
+            "wrong_to_exact": 2,
+            "exact_drafts": 5,
+            "exact_to_nonexact": 3,
+            "draft_grades": {
+              "exact": 5,
+              "semantic_wrong": 2
+            },
+            "final_grades": {
+              "semantic_wrong": 3,
+              "exact": 4
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 5,
+            "wrong_drafts": 2,
+            "wrong_to_exact": 1,
+            "exact_drafts": 5,
+            "exact_to_nonexact": 1,
+            "draft_grades": {
+              "exact": 5,
+              "semantic_wrong": 2
+            },
+            "final_grades": {
+              "exact": 5,
+              "semantic_wrong": 2
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 4,
+            "wrong_drafts": 2,
+            "wrong_to_exact": 2,
+            "exact_drafts": 5,
+            "exact_to_nonexact": 3,
+            "draft_grades": {
+              "exact": 5,
+              "semantic_wrong": 2
+            },
+            "final_grades": {
+              "semantic_wrong": 3,
+              "exact": 4
+            }
+          },
+          "v1": {
+            "exact_finals": 5,
+            "wrong_drafts": 2,
+            "wrong_to_exact": 1,
+            "exact_drafts": 5,
+            "exact_to_nonexact": 1,
+            "draft_grades": {
+              "exact": 5,
+              "semantic_wrong": 2
+            },
+            "final_grades": {
+              "exact": 5,
+              "semantic_wrong": 2
+            }
+          },
+          "candidate_only_exact": 2,
+          "solo_only_exact": 1,
+          "local_answers": 0,
+          "fallbacks": 7
+        }
+      },
+      "previous_downstream": {
+        "verifier": 7,
+        "verified_regenerate": 4
+      },
+      "extended_downstream": {
+        "verifier": 7,
+        "verified_regenerate": 4
+      },
+      "net_omitted": {
+        "verifier": 0,
+        "verified_regenerate": 0
+      },
+      "calls": {
+        "candidate": {
+          "admissions": 31,
+          "usage": {
+            "reasoning_tokens": {
+              "known_total": 14667,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 19970,
+              "missing_admissions": 0
+            },
+            "input_tokens": {
+              "known_total": 19660,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 126976
+        },
+        "baseline": {
+          "admissions": 31,
+          "usage": {
+            "reasoning_tokens": {
+              "known_total": 12486,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 13583,
+              "missing_admissions": 0
+            },
+            "input_tokens": {
+              "known_total": 18352,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 126976
+        },
+        "shadow_only_cost": {
+          "admissions": 0,
+          "usage": {
+            "reasoning_tokens": {
+              "known_total": 0,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 0,
+              "missing_admissions": 0
+            },
+            "input_tokens": {
+              "known_total": 0,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 0
+        },
+        "all_physical_cost": {
+          "admissions": 52,
+          "usage": {
+            "reasoning_tokens": {
+              "known_total": 23843,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 29900,
+              "missing_admissions": 0
+            },
+            "input_tokens": {
+              "known_total": 33511,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 212992
+        }
+      },
+      "criteria": {
+        "repair_and_preservation": false,
+        "stage_savings": false,
+        "accuracy_advantage": true
+      },
+      "rows": [
+        {
+          "case_id": "replication_reverse_age",
+          "group": "unsupported",
+          "matched": true,
+          "admissions": {
+            "candidate": 3,
+            "baseline": 3
+          },
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "served"
+            ]
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "all_fields_confirmed",
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        },
+        {
+          "case_id": "rep_free_first_in_line",
+          "group": "free",
+          "matched": true,
+          "admissions": {
+            "candidate": 3,
+            "baseline": 3
+          },
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "all_fields_confirmed",
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        },
+        {
+          "case_id": "rep_free_second_admission",
+          "group": "free",
+          "matched": true,
+          "admissions": {
+            "candidate": 4,
+            "baseline": 4
+          },
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "uncovered_discrepancy",
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        },
+        {
+          "case_id": "replication_repeat_name",
+          "group": "compositional",
+          "matched": true,
+          "admissions": {
+            "candidate": 2,
+            "baseline": 2
+          },
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate_route": "retain_queue_confirmed",
+          "candidate_fallback_reason": null,
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "extended_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "previous_stage_source": "previous_local",
+          "local": true,
+          "comparable": true
+        },
+        {
+          "case_id": "rep_free_place_after_return",
+          "group": "free",
+          "matched": true,
+          "admissions": {
+            "candidate": 4,
+            "baseline": 4
+          },
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "pending",
+              "served"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "verified_claims_cover_all_changes",
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        },
+        {
+          "case_id": "replication_opening_sweep",
+          "group": "unsupported",
+          "matched": true,
+          "admissions": {
+            "candidate": 4,
+            "baseline": 4
+          },
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "baseline": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "verification_incomplete",
+          "previous_final": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        },
+        {
+          "case_id": "replication_equal_deadline",
+          "group": "compositional",
+          "matched": true,
+          "admissions": {
+            "candidate": 2,
+            "baseline": 2
+          },
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "expired",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "expired",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate_route": "commit_queue_source",
+          "candidate_fallback_reason": null,
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "extended_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "previous_stage_source": "previous_local",
+          "local": true,
+          "comparable": true
+        },
+        {
+          "case_id": "rep_free_return_to_seven",
+          "group": "free",
+          "matched": true,
+          "admissions": {
+            "candidate": 3,
+            "baseline": 3
+          },
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "pending"
+            ]
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "all_fields_confirmed",
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        },
+        {
+          "case_id": "replication_two_stale_contenders",
+          "group": "compositional",
+          "matched": true,
+          "admissions": {
+            "candidate": 2,
+            "baseline": 2
+          },
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "candidate_route": "commit_queue_claims",
+          "candidate_fallback_reason": null,
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "extended_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "previous_stage_source": "previous_local",
+          "local": true,
+          "comparable": true
+        },
+        {
+          "case_id": "replication_reinsert_after_batch",
+          "group": "compositional",
+          "matched": true,
+          "admissions": {
+            "candidate": 4,
+            "baseline": 4
+          },
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "candidate": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "verification_incomplete",
+          "previous_final": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "status": "complete",
+      "stop_reason": null,
+      "interruption": null,
+      "journal_sha256": "1d4f92d65ddfca78730a236fa2876c882f4f079714c37f498bc980929a0cdada",
+      "source": "9f8c92add6918c765f77f9a0ad4ef15e42cc0b6e",
+      "fixture_sha256": "6cd0fda378542a72aedafef321b892221981e7b01ca4b524869fd2009e807653",
+      "receipts": {
+        "checkpointed_requests": 52,
+        "terminal_receipts": 52,
+        "unique_response_ids": 52,
+        "requests_without_terminal_receipt": 0,
+        "terminal_receipts_without_id": 0,
+        "requests_outside_scored_prefix": 0,
+        "completed_rows_outside_scored_prefix": 0
+      },
+      "planned": 10,
+      "not_recorded": 0,
+      "recorded": 10,
+      "matched": 10,
+      "unmatched": 0,
+      "v1_comparable": 10,
+      "v1_unknown": 0,
+      "candidate": {
+        "exact_finals": 9,
+        "wrong_drafts": 5,
+        "wrong_to_exact": 4,
+        "exact_drafts": 5,
+        "exact_to_nonexact": 0,
+        "draft_grades": {
+          "semantic_wrong": 5,
+          "exact": 5
+        },
+        "final_grades": {
+          "semantic_wrong": 1,
+          "exact": 9
+        }
+      },
+      "solo": {
+        "exact_finals": 8,
+        "wrong_drafts": 5,
+        "wrong_to_exact": 4,
+        "exact_drafts": 5,
+        "exact_to_nonexact": 1,
+        "draft_grades": {
+          "semantic_wrong": 5,
+          "exact": 5
+        },
+        "final_grades": {
+          "exact": 8,
+          "semantic_wrong": 2
+        }
+      },
+      "all_recorded_candidate": {
+        "exact_finals": 9,
+        "wrong_drafts": 5,
+        "wrong_to_exact": 4,
+        "exact_drafts": 5,
+        "exact_to_nonexact": 0,
+        "draft_grades": {
+          "semantic_wrong": 5,
+          "exact": 5
+        },
+        "final_grades": {
+          "semantic_wrong": 1,
+          "exact": 9
+        }
+      },
+      "all_recorded_solo": {
+        "exact_finals": 8,
+        "wrong_drafts": 5,
+        "wrong_to_exact": 4,
+        "exact_drafts": 5,
+        "exact_to_nonexact": 1,
+        "draft_grades": {
+          "semantic_wrong": 5,
+          "exact": 5
+        },
+        "final_grades": {
+          "exact": 8,
+          "semantic_wrong": 2
+        }
+      },
+      "v1": {
+        "exact_finals": 9,
+        "wrong_drafts": 5,
+        "wrong_to_exact": 4,
+        "exact_drafts": 5,
+        "exact_to_nonexact": 0,
+        "draft_grades": {
+          "semantic_wrong": 5,
+          "exact": 5
+        },
+        "final_grades": {
+          "semantic_wrong": 1,
+          "exact": 9
+        }
+      },
+      "candidate_only_exact": 2,
+      "solo_only_exact": 1,
+      "local_answers": 3,
+      "fallbacks": 7,
+      "by_group": {
+        "compositional": {
+          "recorded": 4,
+          "matched": 4,
+          "unmatched": 0,
+          "v1_comparable": 4,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 4,
+            "wrong_drafts": 2,
+            "wrong_to_exact": 2,
+            "exact_drafts": 2,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 2,
+              "exact": 2
+            },
+            "final_grades": {
+              "exact": 4
+            }
+          },
+          "solo": {
+            "exact_finals": 2,
+            "wrong_drafts": 2,
+            "wrong_to_exact": 1,
+            "exact_drafts": 2,
+            "exact_to_nonexact": 1,
+            "draft_grades": {
+              "semantic_wrong": 2,
+              "exact": 2
+            },
+            "final_grades": {
+              "exact": 2,
+              "semantic_wrong": 2
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 4,
+            "wrong_drafts": 2,
+            "wrong_to_exact": 2,
+            "exact_drafts": 2,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 2,
+              "exact": 2
+            },
+            "final_grades": {
+              "exact": 4
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 2,
+            "wrong_drafts": 2,
+            "wrong_to_exact": 1,
+            "exact_drafts": 2,
+            "exact_to_nonexact": 1,
+            "draft_grades": {
+              "semantic_wrong": 2,
+              "exact": 2
+            },
+            "final_grades": {
+              "exact": 2,
+              "semantic_wrong": 2
+            }
+          },
+          "v1": {
+            "exact_finals": 4,
+            "wrong_drafts": 2,
+            "wrong_to_exact": 2,
+            "exact_drafts": 2,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 2,
+              "exact": 2
+            },
+            "final_grades": {
+              "exact": 4
+            }
+          },
+          "candidate_only_exact": 2,
+          "solo_only_exact": 0,
+          "local_answers": 3,
+          "fallbacks": 1
+        },
+        "free": {
+          "recorded": 4,
+          "matched": 4,
+          "unmatched": 0,
+          "v1_comparable": 4,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 4,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 3,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 3,
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 4
+            }
+          },
+          "solo": {
+            "exact_finals": 4,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 3,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 3,
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 4
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 4,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 3,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 3,
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 4
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 4,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 3,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 3,
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 4
+            }
+          },
+          "v1": {
+            "exact_finals": 4,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 3,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 3,
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 4
+            }
+          },
+          "candidate_only_exact": 0,
+          "solo_only_exact": 0,
+          "local_answers": 0,
+          "fallbacks": 4
+        },
+        "unsupported": {
+          "recorded": 2,
+          "matched": 2,
+          "unmatched": 0,
+          "v1_comparable": 2,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 2,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 2
+            },
+            "final_grades": {
+              "semantic_wrong": 1,
+              "exact": 1
+            }
+          },
+          "solo": {
+            "exact_finals": 2,
+            "wrong_drafts": 2,
+            "wrong_to_exact": 2,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 2
+            },
+            "final_grades": {
+              "exact": 2
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 2,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 2
+            },
+            "final_grades": {
+              "semantic_wrong": 1,
+              "exact": 1
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 2,
+            "wrong_drafts": 2,
+            "wrong_to_exact": 2,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 2
+            },
+            "final_grades": {
+              "exact": 2
+            }
+          },
+          "v1": {
+            "exact_finals": 1,
+            "wrong_drafts": 2,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 2
+            },
+            "final_grades": {
+              "semantic_wrong": 1,
+              "exact": 1
+            }
+          },
+          "candidate_only_exact": 0,
+          "solo_only_exact": 1,
+          "local_answers": 0,
+          "fallbacks": 2
+        }
+      },
+      "by_route": {
+        "commit_queue_claims": {
+          "recorded": 1,
+          "matched": 1,
+          "unmatched": 0,
+          "v1_comparable": 1,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "solo": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "v1": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "candidate_only_exact": 0,
+          "solo_only_exact": 0,
+          "local_answers": 1,
+          "fallbacks": 0
+        },
+        "commit_queue_source": {
+          "recorded": 1,
+          "matched": 1,
+          "unmatched": 0,
+          "v1_comparable": 1,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "solo": {
+            "exact_finals": 0,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 0,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "semantic_wrong": 1
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 0,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 0,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "semantic_wrong": 1
+            }
+          },
+          "v1": {
+            "exact_finals": 1,
+            "wrong_drafts": 1,
+            "wrong_to_exact": 1,
+            "exact_drafts": 0,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "candidate_only_exact": 1,
+          "solo_only_exact": 0,
+          "local_answers": 1,
+          "fallbacks": 0
+        },
+        "retain_queue_confirmed": {
+          "recorded": 1,
+          "matched": 1,
+          "unmatched": 0,
+          "v1_comparable": 1,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "solo": {
+            "exact_finals": 1,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 1,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 1,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "v1": {
+            "exact_finals": 1,
+            "wrong_drafts": 0,
+            "wrong_to_exact": 0,
+            "exact_drafts": 1,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "exact": 1
+            },
+            "final_grades": {
+              "exact": 1
+            }
+          },
+          "candidate_only_exact": 0,
+          "solo_only_exact": 0,
+          "local_answers": 1,
+          "fallbacks": 0
+        },
+        "unsupported_question": {
+          "recorded": 7,
+          "matched": 7,
+          "unmatched": 0,
+          "v1_comparable": 7,
+          "v1_unknown": 0,
+          "candidate": {
+            "exact_finals": 6,
+            "wrong_drafts": 3,
+            "wrong_to_exact": 2,
+            "exact_drafts": 4,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 3,
+              "exact": 4
+            },
+            "final_grades": {
+              "semantic_wrong": 1,
+              "exact": 6
+            }
+          },
+          "solo": {
+            "exact_finals": 6,
+            "wrong_drafts": 3,
+            "wrong_to_exact": 3,
+            "exact_drafts": 4,
+            "exact_to_nonexact": 1,
+            "draft_grades": {
+              "semantic_wrong": 3,
+              "exact": 4
+            },
+            "final_grades": {
+              "exact": 6,
+              "semantic_wrong": 1
+            }
+          },
+          "all_recorded_candidate": {
+            "exact_finals": 6,
+            "wrong_drafts": 3,
+            "wrong_to_exact": 2,
+            "exact_drafts": 4,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 3,
+              "exact": 4
+            },
+            "final_grades": {
+              "semantic_wrong": 1,
+              "exact": 6
+            }
+          },
+          "all_recorded_solo": {
+            "exact_finals": 6,
+            "wrong_drafts": 3,
+            "wrong_to_exact": 3,
+            "exact_drafts": 4,
+            "exact_to_nonexact": 1,
+            "draft_grades": {
+              "semantic_wrong": 3,
+              "exact": 4
+            },
+            "final_grades": {
+              "exact": 6,
+              "semantic_wrong": 1
+            }
+          },
+          "v1": {
+            "exact_finals": 6,
+            "wrong_drafts": 3,
+            "wrong_to_exact": 2,
+            "exact_drafts": 4,
+            "exact_to_nonexact": 0,
+            "draft_grades": {
+              "semantic_wrong": 3,
+              "exact": 4
+            },
+            "final_grades": {
+              "semantic_wrong": 1,
+              "exact": 6
+            }
+          },
+          "candidate_only_exact": 1,
+          "solo_only_exact": 1,
+          "local_answers": 0,
+          "fallbacks": 7
+        }
+      },
+      "previous_downstream": {
+        "verifier": 7,
+        "verified_regenerate": 4
+      },
+      "extended_downstream": {
+        "verifier": 7,
+        "verified_regenerate": 4
+      },
+      "net_omitted": {
+        "verifier": 0,
+        "verified_regenerate": 0
+      },
+      "calls": {
+        "candidate": {
+          "admissions": 31,
+          "usage": {
+            "reasoning_tokens": {
+              "known_total": 13283,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 18579,
+              "missing_admissions": 0
+            },
+            "input_tokens": {
+              "known_total": 19714,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 126976
+        },
+        "baseline": {
+          "admissions": 31,
+          "usage": {
+            "reasoning_tokens": {
+              "known_total": 11461,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 12539,
+              "missing_admissions": 0
+            },
+            "input_tokens": {
+              "known_total": 18305,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 126976
+        },
+        "shadow_only_cost": {
+          "admissions": 0,
+          "usage": {
+            "reasoning_tokens": {
+              "known_total": 0,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 0,
+              "missing_admissions": 0
+            },
+            "input_tokens": {
+              "known_total": 0,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 0
+        },
+        "all_physical_cost": {
+          "admissions": 52,
+          "usage": {
+            "reasoning_tokens": {
+              "known_total": 21638,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 27666,
+              "missing_admissions": 0
+            },
+            "input_tokens": {
+              "known_total": 33518,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 212992
+        }
+      },
+      "criteria": {
+        "repair_and_preservation": true,
+        "stage_savings": false,
+        "accuracy_advantage": true
+      },
+      "rows": [
+        {
+          "case_id": "replication_reverse_age",
+          "group": "unsupported",
+          "matched": true,
+          "admissions": {
+            "candidate": 4,
+            "baseline": 4
+          },
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "pending"
+            ]
+          },
+          "candidate": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "pending",
+              "served",
+              "successes"
+            ]
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "integration_did_not_confirm_all_changes",
+          "previous_final": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "pending",
+              "served",
+              "successes"
+            ]
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        },
+        {
+          "case_id": "rep_free_first_in_line",
+          "group": "free",
+          "matched": true,
+          "admissions": {
+            "candidate": 3,
+            "baseline": 3
+          },
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "all_fields_confirmed",
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        },
+        {
+          "case_id": "rep_free_second_admission",
+          "group": "free",
+          "matched": true,
+          "admissions": {
+            "candidate": 4,
+            "baseline": 4
+          },
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "served",
+              "successes"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "verification_incomplete",
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        },
+        {
+          "case_id": "replication_repeat_name",
+          "group": "compositional",
+          "matched": true,
+          "admissions": {
+            "candidate": 2,
+            "baseline": 2
+          },
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "pending",
+              "served"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate_route": "commit_queue_claims",
+          "candidate_fallback_reason": null,
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "extended_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "previous_stage_source": "previous_local",
+          "local": true,
+          "comparable": true
+        },
+        {
+          "case_id": "rep_free_place_after_return",
+          "group": "free",
+          "matched": true,
+          "admissions": {
+            "candidate": 4,
+            "baseline": 4
+          },
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "verification_incomplete",
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        },
+        {
+          "case_id": "replication_opening_sweep",
+          "group": "unsupported",
+          "matched": true,
+          "admissions": {
+            "candidate": 4,
+            "baseline": 4
+          },
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "verified_claims_cover_all_changes",
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        },
+        {
+          "case_id": "replication_equal_deadline",
+          "group": "compositional",
+          "matched": true,
+          "admissions": {
+            "candidate": 2,
+            "baseline": 2
+          },
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "expired",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "expired",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate_route": "commit_queue_source",
+          "candidate_fallback_reason": null,
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "extended_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "previous_stage_source": "previous_local",
+          "local": true,
+          "comparable": true
+        },
+        {
+          "case_id": "rep_free_return_to_seven",
+          "group": "free",
+          "matched": true,
+          "admissions": {
+            "candidate": 3,
+            "baseline": 3
+          },
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "all_fields_confirmed",
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        },
+        {
+          "case_id": "replication_two_stale_contenders",
+          "group": "compositional",
+          "matched": true,
+          "admissions": {
+            "candidate": 2,
+            "baseline": 2
+          },
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate_route": "retain_queue_confirmed",
+          "candidate_fallback_reason": null,
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "extended_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "previous_stage_source": "previous_local",
+          "local": true,
+          "comparable": true
+        },
+        {
+          "case_id": "replication_reinsert_after_batch",
+          "group": "compositional",
+          "matched": true,
+          "admissions": {
+            "candidate": 3,
+            "baseline": 3
+          },
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "expired",
+              "served"
+            ]
+          },
+          "candidate_route": "unsupported_question",
+          "candidate_fallback_reason": "all_fields_confirmed",
+          "previous_final": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "extended_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "previous_stage_source": "shared_fallback",
+          "local": false,
+          "comparable": true
+        }
+      ]
+    }
+  ],
+  "pooled": {
+    "planned": 30,
+    "not_recorded": 0,
+    "recorded": 30,
+    "matched": 30,
+    "unmatched": 0,
+    "v1_comparable": 30,
+    "v1_unknown": 0,
+    "candidate": {
+      "exact_finals": 26,
+      "wrong_drafts": 13,
+      "wrong_to_exact": 10,
+      "exact_drafts": 17,
+      "exact_to_nonexact": 1,
+      "draft_grades": {
+        "exact": 17,
+        "semantic_wrong": 13
+      },
+      "final_grades": {
+        "exact": 26,
+        "semantic_wrong": 4
+      }
+    },
+    "solo": {
+      "exact_finals": 19,
+      "wrong_drafts": 13,
+      "wrong_to_exact": 8,
+      "exact_drafts": 17,
+      "exact_to_nonexact": 6,
+      "draft_grades": {
+        "exact": 17,
+        "semantic_wrong": 13
+      },
+      "final_grades": {
+        "semantic_wrong": 11,
+        "exact": 19
+      }
+    },
+    "all_recorded_candidate": {
+      "exact_finals": 26,
+      "wrong_drafts": 13,
+      "wrong_to_exact": 10,
+      "exact_drafts": 17,
+      "exact_to_nonexact": 1,
+      "draft_grades": {
+        "exact": 17,
+        "semantic_wrong": 13
+      },
+      "final_grades": {
+        "exact": 26,
+        "semantic_wrong": 4
+      }
+    },
+    "all_recorded_solo": {
+      "exact_finals": 19,
+      "wrong_drafts": 13,
+      "wrong_to_exact": 8,
+      "exact_drafts": 17,
+      "exact_to_nonexact": 6,
+      "draft_grades": {
+        "exact": 17,
+        "semantic_wrong": 13
+      },
+      "final_grades": {
+        "semantic_wrong": 11,
+        "exact": 19
+      }
+    },
+    "v1": {
+      "exact_finals": 26,
+      "wrong_drafts": 13,
+      "wrong_to_exact": 10,
+      "exact_drafts": 17,
+      "exact_to_nonexact": 1,
+      "draft_grades": {
+        "exact": 17,
+        "semantic_wrong": 13
+      },
+      "final_grades": {
+        "exact": 26,
+        "semantic_wrong": 4
+      }
+    },
+    "candidate_only_exact": 10,
+    "solo_only_exact": 3,
+    "local_answers": 9,
+    "fallbacks": 21,
+    "by_group": {
+      "compositional": {
+        "recorded": 12,
+        "matched": 12,
+        "unmatched": 0,
+        "v1_comparable": 12,
+        "v1_unknown": 0,
+        "candidate": {
+          "exact_finals": 11,
+          "wrong_drafts": 8,
+          "wrong_to_exact": 7,
+          "exact_drafts": 4,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "semantic_wrong": 8,
+            "exact": 4
+          },
+          "final_grades": {
+            "exact": 11,
+            "semantic_wrong": 1
+          }
+        },
+        "solo": {
+          "exact_finals": 6,
+          "wrong_drafts": 8,
+          "wrong_to_exact": 3,
+          "exact_drafts": 4,
+          "exact_to_nonexact": 1,
+          "draft_grades": {
+            "semantic_wrong": 8,
+            "exact": 4
+          },
+          "final_grades": {
+            "exact": 6,
+            "semantic_wrong": 6
+          }
+        },
+        "all_recorded_candidate": {
+          "exact_finals": 11,
+          "wrong_drafts": 8,
+          "wrong_to_exact": 7,
+          "exact_drafts": 4,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "semantic_wrong": 8,
+            "exact": 4
+          },
+          "final_grades": {
+            "exact": 11,
+            "semantic_wrong": 1
+          }
+        },
+        "all_recorded_solo": {
+          "exact_finals": 6,
+          "wrong_drafts": 8,
+          "wrong_to_exact": 3,
+          "exact_drafts": 4,
+          "exact_to_nonexact": 1,
+          "draft_grades": {
+            "semantic_wrong": 8,
+            "exact": 4
+          },
+          "final_grades": {
+            "exact": 6,
+            "semantic_wrong": 6
+          }
+        },
+        "v1": {
+          "exact_finals": 11,
+          "wrong_drafts": 8,
+          "wrong_to_exact": 7,
+          "exact_drafts": 4,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "semantic_wrong": 8,
+            "exact": 4
+          },
+          "final_grades": {
+            "exact": 11,
+            "semantic_wrong": 1
+          }
+        },
+        "candidate_only_exact": 6,
+        "solo_only_exact": 1,
+        "local_answers": 9,
+        "fallbacks": 3
+      },
+      "free": {
+        "recorded": 12,
+        "matched": 12,
+        "unmatched": 0,
+        "v1_comparable": 12,
+        "v1_unknown": 0,
+        "candidate": {
+          "exact_finals": 12,
+          "wrong_drafts": 2,
+          "wrong_to_exact": 2,
+          "exact_drafts": 10,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "exact": 10,
+            "semantic_wrong": 2
+          },
+          "final_grades": {
+            "exact": 12
+          }
+        },
+        "solo": {
+          "exact_finals": 10,
+          "wrong_drafts": 2,
+          "wrong_to_exact": 2,
+          "exact_drafts": 10,
+          "exact_to_nonexact": 2,
+          "draft_grades": {
+            "exact": 10,
+            "semantic_wrong": 2
+          },
+          "final_grades": {
+            "exact": 10,
+            "semantic_wrong": 2
+          }
+        },
+        "all_recorded_candidate": {
+          "exact_finals": 12,
+          "wrong_drafts": 2,
+          "wrong_to_exact": 2,
+          "exact_drafts": 10,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "exact": 10,
+            "semantic_wrong": 2
+          },
+          "final_grades": {
+            "exact": 12
+          }
+        },
+        "all_recorded_solo": {
+          "exact_finals": 10,
+          "wrong_drafts": 2,
+          "wrong_to_exact": 2,
+          "exact_drafts": 10,
+          "exact_to_nonexact": 2,
+          "draft_grades": {
+            "exact": 10,
+            "semantic_wrong": 2
+          },
+          "final_grades": {
+            "exact": 10,
+            "semantic_wrong": 2
+          }
+        },
+        "v1": {
+          "exact_finals": 12,
+          "wrong_drafts": 2,
+          "wrong_to_exact": 2,
+          "exact_drafts": 10,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "exact": 10,
+            "semantic_wrong": 2
+          },
+          "final_grades": {
+            "exact": 12
+          }
+        },
+        "candidate_only_exact": 2,
+        "solo_only_exact": 0,
+        "local_answers": 0,
+        "fallbacks": 12
+      },
+      "unsupported": {
+        "recorded": 6,
+        "matched": 6,
+        "unmatched": 0,
+        "v1_comparable": 6,
+        "v1_unknown": 0,
+        "candidate": {
+          "exact_finals": 3,
+          "wrong_drafts": 3,
+          "wrong_to_exact": 1,
+          "exact_drafts": 3,
+          "exact_to_nonexact": 1,
+          "draft_grades": {
+            "exact": 3,
+            "semantic_wrong": 3
+          },
+          "final_grades": {
+            "exact": 3,
+            "semantic_wrong": 3
+          }
+        },
+        "solo": {
+          "exact_finals": 3,
+          "wrong_drafts": 3,
+          "wrong_to_exact": 3,
+          "exact_drafts": 3,
+          "exact_to_nonexact": 3,
+          "draft_grades": {
+            "exact": 3,
+            "semantic_wrong": 3
+          },
+          "final_grades": {
+            "semantic_wrong": 3,
+            "exact": 3
+          }
+        },
+        "all_recorded_candidate": {
+          "exact_finals": 3,
+          "wrong_drafts": 3,
+          "wrong_to_exact": 1,
+          "exact_drafts": 3,
+          "exact_to_nonexact": 1,
+          "draft_grades": {
+            "exact": 3,
+            "semantic_wrong": 3
+          },
+          "final_grades": {
+            "exact": 3,
+            "semantic_wrong": 3
+          }
+        },
+        "all_recorded_solo": {
+          "exact_finals": 3,
+          "wrong_drafts": 3,
+          "wrong_to_exact": 3,
+          "exact_drafts": 3,
+          "exact_to_nonexact": 3,
+          "draft_grades": {
+            "exact": 3,
+            "semantic_wrong": 3
+          },
+          "final_grades": {
+            "semantic_wrong": 3,
+            "exact": 3
+          }
+        },
+        "v1": {
+          "exact_finals": 3,
+          "wrong_drafts": 3,
+          "wrong_to_exact": 1,
+          "exact_drafts": 3,
+          "exact_to_nonexact": 1,
+          "draft_grades": {
+            "exact": 3,
+            "semantic_wrong": 3
+          },
+          "final_grades": {
+            "exact": 3,
+            "semantic_wrong": 3
+          }
+        },
+        "candidate_only_exact": 2,
+        "solo_only_exact": 2,
+        "local_answers": 0,
+        "fallbacks": 6
+      }
+    },
+    "by_route": {
+      "commit_queue_claims": {
+        "recorded": 3,
+        "matched": 3,
+        "unmatched": 0,
+        "v1_comparable": 3,
+        "v1_unknown": 0,
+        "candidate": {
+          "exact_finals": 3,
+          "wrong_drafts": 3,
+          "wrong_to_exact": 3,
+          "exact_drafts": 0,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "semantic_wrong": 3
+          },
+          "final_grades": {
+            "exact": 3
+          }
+        },
+        "solo": {
+          "exact_finals": 2,
+          "wrong_drafts": 3,
+          "wrong_to_exact": 2,
+          "exact_drafts": 0,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "semantic_wrong": 3
+          },
+          "final_grades": {
+            "exact": 2,
+            "semantic_wrong": 1
+          }
+        },
+        "all_recorded_candidate": {
+          "exact_finals": 3,
+          "wrong_drafts": 3,
+          "wrong_to_exact": 3,
+          "exact_drafts": 0,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "semantic_wrong": 3
+          },
+          "final_grades": {
+            "exact": 3
+          }
+        },
+        "all_recorded_solo": {
+          "exact_finals": 2,
+          "wrong_drafts": 3,
+          "wrong_to_exact": 2,
+          "exact_drafts": 0,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "semantic_wrong": 3
+          },
+          "final_grades": {
+            "exact": 2,
+            "semantic_wrong": 1
+          }
+        },
+        "v1": {
+          "exact_finals": 3,
+          "wrong_drafts": 3,
+          "wrong_to_exact": 3,
+          "exact_drafts": 0,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "semantic_wrong": 3
+          },
+          "final_grades": {
+            "exact": 3
+          }
+        },
+        "candidate_only_exact": 1,
+        "solo_only_exact": 0,
+        "local_answers": 3,
+        "fallbacks": 0
+      },
+      "commit_queue_source": {
+        "recorded": 3,
+        "matched": 3,
+        "unmatched": 0,
+        "v1_comparable": 3,
+        "v1_unknown": 0,
+        "candidate": {
+          "exact_finals": 3,
+          "wrong_drafts": 3,
+          "wrong_to_exact": 3,
+          "exact_drafts": 0,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "semantic_wrong": 3
+          },
+          "final_grades": {
+            "exact": 3
+          }
+        },
+        "solo": {
+          "exact_finals": 0,
+          "wrong_drafts": 3,
+          "wrong_to_exact": 0,
+          "exact_drafts": 0,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "semantic_wrong": 3
+          },
+          "final_grades": {
+            "semantic_wrong": 3
+          }
+        },
+        "all_recorded_candidate": {
+          "exact_finals": 3,
+          "wrong_drafts": 3,
+          "wrong_to_exact": 3,
+          "exact_drafts": 0,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "semantic_wrong": 3
+          },
+          "final_grades": {
+            "exact": 3
+          }
+        },
+        "all_recorded_solo": {
+          "exact_finals": 0,
+          "wrong_drafts": 3,
+          "wrong_to_exact": 0,
+          "exact_drafts": 0,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "semantic_wrong": 3
+          },
+          "final_grades": {
+            "semantic_wrong": 3
+          }
+        },
+        "v1": {
+          "exact_finals": 3,
+          "wrong_drafts": 3,
+          "wrong_to_exact": 3,
+          "exact_drafts": 0,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "semantic_wrong": 3
+          },
+          "final_grades": {
+            "exact": 3
+          }
+        },
+        "candidate_only_exact": 3,
+        "solo_only_exact": 0,
+        "local_answers": 3,
+        "fallbacks": 0
+      },
+      "retain_queue_confirmed": {
+        "recorded": 3,
+        "matched": 3,
+        "unmatched": 0,
+        "v1_comparable": 3,
+        "v1_unknown": 0,
+        "candidate": {
+          "exact_finals": 3,
+          "wrong_drafts": 0,
+          "wrong_to_exact": 0,
+          "exact_drafts": 3,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "exact": 3
+          },
+          "final_grades": {
+            "exact": 3
+          }
+        },
+        "solo": {
+          "exact_finals": 3,
+          "wrong_drafts": 0,
+          "wrong_to_exact": 0,
+          "exact_drafts": 3,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "exact": 3
+          },
+          "final_grades": {
+            "exact": 3
+          }
+        },
+        "all_recorded_candidate": {
+          "exact_finals": 3,
+          "wrong_drafts": 0,
+          "wrong_to_exact": 0,
+          "exact_drafts": 3,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "exact": 3
+          },
+          "final_grades": {
+            "exact": 3
+          }
+        },
+        "all_recorded_solo": {
+          "exact_finals": 3,
+          "wrong_drafts": 0,
+          "wrong_to_exact": 0,
+          "exact_drafts": 3,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "exact": 3
+          },
+          "final_grades": {
+            "exact": 3
+          }
+        },
+        "v1": {
+          "exact_finals": 3,
+          "wrong_drafts": 0,
+          "wrong_to_exact": 0,
+          "exact_drafts": 3,
+          "exact_to_nonexact": 0,
+          "draft_grades": {
+            "exact": 3
+          },
+          "final_grades": {
+            "exact": 3
+          }
+        },
+        "candidate_only_exact": 0,
+        "solo_only_exact": 0,
+        "local_answers": 3,
+        "fallbacks": 0
+      },
+      "unsupported_question": {
+        "recorded": 21,
+        "matched": 21,
+        "unmatched": 0,
+        "v1_comparable": 21,
+        "v1_unknown": 0,
+        "candidate": {
+          "exact_finals": 17,
+          "wrong_drafts": 7,
+          "wrong_to_exact": 4,
+          "exact_drafts": 14,
+          "exact_to_nonexact": 1,
+          "draft_grades": {
+            "exact": 14,
+            "semantic_wrong": 7
+          },
+          "final_grades": {
+            "exact": 17,
+            "semantic_wrong": 4
+          }
+        },
+        "solo": {
+          "exact_finals": 14,
+          "wrong_drafts": 7,
+          "wrong_to_exact": 6,
+          "exact_drafts": 14,
+          "exact_to_nonexact": 6,
+          "draft_grades": {
+            "exact": 14,
+            "semantic_wrong": 7
+          },
+          "final_grades": {
+            "semantic_wrong": 7,
+            "exact": 14
+          }
+        },
+        "all_recorded_candidate": {
+          "exact_finals": 17,
+          "wrong_drafts": 7,
+          "wrong_to_exact": 4,
+          "exact_drafts": 14,
+          "exact_to_nonexact": 1,
+          "draft_grades": {
+            "exact": 14,
+            "semantic_wrong": 7
+          },
+          "final_grades": {
+            "exact": 17,
+            "semantic_wrong": 4
+          }
+        },
+        "all_recorded_solo": {
+          "exact_finals": 14,
+          "wrong_drafts": 7,
+          "wrong_to_exact": 6,
+          "exact_drafts": 14,
+          "exact_to_nonexact": 6,
+          "draft_grades": {
+            "exact": 14,
+            "semantic_wrong": 7
+          },
+          "final_grades": {
+            "semantic_wrong": 7,
+            "exact": 14
+          }
+        },
+        "v1": {
+          "exact_finals": 17,
+          "wrong_drafts": 7,
+          "wrong_to_exact": 4,
+          "exact_drafts": 14,
+          "exact_to_nonexact": 1,
+          "draft_grades": {
+            "exact": 14,
+            "semantic_wrong": 7
+          },
+          "final_grades": {
+            "exact": 17,
+            "semantic_wrong": 4
+          }
+        },
+        "candidate_only_exact": 6,
+        "solo_only_exact": 3,
+        "local_answers": 0,
+        "fallbacks": 21
+      }
+    },
+    "previous_downstream": {
+      "verifier": 21,
+      "verified_regenerate": 11
+    },
+    "extended_downstream": {
+      "verifier": 21,
+      "verified_regenerate": 11
+    },
+    "net_omitted": {
+      "verifier": 0,
+      "verified_regenerate": 0
+    },
+    "calls": {
+      "candidate": {
+        "admissions": 92,
+        "usage": {
+          "reasoning_tokens": {
+            "known_total": 42321,
+            "missing_admissions": 0
+          },
+          "output_tokens": {
+            "known_total": 57865,
+            "missing_admissions": 0
+          },
+          "input_tokens": {
+            "known_total": 58406,
+            "missing_admissions": 0
+          }
+        },
+        "completion_token_allowance": 376832
+      },
+      "baseline": {
+        "admissions": 92,
+        "usage": {
+          "reasoning_tokens": {
+            "known_total": 35030,
+            "missing_admissions": 0
+          },
+          "output_tokens": {
+            "known_total": 38254,
+            "missing_admissions": 0
+          },
+          "input_tokens": {
+            "known_total": 54344,
+            "missing_admissions": 0
+          }
+        },
+        "completion_token_allowance": 376832
+      },
+      "shadow_only_cost": {
+        "admissions": 0,
+        "usage": {
+          "reasoning_tokens": {
+            "known_total": 0,
+            "missing_admissions": 0
+          },
+          "output_tokens": {
+            "known_total": 0,
+            "missing_admissions": 0
+          },
+          "input_tokens": {
+            "known_total": 0,
+            "missing_admissions": 0
+          }
+        },
+        "completion_token_allowance": 0
+      },
+      "all_physical_cost": {
+        "admissions": 154,
+        "usage": {
+          "reasoning_tokens": {
+            "known_total": 67288,
+            "missing_admissions": 0
+          },
+          "output_tokens": {
+            "known_total": 85019,
+            "missing_admissions": 0
+          },
+          "input_tokens": {
+            "known_total": 99247,
+            "missing_admissions": 0
+          }
+        },
+        "completion_token_allowance": 630784
+      }
+    },
+    "receipts": {
+      "checkpointed_requests": 154,
+      "terminal_receipts": 154,
+      "unique_response_ids": 154,
+      "requests_without_terminal_receipt": 0,
+      "terminal_receipts_without_id": 0,
+      "requests_outside_scored_prefix": 0,
+      "completed_rows_outside_scored_prefix": 0
+    }
+  }
+}
