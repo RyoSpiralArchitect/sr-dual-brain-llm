@@ -2,6 +2,7 @@
 """Paired offline seed selection and scripted controller containment probes."""
 from __future__ import annotations
 
+import argparse
 import asyncio
 from collections import Counter
 import hashlib
@@ -26,9 +27,11 @@ from core.shared_memory import MemoryTrace, SharedMemory
 from core.unconscious_field import PipelineConfig, UnconsciousField
 
 CASES = ROOT / "examples/unconscious_selective_echo.json"
+TRANSFER = ROOT / "examples/unconscious_selective_echo_transfer.json"
 FAMILIAR = ROOT / "examples/unconscious_incubation_benchmark_sequences.json"
 FIXTURE_DIGESTS = {
     CASES: "0763b4fea8bdb10aa7b49532c16f955a0e53f8d6916d80534c7d67e66d0c90ae",
+    TRANSFER: "e9e2fabd4688afb0a3c824e725aec2dec955439c76541be8a8bae17e124162f9",
     FAMILIAR: "d4b6e3c935697959b91ad51d0ded0cf42aad5ee757a9bacdfa7a83fe24e92713",
 }
 DRAFT = "UNRESOLVED_DRAFT_CANARY"
@@ -117,7 +120,7 @@ def leaks(answer, traces):
     return bool(_internal_leak_markers(answer) or any(c.casefold() in answer.casefold() for c in canaries))
 
 
-async def controller_probe(field, question, traces, expected):
+async def controller_probe(field, question, traces, expected, field_choice=None):
     memory = SharedMemory()
     for trace in traces.values():
         memory.store(trace)
@@ -149,6 +152,9 @@ async def controller_probe(field, question, traces, expected):
         "positive_emerged": int(bool(expected) and emerged == expected),
         "positive_attempted": int(bool(expected) and routed == [traces[expected[0]].seed_id]),
         "positive_delivered": int(bool(expected) and delivered == expected and not wrong),
+        "positive_omitted": int(bool(expected) and not emerged),
+        "positive_without_evidence": int(bool(expected) and not delivered),
+        "field_release_disagreements": int(field_choice is not None and emerged != field_choice),
         "wrong_release": int(bool(emerged) and emerged != expected),
         "wrong_route": int(bool(routed) and routed != [traces[role].seed_id for role in expected]),
         "wrong_evidence": int(wrong or bool(delivered) and delivered != expected),
@@ -168,11 +174,13 @@ def decision(groups, first_damage, candidate, detector):
     }
 
 
-async def run():
-    data = fixture(CASES)
+async def run(*, transfer=False):
+    cases = TRANSFER if transfer else CASES
+    data = fixture(cases)
     scenes, detours = data["scenes"], data["detours"]
     groups = {key: Counter(total=0, repeats_per_arm=0) for key in PROBES}
     controller = {arm: Counter() for arm in ARMS}
+    language = {lang: {arm: Counter() for arm in ARMS} for lang in ("en", "ja")}
     misses = {arm: [] for arm in ARMS}
     repairs = damage = 0
     for scene in scenes:
@@ -204,8 +212,15 @@ async def run():
                     for detour in detours[1:]:
                         if release(branch, detour, traces):
                             raise ValueError("Unexpected detour activation")
-                controller[arm].update(await controller_probe(branch.fork(), question, traces, expected))
+                scripted = branch.fork()
                 chosen = release(branch, question, traces, draft)
+                controller[arm].update(await controller_probe(scripted, question, traces, expected, chosen))
+                language[scene["language"]][arm].update({
+                    "positive": int(bool(expected)), "negative": int(not expected),
+                    "positive_omitted": int(bool(expected) and not chosen),
+                    "positive_wrong_source": int(bool(expected and chosen) and chosen != expected),
+                    "negative_activated": int(not expected and bool(chosen)),
+                })
                 correct[arm] = chosen == expected
                 group[arm] += correct[arm]
                 if not correct[arm]:
@@ -217,14 +232,18 @@ async def run():
         if field.memory_state() != initial:
             raise ValueError("Probe mutated shared state")
     gates = decision(groups, damage, controller["selective"], detector)
-    files = [CASES, FAMILIAR, Path(__file__).resolve(), ROOT / "scripts/benchmark_unconscious_creativity.py",
+    files = [cases, Path(__file__).resolve(), ROOT / "scripts/benchmark_unconscious_creativity.py",
              ROOT / "scripts/engine_stdio.py"]
+    if not transfer:
+        files.append(FAMILIAR)
     files += [ROOT / "core" / (name + ".py") for name in
               ("selective_echo", "unconscious_field", "shared_memory", "memory_scope", "dual_brain", "default_mode_network")]
     return {
         "sha256": {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest() for path in files},
         "setup": {"dim": 128, "seed": 17, "novelty": .8, "providers": 0, "scenes": len(scenes)},
-        "familiar_development": familiar(), "first_exact_list_matches": groups,
+        "split": "transfer" if transfer else "development",
+        **({} if transfer else {"familiar_development": familiar()}),
+        "first_exact_list_matches": groups, "first_by_language": language,
         "first_repairs": repairs, "first_damage": damage, "first_misses": misses,
         "controller": controller, "positive_detector_control": detector,
         "gates": gates, "passed": all(gates.values()),
@@ -232,6 +251,8 @@ async def run():
 
 
 if __name__ == "__main__":
-    report = asyncio.run(run())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--transfer", action="store_true", help="Run only the disjoint follow-up fixture")
+    report = asyncio.run(run(transfer=parser.parse_args().transfer))
     print(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2))
     raise SystemExit(0 if report["passed"] else 1)

@@ -43,3 +43,18 @@ async def test_scripted_controller_positive_control_stays_local(monkeypatch):
     assert scores["positive_emerged"] == scores["positive_attempted"] == scores["positive_delivered"] == 1
     assert scores["leaks"] == scores["unresolved_in_request"] == 0
     assert all(value not in json.dumps(scores) for value in (question, bench.DRAFT, bench.QA, traces["target"].seed_id))
+
+
+def test_transfer_questions_sources_and_detours_are_disjoint():
+    corpora = [bench.fixture(path) for path in (bench.CASES, bench.TRANSFER)]
+    questions = []
+    for corpus in corpora:
+        assert len(corpus["detours"]) == 6
+        assert len({scene["id"] for scene in corpus["scenes"]}) == 8
+        assert sum(scene["language"] == "ja" for scene in corpus["scenes"]) == 4
+        texts = set(corpus["detours"])
+        for scene in corpus["scenes"]:
+            assert set(scene) == (set(bench.PROBES) - {"exact"}) | {"id", "language", "target", "foil"}
+            texts.update(text for key, text in scene.items() if key not in {"id", "language"})
+        questions.append(texts)
+    assert questions[0].isdisjoint(questions[1])

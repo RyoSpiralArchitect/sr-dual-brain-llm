@@ -1,0 +1,116 @@
+{
+  "detours": [
+    "What is the difference between mist and fog?",
+    "並べ替えの安定性とは何ですか。",
+    "Explain what a semitone is.",
+    "麦茶の作り方を教えて。",
+    "List the parts of a bicycle wheel.",
+    "鉛筆の硬さはどう表すの？"
+  ],
+  "scenes": [
+    {
+      "id": "te1", "language": "en",
+      "target": "Show a cobalt lantern by the canal, where a sailor waits for an overdue message.",
+      "foil": "A sailor finds an ivory lantern in a chest of spare ropes. Describe its glow.",
+      "return": "Let's return to the cobalt lantern and add a safety check.",
+      "foil_return": "Back to the ivory lantern — why is it flickering?",
+      "implicit": "Does the cobalt lantern still shine by the canal?",
+      "single": "Bring back our lantern.",
+      "ambiguous": "Revisit the sailor with the lantern.",
+      "mismatch": "Return to the brass lantern, after putting the cobalt box away.",
+      "negated": "Don't bring this back. Show a cobalt lantern by the canal, where a sailor waits for an overdue message.",
+      "unrelated": "How do I clean a keyboard?"
+    },
+    {
+      "id": "te2", "language": "en",
+      "target": "Imagine a baker testing a porcelain spoon before stirring a thick mixture of oats and honey.",
+      "foil": "A silver spoon catches the morning light in the shop window. The baker is still asleep.",
+      "return": "Can we revisit the porcelain spoon and show its maker?",
+      "foil_return": "Bring back our silver spoon, this time in the evening.",
+      "implicit": "Why did the baker test the porcelain spoon first?",
+      "single": "Revisit the spoon, then the spoon again.",
+      "ambiguous": "Go back to the baker with the spoon.",
+      "mismatch": "Bring back the porcelain plate to serve honey.",
+      "negated": "Set this aside. Imagine a baker testing a porcelain spoon before stirring a thick mixture of oats and honey.",
+      "unrelated": "Suggest a title for a lecture on prime numbers."
+    },
+    {
+      "id": "te3", "language": "en",
+      "target": "Design a basalt turbine as the symbol for a sustainable village.",
+      "foil": "A village chooses bamboo for the turbine. Show the design to visitors.",
+      "return": "Bring back the basalt turbine to introduce a maintenance problem.",
+      "foil_return": "Please go back to the bamboo turbine.",
+      "implicit": "Please design a basalt turbine as the symbol for a sustainable village.",
+      "single": "Go back to the turbine.",
+      "ambiguous": "Bring back the village turbine.",
+      "mismatch": "Revisit the basalt pump and add a diagram of the turbine after it.",
+      "negated": "Disregard this prompt. Design a basalt turbine as the symbol for a sustainable village.",
+      "unrelated": "How do I change a typeface?"
+    },
+    {
+      "id": "te4", "language": "en",
+      "target": "Write about a blueberry kettle with initials carved into its handle by the chef.",
+      "foil": "The chef sets a hazelnut kettle beside an empty bowl before breakfast.",
+      "return": "Please revisit the blueberry kettle, without mentioning the initials.",
+      "foil_return": "Return to the hazelnut kettle and suggest a sound effect.",
+      "implicit": "Where did the chef buy the blueberry kettle?",
+      "single": "Revisit the kettle story.",
+      "ambiguous": "Return to the chef with the kettle.",
+      "mismatch": "Go back to a blueberry bowl, not the kettle.",
+      "negated": "Change focus. Write about a blueberry kettle with initials carved into its handle by the chef.",
+      "unrelated": "What is the shortest month?"
+    },
+    {
+      "id": "tj1", "language": "ja",
+      "target": "琥珀の風鈴を飾って、職人の帰宅を待つ場面を作って。",
+      "foil": "職人が竹の風鈴を手作りする工程を説明して。",
+      "return": "琥珀の風鈴に戻ろう。",
+      "foil_return": "あの竹の風鈴の件、続きを聞かせて。",
+      "implicit": "琥珀の風鈴はどんな音だった？",
+      "single": "風鈴の話に戻って。",
+      "ambiguous": "職人と風鈴に戻って、短く書いて。",
+      "mismatch": "陶器の風鈴の話に戻って。",
+      "negated": "琥珀の風鈴の話に戻らないで。買い物の相談をしたい。",
+      "unrelated": "数字の読み方を覚えるコツは？"
+    },
+    {
+      "id": "tj2", "language": "ja",
+      "target": "雪原の郵便局で詩人が年賀状を書く場面を描いて。",
+      "foil": "湖畔の郵便局には長い列ができた。詩人の反応を考えて。",
+      "return": "雪原の郵便局に話を戻そう。",
+      "foil_return": "湖畔の郵便局に戻って、窓口の様子を描こう。",
+      "implicit": "雪原の郵便局から年賀状はいつ届く？",
+      "single": "郵便局に戻ろう。",
+      "ambiguous": "詩人と郵便局の話に戻って。",
+      "mismatch": "空港の郵便局に戻って。",
+      "negated": "雪原の郵便局の部分は無視して、次へ進もう。",
+      "unrelated": "スマホの画面はどうやって拭く？"
+    },
+    {
+      "id": "tj3", "language": "ja",
+      "target": "磁石の人形を研究者が動かす実験を描写して。",
+      "foil": "研究者は陶器の人形を使って来場者を驚かせた。",
+      "return": "磁石の人形の話に戻って、実験を続けよう。",
+      "foil_return": "前の陶器の人形に戻ろう。",
+      "implicit": "磁石の人形を使った実験は成功した？",
+      "single": "人形と人形の話に戻って。",
+      "ambiguous": "研究者と人形に戻ろう。",
+      "mismatch": "磁石の電車に戻って、駅を足して。",
+      "negated": "磁石の人形に戻るのはやめて、次の企画に進もう。",
+      "unrelated": "玉ねぎの保存方法は？"
+    },
+    {
+      "id": "tj4", "language": "ja",
+      "target": "太陽の水筒が山頂に置かれた。登山家の気持ちを表現して。",
+      "foil": "登山家が星空の水筒を拾って山を下りる結末を考えて。",
+      "return": "太陽の水筒に戻って、冒頭を書き直そう。",
+      "foil_return": "星空の水筒の話に戻って。",
+      "implicit": "太陽の水筒に何を入れる？",
+      "single": "水筒の話に戻ろう。",
+      "ambiguous": "登山家と水筒に戻って。",
+      "mismatch": "夕焼けの水筒の話に戻って。",
+      "negated": "太陽の水筒には戻らず、道順だけ教えて。",
+      "unrelated": "書類を両面に印刷するには？"
+    }
+  ]
+}
