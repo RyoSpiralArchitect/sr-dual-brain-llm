@@ -25,6 +25,8 @@ def admitted_stages(row, policy):
             yield name, row["previous_route_shadow"]["stages"][name]
     if "previous_regeneration" in row:
         yield FINAL, row["previous_regeneration"]["stage"]
+    if "rule_check" in row:
+        yield "rule_check", row["rule_check"]
 
 
 def _record_id(receipt, identifiers):

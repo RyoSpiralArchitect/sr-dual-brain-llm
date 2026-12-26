@@ -103,6 +103,8 @@ def schedule(cases):
 
 
 class SingleCallClient(LLMClient):
+    stop_on_transport_error = False
+
     def __init__(self, config, effort):
         super().__init__(config)
         self.effort = effort
@@ -150,6 +152,8 @@ class SingleCallClient(LLMClient):
                 self.receipt["http_status"] = int(status[1])
             if self.receipt.get("http_status") in {400, 401, 403, 404}:
                 self.fatal = f"http_{self.receipt['http_status']}"
+            elif self.stop_on_transport_error and not isinstance(exc, TimeoutError):
+                self.fatal = f"http_{status[1]}" if status else "transport_error"
             self._checkpoint("after")
             # Keep the transport type in the receipt. The runner permits only
             # one admission, including rate-limit or network failures.

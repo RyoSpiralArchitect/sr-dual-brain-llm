@@ -15,6 +15,7 @@ class QueueOrderTrial(PostExpiryTrial):
     wording_extension = False
     archived_group_scope = False
     extended_semantics = False
+    composed_wording = False
 
     @classmethod
     def candidate_check(cls, question, fields, draft, critic):
@@ -23,6 +24,7 @@ class QueueOrderTrial(PostExpiryTrial):
             post_event_expiry=True, insertion_order=True, timestamp_expiry=True,
             rule_wording=cls.rule_wording, wording_extension=cls.wording_extension,
             archived_group_scope=cls.archived_group_scope, extended_semantics=cls.extended_semantics,
+            composed_wording=cls.composed_wording,
         )
 
 

@@ -35,6 +35,7 @@ RETAIN_INCOMPLETE_POLICY = "bounded-wording-v3-retain-incomplete"
 VERIFIER_JSON_POLICY = "bounded-wording-v3-verifier-json"
 VERIFIER_JSON_CAP = 80
 FIELD_RECONCILIATION_POLICY = "bounded-queue-field-reconciliation"
+RULE_READING_POLICY = "bounded-queue-blind-rule-read-v1"
 
 
 def next_revision_input(previous, revision):
@@ -176,7 +177,33 @@ class QueueReconciliationTrial(QueueWordingTrial):
     reconcile_queue_fields = True
 
 
+class QueueRuleReadingTrial(QueueReconciliationTrial):
+    """Acquire the original trial and at most one independent rule-only call."""
+
+    def make_client(self, name):
+        if self.evidence is not None and self.call_count >= 8:
+            raise RuntimeError("Rule comparison exceeds the physical cap")
+        client = super().make_client(name)
+        client.stop_on_transport_error = True
+        return client
+
+    async def run_pair(self, case_id):
+        from queue_rule_arms import deliver_arms
+        from queue_rule_reader import RULE_SYSTEM, requested_read, rule_prompt
+
+        row = await super().run_pair(case_id)
+        if not row_stop_reason(row):
+            parsed = requested_read(self.question, FIELDS, row)
+            if parsed is not None:
+                stage = await self.independent_call("rule_check", rule_prompt(parsed), RULE_SYSTEM)
+                row["rule_check"] = require_admission(stage, "rule_check")
+            if not experiment_stop_reason(row, RULE_READING_POLICY):
+                row["rule_deliveries"] = deliver_arms(self.question, row["stages"], parsed, row.get("rule_check"))
+        return row
+
+
 TRIAL_BY_POLICY = {
+    RULE_READING_POLICY: QueueRuleReadingTrial,
     FIELD_RECONCILIATION_POLICY: QueueReconciliationTrial,
     VERIFIER_JSON_POLICY: QueueVerifierJSONTrial,
     RETAIN_INCOMPLETE_POLICY: QueueIncompleteRetentionTrial,
@@ -189,6 +216,8 @@ def experiment_stop_reason(row, policy):
     reason = row_stop_reason(row)
     if reason:
         return reason
+    if policy == RULE_READING_POLICY and row.get("rule_check", {}).get("fatal"):
+        return "rule_check:" + row["rule_check"]["fatal"]
     if policy in (RETAIN_INCOMPLETE_POLICY, VERIFIER_JSON_POLICY):
         from queue_incomplete_retention_score import old_regeneration_stop_reason
 

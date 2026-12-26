@@ -42,10 +42,10 @@ def _matching_revision(case, row, notes):
     return None
 
 
-def project(case, row):
+def project(case, row, *, trial_type=QueueReconciliationTrial, reconcile_queue_fields=True):
     stages, question = row["stages"], case["question"]
     draft, critic = stages["draft"], stages["critic"]
-    decision = QueueReconciliationTrial.candidate_check(question, FIELDS, draft, critic)
+    decision = trial_type.candidate_check(question, FIELDS, draft, critic)
     if decision.output is not None:
         return (local_answer(decision), decision.status, decision.mismatched_fields,
                 dict.fromkeys(("verifier", FINAL), 0))
@@ -57,7 +57,7 @@ def project(case, row):
         return None, "missing_matching_verification", (), None
     coordination = plan_coordination(
         question, original, text, row["claims"],
-        normalize=QueueReconciliationTrial.verifier_normalizer, reconcile_queue_fields=True,
+        normalize=trial_type.verifier_normalizer, reconcile_queue_fields=reconcile_queue_fields,
     )
     downstream = {"verifier": int(bool(verifier["admission"])), FINAL: int(not coordination.route.retain)}
     regenerated = None
