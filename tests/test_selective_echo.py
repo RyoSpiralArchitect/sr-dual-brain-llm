@@ -272,3 +272,25 @@ async def test_active_relay_veto_blocks_the_new_route(monkeypatch):
     assert not summary["emergent_ideas"]
     assert "evidence_support_not_approved" in summary["harvest_attempts"][0]["failure_reasons"]
     assert "unconscious_seed_ids" not in controller.callosum.payloads[0]["payload"]
+
+
+@pytest.mark.parametrize("local,dispersed,query", [
+    ("How does a linen kite fly?", "Choose linen, then sketch a kite.", "Revisit the linen kite."),
+    ("How does a linen kite fly?", "Fold linen into a sleeve lined by narrow stripes of amber beads near a kite.",
+     "Bring back the linen kite."),
+    ("桜と時計で季節を表して。", "桜が舞う、時計が止まる。", "桜と時計に戻ろう。"),
+    ("桜と時計で季節を表して。", "桜の木の下で砂と石と水と空と月と雲を描く時計です。", "桜と時計の話に戻って。"),
+])
+def test_locality_can_veto_support_but_cannot_resolve_competition(local, dispersed, query):
+    compact, trace = prepared(question=local)
+    assert observe(compact, query).emergent_ideas[0].seed_id == trace.seed_id
+    distant, _ = prepared(question=dispersed)
+    assert not observe(distant, query).emergent_ideas
+    for questions in ((local, dispersed), (dispersed, local)):
+        branch = UnconsciousField(selective_echo=True, config=PipelineConfig(seed=17))
+        for index, question in enumerate(questions):
+            deposit(branch, question, f"source-{index}")
+        observe(branch, "How are clouds formed?")
+        summary = observe(branch, query)
+        assert not summary.emergent_ideas
+        assert all("echo_ambiguous_source" in attempt.failure_reasons for attempt in summary.harvest_attempts)

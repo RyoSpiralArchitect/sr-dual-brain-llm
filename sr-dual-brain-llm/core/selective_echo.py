@@ -60,8 +60,6 @@ def _focus(text: str) -> frozenset[str] | None:
 
 def _named_together(focus: frozenset[str], source: str) -> bool:
     """Keep distinct clues local to one clause and a short content window."""
-    if not 2 <= len(focus) <= 6:
-        return False
     for clause in re.split(r"[.,;:!?、。]", source):
         terms = [term for term in _TERM.findall(clause) if term not in _NOISE]
         if focus <= set(terms) and any(focus.issubset(terms[i:i + 8]) for i in range(len(terms))):
@@ -84,7 +82,7 @@ def admit_echo(question: str, candidates: list[HarvestCandidate],
     query_terms = _terms(text)
     seeds = Counter(c.seed.seed_id for c in candidates)
     sources = Counter(c.seed.source_qid for c in candidates)
-    matches = []
+    competitors = []
     for candidate in candidates:
         seed = candidate.seed
         if not candidate.scope_allowed:
@@ -101,7 +99,12 @@ def admit_echo(question: str, candidates: list[HarvestCandidate],
         else:
             source = " ".join(normalize_name(candidate.source_content).split())
             if focus is not None:
-                if _NEGATIVE.search(source) or not _named_together(focus, source):
+                # Count plausible identities before applying the proximity
+                # requirement. Punctuation or distance cannot resolve a tie.
+                plausible = 2 <= len(focus) <= 6 and focus <= _terms(source)
+                if plausible:
+                    competitors.append(candidate)
+                if not plausible or _NEGATIVE.search(source) or not _named_together(focus, source):
                     candidate.veto = "echo_focus_mismatch"
                 elif candidate.similarity < candidate.threshold and not candidate.semantic_prepared:
                     # All named terms are present. This is coverage of the
@@ -111,8 +114,8 @@ def admit_echo(question: str, candidates: list[HarvestCandidate],
             elif (candidate.similarity_source == "question_hash" and text != source
                   and len(query_terms & _terms(source)) < 2):
                 candidate.veto = "echo_insufficient_overlap"
-        if not candidate.veto and candidate.similarity >= candidate.threshold:
-            matches.append(candidate)
-    if len(matches) > 1:
-        for candidate in matches:
+        if focus is None and not candidate.veto and candidate.similarity >= candidate.threshold:
+            competitors.append(candidate)
+    if len(competitors) > 1:
+        for candidate in competitors:
             candidate.veto = "echo_ambiguous_source"
