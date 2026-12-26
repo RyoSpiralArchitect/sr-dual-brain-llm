@@ -33,6 +33,22 @@ def supported_claims(claims, checks):
             and _equal(values[claim["field"]], claim["replacement"])]
 
 
+def inspect_verification(question, draft, text, claims, *, normalize=None):
+    if draft is None:
+        return [], []
+    if normalize is not None:
+        recovered = normalize(text)
+        if recovered != text:
+            checks = inspect_draft(question, draft, recovered)
+            approved = supported_claims(claims, checks)
+            # A repaired envelope may ground a specific revision. With no
+            # supported revision, keep the original policy's decision.
+            if approved:
+                return checks, approved
+    checks = inspect_draft(question, draft, text)
+    return checks, supported_claims(claims, checks)
+
+
 @dataclass(frozen=True)
 class Route:
     reason: str

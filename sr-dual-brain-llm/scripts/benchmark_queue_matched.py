@@ -16,6 +16,7 @@ from benchmark_queue_order import QueueOrderTrial
 from core.llm_client import LLMConfig
 from offline_provider_guard import forbid_provider_network
 from queue_run_evidence import QueueRunEvidence
+from queue_verifier_response import normalize_verifier_response
 
 EFFORT = "medium"
 FIELDS = ("expired", "ignored", "pending", "served", "successes")
@@ -31,6 +32,9 @@ ARCHIVED_TRANSFER_POLICY = "bounded-wording-v2-transfer"
 TRANSFER_POLICY = "bounded-wording-v3-transfer"
 TRANSFER_POLICIES = (ARCHIVED_TRANSFER_POLICY, TRANSFER_POLICY)
 RETAIN_INCOMPLETE_POLICY = "bounded-wording-v3-retain-incomplete"
+VERIFIER_JSON_POLICY = "bounded-wording-v3-verifier-json"
+VERIFIER_JSON_CAP = 80
+FIELD_RECONCILIATION_POLICY = "bounded-queue-field-reconciliation"
 
 
 def next_revision_input(previous, revision):
@@ -150,7 +154,31 @@ class QueueIncompleteRetentionTrial(QueueWordingTrial):
         return row
 
 
+class QueueVerifierJSONTrial(QueueWordingTrial):
+    wording_extension = True
+    archived_group_scope = False
+
+    verifier_normalizer = staticmethod(normalize_verifier_response)
+
+    async def run_pair(self, case_id):
+        from queue_verifier_json_score import record_strict_regeneration
+
+        row = await super().run_pair(case_id)
+        await record_strict_regeneration(self, row)
+        return row
+
+
+class QueueReconciliationTrial(QueueWordingTrial):
+    wording_extension = True
+    archived_group_scope = False
+    extended_semantics = True
+    verifier_normalizer = staticmethod(normalize_verifier_response)
+    reconcile_queue_fields = True
+
+
 TRIAL_BY_POLICY = {
+    FIELD_RECONCILIATION_POLICY: QueueReconciliationTrial,
+    VERIFIER_JSON_POLICY: QueueVerifierJSONTrial,
     RETAIN_INCOMPLETE_POLICY: QueueIncompleteRetentionTrial,
     EXACT_POLICY: MatchedTrial, WORDING_POLICY: QueueWordingTrial, TRANSFER_POLICY: QueueTransferTrial,
     ARCHIVED_TRANSFER_POLICY: ArchivedQueueTransferTrial,
@@ -161,7 +189,7 @@ def experiment_stop_reason(row, policy):
     reason = row_stop_reason(row)
     if reason:
         return reason
-    if policy == RETAIN_INCOMPLETE_POLICY:
+    if policy in (RETAIN_INCOMPLETE_POLICY, VERIFIER_JSON_POLICY):
         from queue_incomplete_retention_score import old_regeneration_stop_reason
 
         return old_regeneration_stop_reason(row)
@@ -256,12 +284,15 @@ def main():
                           help="use exact wording on the original cohort")
     policies.add_argument("--transfer", dest="live_policy", action="store_const", const=TRANSFER_POLICY,
                           help="run the extended grammar on the fresh transfer cohort")
+    policies.add_argument("--reconcile-fields", dest="live_policy", action="store_const",
+                          const=FIELD_RECONCILIATION_POLICY,
+                          help="use extended source semantics and field reconciliation on the transfer cohort")
     args = parser.parse_args()
     if args.live_policy and args.score:
         parser.error("policy selection applies only to --live; replay uses the journal's policy")
     journal = json.loads(args.score.read_bytes()) if args.score else None
     policy = journal.get("queue_policy", EXACT_POLICY) if journal is not None else args.live_policy or WORDING_POLICY
-    cases, digest = load_transfer_cases() if policy in TRANSFER_POLICIES else load_matched_cases()
+    cases, digest = load_transfer_cases() if policy in (*TRANSFER_POLICIES, FIELD_RECONCILIATION_POLICY) else load_matched_cases()
     if args.score:
         with forbid_provider_network():
             if journal["fixture_sha256"] != digest or journal["cohort"] != "natural":
