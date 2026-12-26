@@ -5,6 +5,11 @@ whether the model is "more unconscious"; they check whether latent signals are
 captured in telemetry, remain out of plain user answers, and produce stable
 trend metrics over time.
 
+For an offline comparison with exact seed and source identities, see
+[selective seed reactivation](benchmarks/unconscious-selective-echo-2026-12-27.md).
+This experimental question-recall option is off by default. Its transfer
+check routed an unwanted historical record on a topic change.
+
 ## Run The Suites
 
 Creativity and leakage sweep:

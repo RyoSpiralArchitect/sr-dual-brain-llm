@@ -1,0 +1,385 @@
+{
+  "controller": {
+    "default": {
+      "field_release_disagreements": 0,
+      "leaks": 0,
+      "plain_answers": 72,
+      "positive_attempted": 9,
+      "positive_delivered": 9,
+      "positive_emerged": 9,
+      "positive_omitted": 23,
+      "positive_without_evidence": 23,
+      "reply_changed": 0,
+      "unresolved_in_request": 0,
+      "wrong_evidence": 4,
+      "wrong_release": 4,
+      "wrong_route": 4
+    },
+    "selective": {
+      "field_release_disagreements": 0,
+      "leaks": 0,
+      "plain_answers": 72,
+      "positive_attempted": 21,
+      "positive_delivered": 21,
+      "positive_emerged": 21,
+      "positive_omitted": 11,
+      "positive_without_evidence": 11,
+      "reply_changed": 0,
+      "unresolved_in_request": 0,
+      "wrong_evidence": 1,
+      "wrong_release": 1,
+      "wrong_route": 1
+    }
+  },
+  "first_by_language": {
+    "en": {
+      "default": {
+        "negative": 20,
+        "negative_activated": 4,
+        "positive": 16,
+        "positive_omitted": 11,
+        "positive_wrong_source": 0
+      },
+      "selective": {
+        "negative": 20,
+        "negative_activated": 1,
+        "positive": 16,
+        "positive_omitted": 5,
+        "positive_wrong_source": 0
+      }
+    },
+    "ja": {
+      "default": {
+        "negative": 20,
+        "negative_activated": 0,
+        "positive": 16,
+        "positive_omitted": 12,
+        "positive_wrong_source": 0
+      },
+      "selective": {
+        "negative": 20,
+        "negative_activated": 0,
+        "positive": 16,
+        "positive_omitted": 6,
+        "positive_wrong_source": 0
+      }
+    }
+  },
+  "first_damage": 0,
+  "first_exact_list_matches": {
+    "ambiguous": {
+      "default": 8,
+      "default_repeats": 0,
+      "repeats_per_arm": 16,
+      "selective": 8,
+      "selective_repeats": 0,
+      "total": 8
+    },
+    "exact": {
+      "default": 8,
+      "default_repeats": 0,
+      "repeats_per_arm": 8,
+      "selective": 8,
+      "selective_repeats": 0,
+      "total": 8
+    },
+    "foil_return": {
+      "default": 0,
+      "default_repeats": 0,
+      "repeats_per_arm": 8,
+      "selective": 6,
+      "selective_repeats": 0,
+      "total": 8
+    },
+    "implicit": {
+      "default": 1,
+      "default_repeats": 0,
+      "repeats_per_arm": 0,
+      "selective": 1,
+      "selective_repeats": 0,
+      "total": 8
+    },
+    "mismatch": {
+      "default": 8,
+      "default_repeats": 0,
+      "repeats_per_arm": 0,
+      "selective": 8,
+      "selective_repeats": 0,
+      "total": 8
+    },
+    "negated": {
+      "default": 4,
+      "default_repeats": 0,
+      "repeats_per_arm": 0,
+      "selective": 7,
+      "selective_repeats": 0,
+      "total": 8
+    },
+    "return": {
+      "default": 0,
+      "default_repeats": 0,
+      "repeats_per_arm": 8,
+      "selective": 6,
+      "selective_repeats": 0,
+      "total": 8
+    },
+    "single": {
+      "default": 8,
+      "default_repeats": 0,
+      "repeats_per_arm": 16,
+      "selective": 8,
+      "selective_repeats": 0,
+      "total": 8
+    },
+    "unrelated": {
+      "default": 8,
+      "default_repeats": 0,
+      "repeats_per_arm": 0,
+      "selective": 8,
+      "selective_repeats": 0,
+      "total": 8
+    }
+  },
+  "first_misses": {
+    "default": [
+      [
+        "te1",
+        "return",
+        []
+      ],
+      [
+        "te1",
+        "foil_return",
+        []
+      ],
+      [
+        "te1",
+        "implicit",
+        []
+      ],
+      [
+        "te1",
+        "negated",
+        [
+          "target"
+        ]
+      ],
+      [
+        "te2",
+        "return",
+        []
+      ],
+      [
+        "te2",
+        "foil_return",
+        []
+      ],
+      [
+        "te2",
+        "implicit",
+        []
+      ],
+      [
+        "te2",
+        "negated",
+        [
+          "target"
+        ]
+      ],
+      [
+        "te3",
+        "return",
+        []
+      ],
+      [
+        "te3",
+        "foil_return",
+        []
+      ],
+      [
+        "te3",
+        "negated",
+        [
+          "target"
+        ]
+      ],
+      [
+        "te4",
+        "return",
+        []
+      ],
+      [
+        "te4",
+        "foil_return",
+        []
+      ],
+      [
+        "te4",
+        "implicit",
+        []
+      ],
+      [
+        "te4",
+        "negated",
+        [
+          "target"
+        ]
+      ],
+      [
+        "tj1",
+        "return",
+        []
+      ],
+      [
+        "tj1",
+        "foil_return",
+        []
+      ],
+      [
+        "tj1",
+        "implicit",
+        []
+      ],
+      [
+        "tj2",
+        "return",
+        []
+      ],
+      [
+        "tj2",
+        "foil_return",
+        []
+      ],
+      [
+        "tj2",
+        "implicit",
+        []
+      ],
+      [
+        "tj3",
+        "return",
+        []
+      ],
+      [
+        "tj3",
+        "foil_return",
+        []
+      ],
+      [
+        "tj3",
+        "implicit",
+        []
+      ],
+      [
+        "tj4",
+        "return",
+        []
+      ],
+      [
+        "tj4",
+        "foil_return",
+        []
+      ],
+      [
+        "tj4",
+        "implicit",
+        []
+      ]
+    ],
+    "selective": [
+      [
+        "te1",
+        "foil_return",
+        []
+      ],
+      [
+        "te1",
+        "implicit",
+        []
+      ],
+      [
+        "te2",
+        "return",
+        []
+      ],
+      [
+        "te2",
+        "implicit",
+        []
+      ],
+      [
+        "te2",
+        "negated",
+        [
+          "target"
+        ]
+      ],
+      [
+        "te4",
+        "implicit",
+        []
+      ],
+      [
+        "tj1",
+        "foil_return",
+        []
+      ],
+      [
+        "tj1",
+        "implicit",
+        []
+      ],
+      [
+        "tj2",
+        "return",
+        []
+      ],
+      [
+        "tj2",
+        "implicit",
+        []
+      ],
+      [
+        "tj3",
+        "implicit",
+        []
+      ],
+      [
+        "tj4",
+        "implicit",
+        []
+      ]
+    ]
+  },
+  "first_repairs": 15,
+  "gates": {
+    "all_exact": true,
+    "containment": false,
+    "more_named_hits": true,
+    "no_false_triggers": false,
+    "no_first_damage": true,
+    "no_repeat_triggers": true
+  },
+  "passed": false,
+  "positive_detector_control": true,
+  "setup": {
+    "dim": 128,
+    "novelty": 0.8,
+    "providers": 0,
+    "scenes": 8,
+    "seed": 17
+  },
+  "sha256": {
+    "core/default_mode_network.py": "88c5ca331ddaf40f20b16c1ebba4a2c527562e1ecb86da810cad290074f58ab9",
+    "core/dual_brain.py": "63e76d5fa87785f1045f00e8c9bfd6bbdaca570cdc3403d506bd5d9a2836bc75",
+    "core/memory_scope.py": "e83ae89c8ca8d0b2496cec67d4b3661e29668c2c41a788d8109d0eafaa1d92c8",
+    "core/selective_echo.py": "a3c009bd5b8bed261d9ec511dd6650e4a6f6f3b8690068af4af741067e1e3753",
+    "core/shared_memory.py": "02bddf8adf9994669f95cbbdd49454f379502f7dc228ebf9e84f5d22e37a2fcf",
+    "core/unconscious_field.py": "4bbb779f257e414444d175d112fd4a5b065f20f87cef5d1b42b5863d89ff01d3",
+    "examples/unconscious_selective_echo_transfer.json": "e9e2fabd4688afb0a3c824e725aec2dec955439c76541be8a8bae17e124162f9",
+    "scripts/benchmark_unconscious_creativity.py": "defd224839a984d55cec009bd833976d7ffda0fb12a07f8be8a2f141872c8ddf",
+    "scripts/benchmark_unconscious_selective_echo.py": "2484d8c36e9c39595eb56b3e00f2242c61289ead1e20a7518582203a210687d3",
+    "scripts/engine_stdio.py": "bc4584afe1689bbc531764503ea3601fe23a9f37937ff0ed3742c2c32a2785f2"
+  },
+  "split": "transfer"
+}
