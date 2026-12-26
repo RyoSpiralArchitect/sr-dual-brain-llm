@@ -79,3 +79,65 @@ def extended_tie_order(clause):
     if _LIFO.fullmatch(clause):
         return "lifo"
     return None
+
+
+# Additional, opt-in constituents. Match the entire clause, with direction,
+# unit of time and admission identity in the same expression.
+_EACH_ACTION = re.compile(
+    rf"(?P<side>Before|After|Immediately before|Immediately after) "
+    rf"(?:(?:executing|processing) )?(?:each|every) (?:input )?{_ROW},?"
+)
+_BOUNDARY = re.compile(
+    rf"(?P<edge>Before (?:executing )?the first|After (?:executing )?the last) {_ROW} "
+    rf"(?:in|of) each (?:maximal|uninterrupted|contiguous|consecutive) (?P<run>{_RUN}) of "
+    rf"(?:same-(?:time|timestamp) {_ROW}s|{_ROW}s (?:with|at) {_SAME_TIME})"
+    rf"(?:, including the (?:last|final) (?P=run))?,"
+)
+_NEXT_ROW = re.compile(
+    rf"(?:(?:Read down the list\. )?After (?:an event|each {_ROW}), if the next (?P<unit>line|row) "
+    rf"shows a different (?:time|timestamp) or there is no next (?P=unit),"
+    rf"|Finish the current (?P<row>row|line) and look ahead\. If there is no next (?P=row) or "
+    rf"its (?P<clock>time|timestamp) differs from the current (?P=row)'s (?P=clock),)"
+)
+_OPEN_RUN = re.compile(
+    rf"(?:Just )?[Aa]s each (?:uninterrupted|contiguous) {_RUN} of (?:equal|identical) "
+    rf"(?:times|timestamps) opens, before its first {_ROW},"
+)
+_POSITION = re.compile(
+    rf"(?:(?:{_SELECT} )?the (?:tied )?job whose (?:current|present) (?:stay|spell) "
+    rf"in the queue (?:began|started) (?:on|at) the (?P<position>earliest|latest) "
+    rf"(?:successful )?put (?:row|line)"
+    rf"|(?:{_SELECT} )?the (?:tied )?job with the (?P<number>smallest|largest|lowest|highest) "
+    rf"(?:input )?(?:row|line) number for its (?:current|present) (?:admission|successful put)"
+    rf"|(?:{_SELECT} )?whichever of the tied pending jobs (?:joined|entered) the queue "
+    rf"(?P<entry>earliest|latest|first|last)"
+    rf"|(?:{_SELECT} )?whichever of the tied jobs (?:joined|entered) the queue "
+    rf"(?P<returning>first|last) in (?:the )?written event order \(a returning job joins afresh\)"
+    rf"|the (?P<unit>row|line) number of the put that (?:began|started) each tied job's current stay "
+    rf"\((?P<rank>smaller|larger) (?P=unit) number wins\)"
+    rf"|the location of each tied job's current successful put in the input "
+    rf"\(prefer the one on the (?P<line>first|last) such line\))"
+)
+
+
+def composed_phase(clause):
+    if _NEXT_ROW.fullmatch(clause):
+        return "timestamp"
+    if _OPEN_RUN.fullmatch(clause):
+        return "start"
+    match = _EACH_ACTION.fullmatch(clause)
+    if match:
+        return match["side"].split()[-1].lower()
+    match = _BOUNDARY.fullmatch(clause)
+    if match:
+        return "start" if match["edge"].startswith("Before") else "timestamp"
+    return None
+
+
+def composed_order(clause):
+    match = _POSITION.fullmatch(clause)
+    if match:
+        direction = next(match[k] for k in ("position", "number", "entry", "returning", "rank", "line")
+                         if match[k] is not None)
+        return "fifo" if direction in {"earliest", "smallest", "lowest", "first", "smaller"} else "lifo"
+    return None
