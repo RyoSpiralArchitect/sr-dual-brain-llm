@@ -35,6 +35,34 @@ def test_retain_requires_all_fields_and_uses_no_regeneration_result():
     )
 
 
+def test_inconclusive_retention_preserves_exact_draft_bytes_without_regeneration():
+    original = stage(' { "a": 1, "b": 2 }\n')
+    draft = answer_fields(original["output"], ("a", "b"))
+    checks = [check("a", 1)]
+    old = select_route(draft, checks, [])
+    assert not old.retain
+    assert old.reason == "verification_incomplete"
+    route = select_route(draft, checks, [], retain_incomplete_without_approval=True)
+    assert route.retain
+    assert select_answer(route, original, draft, None) == (
+        "retain_inconclusive", "verification_incomplete_no_approved_changes",
+        original["output"], "complete", [],
+    )
+
+
+@pytest.mark.parametrize(("draft", "checks", "approved", "reason"), [
+    (None, [], [], "draft_unavailable_or_bad_shape"),
+    ({"a": 1, "b": 2}, [check("a", 3, "verify_disagrees")],
+     [{"field": "a", "replacement": 3}], "verification_incomplete"),
+    ({"a": 1, "b": 2}, [check("a", 1), check("b", 3, "verify_disagrees")],
+     [], "uncovered_discrepancy"),
+])
+def test_inconclusive_retention_limit(draft, checks, approved, reason):
+    route = select_route(draft, checks, approved, retain_incomplete_without_approval=True)
+    assert not route.retain
+    assert route.reason == reason
+
+
 def test_projection_requires_current_schema_and_integration_agreement():
     draft = {"a": 1, "b": 2}
     checks = [check("a", None, "verify_disagrees"), check("b", 2)]

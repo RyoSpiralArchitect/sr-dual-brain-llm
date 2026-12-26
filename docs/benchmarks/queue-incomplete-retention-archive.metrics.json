@@ -1,0 +1,37 @@
+{
+  "archive_fixture_sha256": "6cd0fda378542a72aedafef321b892221981e7b01ca4b524869fd2009e807653",
+  "archive_journal_sha256": [
+    "f92a28511cfd9bf4956dc1e201c67b72e5fb062bd7de35c7614f703cd15633a2",
+    "f878d57cb2f1f6899b7bcc429c08da6d0cee25f95c2b72b5db8ad37c98a6d4fd",
+    "1d4f92d65ddfca78730a236fa2876c882f4f079714c37f498bc980929a0cdada"
+  ],
+  "pairs": 30,
+  "totals": {
+    "old_exact": 26,
+    "candidate_exact": 27,
+    "old_repairs": 10,
+    "candidate_repairs": 10,
+    "old_damage": 1,
+    "candidate_damage": 0,
+    "old_regenerations": 11,
+    "omitted": 4
+  },
+  "changed_routes": [
+    {
+      "round": 1,
+      "case_id": "replication_reverse_age"
+    },
+    {
+      "round": 2,
+      "case_id": "replication_opening_sweep"
+    },
+    {
+      "round": 2,
+      "case_id": "replication_reinsert_after_batch"
+    },
+    {
+      "round": 3,
+      "case_id": "rep_free_place_after_return"
+    }
+  ]
+}

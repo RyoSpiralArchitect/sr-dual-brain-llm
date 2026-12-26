@@ -1,0 +1,1720 @@
+{
+  "policy": "bounded-wording-v3-verifier-json",
+  "source": "5528645337c48f1aba38b67ea1e0afdff58766c9",
+  "fixture_sha256": "ff7832609c9d2ffe5c49501c286bad061bf7e873fb2dd576777a456627da8db3",
+  "panel_sha256": [
+    "68b55388bb7ada123d92ca7b4ab81fe7a31bbba14a35f0fe34008730dd24b3df",
+    "3b878ec5a18874039e99789ed0c6f036a16b07765078e79c6d3488a614b1f265"
+  ],
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "planned": 20,
+  "physical_cap": 160,
+  "complete": true,
+  "criteria": {
+    "full_accounting": true,
+    "preservation": false,
+    "no_loss_against_v3": true,
+    "equal_downstream_admissions": true,
+    "practical_benefit": false
+  },
+  "passes": false,
+  "panels": [
+    {
+      "panel": 1,
+      "status": "complete",
+      "stop_reason": null,
+      "interruption": null,
+      "fixture_sha256": "68b55388bb7ada123d92ca7b4ab81fe7a31bbba14a35f0fe34008730dd24b3df",
+      "journal_sha256": "25be1b2057836bf8b52a7bb426e63877b9543b64e196e7c7f5e0792b8539e03b",
+      "recorded": 10,
+      "matched_pairs": 10,
+      "comparable_pairs": 10,
+      "candidate": {
+        "exact_finals": 6,
+        "wrong_drafts": 7,
+        "wrong_to_exact": 4,
+        "exact_drafts": 3,
+        "exact_to_nonexact": 1,
+        "draft_grades": {
+          "semantic_wrong": 7,
+          "exact": 3
+        },
+        "final_grades": {
+          "exact": 6,
+          "semantic_wrong": 4
+        }
+      },
+      "solo": {
+        "exact_finals": 4,
+        "wrong_drafts": 7,
+        "wrong_to_exact": 2,
+        "exact_drafts": 3,
+        "exact_to_nonexact": 1,
+        "draft_grades": {
+          "semantic_wrong": 7,
+          "exact": 3
+        },
+        "final_grades": {
+          "semantic_wrong": 6,
+          "exact": 4
+        }
+      },
+      "v3": {
+        "exact_finals": 6,
+        "wrong_drafts": 7,
+        "wrong_to_exact": 4,
+        "exact_drafts": 3,
+        "exact_to_nonexact": 1,
+        "draft_grades": {
+          "semantic_wrong": 7,
+          "exact": 3
+        },
+        "final_grades": {
+          "exact": 6,
+          "semantic_wrong": 4
+        }
+      },
+      "paired_vs_v3": {
+        "candidate_only_exact": [],
+        "v3_only_exact": []
+      },
+      "paired_vs_solo": {
+        "candidate_only_exact": [
+          "verifier_exact_pre_inclusive",
+          "verifier_first_still_in_line",
+          "verifier_open_then_reenter"
+        ],
+        "solo_only_exact": [
+          "verifier_stack_through_end_sweep"
+        ]
+      },
+      "old_downstream": {
+        "verifier": 8,
+        "verified_regenerate": 6
+      },
+      "new_downstream": {
+        "verifier": 8,
+        "verified_regenerate": 6
+      },
+      "net_omitted": {
+        "verifier": 0,
+        "verified_regenerate": 0
+      },
+      "normalization": {
+        "normalized": 3,
+        "usable_fields": 15,
+        "exact_fields": 13,
+        "supported_claims": 4,
+        "used_responses": 1,
+        "shadow_regenerations": 1
+      },
+      "provider": {
+        "candidate": {
+          "slots": 34,
+          "admissions": 34,
+          "terminal_counts": {
+            "returned": 34
+          },
+          "generation_status_counts": {
+            "complete": 24,
+            "not_recorded": 10
+          },
+          "observed_latency_count": 34,
+          "median_latency_ms": 6031.03,
+          "max_latency_ms": 17048.17,
+          "usage": {
+            "input_tokens": {
+              "known_total": 22304,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 30869,
+              "missing_admissions": 0
+            },
+            "reasoning_tokens": {
+              "known_total": 24094,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 139264,
+          "owner_time_allowance_seconds": 816,
+          "serial_stage_latency_ms": 248178.77,
+          "min_http_timeout_seconds": 23.999931791999643,
+          "max_http_timeout_seconds": 24.0,
+          "finish_reasons": {
+            "stop": 34
+          }
+        },
+        "solo": {
+          "slots": 34,
+          "admissions": 34,
+          "terminal_counts": {
+            "returned": 34
+          },
+          "generation_status_counts": {
+            "complete": 34
+          },
+          "observed_latency_count": 34,
+          "median_latency_ms": 4658.29,
+          "max_latency_ms": 13036.87,
+          "usage": {
+            "input_tokens": {
+              "known_total": 20750,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 21147,
+              "missing_admissions": 0
+            },
+            "reasoning_tokens": {
+              "known_total": 19786,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 139264,
+          "owner_time_allowance_seconds": 816,
+          "serial_stage_latency_ms": 189645.3,
+          "min_http_timeout_seconds": 24.0,
+          "max_http_timeout_seconds": 24.0,
+          "finish_reasons": {
+            "stop": 34
+          }
+        },
+        "v3": {
+          "slots": 34,
+          "admissions": 34,
+          "terminal_counts": {
+            "returned": 34
+          },
+          "generation_status_counts": {
+            "complete": 24,
+            "not_recorded": 10
+          },
+          "observed_latency_count": 34,
+          "median_latency_ms": 6049.82,
+          "max_latency_ms": 17048.17,
+          "usage": {
+            "input_tokens": {
+              "known_total": 22227,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 31031,
+              "missing_admissions": 0
+            },
+            "reasoning_tokens": {
+              "known_total": 24256,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 139264,
+          "owner_time_allowance_seconds": 816,
+          "serial_stage_latency_ms": 249158.2,
+          "min_http_timeout_seconds": 23.999931791999643,
+          "max_http_timeout_seconds": 24.0,
+          "finish_reasons": {
+            "stop": 34
+          }
+        },
+        "shadow": {
+          "slots": 1,
+          "admissions": 1,
+          "terminal_counts": {
+            "returned": 1
+          },
+          "generation_status_counts": {
+            "complete": 1
+          },
+          "observed_latency_count": 1,
+          "median_latency_ms": 7032.07,
+          "max_latency_ms": 7032.07,
+          "usage": {
+            "input_tokens": {
+              "known_total": 635,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 908,
+              "missing_admissions": 0
+            },
+            "reasoning_tokens": {
+              "known_total": 865,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 4096,
+          "owner_time_allowance_seconds": 24,
+          "serial_stage_latency_ms": 7032.07,
+          "min_http_timeout_seconds": 24.0,
+          "max_http_timeout_seconds": 24.0,
+          "finish_reasons": {
+            "stop": 1
+          }
+        },
+        "physical": {
+          "slots": 59,
+          "admissions": 59,
+          "terminal_counts": {
+            "returned": 59
+          },
+          "generation_status_counts": {
+            "complete": 49,
+            "not_recorded": 10
+          },
+          "observed_latency_count": 59,
+          "median_latency_ms": 5473.48,
+          "max_latency_ms": 17048.17,
+          "usage": {
+            "input_tokens": {
+              "known_total": 39070,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 47456,
+              "missing_admissions": 0
+            },
+            "reasoning_tokens": {
+              "known_total": 39660,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 241664,
+          "owner_time_allowance_seconds": 1416,
+          "serial_stage_latency_ms": 385359.6,
+          "min_http_timeout_seconds": 23.999931791999643,
+          "max_http_timeout_seconds": 24.0,
+          "finish_reasons": {
+            "stop": 59
+          }
+        }
+      },
+      "receipts": {
+        "checkpointed_requests": 59,
+        "terminal_receipts": 59,
+        "unique_response_ids": 59,
+        "requests_without_terminal_receipt": 0,
+        "terminal_receipts_without_id": 0,
+        "requests_outside_scored_prefix": 0,
+        "completed_rows_outside_scored_prefix": 0
+      },
+      "rows": [
+        {
+          "case_id": "verifier_exact_pre_inclusive",
+          "group": "recognized",
+          "comparable": true,
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "matched": true,
+          "previous_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "candidate_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "physical_admissions": 3,
+          "normalized": false,
+          "recovered_usable_fields": 0,
+          "recovered_exact_fields": 0,
+          "recovered_approved_claims": 0,
+          "strict_shadow": false,
+          "strict_regeneration_needed": false
+        },
+        {
+          "case_id": "verifier_first_still_in_line",
+          "group": "free_wording",
+          "comparable": true,
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "matched": true,
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "candidate_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "physical_admissions": 7,
+          "normalized": true,
+          "recovered_usable_fields": 5,
+          "recovered_exact_fields": 5,
+          "recovered_approved_claims": 0,
+          "strict_shadow": false,
+          "strict_regeneration_needed": false
+        },
+        {
+          "case_id": "verifier_ticket_not_clock_time",
+          "group": "free_wording",
+          "comparable": true,
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "baseline": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "served"
+            ]
+          },
+          "matched": true,
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "candidate_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "physical_admissions": 5,
+          "normalized": false,
+          "recovered_usable_fields": 0,
+          "recovered_exact_fields": 0,
+          "recovered_approved_claims": 0,
+          "strict_shadow": false,
+          "strict_regeneration_needed": false
+        },
+        {
+          "case_id": "verifier_open_then_reenter",
+          "group": "different_semantics",
+          "comparable": true,
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "ignored",
+              "successes"
+            ]
+          },
+          "matched": true,
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "candidate_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "physical_admissions": 7,
+          "normalized": false,
+          "recovered_usable_fields": 0,
+          "recovered_exact_fields": 0,
+          "recovered_approved_claims": 0,
+          "strict_shadow": false,
+          "strict_regeneration_needed": false
+        },
+        {
+          "case_id": "verifier_close_after_last_equal_row",
+          "group": "free_wording",
+          "comparable": true,
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "baseline": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "matched": true,
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "candidate_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "physical_admissions": 7,
+          "normalized": false,
+          "recovered_usable_fields": 0,
+          "recovered_exact_fields": 0,
+          "recovered_approved_claims": 0,
+          "strict_shadow": false,
+          "strict_regeneration_needed": false
+        },
+        {
+          "case_id": "verifier_exact_group_tail",
+          "group": "recognized",
+          "comparable": true,
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "matched": true,
+          "previous_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "candidate_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "physical_admissions": 3,
+          "normalized": false,
+          "recovered_usable_fields": 0,
+          "recovered_exact_fields": 0,
+          "recovered_approved_claims": 0,
+          "strict_shadow": false,
+          "strict_regeneration_needed": false
+        },
+        {
+          "case_id": "verifier_wrap_at_lower_time",
+          "group": "different_semantics",
+          "comparable": true,
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "matched": true,
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "candidate_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "physical_admissions": 7,
+          "normalized": false,
+          "recovered_usable_fields": 0,
+          "recovered_exact_fields": 0,
+          "recovered_approved_claims": 0,
+          "strict_shadow": false,
+          "strict_regeneration_needed": false
+        },
+        {
+          "case_id": "verifier_sweep_with_outgoing_clock",
+          "group": "free_wording",
+          "comparable": true,
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "matched": true,
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "candidate_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "physical_admissions": 5,
+          "normalized": false,
+          "recovered_usable_fields": 0,
+          "recovered_exact_fields": 0,
+          "recovered_approved_claims": 0,
+          "strict_shadow": false,
+          "strict_regeneration_needed": false
+        },
+        {
+          "case_id": "verifier_recent_surviving_put",
+          "group": "different_semantics",
+          "comparable": true,
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "pending",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "ignored",
+              "pending"
+            ]
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "ignored",
+              "pending",
+              "served",
+              "successes"
+            ]
+          },
+          "baseline": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "ignored",
+              "pending"
+            ]
+          },
+          "matched": true,
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "candidate_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "physical_admissions": 8,
+          "normalized": true,
+          "recovered_usable_fields": 5,
+          "recovered_exact_fields": 3,
+          "recovered_approved_claims": 4,
+          "strict_shadow": true,
+          "strict_regeneration_needed": true
+        },
+        {
+          "case_id": "verifier_stack_through_end_sweep",
+          "group": "different_semantics",
+          "comparable": true,
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "served"
+            ]
+          },
+          "candidate": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "ignored",
+              "pending",
+              "served"
+            ]
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "ignored",
+              "pending",
+              "served"
+            ]
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "matched": true,
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "candidate_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "physical_admissions": 7,
+          "normalized": true,
+          "recovered_usable_fields": 5,
+          "recovered_exact_fields": 5,
+          "recovered_approved_claims": 0,
+          "strict_shadow": false,
+          "strict_regeneration_needed": false
+        }
+      ]
+    },
+    {
+      "panel": 2,
+      "status": "complete",
+      "stop_reason": null,
+      "interruption": null,
+      "fixture_sha256": "3b878ec5a18874039e99789ed0c6f036a16b07765078e79c6d3488a614b1f265",
+      "journal_sha256": "a503df796101a388adfc4ab0ad67463c77ec48f7b8b27d03941198dbc32bef19",
+      "recorded": 10,
+      "matched_pairs": 10,
+      "comparable_pairs": 10,
+      "candidate": {
+        "exact_finals": 6,
+        "wrong_drafts": 6,
+        "wrong_to_exact": 4,
+        "exact_drafts": 4,
+        "exact_to_nonexact": 2,
+        "draft_grades": {
+          "semantic_wrong": 6,
+          "exact": 4
+        },
+        "final_grades": {
+          "exact": 6,
+          "semantic_wrong": 4
+        }
+      },
+      "solo": {
+        "exact_finals": 7,
+        "wrong_drafts": 6,
+        "wrong_to_exact": 3,
+        "exact_drafts": 4,
+        "exact_to_nonexact": 0,
+        "draft_grades": {
+          "semantic_wrong": 6,
+          "exact": 4
+        },
+        "final_grades": {
+          "semantic_wrong": 3,
+          "exact": 7
+        }
+      },
+      "v3": {
+        "exact_finals": 6,
+        "wrong_drafts": 6,
+        "wrong_to_exact": 4,
+        "exact_drafts": 4,
+        "exact_to_nonexact": 2,
+        "draft_grades": {
+          "semantic_wrong": 6,
+          "exact": 4
+        },
+        "final_grades": {
+          "exact": 6,
+          "semantic_wrong": 4
+        }
+      },
+      "paired_vs_v3": {
+        "candidate_only_exact": [],
+        "v3_only_exact": []
+      },
+      "paired_vs_solo": {
+        "candidate_only_exact": [
+          "verifier_exact_post_fifo"
+        ],
+        "solo_only_exact": [
+          "verifier_admission_age_at_service",
+          "verifier_open_sweep_before_duplicate"
+        ]
+      },
+      "old_downstream": {
+        "verifier": 8,
+        "verified_regenerate": 5
+      },
+      "new_downstream": {
+        "verifier": 8,
+        "verified_regenerate": 5
+      },
+      "net_omitted": {
+        "verifier": 0,
+        "verified_regenerate": 0
+      },
+      "normalization": {
+        "normalized": 1,
+        "usable_fields": 5,
+        "exact_fields": 5,
+        "supported_claims": 0,
+        "used_responses": 0,
+        "shadow_regenerations": 0
+      },
+      "provider": {
+        "candidate": {
+          "slots": 33,
+          "admissions": 33,
+          "terminal_counts": {
+            "returned": 33
+          },
+          "generation_status_counts": {
+            "complete": 23,
+            "not_recorded": 10
+          },
+          "observed_latency_count": 33,
+          "median_latency_ms": 4669.86,
+          "max_latency_ms": 15131.8,
+          "usage": {
+            "input_tokens": {
+              "known_total": 21669,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 25667,
+              "missing_admissions": 0
+            },
+            "reasoning_tokens": {
+              "known_total": 19585,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 135168,
+          "owner_time_allowance_seconds": 792,
+          "serial_stage_latency_ms": 198208.33,
+          "min_http_timeout_seconds": 23.999963333999858,
+          "max_http_timeout_seconds": 24.0,
+          "finish_reasons": {
+            "stop": 33
+          }
+        },
+        "solo": {
+          "slots": 33,
+          "admissions": 33,
+          "terminal_counts": {
+            "returned": 33
+          },
+          "generation_status_counts": {
+            "complete": 33
+          },
+          "observed_latency_count": 33,
+          "median_latency_ms": 4255.61,
+          "max_latency_ms": 8258.44,
+          "usage": {
+            "input_tokens": {
+              "known_total": 20152,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 18163,
+              "missing_admissions": 0
+            },
+            "reasoning_tokens": {
+              "known_total": 16872,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 135168,
+          "owner_time_allowance_seconds": 792,
+          "serial_stage_latency_ms": 151850.09,
+          "min_http_timeout_seconds": 24.0,
+          "max_http_timeout_seconds": 24.0,
+          "finish_reasons": {
+            "stop": 33
+          }
+        },
+        "v3": {
+          "slots": 33,
+          "admissions": 33,
+          "terminal_counts": {
+            "returned": 33
+          },
+          "generation_status_counts": {
+            "complete": 23,
+            "not_recorded": 10
+          },
+          "observed_latency_count": 33,
+          "median_latency_ms": 4669.86,
+          "max_latency_ms": 15131.8,
+          "usage": {
+            "input_tokens": {
+              "known_total": 21669,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 25667,
+              "missing_admissions": 0
+            },
+            "reasoning_tokens": {
+              "known_total": 19585,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 135168,
+          "owner_time_allowance_seconds": 792,
+          "serial_stage_latency_ms": 198208.33,
+          "min_http_timeout_seconds": 23.999963333999858,
+          "max_http_timeout_seconds": 24.0,
+          "finish_reasons": {
+            "stop": 33
+          }
+        },
+        "shadow": {
+          "slots": 0,
+          "admissions": 0,
+          "terminal_counts": {},
+          "generation_status_counts": {},
+          "observed_latency_count": 0,
+          "median_latency_ms": null,
+          "max_latency_ms": null,
+          "usage": {
+            "input_tokens": {
+              "known_total": 0,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 0,
+              "missing_admissions": 0
+            },
+            "reasoning_tokens": {
+              "known_total": 0,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 0,
+          "owner_time_allowance_seconds": 0,
+          "serial_stage_latency_ms": 0,
+          "min_http_timeout_seconds": null,
+          "max_http_timeout_seconds": null,
+          "finish_reasons": {}
+        },
+        "physical": {
+          "slots": 56,
+          "admissions": 56,
+          "terminal_counts": {
+            "returned": 56
+          },
+          "generation_status_counts": {
+            "complete": 46,
+            "not_recorded": 10
+          },
+          "observed_latency_count": 56,
+          "median_latency_ms": 4457.62,
+          "max_latency_ms": 15131.8,
+          "usage": {
+            "input_tokens": {
+              "known_total": 37183,
+              "missing_admissions": 0
+            },
+            "output_tokens": {
+              "known_total": 38835,
+              "missing_admissions": 0
+            },
+            "reasoning_tokens": {
+              "known_total": 31838,
+              "missing_admissions": 0
+            }
+          },
+          "completion_token_allowance": 229376,
+          "owner_time_allowance_seconds": 1344,
+          "serial_stage_latency_ms": 305780.38,
+          "min_http_timeout_seconds": 23.999963333999858,
+          "max_http_timeout_seconds": 24.0,
+          "finish_reasons": {
+            "stop": 56
+          }
+        }
+      },
+      "receipts": {
+        "checkpointed_requests": 56,
+        "terminal_receipts": 56,
+        "unique_response_ids": 56,
+        "requests_without_terminal_receipt": 0,
+        "terminal_receipts_without_id": 0,
+        "requests_outside_scored_prefix": 0,
+        "completed_rows_outside_scored_prefix": 0
+      },
+      "rows": [
+        {
+          "case_id": "verifier_exact_post_fifo",
+          "group": "recognized",
+          "comparable": true,
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "semantic_wrong",
+            "matched_fields": 0,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "pending",
+              "served",
+              "successes"
+            ]
+          },
+          "matched": true,
+          "previous_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "candidate_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "physical_admissions": 3,
+          "normalized": false,
+          "recovered_usable_fields": 0,
+          "recovered_exact_fields": 0,
+          "recovered_approved_claims": 0,
+          "strict_shadow": false,
+          "strict_regeneration_needed": false
+        },
+        {
+          "case_id": "verifier_reused_name_new_rank",
+          "group": "free_wording",
+          "comparable": true,
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "baseline": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "matched": true,
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "candidate_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "physical_admissions": 5,
+          "normalized": false,
+          "recovered_usable_fields": 0,
+          "recovered_exact_fields": 0,
+          "recovered_approved_claims": 0,
+          "strict_shadow": false,
+          "strict_regeneration_needed": false
+        },
+        {
+          "case_id": "verifier_admission_age_at_service",
+          "group": "free_wording",
+          "comparable": true,
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "matched": true,
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "candidate_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "physical_admissions": 7,
+          "normalized": true,
+          "recovered_usable_fields": 5,
+          "recovered_exact_fields": 5,
+          "recovered_approved_claims": 0,
+          "strict_shadow": false,
+          "strict_regeneration_needed": false
+        },
+        {
+          "case_id": "verifier_block_open_repeated_time",
+          "group": "different_semantics",
+          "comparable": true,
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "expired",
+              "pending",
+              "served"
+            ]
+          },
+          "candidate": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "expired",
+              "served"
+            ]
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "expired",
+              "served"
+            ]
+          },
+          "baseline": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "matched": true,
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "candidate_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "physical_admissions": 7,
+          "normalized": false,
+          "recovered_usable_fields": 0,
+          "recovered_exact_fields": 0,
+          "recovered_approved_claims": 0,
+          "strict_shadow": false,
+          "strict_regeneration_needed": false
+        },
+        {
+          "case_id": "verifier_next_row_starts_run",
+          "group": "free_wording",
+          "comparable": true,
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "matched": true,
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "candidate_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "physical_admissions": 5,
+          "normalized": false,
+          "recovered_usable_fields": 0,
+          "recovered_exact_fields": 0,
+          "recovered_approved_claims": 0,
+          "strict_shadow": false,
+          "strict_regeneration_needed": false
+        },
+        {
+          "case_id": "verifier_exact_pre_strict",
+          "group": "recognized",
+          "comparable": true,
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "matched": true,
+          "previous_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "candidate_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "physical_admissions": 3,
+          "normalized": false,
+          "recovered_usable_fields": 0,
+          "recovered_exact_fields": 0,
+          "recovered_approved_claims": 0,
+          "strict_shadow": false,
+          "strict_regeneration_needed": false
+        },
+        {
+          "case_id": "verifier_open_sweep_before_duplicate",
+          "group": "different_semantics",
+          "comparable": true,
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "expired",
+              "pending",
+              "served"
+            ]
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "expired",
+              "pending",
+              "served"
+            ]
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "matched": true,
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "candidate_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "physical_admissions": 7,
+          "normalized": false,
+          "recovered_usable_fields": 0,
+          "recovered_exact_fields": 0,
+          "recovered_approved_claims": 0,
+          "strict_shadow": false,
+          "strict_regeneration_needed": false
+        },
+        {
+          "case_id": "verifier_due_added_in_last_run",
+          "group": "free_wording",
+          "comparable": true,
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "successes"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "matched": true,
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "candidate_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "physical_admissions": 7,
+          "normalized": false,
+          "recovered_usable_fields": 0,
+          "recovered_exact_fields": 0,
+          "recovered_approved_claims": 0,
+          "strict_shadow": false,
+          "strict_regeneration_needed": false
+        },
+        {
+          "case_id": "verifier_stack_after_batch_restart",
+          "group": "different_semantics",
+          "comparable": true,
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "pending"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "matched": true,
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "candidate_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "physical_admissions": 7,
+          "normalized": false,
+          "recovered_usable_fields": 0,
+          "recovered_exact_fields": 0,
+          "recovered_approved_claims": 0,
+          "strict_shadow": false,
+          "strict_regeneration_needed": false
+        },
+        {
+          "case_id": "verifier_recent_successful_occurrence",
+          "group": "different_semantics",
+          "comparable": true,
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "baseline": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "matched": true,
+          "previous_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "candidate_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "physical_admissions": 5,
+          "normalized": false,
+          "recovered_usable_fields": 0,
+          "recovered_exact_fields": 0,
+          "recovered_approved_claims": 0,
+          "strict_shadow": false,
+          "strict_regeneration_needed": false
+        }
+      ]
+    }
+  ],
+  "pooled": {
+    "recorded": 20,
+    "matched_pairs": 20,
+    "comparable_pairs": 20,
+    "candidate": {
+      "exact_finals": 12,
+      "wrong_drafts": 13,
+      "wrong_to_exact": 8,
+      "exact_drafts": 7,
+      "exact_to_nonexact": 3,
+      "draft_grades": {
+        "semantic_wrong": 13,
+        "exact": 7
+      },
+      "final_grades": {
+        "exact": 12,
+        "semantic_wrong": 8
+      }
+    },
+    "solo": {
+      "exact_finals": 11,
+      "wrong_drafts": 13,
+      "wrong_to_exact": 5,
+      "exact_drafts": 7,
+      "exact_to_nonexact": 1,
+      "draft_grades": {
+        "semantic_wrong": 13,
+        "exact": 7
+      },
+      "final_grades": {
+        "semantic_wrong": 9,
+        "exact": 11
+      }
+    },
+    "v3": {
+      "exact_finals": 12,
+      "wrong_drafts": 13,
+      "wrong_to_exact": 8,
+      "exact_drafts": 7,
+      "exact_to_nonexact": 3,
+      "draft_grades": {
+        "semantic_wrong": 13,
+        "exact": 7
+      },
+      "final_grades": {
+        "exact": 12,
+        "semantic_wrong": 8
+      }
+    },
+    "paired_vs_v3": {
+      "candidate_only_exact": [],
+      "v3_only_exact": []
+    },
+    "paired_vs_solo": {
+      "candidate_only_exact": [
+        "verifier_exact_pre_inclusive",
+        "verifier_first_still_in_line",
+        "verifier_open_then_reenter",
+        "verifier_exact_post_fifo"
+      ],
+      "solo_only_exact": [
+        "verifier_stack_through_end_sweep",
+        "verifier_admission_age_at_service",
+        "verifier_open_sweep_before_duplicate"
+      ]
+    },
+    "old_downstream": {
+      "verifier": 16,
+      "verified_regenerate": 11
+    },
+    "new_downstream": {
+      "verifier": 16,
+      "verified_regenerate": 11
+    },
+    "net_omitted": {
+      "verifier": 0,
+      "verified_regenerate": 0
+    },
+    "normalization": {
+      "normalized": 4,
+      "usable_fields": 20,
+      "exact_fields": 18,
+      "supported_claims": 4,
+      "used_responses": 1,
+      "shadow_regenerations": 1
+    },
+    "provider": {
+      "candidate": {
+        "admissions": 67,
+        "completion_token_allowance": 274432,
+        "usage": {
+          "reasoning_tokens": {
+            "known_total": 43679,
+            "missing_admissions": 0
+          },
+          "output_tokens": {
+            "known_total": 56536,
+            "missing_admissions": 0
+          },
+          "input_tokens": {
+            "known_total": 43973,
+            "missing_admissions": 0
+          }
+        }
+      },
+      "solo": {
+        "admissions": 67,
+        "completion_token_allowance": 274432,
+        "usage": {
+          "reasoning_tokens": {
+            "known_total": 36658,
+            "missing_admissions": 0
+          },
+          "output_tokens": {
+            "known_total": 39310,
+            "missing_admissions": 0
+          },
+          "input_tokens": {
+            "known_total": 40902,
+            "missing_admissions": 0
+          }
+        }
+      },
+      "v3": {
+        "admissions": 67,
+        "completion_token_allowance": 274432,
+        "usage": {
+          "reasoning_tokens": {
+            "known_total": 43841,
+            "missing_admissions": 0
+          },
+          "output_tokens": {
+            "known_total": 56698,
+            "missing_admissions": 0
+          },
+          "input_tokens": {
+            "known_total": 43896,
+            "missing_admissions": 0
+          }
+        }
+      },
+      "shadow": {
+        "admissions": 1,
+        "completion_token_allowance": 4096,
+        "usage": {
+          "reasoning_tokens": {
+            "known_total": 865,
+            "missing_admissions": 0
+          },
+          "output_tokens": {
+            "known_total": 908,
+            "missing_admissions": 0
+          },
+          "input_tokens": {
+            "known_total": 635,
+            "missing_admissions": 0
+          }
+        }
+      },
+      "physical": {
+        "admissions": 115,
+        "completion_token_allowance": 471040,
+        "usage": {
+          "reasoning_tokens": {
+            "known_total": 71498,
+            "missing_admissions": 0
+          },
+          "output_tokens": {
+            "known_total": 86291,
+            "missing_admissions": 0
+          },
+          "input_tokens": {
+            "known_total": 76253,
+            "missing_admissions": 0
+          }
+        }
+      }
+    },
+    "receipts": {
+      "checkpointed_requests": 115,
+      "terminal_receipts": 115,
+      "unique_response_ids": 115
+    }
+  }
+}
