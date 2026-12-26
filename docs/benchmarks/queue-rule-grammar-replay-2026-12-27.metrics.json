@@ -1,0 +1,484 @@
+{
+  "kind": "development_replay",
+  "new_calls": 0,
+  "native_response_ids": 324,
+  "summary": {
+    "including_both_solo_prefixes": {
+      "draws": 53,
+      "reference": {
+        "exact": 51,
+        "repaired": 25,
+        "damaged": 0,
+        "solo": {
+          "exact": 31,
+          "semantic_wrong": 22
+        },
+        "calls": 129,
+        "downstream": {
+          "verifier": 17,
+          "verified_regenerate": 6
+        }
+      },
+      "grammar": {
+        "exact": 53,
+        "repaired": 27,
+        "damaged": 0,
+        "solo": {
+          "exact": 33,
+          "semantic_wrong": 20
+        },
+        "calls": 115,
+        "downstream": {
+          "verifier": 7,
+          "verified_regenerate": 2
+        }
+      }
+    },
+    "draws": 60,
+    "unique_cases": 40,
+    "comparable": 55,
+    "comparable_cases": 37,
+    "drafts": {
+      "exact": 27,
+      "semantic_wrong": 28
+    },
+    "reference": {
+      "exact": 53,
+      "repaired": 26,
+      "damaged": 0,
+      "solo": {
+        "exact": 31,
+        "semantic_wrong": 22,
+        "unobserved": 2
+      },
+      "calls": 137,
+      "downstream": {
+        "verifier": 19,
+        "verified_regenerate": 8
+      }
+    },
+    "grammar": {
+      "exact": 55,
+      "repaired": 28,
+      "damaged": 0,
+      "solo": {
+        "exact": 33,
+        "semantic_wrong": 20,
+        "unobserved": 2
+      },
+      "calls": 123,
+      "downstream": {
+        "verifier": 9,
+        "verified_regenerate": 4
+      }
+    },
+    "wins": [
+      "replication_reinsert_after_batch/2",
+      "retention_advance_to_next_line/1"
+    ],
+    "losses": [],
+    "shortcuts": [
+      "rep_free_first_in_line/1",
+      "rep_free_second_admission/1",
+      "replication_reinsert_after_batch/1",
+      "rep_free_first_in_line/2",
+      "rep_free_second_admission/2",
+      "replication_reinsert_after_batch/2",
+      "rep_free_first_in_line/3",
+      "replication_reinsert_after_batch/3",
+      "retention_advance_to_next_line/1",
+      "retention_last_admission/1"
+    ],
+    "unobserved": {
+      "reference": [
+        "rep_free_place_after_return/2",
+        "rep_free_second_admission/3",
+        "retention_opening_only/1",
+        "retention_before_current_row/1",
+        "verifier_due_added_in_last_run/2"
+      ],
+      "grammar": [
+        "rep_free_place_after_return/2",
+        "retention_before_current_row/1",
+        "verifier_due_added_in_last_run/2"
+      ]
+    }
+  },
+  "changed_or_missing": [
+    {
+      "key": "rep_free_first_in_line/1",
+      "id": "rep_free_first_in_line",
+      "draft": "exact",
+      "reference": {
+        "grade": "exact",
+        "solo": "exact",
+        "calls": 3,
+        "reason": "all_fields_confirmed",
+        "downstream": {
+          "verifier": 1,
+          "verified_regenerate": 0
+        }
+      },
+      "grammar": {
+        "grade": "exact",
+        "solo": "exact",
+        "calls": 2,
+        "reason": "retain_queue_confirmed",
+        "downstream": {
+          "verifier": 0,
+          "verified_regenerate": 0
+        }
+      }
+    },
+    {
+      "key": "rep_free_second_admission/1",
+      "id": "rep_free_second_admission",
+      "draft": "exact",
+      "reference": {
+        "grade": "exact",
+        "solo": "exact",
+        "calls": 3,
+        "reason": "all_fields_confirmed",
+        "downstream": {
+          "verifier": 1,
+          "verified_regenerate": 0
+        }
+      },
+      "grammar": {
+        "grade": "exact",
+        "solo": "exact",
+        "calls": 2,
+        "reason": "retain_queue_confirmed",
+        "downstream": {
+          "verifier": 0,
+          "verified_regenerate": 0
+        }
+      }
+    },
+    {
+      "key": "replication_reinsert_after_batch/1",
+      "id": "replication_reinsert_after_batch",
+      "draft": "semantic_wrong",
+      "reference": {
+        "grade": "exact",
+        "solo": "semantic_wrong",
+        "calls": 4,
+        "reason": "verified_claims_cover_all_changes",
+        "downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        }
+      },
+      "grammar": {
+        "grade": "exact",
+        "solo": "exact",
+        "calls": 2,
+        "reason": "commit_queue_claims",
+        "downstream": {
+          "verifier": 0,
+          "verified_regenerate": 0
+        }
+      }
+    },
+    {
+      "key": "rep_free_first_in_line/2",
+      "id": "rep_free_first_in_line",
+      "draft": "exact",
+      "reference": {
+        "grade": "exact",
+        "solo": "exact",
+        "calls": 3,
+        "reason": "all_fields_confirmed",
+        "downstream": {
+          "verifier": 1,
+          "verified_regenerate": 0
+        }
+      },
+      "grammar": {
+        "grade": "exact",
+        "solo": "exact",
+        "calls": 2,
+        "reason": "retain_queue_confirmed",
+        "downstream": {
+          "verifier": 0,
+          "verified_regenerate": 0
+        }
+      }
+    },
+    {
+      "key": "rep_free_second_admission/2",
+      "id": "rep_free_second_admission",
+      "draft": "exact",
+      "reference": {
+        "grade": "exact",
+        "solo": "exact",
+        "calls": 4,
+        "reason": "no_independent_field_agreement",
+        "downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        }
+      },
+      "grammar": {
+        "grade": "exact",
+        "solo": "exact",
+        "calls": 2,
+        "reason": "retain_queue_confirmed",
+        "downstream": {
+          "verifier": 0,
+          "verified_regenerate": 0
+        }
+      }
+    },
+    {
+      "key": "rep_free_place_after_return/2",
+      "id": "rep_free_place_after_return",
+      "draft": "semantic_wrong",
+      "reference": {
+        "grade": null,
+        "solo": "exact",
+        "calls": 4,
+        "reason": "missing_matching_regeneration",
+        "downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        }
+      },
+      "grammar": {
+        "grade": null,
+        "solo": "exact",
+        "calls": 4,
+        "reason": "missing_matching_regeneration",
+        "downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        }
+      }
+    },
+    {
+      "key": "replication_reinsert_after_batch/2",
+      "id": "replication_reinsert_after_batch",
+      "draft": "semantic_wrong",
+      "reference": {
+        "grade": "semantic_wrong",
+        "solo": "exact",
+        "calls": 4,
+        "reason": "no_independent_field_agreement",
+        "downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        }
+      },
+      "grammar": {
+        "grade": "exact",
+        "solo": "exact",
+        "calls": 2,
+        "reason": "commit_queue_source",
+        "downstream": {
+          "verifier": 0,
+          "verified_regenerate": 0
+        }
+      }
+    },
+    {
+      "key": "rep_free_first_in_line/3",
+      "id": "rep_free_first_in_line",
+      "draft": "exact",
+      "reference": {
+        "grade": "exact",
+        "solo": "exact",
+        "calls": 3,
+        "reason": "all_fields_confirmed",
+        "downstream": {
+          "verifier": 1,
+          "verified_regenerate": 0
+        }
+      },
+      "grammar": {
+        "grade": "exact",
+        "solo": "exact",
+        "calls": 2,
+        "reason": "retain_queue_confirmed",
+        "downstream": {
+          "verifier": 0,
+          "verified_regenerate": 0
+        }
+      }
+    },
+    {
+      "key": "rep_free_second_admission/3",
+      "id": "rep_free_second_admission",
+      "draft": "semantic_wrong",
+      "reference": {
+        "grade": null,
+        "solo": "exact",
+        "calls": 4,
+        "reason": "missing_matching_regeneration",
+        "downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        }
+      },
+      "grammar": {
+        "grade": "exact",
+        "solo": "exact",
+        "calls": 2,
+        "reason": "commit_queue_source",
+        "downstream": {
+          "verifier": 0,
+          "verified_regenerate": 0
+        }
+      }
+    },
+    {
+      "key": "replication_reinsert_after_batch/3",
+      "id": "replication_reinsert_after_batch",
+      "draft": "exact",
+      "reference": {
+        "grade": "exact",
+        "solo": "semantic_wrong",
+        "calls": 3,
+        "reason": "all_fields_confirmed",
+        "downstream": {
+          "verifier": 1,
+          "verified_regenerate": 0
+        }
+      },
+      "grammar": {
+        "grade": "exact",
+        "solo": "exact",
+        "calls": 2,
+        "reason": "retain_queue_confirmed",
+        "downstream": {
+          "verifier": 0,
+          "verified_regenerate": 0
+        }
+      }
+    },
+    {
+      "key": "retention_advance_to_next_line/1",
+      "id": "retention_advance_to_next_line",
+      "draft": "semantic_wrong",
+      "reference": {
+        "grade": "semantic_wrong",
+        "solo": "exact",
+        "calls": 4,
+        "reason": "uncovered_discrepancy",
+        "downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        }
+      },
+      "grammar": {
+        "grade": "exact",
+        "solo": "exact",
+        "calls": 2,
+        "reason": "commit_queue_source",
+        "downstream": {
+          "verifier": 0,
+          "verified_regenerate": 0
+        }
+      }
+    },
+    {
+      "key": "retention_opening_only/1",
+      "id": "retention_opening_only",
+      "draft": "semantic_wrong",
+      "reference": {
+        "grade": null,
+        "solo": "semantic_wrong",
+        "calls": 4,
+        "reason": "missing_matching_regeneration",
+        "downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        }
+      },
+      "grammar": {
+        "grade": "exact",
+        "solo": "semantic_wrong",
+        "calls": 2,
+        "reason": "commit_queue_source",
+        "downstream": {
+          "verifier": 0,
+          "verified_regenerate": 0
+        }
+      }
+    },
+    {
+      "key": "retention_before_current_row/1",
+      "id": "retention_before_current_row",
+      "draft": "semantic_wrong",
+      "reference": {
+        "grade": null,
+        "solo": "exact",
+        "calls": 4,
+        "reason": "missing_matching_regeneration",
+        "downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        }
+      },
+      "grammar": {
+        "grade": null,
+        "solo": "exact",
+        "calls": 4,
+        "reason": "missing_matching_regeneration",
+        "downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        }
+      }
+    },
+    {
+      "key": "retention_last_admission/1",
+      "id": "retention_last_admission",
+      "draft": "exact",
+      "reference": {
+        "grade": "exact",
+        "solo": "exact",
+        "calls": 3,
+        "reason": "all_fields_confirmed",
+        "downstream": {
+          "verifier": 1,
+          "verified_regenerate": 0
+        }
+      },
+      "grammar": {
+        "grade": "exact",
+        "solo": "exact",
+        "calls": 2,
+        "reason": "retain_queue_confirmed",
+        "downstream": {
+          "verifier": 0,
+          "verified_regenerate": 0
+        }
+      }
+    },
+    {
+      "key": "verifier_due_added_in_last_run/2",
+      "id": "verifier_due_added_in_last_run",
+      "draft": "semantic_wrong",
+      "reference": {
+        "grade": null,
+        "solo": "exact",
+        "calls": 4,
+        "reason": "missing_matching_regeneration",
+        "downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        }
+      },
+      "grammar": {
+        "grade": null,
+        "solo": "exact",
+        "calls": 4,
+        "reason": "missing_matching_regeneration",
+        "downstream": {
+          "verifier": 1,
+          "verified_regenerate": 1
+        }
+      }
+    }
+  ]
+}
