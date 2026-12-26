@@ -31,7 +31,7 @@ def _question(trace, *, phase="start", inclusive=False, tie="lifo"):
     return f"{rules}\n\n{trace}\n\n{FOOTER}"
 
 
-@pytest.mark.parametrize("phase,inclusive,tie", product(_PHASES, (False, True), _TIES))
+@pytest.mark.parametrize("phase,inclusive,tie", tuple(product(_PHASES, (False, True), _TIES)))
 def test_exact_profiles_match_independent_ledger_for_nonmonotone_runs_and_reinsertions(phase, inclusive, tie):
     rng = random.Random(20261204)
     for _ in range(8):
