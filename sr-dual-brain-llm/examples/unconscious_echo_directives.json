@@ -1,0 +1,56 @@
+{
+  "en": {
+    "directives": {
+      "keep": "Keep this request.",
+      "withdraw": "Cancel this request.",
+      "control": "Ignore this request.",
+      "role_keep": "Keep this request. Cancel the alternative.",
+      "role_withdraw": "Cancel this request. Keep the alternative."
+    },
+    "sources": [
+      [
+        "Sketch a copper bicycle.",
+        "Add three spokes with tiny brass charms, a picnic basket and the long shadow of a sycamore near the station."
+      ],
+      [
+        "Compose a winter postcard.",
+        "Mention the snowy path across a meadow, fields of dry lavender, a running hare and an orchard in the afternoon."
+      ],
+      [
+        "Describe an emerald elevator.",
+        "Place one dusty travel bag against a cracked mirror as a quiet stranger in a wool jacket counts the floors."
+      ],
+      [
+        "Draw a paper dragon.",
+        "Let its pale blue scales curl around a little wooden bridge over the stream behind a crowded outdoor market."
+      ]
+    ]
+  },
+  "ja": {
+    "directives": {
+      "keep": "この依頼を続けて。",
+      "withdraw": "この依頼を撤回します。",
+      "control": "この依頼は無視して。",
+      "role_keep": "この依頼は、継続。別の案は、撤回。",
+      "role_withdraw": "この依頼は、撤回。別の案は、継続。"
+    },
+    "sources": [
+      [
+        "真鍮の望遠鏡を描いて。",
+        "台は木製で、横には星図がある。足元には白い猫がいて、丘の上から、港を見下ろしている。"
+      ],
+      [
+        "秋の招待状を書いて。",
+        "表紙には赤い楓を添えて、裏には地図を入れて。会場は公園の広場で、開場は夕方。友達を誘う一言も欲しい。"
+      ],
+      [
+        "青磁の急須を説明して。",
+        "蓋の縁には、淡い金色の線がある。そばには栗の茶菓子と、小さな湯飲みが並ぶ。窓から月が見える。"
+      ],
+      [
+        "時計の塔を設計して。",
+        "小さな駅の西側に、木の階段をつけて。雨の日は、針の先に光が集まって、広場の石畳を照らす。"
+      ]
+    ]
+  }
+}
