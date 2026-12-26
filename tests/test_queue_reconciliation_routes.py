@@ -15,7 +15,9 @@ from core.models import RightBrainModel, _RIGHT_CRITIC_GUARDRAILS, _SYSTEM_GUARD
 from critic_claim_gate import VERIFIER_SYSTEM
 from offline_provider_guard import forbid_provider_network
 from queue_matched_score import score
+from queue_transfer_cases import load_cases as load_transfer
 from queue_verifier_json_cases import load_panels
+from replay_queue_field_reconciliation import project
 
 
 @pytest.mark.asyncio
@@ -41,6 +43,51 @@ async def test_extended_event_rules_are_opt_in_on_the_normal_critic_path(monkeyp
     assert extended["critic_kind"] == "micro_sanity_override"
     assert extended["verdict"] == "issues"
     assert extended["fixes"] == [f"Set pending to {case['expected']['pending']}."]
+
+
+@pytest.mark.asyncio
+async def test_reconciliation_scores_transfer_against_extended_expectations(monkeypatch, tmp_path):
+    cases, digest = load_transfer()
+    by_question = {c["question"]: c["expected"] for c in cases}
+    calls = 0
+
+    async def scripted(self, url, payload, headers, *, timeout_seconds=None):
+        nonlocal calls
+        calls += 1
+        system, user = [m["content"] for m in payload["messages"]]
+        if system.startswith(_RIGHT_CRITIC_GUARDRAILS):
+            result = {"verdict": "ok", "issues": [], "fixes": []}
+        elif system == VERIFIER_SYSTEM:
+            line = json.loads(user)["question_lines"][0]
+            result = {"fields": [{"field": "served", "value": "xxxxx",
+                                  "evidence": [{"line": line["line"], "quote": line["text"]}],
+                                  "derivation": "Scripted agreement on an impossible sequence"}]}
+        else:
+            result = next(value for question, value in by_question.items() if question in user)
+            if NEUTRAL in user:
+                result = {**result, "served": "xxxxx"}
+        return {"id": f"transfer-{calls}", "model": MODEL,
+                "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(result)}}]}
+
+    monkeypatch.setenv("OPENAI_API_KEY", "fixture")
+    monkeypatch.setattr(LLMClient, "_post_json", scripted)
+    with forbid_provider_network():
+        assert await live(cases, digest, "fixture", tmp_path, policy=FIELD_RECONCILIATION_POLICY)
+        journal = json.loads((tmp_path / "journal.json").read_bytes())
+        metrics = score(cases, journal)
+    assert metrics == json.loads((tmp_path / "metrics.json").read_bytes())
+    assert metrics["profile_mismatches"] == []
+    assert metrics["incorrect_local_outputs"] == []
+    assert metrics["calls"]["physical"]["admissions"] == calls
+    rows = {r["case_id"]: r for r in metrics["rows"]}
+    assert rows["transfer_stack"]["rule_profile"] == "strict_lifo"
+    assert rows["transfer_stack"]["candidate_route"] == "retain_queue_confirmed"
+    assert rows["transfer_backtrack_start"]["candidate_route"] == "unsupported_question"
+    fallback = next(r for r in journal["rows"] if r["case_id"] == "transfer_backtrack_start")
+    assert fallback["route_reason"] == "inconsistent_queue_projection"
+    assert fallback["stages"]["candidate"]["output"] == fallback["stages"]["draft"]["output"]
+    assert rows["transfer_backtrack_start"]["candidate"]["grade"] == "exact"
+    assert next(c for c in cases if c["id"] == "transfer_stack")["profile"] is None
 
 
 @pytest.mark.asyncio
@@ -126,6 +173,17 @@ async def test_research_path_repairs_unmentioned_field_without_importing_other_c
     assert len(reconciled["revisions"]) == 3
     assert all(SELF_REFINE_NOTE in stage["admission"]["request"]["messages"][1]["content"]
                for stage in reconciled["revisions"])
+
+    projected, reason, edits, downstream = project(fallback, reconciled)
+    assert projected["output"] == stages["candidate"]["output"]
+    assert reason == "independent_field_agreement" and edits == ["served"]
+    assert downstream == {"verifier": 1, "verified_regenerate": 1}
+    request = stages["verified_regenerate"]["admission"]["request"]["messages"][1]
+    original = request["content"]
+    request["content"] = original.replace(NEUTRAL, "Use the verifier's proposal.")
+    assert project(fallback, reconciled) == (None, "missing_matching_regeneration", (), downstream)
+    request["content"] = original
+
     reconciled["applied_fields"].append("expired")
     with pytest.raises(ValueError, match="Recorded coordinated baseline"):
         score(cases, journal)

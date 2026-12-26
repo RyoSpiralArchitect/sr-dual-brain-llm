@@ -17,7 +17,7 @@ from critic_e2e_score import grade
 from offline_provider_guard import forbid_provider_network
 from queue_incomplete_retention_cases import load_cases as load_retention
 from queue_replication_cases import load_cases as load_replication
-from queue_replication_score import score_root
+from queue_replication_score import read_audited_journal, score_root
 from queue_verifier_response import normalize_verifier_response
 
 
@@ -81,8 +81,9 @@ def replay(replication, retention):
     rows = []
     provenance = {}
     strict_finals = 0
+    identifiers = set()
     for label, folder, cases, digest in cohorts:
-        journal = json.loads((folder / "journal.json").read_bytes())
+        journal = read_audited_journal(folder, digest, identifiers)
         by_id = {case["id"]: case for case in cases}
         grades = Counter()
         for row in journal["rows"]:

@@ -13,6 +13,7 @@ from benchmark_critic_ok_check import INJECTED_OK
 from core.event_queue import QueueEvent, derive_queue, queue_corrections, queue_trace_events, queue_trace_size
 from event_queue_cases import FOOTER, RULES
 from event_queue_policy import check_queue_draft
+from queue_field_reconciliation import _consistent
 from queue_order_cases import _oracle, _PHASES, _TIES
 from queue_verifier_json_cases import load_cases
 
@@ -46,6 +47,7 @@ def test_exact_profiles_match_independent_ledger_for_nonmonotone_runs_and_reinse
         expected = dict(zip(_FIELDS, _oracle(trace, phase, inclusive, tie), strict=True))
         result = derive_queue(question, _FIELDS, **_FLAGS, extended_semantics=True)
         assert result.answer == expected
+        assert _consistent(expected, queue_trace_events(question, _FIELDS))
         if phase == "start" or tie == "lifo":
             assert derive_queue(question, _FIELDS, **_FLAGS) is None
         else:

@@ -8,12 +8,14 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sr-dual-brain-llm/scripts"))
 from benchmark_queue_replication import run
+from benchmark_critic_e2e import unavailable
 from benchmark_queue_matched import MODEL
 from core.llm_client import LLMClient
 from core.models import _RIGHT_CRITIC_GUARDRAILS, _SYSTEM_GUARDRAILS
 from critic_claim_gate import VERIFIER_SYSTEM
 from offline_provider_guard import forbid_provider_network
-from queue_replication_score import score_root
+import queue_replication_score
+from queue_replication_score import read_audited_journal, score_root
 from queue_transfer_cases import load_cases  # Keep the replication holdout unopened in this test.
 
 
@@ -68,6 +70,40 @@ async def test_replication_draws_use_new_responses_and_stop_after_failure(monkey
     assert all(result["criteria"].values())
     assert len({r["journal_sha256"] for r in result["rounds"]}) == 3
     assert all(r["calls"]["candidate"]["admissions"] == r["calls"]["baseline"]["admissions"] for r in result["rounds"])
+    # A spurious shadow can replace v3 in replay even without adding any request.
+    # Agreeing with a forged row checkpoint must not authorize it.
+    folder = root / "round-1"
+    journal_path = folder / "journal.json"
+    checkpoint = folder / "checkpoints/00-row.json"
+    journal_bytes, row_bytes = journal_path.read_bytes(), checkpoint.read_bytes()
+    recorded = result["rounds"][0]["journal_sha256"]
+    identifiers = set()
+    assert read_audited_journal(folder, recorded, identifiers) == json.loads(journal_bytes)
+    with pytest.raises(ValueError, match="repeated native response ID"):
+        read_audited_journal(folder, recorded, identifiers)
+    forged = json.loads(journal_bytes)
+    row = forged["rows"][0]
+    row["previous_regeneration"] = {"stage": {**unavailable(), "output": "injected", "output_status": "complete"}}
+    journal_path.write_text(json.dumps(forged))
+    checkpoint.write_text(json.dumps(row))
+    with pytest.raises(ValueError, match="changed after receipt audit"):
+        read_audited_journal(folder, recorded, set())
+    with pytest.raises(ValueError, match="previous_regeneration"):
+        score_root(cases, digest, root)
+    journal_path.write_bytes(journal_bytes)
+    checkpoint.write_bytes(row_bytes)
+
+    original_audit = queue_replication_score._audit_receipts
+
+    def discrepant_audit(*args, **kwargs):
+        counts = original_audit(*args, **kwargs)
+        counts["checkpointed_requests"] -= 1
+        return counts
+
+    with monkeypatch.context() as patch:
+        patch.setattr(queue_replication_score, "_audit_receipts", discrepant_audit)
+        with pytest.raises(ValueError, match="reconcile"):
+            score_root(cases, digest, root)
     with pytest.raises(ValueError, match="repeated native response ID"):
         score_root(cases, digest, root, excluded_journals=[root / "round-1/journal.json"])
     shutil.copytree(root / "round-1", root / "round-2", dirs_exist_ok=True)

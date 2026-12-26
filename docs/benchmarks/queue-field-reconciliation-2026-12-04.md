@@ -23,16 +23,27 @@ source quotation checks. It then regenerates from the question and draft with ne
 notes, keeping the verifier's values out of the regeneration prompt. It projects
 only draft changes that match both outputs. Before applying the patch, it checks
 the queue identity `2 × successes + expired + ignored + pending = event count`
-and the served string's length bounds. With no corroborated change or an inconsistent
-projection, the research fallback retains the draft. With no admissible verifier
-fields, the legacy route handles the answer. The call budget and the receipt validator
-use the same routing decision. This fallback uses two responses from the same model,
-so agreement and count conservation can still admit semantically wrong values.
+and bounds the counts by the actual puts, distinct names and serve events.
+The served string must split into exactly the reported number of names in a
+feasible order. Each name needs an earlier put and another put after each use
+before it can be served again. With overlapping names the check explores up to
+16,384 distinct states. An exhausted search, an inconsistent projection or
+no corroborated change keeps the original draft. With no admissible verifier
+fields, the legacy route handles the answer. These structural checks leave
+priority and expiry unresolved. Two responses from the same model can still
+agree on a semantically wrong answer.
+
+The call budget and receipt validator use the same routing decision.
+The transfer benchmark keeps the original fixture digest. Its evaluator
+expects `strict_lifo` for `transfer_stack` under the new policy and still
+expects abstention on the ambiguous `transfer_backtrack_start`.
 
 ## Replay of three native archives
 
-Replay validates the old receipts and grades the new output against the frozen
-typed answer key. It reuses an old regeneration only when its native request
+Replay validates the old receipts, rejects shadow calls from other policies,
+checks journal hashes again before use and rejects repeated response IDs
+across the six journals. It grades the new output against the frozen typed
+answer key. It reuses an old regeneration only when its native request
 matches the new prompt, including the notes. Five cases require a generation
 whose prompt has no matching saved receipt and stay unobserved. Each row compares
 against the original candidate for that experiment. These examples informed

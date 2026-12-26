@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Replay source derivation and per-field reconciliation on archived native runs."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
@@ -17,7 +16,7 @@ from offline_provider_guard import forbid_provider_network
 from queue_coordination import plan_coordination
 from queue_incomplete_retention_cases import load_cases as load_retention
 from queue_replication_cases import load_cases as load_replication
-from queue_replication_score import score_root
+from queue_replication_score import read_audited_journal, score_root
 from queue_verifier_json_cases import load_cases as load_verifier, load_panels
 
 
@@ -70,16 +69,16 @@ def project(case, row):
     return {"output": result, "output_status": status, "terminal": terminal}, reason, fields, downstream
 
 
-def _audit(label, directories, cases):
+def _audit(label, directories, cases, scored, identifiers):
     indexed = {c["id"]: c for c in cases}
     rows, journals = [], []
-    for draw, directory in enumerate(directories, 1):
-        raw = (directory / "journal.json").read_bytes()
-        native = json.loads(raw)
+    for draw, (directory, receipt) in enumerate(zip(directories, scored, strict=True), 1):
+        digest = receipt["journal_sha256"]
+        native = read_audited_journal(directory, digest, identifiers)
         if not native["complete"] or native.get("stop_reason"):
             raise ValueError("Replay requires a complete archive")
         old_policy = TRIAL_BY_POLICY[native["queue_policy"]]
-        journals.append({"sha256": hashlib.sha256(raw).hexdigest(), "fixture_sha256": native["fixture_sha256"],
+        journals.append({"sha256": digest, "fixture_sha256": native["fixture_sha256"],
                          "policy": native["queue_policy"], "source": native["source"]})
         for row in native["rows"]:
             case = indexed[row["case_id"]]
@@ -128,10 +127,13 @@ def replay(replication, retention, verifier):
                score_verifier(load_panels(), new_digest, verifier))
     if not all(report["complete"] for report in reports):
         raise ValueError("The three source experiments must be complete")
+    identifiers = set()
     cohorts = [
-        _audit("unseen_replication", [replication / f"round-{i}" for i in range(1, 4)], old_cases),
-        _audit("incomplete_retention", [retention], recent_cases),
-        _audit("verifier_json", [verifier / f"panel-{i}" for i in range(1, 3)], new_cases),
+        _audit("unseen_replication", [replication / f"round-{i}" for i in range(1, 4)],
+               old_cases, reports[0]["rounds"], identifiers),
+        _audit("incomplete_retention", [retention], recent_cases, [reports[1]], identifiers),
+        _audit("verifier_json", [verifier / f"panel-{i}" for i in range(1, 3)],
+               new_cases, reports[2]["panels"], identifiers),
     ]
     return {"cohorts": cohorts, "pooled": _summary([r for cohort in cohorts for r in cohort["rows"]])}
 

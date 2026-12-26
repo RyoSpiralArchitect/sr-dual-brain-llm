@@ -9,7 +9,7 @@ from coordinated_policy import answer_fields, select_answer, select_route, suppo
 from critic_e2e_score import grade
 from offline_provider_guard import forbid_provider_network
 from queue_replication_cases import load_cases
-from queue_replication_score import score_root
+from queue_replication_score import read_audited_journal, score_root
 
 
 def replay(root):
@@ -20,11 +20,12 @@ def replay(root):
         raise ValueError("Historical replication archive is incomplete")
 
     trials = []
+    identifiers = set()
     totals = dict.fromkeys(("old_exact", "candidate_exact", "old_repairs", "candidate_repairs",
                             "old_damage", "candidate_damage", "old_regenerations", "omitted"), 0)
     for recorded in receipt_scores["rounds"]:
         number = recorded["round"]
-        journal = json.loads((root / f"round-{number}" / "journal.json").read_bytes())
+        journal = read_audited_journal(root / f"round-{number}", recorded["journal_sha256"], identifiers)
         for row in journal["rows"]:
             stages = row["stages"]
             draft = stages["draft"]
