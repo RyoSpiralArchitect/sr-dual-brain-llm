@@ -5,8 +5,8 @@ import json
 
 from benchmark_critic_reviewer_only import CAP, MODEL
 from benchmark_event_queue_check import CALL_STAGES, FINAL, schedule, summarize
-from benchmark_queue_matched import EFFORT, MAX_PHYSICAL_CALLS, TRANSFER_POLICY
-from queue_matched_score import score
+from benchmark_queue_matched import EFFORT, EXACT_POLICY, MAX_PHYSICAL_CALLS, TRANSFER_POLICY
+from queue_matched_score import score, validate_shadow_policy
 
 
 ROUNDS = 3
@@ -14,7 +14,8 @@ CASES = 10
 DOWNSTREAM = ("verifier", FINAL)
 
 
-def admitted_stages(row):
+def admitted_stages(row, policy):
+    validate_shadow_policy(policy, row)
     for name in CALL_STAGES:
         yield name, row["stages"][name]
     for revision in row["revisions"]:
@@ -37,14 +38,27 @@ def _record_id(receipt, identifiers):
     return 0
 
 
+def _record_journal_ids(journal, identifiers):
+    for row in journal["rows"]:
+        for _, stage in admitted_stages(row, journal.get("queue_policy", EXACT_POLICY)):
+            _record_id(stage["admission"], identifiers)
+
+
 def prior_ids(paths):
     identifiers = set()
     for path in paths:
-        journal = json.loads(path.read_bytes())
-        for row in journal["rows"]:
-            for _, stage in admitted_stages(row):
-                _record_id(stage["admission"], identifiers)
+        _record_journal_ids(json.loads(path.read_bytes()), identifiers)
     return identifiers
+
+
+def read_audited_journal(folder, expected_sha, identifiers):
+    """Replay only the bytes the scorer audited and keep IDs unique across cohorts."""
+    raw = (folder / "journal.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected_sha:
+        raise ValueError("Journal changed after receipt audit")
+    journal = json.loads(raw)
+    _record_journal_ids(journal, identifiers)
+    return journal
 
 
 def _audit_receipts(path, cases, journal, identifiers, *, max_per_case=7):
@@ -82,7 +96,7 @@ def _audit_receipts(path, cases, journal, identifiers, *, max_per_case=7):
             known_ids += _record_id(receipt, identifiers)
         grouped[index].append((before["stage"], receipt))
     for i, row in enumerate(journal["rows"]):
-        native = [(n, s["admission"]) for n, s in admitted_stages(row) if s["admission"]]
+        native = [(n, s["admission"]) for n, s in admitted_stages(row, journal["queue_policy"]) if s["admission"]]
         if grouped[i] != native:
             raise ValueError("Scored stages do not reproduce the native request sequence")
         if json.loads((checks / f"{i:02d}-row.json").read_bytes()) != row:
@@ -179,8 +193,10 @@ def score_root(cases, digest, root, *, excluded_journals=()):
             raise ValueError("Round source, policy or fixture differs from protocol")
         metrics = score(cases, journal)
         receipts = _audit_receipts(path, cases, journal, identifiers)
-        if receipts["checkpointed_requests"] > MAX_PHYSICAL_CALLS:
-            raise ValueError("Exceeded round physical admission limit")
+        count = receipts["checkpointed_requests"]
+        physical = metrics["previous_policy_comparison"]["all_physical_cost"]["admissions"]
+        if count > MAX_PHYSICAL_CALLS or count - receipts["requests_outside_scored_prefix"] != physical:
+            raise ValueError("Native requests exceed round cap or fail to reconcile")
         rows = _compact_rows(metrics)
         summary = _summary(rows, [metrics], CASES)
         complete = journal["complete"] and summary["matched"] == CASES

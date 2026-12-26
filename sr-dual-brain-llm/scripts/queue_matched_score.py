@@ -5,12 +5,32 @@ import math
 from benchmark_critic_reviewer_only import CAP, MODEL, SECONDS, canonical, sha
 from benchmark_event_queue_check import BATCH_SIZE, CALL_STAGES, local_answer, schedule, summarize
 from benchmark_queue_matched import (
-    EFFORT, EXACT_POLICY, FIELDS, MAX_PHYSICAL_CALLS, RETAIN_INCOMPLETE_POLICY, SELF_REFINE_NOTE, TRIAL_BY_POLICY,
-    TRANSFER_POLICIES, VERIFIER_JSON_POLICY, WORDING_POLICY, experiment_stop_reason, next_revision_input, row_stop_reason,
+    EFFORT, EXACT_POLICY, FIELD_RECONCILIATION_POLICY, FIELDS, MAX_PHYSICAL_CALLS,
+    RETAIN_INCOMPLETE_POLICY, SELF_REFINE_NOTE, TRIAL_BY_POLICY, TRANSFER_POLICIES,
+    VERIFIER_JSON_POLICY, WORDING_POLICY, experiment_stop_reason, next_revision_input, row_stop_reason,
 )
 from coordinated_receipt import validate_coordinated_row, validate_revision
 from critic_e2e_score import _stage_metrics, _stage_summary, grade
 from queue_matched_wording import compare_wording
+
+
+# Evaluator-only labels for frozen controls whose original v3 profile is None.
+# Keep the fixture hashes intact. A bare "at one timestamp" still does not
+# specify whether a backwards time jump starts a new run.
+_RECONCILIATION_PROFILES = {
+    "transfer_stack": "strict_lifo",
+    "transfer_backtrack_start": None,
+    "replication_reverse_age": "after_inclusive_lifo",
+    "replication_opening_sweep": "start_strict_latest",
+    "verifier_open_then_reenter": "start_inclusive_earliest",
+    "verifier_wrap_at_lower_time": "start_strict_latest",
+    "verifier_recent_surviving_put": "after_strict_lifo",
+    "verifier_stack_through_end_sweep": "timestamp_inclusive_lifo",
+    "verifier_block_open_repeated_time": "start_strict_earliest",
+    "verifier_open_sweep_before_duplicate": "start_inclusive_latest",
+    "verifier_stack_after_batch_restart": "timestamp_strict_lifo",
+    "verifier_recent_successful_occurrence": "inclusive_lifo",
+}
 
 
 def _observed(stage):
@@ -49,6 +69,14 @@ def _quality(rows):
     return {arm: summarize(rows, arm) for arm in ("baseline", "candidate")}
 
 
+def validate_shadow_policy(policy, row):
+    """Only the matching policy auditor may authorize a shadow measurement."""
+    if "previous_route_shadow" in row and policy not in TRANSFER_POLICIES:
+        raise ValueError(f"Unexpected previous_route_shadow for {policy}")
+    if "previous_regeneration" in row and policy not in (RETAIN_INCOMPLETE_POLICY, VERIFIER_JSON_POLICY):
+        raise ValueError(f"Unexpected previous_regeneration for {policy}")
+
+
 def _replay(case, row, *, complete, response_ids, trial_type, expected_profile):
     if (row["case_id"] != case["id"] or row["variant"] != "natural" or type(row["rep"]) is not int or row["rep"] != 1
             or sorted(case["expected"]) != list(FIELDS)):
@@ -62,7 +90,8 @@ def _replay(case, row, *, complete, response_ids, trial_type, expected_profile):
                              coordinated=decision.output is None, reasoning_effort=EFFORT,
                              response_ids=response_ids,
                              retain_incomplete_without_approval=trial_type.retain_incomplete_without_approval,
-                             verifier_normalizer=trial_type.verifier_normalizer)
+                             verifier_normalizer=trial_type.verifier_normalizer,
+                             reconcile_queue_fields=trial_type.reconcile_queue_fields)
     local = row["local_check"]
     if (local["status"] != decision.status or local["rule_profile"] != decision.rule_profile or
             local["mismatched_fields"] != list(decision.mismatched_fields) or
@@ -127,8 +156,14 @@ def score(cases, journal):
     policy = journal.get("queue_policy", EXACT_POLICY)
     if policy not in TRIAL_BY_POLICY:
         raise ValueError("Unknown queue policy in journal")
+    for row in raw:
+        validate_shadow_policy(policy, row)
     # Expected profiles are evaluator-only. The live route gets no pair or case labels.
     profiles = {c["id"]: c["profile"] for c in cases}
+    if policy == FIELD_RECONCILIATION_POLICY:
+        for case_id, profile in profiles.items():
+            if profile is None:
+                profiles[case_id] = _RECONCILIATION_PROFILES.get(case_id)
     if policy == WORDING_POLICY:
         paired_profiles = {c["pair_id"]: c["profile"] for c in cases if c["group"] == "canonical" and c.get("pair_id")}
         for case in cases:

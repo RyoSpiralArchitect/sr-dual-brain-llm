@@ -66,6 +66,11 @@ async def test_replay_matches_caps_shared_draft_and_blind_revision_chain(monkeyp
     assert metrics["arms"]["candidate"]["wrong_to_exact"] == 2
     assert len(metrics["paired_gains"]) == 2
     row = next(row for row in rows if len(row["revisions"]) == 3)
+    for key in ("previous_route_shadow", "previous_regeneration"):
+        row[key] = {}
+        with pytest.raises(ValueError, match=key):
+            score(cases, journal)
+        del row[key]
     assert row["revisions"][0]["output"] in row["revisions"][1]["admission"]["request"]["messages"][1]["content"]
 
     for target, key, value, error in (

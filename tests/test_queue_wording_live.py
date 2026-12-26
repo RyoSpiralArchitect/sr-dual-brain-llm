@@ -24,7 +24,8 @@ from event_queue_cases import RULES, FOOTER
      {bench.WORDING_POLICY, bench.ARCHIVED_TRANSFER_POLICY}),
     ("Once every event in every consecutive equal-time group has run,", {bench.ARCHIVED_TRANSFER_POLICY}),
     ("Once all events in a consecutive block of equal-timestamp events have been processed,",
-     {bench.TRANSFER_POLICY, bench.RETAIN_INCOMPLETE_POLICY, bench.VERIFIER_JSON_POLICY}),
+     {bench.TRANSFER_POLICY, bench.RETAIN_INCOMPLETE_POLICY, bench.VERIFIER_JSON_POLICY,
+      bench.FIELD_RECONCILIATION_POLICY}),
 ])
 def test_journal_policy_id_selects_the_frozen_scope(phase, recognized):
     question = RULES.replace("Before every event", phase) + "\n\n1 put x 0 1\n2 serve\n\n" + FOOTER

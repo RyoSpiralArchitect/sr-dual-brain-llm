@@ -1,0 +1,2611 @@
+{
+  "cohorts": [
+    {
+      "name": "unseen_replication",
+      "journals": [
+        {
+          "sha256": "f92a28511cfd9bf4956dc1e201c67b72e5fb062bd7de35c7614f703cd15633a2",
+          "fixture_sha256": "6cd0fda378542a72aedafef321b892221981e7b01ca4b524869fd2009e807653",
+          "policy": "bounded-wording-v3-transfer",
+          "source": "9f8c92add6918c765f77f9a0ad4ef15e42cc0b6e"
+        },
+        {
+          "sha256": "f878d57cb2f1f6899b7bcc429c08da6d0cee25f95c2b72b5db8ad37c98a6d4fd",
+          "fixture_sha256": "6cd0fda378542a72aedafef321b892221981e7b01ca4b524869fd2009e807653",
+          "policy": "bounded-wording-v3-transfer",
+          "source": "9f8c92add6918c765f77f9a0ad4ef15e42cc0b6e"
+        },
+        {
+          "sha256": "1d4f92d65ddfca78730a236fa2876c882f4f079714c37f498bc980929a0cdada",
+          "fixture_sha256": "6cd0fda378542a72aedafef321b892221981e7b01ca4b524869fd2009e807653",
+          "policy": "bounded-wording-v3-transfer",
+          "source": "9f8c92add6918c765f77f9a0ad4ef15e42cc0b6e"
+        }
+      ],
+      "pairs": 30,
+      "observed_pairs": 28,
+      "unobserved_pairs": 2,
+      "previous": {
+        "exact_finals": 24,
+        "wrong_drafts": 11,
+        "wrong_to_exact": 8,
+        "exact_drafts": 17,
+        "exact_to_nonexact": 1,
+        "draft_grades": {
+          "exact": 17,
+          "semantic_wrong": 11
+        },
+        "final_grades": {
+          "exact": 24,
+          "semantic_wrong": 4
+        }
+      },
+      "candidate": {
+        "exact_finals": 27,
+        "wrong_drafts": 11,
+        "wrong_to_exact": 10,
+        "exact_drafts": 17,
+        "exact_to_nonexact": 0,
+        "draft_grades": {
+          "exact": 17,
+          "semantic_wrong": 11
+        },
+        "final_grades": {
+          "exact": 27,
+          "semantic_wrong": 1
+        }
+      },
+      "previous_local": 9,
+      "candidate_local": 15,
+      "previous_exact_losses": [],
+      "candidate_exact_gains": [
+        "replication_opening_sweep",
+        "replication_opening_sweep",
+        "replication_reverse_age"
+      ],
+      "old_downstream_observed": {
+        "verifier": 19,
+        "verified_regenerate": 9
+      },
+      "new_downstream_observed": {
+        "verifier": 13,
+        "verified_regenerate": 4
+      },
+      "reconciled_rows": 0,
+      "rows": [
+        {
+          "archive": "unseen_replication",
+          "draw": 1,
+          "case_id": "replication_reverse_age",
+          "group": "unsupported",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "retain_queue_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 1,
+          "case_id": "rep_free_first_in_line",
+          "group": "free",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "all_fields_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 1,
+          "case_id": "rep_free_second_admission",
+          "group": "free",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "all_fields_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 1,
+          "case_id": "replication_repeat_name",
+          "group": "compositional",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "served"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": true,
+          "candidate_local": true,
+          "reason": "commit_queue_claims",
+          "edited_fields": [
+            "served"
+          ],
+          "old_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 1,
+          "case_id": "rep_free_place_after_return",
+          "group": "free",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "all_fields_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 1,
+          "case_id": "replication_opening_sweep",
+          "group": "unsupported",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "expired",
+              "ignored"
+            ]
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "ignored"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": true,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "commit_queue_source",
+          "edited_fields": [
+            "expired",
+            "ignored"
+          ],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 1,
+          "case_id": "replication_equal_deadline",
+          "group": "compositional",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "expired",
+              "served",
+              "successes"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": true,
+          "candidate_local": true,
+          "reason": "commit_queue_source",
+          "edited_fields": [
+            "expired",
+            "served",
+            "successes"
+          ],
+          "old_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 1,
+          "case_id": "rep_free_return_to_seven",
+          "group": "free",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "all_fields_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 1,
+          "case_id": "replication_two_stale_contenders",
+          "group": "compositional",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": true,
+          "candidate_local": true,
+          "reason": "retain_queue_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 1,
+          "case_id": "replication_reinsert_after_batch",
+          "group": "compositional",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "served"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "verified_claims_cover_all_changes",
+          "edited_fields": [
+            "served"
+          ],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 2,
+          "case_id": "replication_reverse_age",
+          "group": "unsupported",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "retain_queue_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 2,
+          "case_id": "rep_free_first_in_line",
+          "group": "free",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "all_fields_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 2,
+          "case_id": "rep_free_second_admission",
+          "group": "free",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "no_independent_field_agreement",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 2,
+          "case_id": "replication_repeat_name",
+          "group": "compositional",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": true,
+          "candidate_local": true,
+          "reason": "retain_queue_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 2,
+          "case_id": "rep_free_place_after_return",
+          "group": "free",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "pending",
+              "served"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": null,
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "missing_matching_regeneration",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 2,
+          "case_id": "replication_opening_sweep",
+          "group": "unsupported",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": true,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "retain_queue_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 2,
+          "case_id": "replication_equal_deadline",
+          "group": "compositional",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "expired",
+              "served",
+              "successes"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": true,
+          "candidate_local": true,
+          "reason": "commit_queue_source",
+          "edited_fields": [
+            "expired",
+            "served",
+            "successes"
+          ],
+          "old_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 2,
+          "case_id": "rep_free_return_to_seven",
+          "group": "free",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "all_fields_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 2,
+          "case_id": "replication_two_stale_contenders",
+          "group": "compositional",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": true,
+          "candidate_local": true,
+          "reason": "commit_queue_claims",
+          "edited_fields": [
+            "expired"
+          ],
+          "old_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 2,
+          "case_id": "replication_reinsert_after_batch",
+          "group": "compositional",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "candidate": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "no_independent_field_agreement",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 3,
+          "case_id": "replication_reverse_age",
+          "group": "unsupported",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "pending"
+            ]
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "pending",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": true,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "commit_queue_claims",
+          "edited_fields": [
+            "expired",
+            "ignored",
+            "pending"
+          ],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 3,
+          "case_id": "rep_free_first_in_line",
+          "group": "free",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "all_fields_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 3,
+          "case_id": "rep_free_second_admission",
+          "group": "free",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "served",
+              "successes"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": null,
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "missing_matching_regeneration",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 3,
+          "case_id": "replication_repeat_name",
+          "group": "compositional",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "pending",
+              "served"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": true,
+          "candidate_local": true,
+          "reason": "commit_queue_claims",
+          "edited_fields": [
+            "pending",
+            "served"
+          ],
+          "old_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 3,
+          "case_id": "rep_free_place_after_return",
+          "group": "free",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "verification_incomplete",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 3,
+          "case_id": "replication_opening_sweep",
+          "group": "unsupported",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "commit_queue_claims",
+          "edited_fields": [
+            "ignored",
+            "served",
+            "successes"
+          ],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 3,
+          "case_id": "replication_equal_deadline",
+          "group": "compositional",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "expired",
+              "served",
+              "successes"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": true,
+          "candidate_local": true,
+          "reason": "commit_queue_source",
+          "edited_fields": [
+            "expired",
+            "served",
+            "successes"
+          ],
+          "old_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 3,
+          "case_id": "rep_free_return_to_seven",
+          "group": "free",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "all_fields_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 3,
+          "case_id": "replication_two_stale_contenders",
+          "group": "compositional",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": true,
+          "candidate_local": true,
+          "reason": "retain_queue_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "unseen_replication",
+          "draw": 3,
+          "case_id": "replication_reinsert_after_batch",
+          "group": "compositional",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "all_fields_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "incomplete_retention",
+      "journals": [
+        {
+          "sha256": "08f2f7e66c452513de0fd2068fc2fa8297c1254ecfa537a1f199b8b6cd9bbd2f",
+          "fixture_sha256": "66b7ff2c30747618ca071f89a6bde25d737bbef751f7e1c91d0066041c2864a9",
+          "policy": "bounded-wording-v3-retain-incomplete",
+          "source": "38c6f20b1169046760d4034834f609069206ecc8"
+        }
+      ],
+      "pairs": 10,
+      "observed_pairs": 8,
+      "unobserved_pairs": 2,
+      "previous": {
+        "exact_finals": 5,
+        "wrong_drafts": 5,
+        "wrong_to_exact": 2,
+        "exact_drafts": 3,
+        "exact_to_nonexact": 0,
+        "draft_grades": {
+          "semantic_wrong": 5,
+          "exact": 3
+        },
+        "final_grades": {
+          "exact": 5,
+          "semantic_wrong": 3
+        }
+      },
+      "candidate": {
+        "exact_finals": 7,
+        "wrong_drafts": 5,
+        "wrong_to_exact": 4,
+        "exact_drafts": 3,
+        "exact_to_nonexact": 0,
+        "draft_grades": {
+          "semantic_wrong": 5,
+          "exact": 3
+        },
+        "final_grades": {
+          "exact": 7,
+          "semantic_wrong": 1
+        }
+      },
+      "previous_local": 2,
+      "candidate_local": 3,
+      "previous_exact_losses": [],
+      "candidate_exact_gains": [
+        "retention_duplicate_keeps_ticket",
+        "retention_stack_before_sweep"
+      ],
+      "old_downstream_observed": {
+        "verifier": 6,
+        "verified_regenerate": 1
+      },
+      "new_downstream_observed": {
+        "verifier": 5,
+        "verified_regenerate": 3
+      },
+      "reconciled_rows": 1,
+      "rows": [
+        {
+          "archive": "incomplete_retention",
+          "draw": 1,
+          "case_id": "retention_recognized_post_event",
+          "group": "recognized",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "expired",
+              "pending"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": true,
+          "candidate_local": true,
+          "reason": "commit_queue_claims",
+          "edited_fields": [
+            "expired",
+            "pending"
+          ],
+          "old_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "incomplete_retention",
+          "draw": 1,
+          "case_id": "retention_advance_to_next_line",
+          "group": "free_wording",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "served"
+            ]
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "uncovered_discrepancy",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          }
+        },
+        {
+          "archive": "incomplete_retention",
+          "draw": 1,
+          "case_id": "retention_duplicate_keeps_ticket",
+          "group": "free_wording",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "expired",
+              "pending"
+            ]
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "expired",
+              "pending"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": true,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "commit_queue_source",
+          "edited_fields": [
+            "expired",
+            "pending"
+          ],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "incomplete_retention",
+          "draw": 1,
+          "case_id": "retention_opening_only",
+          "group": "different_semantics",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "expired",
+              "served"
+            ]
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "expired",
+              "served"
+            ]
+          },
+          "candidate": null,
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "missing_matching_regeneration",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          }
+        },
+        {
+          "archive": "incomplete_retention",
+          "draw": 1,
+          "case_id": "retention_before_current_row",
+          "group": "free_wording",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "served",
+              "successes"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": null,
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "missing_matching_regeneration",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          }
+        },
+        {
+          "archive": "incomplete_retention",
+          "draw": 1,
+          "case_id": "retention_recognized_fifo_batch",
+          "group": "recognized",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "expired",
+              "pending"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": true,
+          "candidate_local": true,
+          "reason": "commit_queue_claims",
+          "edited_fields": [
+            "expired",
+            "pending"
+          ],
+          "old_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "incomplete_retention",
+          "draw": 1,
+          "case_id": "retention_timestamp_returns",
+          "group": "different_semantics",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "all_fields_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "incomplete_retention",
+          "draw": 1,
+          "case_id": "retention_final_block_cleanup",
+          "group": "free_wording",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "no_independent_field_agreement",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          }
+        },
+        {
+          "archive": "incomplete_retention",
+          "draw": 1,
+          "case_id": "retention_last_admission",
+          "group": "different_semantics",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "all_fields_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "incomplete_retention",
+          "draw": 1,
+          "case_id": "retention_stack_before_sweep",
+          "group": "different_semantics",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": true,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "independent_field_agreement",
+          "edited_fields": [
+            "expired"
+          ],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "verifier_json",
+      "journals": [
+        {
+          "sha256": "25be1b2057836bf8b52a7bb426e63877b9543b64e196e7c7f5e0792b8539e03b",
+          "fixture_sha256": "68b55388bb7ada123d92ca7b4ab81fe7a31bbba14a35f0fe34008730dd24b3df",
+          "policy": "bounded-wording-v3-verifier-json",
+          "source": "5528645337c48f1aba38b67ea1e0afdff58766c9"
+        },
+        {
+          "sha256": "a503df796101a388adfc4ab0ad67463c77ec48f7b8b27d03941198dbc32bef19",
+          "fixture_sha256": "3b878ec5a18874039e99789ed0c6f036a16b07765078e79c6d3488a614b1f265",
+          "policy": "bounded-wording-v3-verifier-json",
+          "source": "5528645337c48f1aba38b67ea1e0afdff58766c9"
+        }
+      ],
+      "pairs": 20,
+      "observed_pairs": 19,
+      "unobserved_pairs": 1,
+      "previous": {
+        "exact_finals": 11,
+        "wrong_drafts": 12,
+        "wrong_to_exact": 7,
+        "exact_drafts": 7,
+        "exact_to_nonexact": 3,
+        "draft_grades": {
+          "semantic_wrong": 12,
+          "exact": 7
+        },
+        "final_grades": {
+          "exact": 11,
+          "semantic_wrong": 8
+        }
+      },
+      "candidate": {
+        "exact_finals": 19,
+        "wrong_drafts": 12,
+        "wrong_to_exact": 12,
+        "exact_drafts": 7,
+        "exact_to_nonexact": 0,
+        "draft_grades": {
+          "semantic_wrong": 12,
+          "exact": 7
+        },
+        "final_grades": {
+          "exact": 19
+        }
+      },
+      "previous_local": 4,
+      "candidate_local": 18,
+      "previous_exact_losses": [],
+      "candidate_exact_gains": [
+        "verifier_ticket_not_clock_time",
+        "verifier_close_after_last_equal_row",
+        "verifier_recent_surviving_put",
+        "verifier_stack_through_end_sweep",
+        "verifier_reused_name_new_rank",
+        "verifier_admission_age_at_service",
+        "verifier_block_open_repeated_time",
+        "verifier_open_sweep_before_duplicate"
+      ],
+      "old_downstream_observed": {
+        "verifier": 15,
+        "verified_regenerate": 10
+      },
+      "new_downstream_observed": {
+        "verifier": 1,
+        "verified_regenerate": 1
+      },
+      "reconciled_rows": 1,
+      "rows": [
+        {
+          "archive": "verifier_json",
+          "draw": 1,
+          "case_id": "verifier_exact_pre_inclusive",
+          "group": "recognized",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": true,
+          "candidate_local": true,
+          "reason": "commit_queue_source",
+          "edited_fields": [
+            "expired",
+            "ignored",
+            "served",
+            "successes"
+          ],
+          "old_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "verifier_json",
+          "draw": 1,
+          "case_id": "verifier_first_still_in_line",
+          "group": "free_wording",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "independent_field_agreement",
+          "edited_fields": [
+            "ignored",
+            "served",
+            "successes"
+          ],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          }
+        },
+        {
+          "archive": "verifier_json",
+          "draw": 1,
+          "case_id": "verifier_ticket_not_clock_time",
+          "group": "free_wording",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": true,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "commit_queue_source",
+          "edited_fields": [
+            "expired",
+            "ignored",
+            "served",
+            "successes"
+          ],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "verifier_json",
+          "draw": 1,
+          "case_id": "verifier_open_then_reenter",
+          "group": "different_semantics",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "commit_queue_claims",
+          "edited_fields": [
+            "expired"
+          ],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "verifier_json",
+          "draw": 1,
+          "case_id": "verifier_close_after_last_equal_row",
+          "group": "free_wording",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": true,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "retain_queue_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "verifier_json",
+          "draw": 1,
+          "case_id": "verifier_exact_group_tail",
+          "group": "recognized",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": true,
+          "candidate_local": true,
+          "reason": "retain_queue_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "verifier_json",
+          "draw": 1,
+          "case_id": "verifier_wrap_at_lower_time",
+          "group": "different_semantics",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "commit_queue_claims",
+          "edited_fields": [
+            "ignored",
+            "served",
+            "successes"
+          ],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "verifier_json",
+          "draw": 1,
+          "case_id": "verifier_sweep_with_outgoing_clock",
+          "group": "free_wording",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "retain_queue_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "verifier_json",
+          "draw": 1,
+          "case_id": "verifier_recent_surviving_put",
+          "group": "different_semantics",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "pending",
+              "served",
+              "successes"
+            ]
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "ignored",
+              "pending"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": true,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "commit_queue_source",
+          "edited_fields": [
+            "expired",
+            "pending",
+            "served",
+            "successes"
+          ],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "verifier_json",
+          "draw": 1,
+          "case_id": "verifier_stack_through_end_sweep",
+          "group": "different_semantics",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "served"
+            ]
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "ignored",
+              "pending",
+              "served"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": true,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "commit_queue_source",
+          "edited_fields": [
+            "served"
+          ],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "verifier_json",
+          "draw": 2,
+          "case_id": "verifier_exact_post_fifo",
+          "group": "recognized",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": true,
+          "candidate_local": true,
+          "reason": "commit_queue_source",
+          "edited_fields": [
+            "expired",
+            "ignored",
+            "served",
+            "successes"
+          ],
+          "old_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "verifier_json",
+          "draw": 2,
+          "case_id": "verifier_reused_name_new_rank",
+          "group": "free_wording",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 1,
+            "wrong_fields": [
+              "expired",
+              "ignored",
+              "served",
+              "successes"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": true,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "commit_queue_source",
+          "edited_fields": [
+            "expired",
+            "ignored",
+            "served",
+            "successes"
+          ],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "verifier_json",
+          "draw": 2,
+          "case_id": "verifier_admission_age_at_service",
+          "group": "free_wording",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": true,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "retain_queue_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "verifier_json",
+          "draw": 2,
+          "case_id": "verifier_block_open_repeated_time",
+          "group": "different_semantics",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "expired",
+              "pending",
+              "served"
+            ]
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 3,
+            "wrong_fields": [
+              "expired",
+              "served"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": true,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "commit_queue_source",
+          "edited_fields": [
+            "expired",
+            "pending",
+            "served"
+          ],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "verifier_json",
+          "draw": 2,
+          "case_id": "verifier_next_row_starts_run",
+          "group": "free_wording",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "retain_queue_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "verifier_json",
+          "draw": 2,
+          "case_id": "verifier_exact_pre_strict",
+          "group": "recognized",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "expired"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": true,
+          "candidate_local": true,
+          "reason": "commit_queue_claims",
+          "edited_fields": [
+            "expired"
+          ],
+          "old_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "verifier_json",
+          "draw": 2,
+          "case_id": "verifier_open_sweep_before_duplicate",
+          "group": "different_semantics",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "semantic_wrong",
+            "matched_fields": 2,
+            "wrong_fields": [
+              "expired",
+              "pending",
+              "served"
+            ]
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": true,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "retain_queue_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "verifier_json",
+          "draw": 2,
+          "case_id": "verifier_due_added_in_last_run",
+          "group": "free_wording",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "successes"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": null,
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": false,
+          "reason": "missing_matching_regeneration",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          }
+        },
+        {
+          "archive": "verifier_json",
+          "draw": 2,
+          "case_id": "verifier_stack_after_batch_restart",
+          "group": "different_semantics",
+          "draft": {
+            "grade": "semantic_wrong",
+            "matched_fields": 4,
+            "wrong_fields": [
+              "pending"
+            ]
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "commit_queue_claims",
+          "edited_fields": [
+            "pending"
+          ],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 1
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        },
+        {
+          "archive": "verifier_json",
+          "draw": 2,
+          "case_id": "verifier_recent_successful_occurrence",
+          "group": "different_semantics",
+          "draft": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "candidate": {
+            "grade": "exact",
+            "matched_fields": 5,
+            "wrong_fields": []
+          },
+          "previous_only_exact": false,
+          "candidate_only_exact": false,
+          "previous_local": false,
+          "candidate_local": true,
+          "reason": "retain_queue_confirmed",
+          "edited_fields": [],
+          "old_downstream": {
+            "verifier": 1,
+            "verified_regenerate": 0
+          },
+          "new_downstream": {
+            "verifier": 0,
+            "verified_regenerate": 0
+          }
+        }
+      ]
+    }
+  ],
+  "pooled": {
+    "pairs": 60,
+    "observed_pairs": 55,
+    "unobserved_pairs": 5,
+    "previous": {
+      "exact_finals": 40,
+      "wrong_drafts": 28,
+      "wrong_to_exact": 17,
+      "exact_drafts": 27,
+      "exact_to_nonexact": 4,
+      "draft_grades": {
+        "exact": 27,
+        "semantic_wrong": 28
+      },
+      "final_grades": {
+        "exact": 40,
+        "semantic_wrong": 15
+      }
+    },
+    "candidate": {
+      "exact_finals": 53,
+      "wrong_drafts": 28,
+      "wrong_to_exact": 26,
+      "exact_drafts": 27,
+      "exact_to_nonexact": 0,
+      "draft_grades": {
+        "exact": 27,
+        "semantic_wrong": 28
+      },
+      "final_grades": {
+        "exact": 53,
+        "semantic_wrong": 2
+      }
+    },
+    "previous_local": 15,
+    "candidate_local": 36,
+    "previous_exact_losses": [],
+    "candidate_exact_gains": [
+      "replication_opening_sweep",
+      "replication_opening_sweep",
+      "replication_reverse_age",
+      "retention_duplicate_keeps_ticket",
+      "retention_stack_before_sweep",
+      "verifier_ticket_not_clock_time",
+      "verifier_close_after_last_equal_row",
+      "verifier_recent_surviving_put",
+      "verifier_stack_through_end_sweep",
+      "verifier_reused_name_new_rank",
+      "verifier_admission_age_at_service",
+      "verifier_block_open_repeated_time",
+      "verifier_open_sweep_before_duplicate"
+    ],
+    "old_downstream_observed": {
+      "verifier": 40,
+      "verified_regenerate": 20
+    },
+    "new_downstream_observed": {
+      "verifier": 19,
+      "verified_regenerate": 8
+    },
+    "reconciled_rows": 2
+  }
+}

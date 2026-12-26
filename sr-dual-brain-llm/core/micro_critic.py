@@ -33,6 +33,7 @@ from dataclasses import dataclass
 from typing import Any, Optional
 
 from .constraint_checks import CheckReport, check_constraints, literal_requested
+from .dual_brain_support import _env_flag
 from .event_queue import queue_corrections
 from .source_completion import source_completion_required
 
@@ -234,7 +235,9 @@ def _critic_payload(*, domain: str, issues: list[str], fixes: list[str], confide
 
 
 def _micro_event_queue(question: str, draft: str) -> Optional[MicroCriticResult]:
-    corrections = queue_corrections(question, draft)
+    corrections = queue_corrections(
+        question, draft, extended_semantics=_env_flag("DUALBRAIN_QUEUE_EXTENDED_SEMANTICS"),
+    )
     if corrections is None:
         return None
     return _critic_payload(
