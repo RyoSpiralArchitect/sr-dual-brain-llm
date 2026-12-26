@@ -7,12 +7,6 @@ from queue_matched_cases import _case
 from queue_order_cases import _PHASES, _TIES, _oracle
 
 
-# Evaluator labels for the two v3 negative controls. Preserve the frozen
-# transfer inputs and digest. Only the stack rule is explicit enough to solve.
-# "at one timestamp" does not define a restart on a backwards time jump.
-RECONCILIATION_PROFILES = {"transfer_stack": "strict_lifo", "transfer_backtrack_start": None}
-
-
 def _question(name, group, trace, manual, *, phase, inclusive, tie, phase_wording=None, tie_wording=None):
     case = _case(name, trace, manual, phase=phase, inclusive=inclusive, tie=tie)
     case["group"] = group

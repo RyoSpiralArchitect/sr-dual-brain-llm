@@ -14,6 +14,25 @@ from critic_e2e_score import _stage_metrics, _stage_summary, grade
 from queue_matched_wording import compare_wording
 
 
+# Evaluator-only labels for frozen controls whose original v3 profile is None.
+# Keep the fixture hashes intact. A bare "at one timestamp" still does not
+# specify whether a backwards time jump starts a new run.
+_RECONCILIATION_PROFILES = {
+    "transfer_stack": "strict_lifo",
+    "transfer_backtrack_start": None,
+    "replication_reverse_age": "after_inclusive_lifo",
+    "replication_opening_sweep": "start_strict_latest",
+    "verifier_open_then_reenter": "start_inclusive_earliest",
+    "verifier_wrap_at_lower_time": "start_strict_latest",
+    "verifier_recent_surviving_put": "after_strict_lifo",
+    "verifier_stack_through_end_sweep": "timestamp_inclusive_lifo",
+    "verifier_block_open_repeated_time": "start_strict_earliest",
+    "verifier_open_sweep_before_duplicate": "start_inclusive_latest",
+    "verifier_stack_after_batch_restart": "timestamp_strict_lifo",
+    "verifier_recent_successful_occurrence": "inclusive_lifo",
+}
+
+
 def _observed(stage):
     data = _stage_metrics(stage)
     latency = data["latency_ms"]
@@ -142,9 +161,9 @@ def score(cases, journal):
     # Expected profiles are evaluator-only. The live route gets no pair or case labels.
     profiles = {c["id"]: c["profile"] for c in cases}
     if policy == FIELD_RECONCILIATION_POLICY:
-        from queue_transfer_cases import RECONCILIATION_PROFILES
-
-        profiles.update(RECONCILIATION_PROFILES)
+        for case_id, profile in profiles.items():
+            if profile is None:
+                profiles[case_id] = _RECONCILIATION_PROFILES.get(case_id)
     if policy == WORDING_POLICY:
         paired_profiles = {c["pair_id"]: c["profile"] for c in cases if c["group"] == "canonical" and c.get("pair_id")}
         for case in cases:

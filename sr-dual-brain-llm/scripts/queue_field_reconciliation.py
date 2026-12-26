@@ -36,10 +36,8 @@ def queue_reconciliation_values(draft, checks, *, event_count):
 _MAX_SERVICE_STATES = 16_384
 
 
-def _can_serve(text, count, names, arrivals):
-    """Match exactly count names to put/serve rows, ignoring tie and expiry rules."""
-    if not count:
-        return not text
+def _can_serve(text, count, names, arrivals, tail, expired, pending):
+    """Check service order and counts without selecting a priority or expiry rule."""
     if not count <= len(text) <= 16 * count:
         return False
 
@@ -54,29 +52,33 @@ def _can_serve(text, count, names, arrivals):
                 words[start].append((bit, end))
                 sizes[start] |= sizes[end] << 1
 
-    # Each bit represents one name that has appeared since its last serve.
-    # For a fixed next name the earliest feasible serve leaves the most options
-    # for the remaining names. Keep different segmentations separate.
-    stack = [(0, 0, count, 0)]
+    # Defer expirations until a serve must fail or we reach the end. Expiring
+    # a job just before a duplicate put spends one expiration and admits one
+    # extra put without changing the set of names. The put count bounds that
+    # slack. Serving a name always clears it until the next put.
+    stack = [(0, 0, count, 0, expired)]
     seen = set()
     while stack and len(seen) < _MAX_SERVICE_STATES:
         state = stack.pop()
         if state in seen:
             continue
         seen.add(state)
-        first, start, left, available = state
-        if not left:
-            return True
-        options = {bit: end for bit, end in words[start] if sizes[end] & (1 << (left - 1))}
-        choices = []
-        for slot in range(first, len(arrivals) - left + 1):
-            if not options:
-                break
-            available |= arrivals[slot]
-            for bit in tuple(options):
-                if available & bit:
-                    choices.append((slot + 1, options.pop(bit), left - 1, available ^ bit))
-        stack.extend(reversed(choices))
+        slot, start, left, available, remaining = state
+        if len(arrivals) - slot < left or not sizes[start] & (1 << left):
+            continue
+        if slot == len(arrivals):
+            if pending <= (available | tail).bit_count() <= pending + remaining:
+                return True
+            continue
+        available |= arrivals[slot]
+        # A failed serve requires an empty queue. Charge every job still
+        # present and carry none of those names across the failure.
+        if len(arrivals) - slot > left and available.bit_count() <= remaining:
+            stack.append((slot + 1, start, left, 0, remaining - available.bit_count()))
+        if left:
+            for bit, end in words[start]:
+                if available & bit and sizes[end] & (1 << (left - 1)):
+                    stack.append((slot + 1, end, left - 1, available ^ bit, remaining))
     return False
 
 
@@ -96,7 +98,7 @@ def _consistent(answer, events):
     # name can remain pending, regardless of expiry timing or tie direction.
     return (pending <= len(names) <= accepted <= len(events) - len(arrivals)
             and successes <= len(arrivals)
-            and _can_serve(answer["served"], successes, names, arrivals))
+            and _can_serve(answer["served"], successes, names, arrivals, added, expired, pending))
 
 
 def reconcile_queue_answer(draft_stage, draft, checks, regenerated, *, events):

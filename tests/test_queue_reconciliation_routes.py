@@ -46,7 +46,8 @@ async def test_extended_event_rules_are_opt_in_on_the_normal_critic_path(monkeyp
 
 
 @pytest.mark.asyncio
-async def test_reconciliation_scores_transfer_against_extended_expectations(monkeypatch, tmp_path):
+@pytest.mark.parametrize("impossible", ["xxxxx", "jawspurdustkoigum"])
+async def test_reconciliation_scores_transfer_against_extended_expectations(monkeypatch, tmp_path, impossible):
     cases, digest = load_transfer()
     by_question = {c["question"]: c["expected"] for c in cases}
     calls = 0
@@ -59,13 +60,13 @@ async def test_reconciliation_scores_transfer_against_extended_expectations(monk
             result = {"verdict": "ok", "issues": [], "fixes": []}
         elif system == VERIFIER_SYSTEM:
             line = json.loads(user)["question_lines"][0]
-            result = {"fields": [{"field": "served", "value": "xxxxx",
+            result = {"fields": [{"field": "served", "value": impossible,
                                   "evidence": [{"line": line["line"], "quote": line["text"]}],
                                   "derivation": "Scripted agreement on an impossible sequence"}]}
         else:
             result = next(value for question, value in by_question.items() if question in user)
             if NEUTRAL in user:
-                result = {**result, "served": "xxxxx"}
+                result = {**result, "served": impossible}
         return {"id": f"transfer-{calls}", "model": MODEL,
                 "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(result)}}]}
 
@@ -91,15 +92,17 @@ async def test_reconciliation_scores_transfer_against_extended_expectations(monk
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("failed_regeneration", [False, True])
+@pytest.mark.parametrize("panel,failed_regeneration", [(0, False), (1, False), (0, True)])
 async def test_research_path_repairs_unmentioned_field_without_importing_other_changes(
-    monkeypatch, tmp_path, failed_regeneration,
+    monkeypatch, tmp_path, panel, failed_regeneration,
 ):
-    cases, digest = load_panels()[0]
+    cases, digest = load_panels()[panel]
     by_question = {c["question"]: c for c in cases}
     by_lines = {tuple(line for line in c["question"].splitlines() if line.strip()): c for c in cases}
-    fallback = next(c for c in cases if c["id"] == "verifier_first_still_in_line")
-    local = next(c for c in cases if c["id"] == "verifier_wrap_at_lower_time")
+    fallback_id = ("verifier_first_still_in_line", "verifier_due_added_in_last_run")[panel]
+    local_id = ("verifier_wrap_at_lower_time", "verifier_open_sweep_before_duplicate")[panel]
+    fallback = next(c for c in cases if c["id"] == fallback_id)
+    local = next(c for c in cases if c["id"] == local_id)
     calls = []
 
     def lookup(prompt):
@@ -146,7 +149,8 @@ async def test_research_path_repairs_unmentioned_field_without_importing_other_c
     assert complete is not failed_regeneration
     journal = json.loads((tmp_path / "journal.json").read_bytes())
     assert all(call["reasoning_effort"] == EFFORT for call in calls)
-    assert score(cases, journal) == json.loads((tmp_path / "metrics.json").read_bytes())
+    metrics = score(cases, journal)
+    assert metrics == json.loads((tmp_path / "metrics.json").read_bytes())
     rows = {row["case_id"]: row for row in journal["rows"]}
     reconciled = rows[fallback["id"]]
     stages = reconciled["stages"]
@@ -160,6 +164,8 @@ async def test_research_path_repairs_unmentioned_field_without_importing_other_c
         assert not reconciled["revisions"]
         return
 
+    # A true grammar miss remains visible. Newly supported controls are correct.
+    assert metrics["profile_mismatches"] == [fallback_id]
     direct = rows[local["id"]]
     assert direct["stages"]["candidate"]["terminal"] == "commit_queue_source"
     assert not direct["stages"]["verifier"]["admission"]

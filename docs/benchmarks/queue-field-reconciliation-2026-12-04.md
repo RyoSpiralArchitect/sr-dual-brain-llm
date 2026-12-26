@@ -26,7 +26,9 @@ the queue identity `2 × successes + expired + ignored + pending = event count`
 and bounds the counts by the actual puts, distinct names and serve events.
 The served string must split into exactly the reported number of names in a
 feasible order. Each name needs an earlier put and another put after each use
-before it can be served again. With overlapping names the check explores up to
+before it can be served again. A failed serve requires an empty queue, so any
+remaining jobs must fit within the reported expirations. The same check
+accounts for the final pending count. With overlapping names the check explores up to
 16,384 distinct states. An exhausted search, an inconsistent projection or
 no corroborated change keeps the original draft. With no admissible verifier
 fields, the legacy route handles the answer. These structural checks leave
@@ -36,7 +38,9 @@ agree on a semantically wrong answer.
 The call budget and receipt validator use the same routing decision.
 The transfer benchmark keeps the original fixture digest. Its evaluator
 expects `strict_lifo` for `transfer_stack` under the new policy and still
-expects abstention on the ambiguous `transfer_backtrack_start`.
+expects abstention on the ambiguous `transfer_backtrack_start`. Equivalent
+evaluator labels cover the new start and LIFO controls in the replication
+and verifier panels. The live route receives only the question and outputs.
 
 ## Replay of three native archives
 

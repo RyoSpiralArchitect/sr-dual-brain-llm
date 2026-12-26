@@ -112,6 +112,28 @@ def test_projection_needs_a_possible_put_and_serve_order(names, served, possible
     assert _consistent(answer, events) is possible
 
 
+@pytest.mark.parametrize("names,served,successes,expired,pending,ignored,possible", [
+    (("a", None, "a", "b", None), "aa", 2, 0, 0, 1, False),  # b must enter, too
+    (("a", None, "a", "b", None), "aa", 2, 0, 1, 0, True),
+    (("a", None, "b", None), "b", 1, 0, 1, 1, False),  # first serve cannot fail
+    (("a", None, "b", None), "b", 1, 1, 0, 1, True),
+    (("a", "b", None, "c", None), "c", 1, 1, 1, 1, False),  # need two expirations
+    (("a", "b", None, "c", None), "c", 1, 2, 0, 1, True),
+    (("a", None, "b", None, "c", None), "c", 1, 1, 1, 2, False),
+    (("a", "a", None), "a", 1, 1, 0, 0, True),  # expiry then successful reentry
+    (("a", "a", None), "a", 1, 0, 1, 0, False),
+    (("a", None), "", 0, 0, 1, 1, False),
+    (("a", None), "", 0, 1, 0, 1, True),
+    ((), "", 0, 0, 0, 0, True),
+])
+def test_admissions_expirations_and_skipped_serves_share_one_ledger(
+    names, served, successes, expired, pending, ignored, possible,
+):
+    events = tuple(QueueEvent(i, name, 0, i) if name else QueueEvent(i) for i, name in enumerate(names))
+    answer = dict(served=served, successes=successes, ignored=ignored, expired=expired, pending=pending)
+    assert _consistent(answer, events) is possible
+
+
 def test_ambiguous_names_can_backtrack_and_budget_exhaustion_preserves_draft(monkeypatch):
     # "a" first would leave "bc" with no put until after the final serve.
     # The other split is "ab" and "c".
