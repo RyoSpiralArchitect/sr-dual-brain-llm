@@ -27,68 +27,13 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 import numpy as np
 
+from .hippocampal_lexicon import content_tokens
+
 
 EMBEDDING_VERSION = "srdb-blake2b-v1"
 
 _WORD_RE = re.compile(r"[A-Za-z0-9_]+|[\u3040-\u30ff\u4e00-\u9fff]+", re.UNICODE)
 _KANJI_RE = re.compile(r"[\u4e00-\u9fff]")
-_STOPWORDS = {
-    "a",
-    "an",
-    "and",
-    "are",
-    "as",
-    "at",
-    "be",
-    "been",
-    "but",
-    "by",
-    "for",
-    "from",
-    "he",
-    "her",
-    "him",
-    "his",
-    "i",
-    "in",
-    "into",
-    "is",
-    "it",
-    "its",
-    "me",
-    "my",
-    "not",
-    "of",
-    "on",
-    "or",
-    "our",
-    "she",
-    "so",
-    "that",
-    "the",
-    "their",
-    "them",
-    "then",
-    "there",
-    "these",
-    "they",
-    "this",
-    "those",
-    "to",
-    "us",
-    "was",
-    "we",
-    "were",
-    "what",
-    "when",
-    "where",
-    "which",
-    "who",
-    "why",
-    "with",
-    "you",
-    "your",
-}
 _INTERNAL_DEBUG_TOKENS = (
     "left brain",
     "right brain",
@@ -257,20 +202,7 @@ class TemporalHippocampalIndexing:
                 value = 0.0
         return max(0.0, min(1.0, float(value)))
 
-    @staticmethod
-    def _content_tokens(tokens: List[str]) -> set[str]:
-        filtered: set[str] = set()
-        for tok in tokens or []:
-            tok = str(tok or "").strip().lower()
-            if not tok:
-                continue
-            if tok in _STOPWORDS:
-                continue
-            # Avoid matching purely on punctuation/very short fragments.
-            if len(tok) <= 1:
-                continue
-            filtered.add(tok)
-        return filtered
+    _content_tokens = staticmethod(content_tokens)
 
     def _embed(self, text: str) -> np.ndarray:
         v = np.zeros(self.dim, dtype=np.float32)
