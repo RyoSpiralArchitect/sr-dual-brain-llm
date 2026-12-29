@@ -92,7 +92,6 @@ _EN_REPORTED = re.compile(
     rf"(?:his|her|their) (?:decision|instruction) is)(?: (?:me|us|you))?(?: to| that)? "
     rf"(?:please )?(?:{_EN_KEEP}|{_EN_DROP})\b"
 )
-_EN_SPLIT = re.compile(rf"(?:,\s*|\s+(?:and|but|then|while|instead)\s+)(?={_EN_OPEN})")
 _EN_END = re.compile(
     r"[,—–]|\s+-\s+|\s+(?:then|to|without|so|but|while|instead of|rather than)\s+|"
     r"\s+and\s+(?=(?:add|explain|show|give|draw|write|tell|make|describe|try|change|suggest|"
@@ -134,6 +133,58 @@ _JA_OTHER = re.compile(r"(?:別|別の|ほかの|他の|もう一つの|もう�
                        r"(?:依頼|お願い|提案|リクエスト|案|話題|話|件|質問|指示|計画|企画|タスク|方針|方|ほう)?|代案|もう一方|あちら")
 
 
+# A refusal may state a preference, postpone work, or close discussion.
+# Require a local predicate and a governed subject. A bare time expression,
+# an occurrence of "enough", or a reference to a later date is not a veto.
+_EN_CLOSING = (
+    r"(?:(?:i|we)(?: have|'ve) (?:no (?:more |further )?interest in|had enough of)|"
+    r"(?:i(?: am|'m)|we(?: are|'re)) (?:done|finished|through) with|"
+    r"(?:i|we)(?:'d| would) (?:rather not|prefer not to) (?:discuss|pursue|revisit|work on))"
+)
+_EN_SET = (
+    r"(?:(?:i|we)(?:(?:'d| would) (?:prefer to|rather)|'ll| will)|please|let's|"
+    r"(?:can|could|would) (?:you|we))"
+)
+_EN_DEFER = r"(?:for (?:another day|another time|later|some other time)|until (?:later|tomorrow|next week))"
+_EN_SPLIT = re.compile(
+    rf"(?:,\s*|\s+(?:and|but|then|while|instead)\s+)(?=(?:{_EN_OPEN}|{_EN_CLOSING}\b|"
+    rf"(?:{_EN_SET} )?(?:leave|save|set|put)\b))"
+)
+_EN_CLOSING_NAME = re.compile(rf"\b{_EN_CLOSING}(?: the)?$")
+_EN_LATER_START = re.compile(r"\b(?:leave|save|set|put)(?: the)?$")
+_EN_LATER_END = re.compile(rf"^(?:{_EN_DEFER}|aside|on hold)\b")
+_EN_FINISH = re.compile(rf"^{_EN_CLOSING} (?P<object>.+?)(?: for (?:today|now|tonight))?$")
+_EN_POSTPONE = re.compile(
+    rf"^(?:{_EN_SET} )?(?:(?:set|put) (?P<aside>.+?) (?:aside|on hold)(?: for (?:now|today))?|"
+    rf"(?:leave|save) (?P<later>.+?) {_EN_DEFER})$"
+)
+_JA_END_DISCUSSION = (
+    r"(?:について|に関して|の(?:話|件|議論|検討|相談))?(?:には|を|は|も)"
+    r"(?:(?:今日|今|今回|当面|しばらく)(?:は|のところは)?|これ以上|もう|ひとまず|いったん)?"
+    r"(?:(?:の)?(?:話|議題|候補|検討|予定)(?:の対象)?から外(?:して(?:ください)?|そう|します|す)|"
+    r"(?:この(?:へん|辺)で|そろそろ)?(?:切り上げ|終わりにし)(?:よう|て(?:ください)?|ます|ましょう)|"
+    r"(?:取り上げ|話さ|触れ|扱わ|掘り下げ|言及し|検討し|進め|続け)"
+    r"(?:なくて(?:も)?(?:いい|良い|結構)|ずに(?:おこう|しましょう|しておいて))|"
+    r"(?:また(?:今度|後日)|後日|次回)(?:に(?:して|しよう|しましょう|回そう|回して))?)"
+    r"(?:です|だ|よ|ね|よね|ください)?$"
+)
+_JA_CLOSING = re.compile(r"^(?P<object>.+?)" + _JA_END_DISCUSSION)
+_EN_CLOSING_REPORT = re.compile(
+    rf"\b(?:said|wrote|says|writes|told (?:me|us)) (?:that )?(?:{_EN_CLOSING}|"
+    r"(?:she|he|they) (?:is|was|were|are) (?:done|finished|through) with)\b"
+)
+
+
+def _soft_stop(clause: str) -> str | None:
+    if match := _EN_FINISH.fullmatch(clause):
+        return match["object"].strip(" ,")
+    if match := _EN_POSTPONE.fullmatch(clause):
+        return match["aside"] or match["later"]
+    if match := _JA_CLOSING.fullmatch(clause):
+        return match["object"].strip(" 、,")
+    return None
+
+
 def _role(target: str) -> str:
     if not target or _EN_CURRENT.fullmatch(target) or _JA_CURRENT.fullmatch(target):
         return "current"
@@ -163,6 +214,8 @@ def _clauses(text: str):
 def _action(clause: str) -> tuple[str, str] | None:
     # A speaker frame qualifies the act. Keep it out of the noun phrase.
     clause = _SPEAKER.sub("", clause, count=1)
+    if subject := _soft_stop(clause):
+        return "withdraw", subject
     match = _EN_ACTION.fullmatch(clause) or _EN_PASSIVE.fullmatch(clause)
     if match:
         target = _EN_END.split(match["target"], maxsplit=1)[0].strip(" :")
@@ -208,7 +261,10 @@ def _outside_quotes(text: str) -> tuple[str, bool] | None:
             quoted = True
             label = text[start + 1:pos].strip()
             before, after = text[:start].rstrip(), text[pos + 1:].lstrip()
-            governed = (_EN_OBJECT.search(before) or _JA_OBJECT.match(after))
+            governed = (_EN_OBJECT.search(before) or _JA_OBJECT.match(after)
+                        or _EN_CLOSING_NAME.search(before)
+                        or (_EN_LATER_START.search(before) and _EN_LATER_END.match(after))
+                        or re.match(_JA_END_DISCUSSION, re.split(r"[.。!?]", after, maxsplit=1)[0]))
             if governed and not (_JA_DISAVOW.match(after) and _action(label)):
                 if (not label or len(label) > 96 or _NOT_LABEL.search(label)
                         or _action(label) or _CHANGE.search(label)):
@@ -257,7 +313,9 @@ def parse_intent(question: str) -> RecallIntent:
         # Indirect speech cannot select a source. An explicit first-person
         # request ("I want to ...", "I say ...") is still an instruction.
         if ((_EN_REPORTED.search(clause) and not (_EN_ACTION.fullmatch(clause) or _SPEAKER.match(clause)))
-                or (_JA_REPORTED.search(clause) and _JA_ACTION.fullmatch(clause))):
+                or _EN_CLOSING_REPORT.search(clause)
+                or ((report := _JA_REPORTED.search(clause)) and
+                    (_JA_ACTION.fullmatch(clause) or _soft_stop(clause[:report.start()])))):
             quoted = True
             continue
         label, separator, description = clause.partition(":")
