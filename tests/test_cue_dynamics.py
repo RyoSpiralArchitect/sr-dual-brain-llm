@@ -70,9 +70,10 @@ def test_fragments_of_a_single_word_cannot_outvote_a_conflicting_source(hybrid):
     assert not ask(f, hybrid)[0]
 
 
-def test_incidental_adjective_on_a_peer_cannot_veto_a_specific_subject():
-    f, _ = sources("朱色の水車を紹介して。", "若草色の花瓶に白色の小さな花を生ける。")
-    assert ask(f, "朱色の水車は小さく見えた？")[0]
+@pytest.mark.parametrize("incidental", ["小さく見えた？", "どんな場所にある？", "何色になる？"])
+def test_incidental_description_on_a_peer_cannot_veto_a_specific_subject(incidental):
+    f, _ = sources("朱色の水車を紹介して。", "若草色の花瓶に白色の小さな花を生ける。場所によって何色になるか。")
+    assert ask(f, "朱色の水車は" + incidental)[0]
 
 
 def test_two_unlinked_anchors_do_not_join_and_competing_distant_words_cannot_bridge():
