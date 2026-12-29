@@ -5720,6 +5720,10 @@ class DualBrainController:
         if getattr(self.unconscious_field, "intent_echo", False):
             intent = parse_intent(question)
             self.telemetry.log("unconscious_intent", qid=qid_value, **intent.summary())
+            cue_before = self.unconscious_field.cue_activity()["level"]
+            if intent.disposition == "withdraw":
+                # A failed draft must not revive an expressly cancelled association.
+                self.unconscious_field.clear_cue()
         begin_turn = getattr(self.memory, "begin_turn", None)
         if callable(begin_turn):
             begin_turn(question, qid_value, memory_context)
@@ -6171,6 +6175,11 @@ class DualBrainController:
         )
         unconscious_profile = unconscious_stage.unconscious_profile
         unconscious_summary = unconscious_stage.unconscious_summary
+        if intent is not None and unconscious_summary is not None:
+            activity = self.unconscious_field.cue_activity()
+            self.telemetry.log("unconscious_cue", qid=decision.qid, before=cue_before,
+                               transition=activity["event"], level=activity["level"],
+                               peak=activity["peak"], threshold=activity["threshold"])
         psychoid_signal = unconscious_stage.psychoid_signal
         psychoid_projection = unconscious_stage.psychoid_projection
         default_mode_reflections = unconscious_stage.default_mode_reflections
