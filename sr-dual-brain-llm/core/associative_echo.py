@@ -22,24 +22,30 @@ _STOP = _NOISE | frozenset((
     "may might did does where why when who whom there here now still any some more very new "
     "just into then than me we us time about during after before under over through near "
     "inside outside alongside within against toward towards across next past above below between behind beside "
-    "first last next back return continue remember tell add write draw sketch create imagine "
+    "first last back return continue remember tell add write draw sketch create imagine "
+    "need needs needed require requires required include includes included contain contains contained "
+    "many much anything usually often already else other also even only anyone ever so too each both "
     "look looks looked looking seem seems seemed feel feels felt saw notice noticed "
     "design plan request prompt task proposal question version option one another scene set "
     "story project using use change revise find see recall answer detail details color place "
-    "件 案 依頼 話題 質問 提案 場面 説明 場所 詳細 何色 時間 教 描 書 考 作 見 使 前 後 今 続 頃 時 今回"
+    "件 案 依頼 話題 質問 提案 場面 説明 場所 詳細 何色 色 種類 方法 必要 個数 時間 教 描 書 考 作 見 使 前 後 今 続 頃 時 今回"
 ).split())
 # Treat an inflected stem in a Japanese compound as one lexical clue.
 # Particles such as の still separate the material from the object.
 _WORD = re.compile(r"[一-鿿々]+(?:[きぎしじちびみりれ][一-鿿々]+)+|" + _TERM.pattern)
 _CLAUSE = re.compile(r"[.,;:!?、。\n—]")
 
-
+_QUESTION_DETAIL = re.compile(
+    r"\bhow (?:big|small|long|far|tall|wide|deep|high|fast|slow|heavy|large|old|thick)\b|"
+    r"\b(?:what|which) (?:sort|kind|way|type|size|colour|part|direction)s?\b"
+)
 _NOMINAL = frozenset({"felt", "saw", "look", "notice", "feel"})
-_NOUN_PREFIX = re.compile(r"\b(?:the|an?|this|that|my|our|some|your|of|with|from|into)\s+$")
+_NOUN_PREFIX = re.compile(r"\b(?:the|an?|this|that|these|those|my|our|some|your|of|with|from|into)\s+$")
 
 
 def _words(text: str):
     """Distinguish a noun after a determiner from common perception verbs."""
+    text = _QUESTION_DETAIL.sub(" ", text)
     for match in _WORD.finditer(text):
         word = match[0]
         if word in _NOMINAL and _NOUN_PREFIX.search(text, max(0, match.start() - 12), match.start()):

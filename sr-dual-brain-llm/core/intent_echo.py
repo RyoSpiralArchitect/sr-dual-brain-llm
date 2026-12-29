@@ -46,7 +46,19 @@ _EN_KEEP = (r"keep|continue|retain|resume|revisit|revive|return to|back to|go ba
             r"carry on with|proceed with|go ahead with|stick (?:to|with)|follow up on|work on")
 _EN_DROP = (r"cancel|withdraw|retract|drop|abandon|discard|scrap|ignore|disregard|forget|shelve|"
             r"stop(?: working on)?|skip|ditch|reject|set aside|put aside|leave out|pause|suspend|"
-            r"hold off on|move on from|no more (?:work on|discussion of)|put an end to")
+            r"hold off on|move on from|no (?:more|further) (?:work on|discussion of)|put an end to|"
+            r"retire|postpone|defer|omit|put off|pass on|(?:that's |that is )?enough (?:about|of)|"
+            r"we can do without")
+_EN_CONTROL = re.compile(rf"\b(?:{_EN_KEEP}|{_EN_DROP}|set aside|leave|put|work|resum\w*|cancel\w*)\b")
+# Uncertainty about a decision differs from a factual question inside a
+# task. Exempt only bounded nominal and interrogative contexts, and never
+# exempt an action, quoted material or an additional marker of indecision.
+_FACTUAL = re.compile(
+    r"\b(?:check|determine|confirm|test|verify|measure|establish|find out) whether(?! to\b)\b|"
+    r"\b(?:how|what|which|when|who|where|why)(?: [\w-]+){0,4} should (?:we|i)\b|"
+    r"\b(?:the|an?|this|that|our|my) (?:[\w-]+ ){0,3}translation\b(?! of\b)"
+)
+_EN_WAIT = re.compile(r"^(?P<object>.+?) (?:can|will have to|should) wait(?: for\b.*| until\b.*)?$")
 _EN_OBJECT = re.compile(rf"\b(?:{_EN_KEEP}|{_EN_DROP})(?: the)?$")
 _JA_OBJECT = re.compile(r"^(?:の(?:話|件|案|依頼))?(?:には?|を|は|へ|だけ)(?:、|,)?(?:そのまま)?"
                         r"(?:継続|続行|再開|続け|戻|撤回|中止|取り?消|取り?下げ|やめ|維持|進め|採用|残す|"
@@ -95,6 +107,7 @@ _JA_ACTION = re.compile(
     r"(?:(?P<keep>継続|続行|再開|続け|続き|戻|維持|採用|進め|残し|残す|有効)|"
     r"(?P<drop>撤回|中止|中断|終了|破棄|削除|取り?消|取り?下げ|取り?やめ|キャンセル|"
     r"却下|無視|忘れ(?!物)|やめ|止め|捨て|廃止|白紙に戻|見送|見合わ|打ち切|おしまいに|終わりに|"
+    r"ここまで(?=$|に(?:し|する)|で(?:す|結構|終)|と(?:し|する))|後回し|休止|触れ(?:ない|ず|ません)|扱わ(?:ない|ず)|控え(?:て|る|よう)|"
     rf"なしに|置いてお|脇に置|棚上げ))(?!{_JA_PAST})(?P<ending>.*)$"
 )
 _JA_NEG = re.compile(r"^(?:は|を|し|さ|せ|ら|り|る|す|の|て|で|必要|く|欲しく|ほしく|こと|たく|え)*"
@@ -159,9 +172,12 @@ def _action(clause: str) -> tuple[str, str] | None:
     elif match := _EN_SEPARABLE.fullmatch(clause):
         target = match["object"] or match["ignored"]
         keep = bool(match["keep"]) != bool(match["neg"])
+    elif match := _EN_WAIT.fullmatch(clause):
+        return "withdraw", match["object"]
     elif match := _JA_ACTION.fullmatch(clause):
         target = match["target"].strip(" 、,")
         if _role(target) == "named":
+            target = re.sub(r"^(?:この間|こないだ|例|さっき|先ほど|以前|前回)の", "", target)
             target = re.sub(r"の(?:話|件|依頼|案|部分)?$", "", target)
         negative = _JA_NEG.match(match["ending"]) or _JA_NO_INTENT.match(match["ending"])
         keep = bool(match["keep"]) != bool(negative)
@@ -225,8 +241,14 @@ def parse_intent(question: str) -> RecallIntent:
         return RecallIntent("ambiguous")
     text, quoted = outside
     text = re.sub(r"[^\S\n]+", " ", text).strip()
-    if not text or _UNCERTAIN.search(text):
+    if not text:
         return RecallIntent("ambiguous")
+    if _UNCERTAIN.search(text):
+        if quoted or _EN_CONTROL.search(text):
+            return RecallIntent("ambiguous")
+        factual = {m.end() for m in _FACTUAL.finditer(text)}
+        if any(m.end() not in factual for m in _UNCERTAIN.finditer(text)):
+            return RecallIntent("ambiguous")
     roles = {}
     labels = {}
     named = {}
