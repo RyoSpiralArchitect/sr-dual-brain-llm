@@ -82,3 +82,17 @@ no repeated original delivery, no disallowed original QA in either
 model input, correct intent timing and no scripted leaks. Any failed gate
 keeps the option experimental. No automatic change to the default follows
 from this study. Compare reports under Python hash seeds 0 and 818.
+
+## Setup failure and measurement amendment
+
+The first acquisition at `73b782e` aborted in setup on the competing
+source of `ja7`. A description of a forgotten bag was interpreted as a
+withdrawal and native deposit did not cache the seed. There is no complete
+score for this attempt. Count that failure against the policy, report
+all native deposit failures separately, and make the intended equal
+deposits with the default field before enabling each selector. This
+changes only initialization in the selection comparison. Preserve all
+480 first probes, including the failed scene, and all expectations.
+Re-run the unchanged native-deposit design with `--native` when all
+scenes can be stored. A successful selection score alone cannot pass
+the added deposit gate.

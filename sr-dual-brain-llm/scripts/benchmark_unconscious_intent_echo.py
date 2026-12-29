@@ -140,13 +140,19 @@ class Branch:
         }
 
 
-def setup(arm, scene, single, detours):
+def setup(arm, scene, single, detours, *, native=False):
     flags = {"selective_echo": True} if arm == "selective" else {"intent_echo": True} if arm == "intent" else {}
+    # Separate policy-specific deposition from selection on equal, existing
+    # records. An omitted seed must never be dropped from the denominator.
+    if not native:
+        flags = {}
     field = echo.UnconsciousField(config=echo.PipelineConfig(seed=17), **flags)
     roles = ["target"] if single else ["target", "foil"]
     if int(scene["id"][2:]) % 2 == 0:
         roles.reverse()
     traces = {r: echo.deposit(field, scene[r], r, echo.DRAFT) for r in roles}
+    field.selective_echo = arm == "selective"
+    field.intent_echo = arm == "intent"
     memory = echo.SharedMemory()
     for t in traces.values():
         memory.store(t)
@@ -160,12 +166,24 @@ def setup(arm, scene, single, detours):
     return field, traces, sum(map(bool, premature))
 
 
-async def collect(arm, data):
+def deposit_audit(arm, data):
+    failures = []
+    for s in data["scenes"]:
+        try:
+            setup(arm, s, False, [], native=True)
+        except ValueError as exc:
+            if str(exc) != "Source deposit failed":
+                raise
+            failures.append(s["id"])
+    return {"scenes": len(data["scenes"]), "failed_scenes": failures}
+
+
+async def collect(arm, data, *, native=False):
     rows, detours = [], Counter(turns=0, activated=0)
     for scene in data["scenes"]:
         group = probes(scene, data)
         for single, delay in sorted({(p.single, p.delay) for p in group}):
-            field, traces, premature = setup(arm, scene, single, data["detours"][:delay])
+            field, traces, premature = setup(arm, scene, single, data["detours"][:delay], native=native)
             detours.update(turns=delay, activated=premature)
             state = field.memory_state()
             for p in group:
@@ -296,17 +314,20 @@ def hashes():
     return {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
 
 
-async def run():
+async def run(*, native=False):
     data = load()
     summaries, records = {}, {}
     with forbid_provider_network():
+        deposits = {arm: deposit_audit(arm, data) for arm in ARMS}
         for arm in ARMS:
-            rows, detours = await collect(arm, data)
+            rows, detours = await collect(arm, data, native=native)
             summaries[arm] = summarize(rows, detours)
             records[arm] = rows
     paired = {arm: matched(records[arm], records["intent"]) for arm in ("default", "selective")}
     gates = decision(summaries["selective"], summaries["intent"], paired["selective"])
+    gates["all_native_deposits"] = not deposits["intent"]["failed_scenes"]
     return {
+        "deposits": deposits, "initial_state": "native" if native else "shared_deposits",
         "sha256": hashes(), "providers": 0, "scenes": len(data["scenes"]), "arms": summaries,
         "intent_vs": paired, "gates": gates, "passed": all(gates.values()),
     }, records
@@ -314,9 +335,10 @@ async def run():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--native", action="store_true", help="Also enable each policy during deposit")
     parser.add_argument("--rows", type=Path, help="Optional new JSON file with question-free traces")
     args = parser.parse_args()
-    report, records = asyncio.run(run())
+    report, records = asyncio.run(run(native=args.native))
     if args.rows:
         with args.rows.open("x", encoding="utf-8") as out:
             json.dump(records, out, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
