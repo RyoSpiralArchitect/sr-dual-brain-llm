@@ -45,11 +45,21 @@ separately. Reads take the fourth call when used.
 | Solo matched to grammar and combined | 21 | 5 | 2 | — | — | — | 99 | 58,757 | 49,982 | 46,266 |
 | Solo matched to reference and reader | 21 | 5 | 2 | — | — | — | 112 | 67,393 | 56,298 | 52,100 |
 
-Grammar beat its matched solo prefix on nine questions and lost on two.
-The corresponding counts for combined were eight and two. Both solo
-lengths happened to give the same grades on each question. Grammar used
-10,175 more reasoning tokens than its solo prefix. Combined used 6,161
-more. Both space-sensitive arms matched the ordinary reader arms.
+Count a win when only the collaborative answer is exact and a loss
+when only the matched solo answer is exact. Both solo lengths happened
+to give the same grades on each question.
+
+| Arm vs its matched solo | Wins | Losses | Both exact | Both wrong |
+| --- | ---: | ---: | ---: | ---: |
+| Reference | 8 | 2 | 19 | 5 |
+| Grammar | 9 | 2 | 19 | 4 |
+| Reader | 8 | 3 | 18 | 5 |
+| Combined | 9 | 3 | 18 | 4 |
+
+Grammar used 10,175 more reasoning tokens than its solo prefix.
+It used more on 27 of 34 questions. Combined used 6,161 more in
+total and more on 23 questions. These are descriptive usage counts.
+Both space-sensitive arms matched the ordinary reader arms.
 The historical verifier-JSON, source, field and source-plus-field
 projections were exact on 14/22, 22/30, 19/26 and 27/34 observed pairs.
 Unobserved historical routes remain missing.
