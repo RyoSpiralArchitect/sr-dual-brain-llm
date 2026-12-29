@@ -94,3 +94,20 @@ Use a separate fresh trial with a third clue after four intervening
 turns in one direction and five in the reverse direction, including
 a one-unit margin at the threshold. Compare with replacing either earlier
 clue by a detour and with a withdrawal after two partial cues.
+
+## Supplement after the first native run
+
+The native pass is incomplete. In each of the six first captures, both
+orders lost en41, en42, en49 and en53 during intake, before branch creation.
+The questions contain non-directive uses of “whether”, “should we” or
+“translation”. Do not fill these rows or make an aggregate improvement claim
+for the native study. Its report covers the 896 jointly available decisions.
+Keep all first measurements at their original revisions.
+
+Repeat all 32 scenes as a **separate** common-deposit diagnostic. Use the
+original harness's `native=False` setting at deposit time only, then use
+the same intent-aware policy for every detour and retrieval, with all
+evidence and scope gates intact. No other change to the stimuli, engine
+versions, pair grading or seeds. An unrecognized stored source may still
+be ineligible at read time. A pass in this diagnostic cannot promote the
+policy or replace the failed native study.
