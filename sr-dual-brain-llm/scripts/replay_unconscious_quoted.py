@@ -17,6 +17,29 @@ FROZEN = {
 }
 
 
+def questions(study):
+    data = study.load(transfer=True)
+    return [dict(scene=s["id"], language=s["language"], probe=p.name, question=p.question,
+                 expected=[p.expected] if p.expected else [], history=list(p.history),
+                 delay=p.delay, single=p.single)
+            for s in data["scenes"] for p in study.probes(s, data)]
+
+
+def restore(study, rows, folder):
+    """For independent replication. Only materialize an exact copy of the archived inputs."""
+    inputs = {
+        "transfer.rows.json": rows.read_bytes(),
+        "transfer-questions.json": (json.dumps(questions(study), sort_keys=True, ensure_ascii=False, indent=2)
+                                    + "\n").encode(),
+        "unconscious_intent_echo_transfer.json": study.TRANSFER.read_bytes(),
+    }
+    if {k: hashlib.sha256(v).hexdigest() for k, v in inputs.items()} != FROZEN:
+        raise ValueError("Reconstructed archive differs from the original")
+    folder.mkdir()
+    for name, blob in inputs.items():
+        (folder / name).write_bytes(blob)
+
+
 def archived(folder):
     def read(name):
         data = (folder / name).read_bytes()
@@ -91,11 +114,14 @@ def main():
     parser.add_argument("archive", type=Path, help="The retained field directory, read only")
     parser.add_argument("--engine-root", type=Path, default=ROOT, help="Directory containing core/ and scripts/")
     parser.add_argument("--rows", type=Path)
+    parser.add_argument("--restore-from-rows", type=Path, help="Reconstruct archive from exact prerevision traces")
     args = parser.parse_args()
     sys.path.insert(0, str(args.engine_root.resolve() / "scripts"))
     import benchmark_unconscious_intent_echo as study
     if study.ROOT != args.engine_root.resolve():
         raise ValueError("Wrong controller checkout")
+    if args.restore_from_rows:
+        restore(study, args.restore_from_rows, args.archive)
     with study.forbid_provider_network():
         report, rows = asyncio.run(replay(study, args.archive))
     if args.rows:

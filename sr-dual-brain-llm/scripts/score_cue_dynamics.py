@@ -233,6 +233,13 @@ def score(directory, saved=None, *, mode=None):
                 passed=all(v is True for v in decisions.values()))
 
 
+def intake_audit(directory):
+    # A full per-probe table for a single scene would duplicate every endpoint.
+    fields = ("first", "by_family", "history", "repeat", "audit", "rows_digest", "replica_digest", "repeatable")
+    return {mode: {name: {field: arm[field] for field in fields} for name, arm in
+                   score(directory, mode=mode)["arms"].items()} for mode in DIAGNOSTICS}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="Contains {arm}.{seed}.json for the eight captures")
@@ -242,7 +249,7 @@ def main():
     if args.intake:
         report = score(args.directory, args.saved, mode="observed")
         report.update(failures=FAILED, planned_branches=1408, missing_wanted=22, missing_unwanted=22,
-                      intake={k: score(args.intake, mode=k) for k in DIAGNOSTICS})
+                      intake=intake_audit(args.intake))
     else:
         report = score(args.directory, args.saved)
     print(json.dumps(report, sort_keys=True, indent=2, ensure_ascii=False))
