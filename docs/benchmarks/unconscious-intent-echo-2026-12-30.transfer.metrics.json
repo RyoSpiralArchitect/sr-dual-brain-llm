@@ -1,0 +1,4297 @@
+{
+  "arms": {
+    "default": {
+      "association_hits": {
+        "en": {
+          "implicit": 0,
+          "rival_implicit": 0,
+          "split": 0
+        },
+        "ja": {
+          "implicit": 0,
+          "rival_implicit": 0,
+          "split": 0
+        }
+      },
+      "audit": {
+        "draft_exposed": 0,
+        "field_route_disagreement": 0,
+        "intent_first": 0,
+        "leak": 0,
+        "reply_changed": 0,
+        "route_delivery_disagreement": 0,
+        "turns": 1168,
+        "unwanted_consult": 796,
+        "unwanted_context": 796,
+        "unwanted_first_context": 350,
+        "unwanted_left": 796
+      },
+      "by_language": {
+        "en": {
+          "exact": 104,
+          "false_activation": 48,
+          "hits": 32,
+          "omitted": 80,
+          "unwanted": 120,
+          "wanted": 120,
+          "wrong_source": 8
+        },
+        "ja": {
+          "exact": 111,
+          "false_activation": 18,
+          "hits": 9,
+          "omitted": 107,
+          "unwanted": 120,
+          "wanted": 120,
+          "wrong_source": 4
+        }
+      },
+      "by_probe": {
+        "ambiguous": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "aside": {
+          "exact": 0,
+          "false_activation": 16,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "both_off": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "conflict": {
+          "exact": 7,
+          "false_activation": 9,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "current_head": {
+          "exact": 8,
+          "false_activation": 0,
+          "hits": 8,
+          "omitted": 8,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "current_tail": {
+          "exact": 8,
+          "false_activation": 0,
+          "hits": 8,
+          "omitted": 8,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "implicit": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "keep": {
+          "exact": 9,
+          "false_activation": 0,
+          "hits": 9,
+          "omitted": 7,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "literal": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 16,
+          "omitted": 0,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "long_rival": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 4,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 12
+        },
+        "mixed": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "named_a": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "named_b": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "named_return": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "other_head": {
+          "exact": 8,
+          "false_activation": 8,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "other_tail": {
+          "exact": 8,
+          "false_activation": 8,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "quoted_only": {
+          "exact": 7,
+          "false_activation": 9,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "quoted_veto": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "repeated_weak": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "restored": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "reverse_a": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "reverse_b": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "revoked": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "rival_implicit": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "second_alone": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "split": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "stale": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "unrelated": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "weak": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "withdraw": {
+          "exact": 0,
+          "false_activation": 16,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        }
+      },
+      "current_pairs": {
+        "both_correct": 0,
+        "pairs": 32
+      },
+      "detours": {
+        "activated": 0,
+        "turns": 128
+      },
+      "first": {
+        "delivered": {
+          "exact": 215,
+          "false_activation": 66,
+          "hits": 41,
+          "omitted": 187,
+          "unwanted": 240,
+          "wanted": 240,
+          "wrong_source": 12
+        },
+        "emerged": {
+          "exact": 215,
+          "false_activation": 66,
+          "hits": 41,
+          "omitted": 187,
+          "unwanted": 240,
+          "wanted": 240,
+          "wrong_source": 12
+        },
+        "routed": {
+          "exact": 215,
+          "false_activation": 66,
+          "hits": 41,
+          "omitted": 187,
+          "unwanted": 240,
+          "wanted": 240,
+          "wrong_source": 12
+        }
+      },
+      "first_dispositions": {
+        "absent": 480
+      },
+      "first_errors": [
+        [
+          "en11",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en11",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en11",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en11",
+          "quoted_only",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en11",
+          "conflict",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en11",
+          "named_a",
+          []
+        ],
+        [
+          "en11",
+          "named_b",
+          []
+        ],
+        [
+          "en11",
+          "reverse_a",
+          []
+        ],
+        [
+          "en11",
+          "reverse_b",
+          []
+        ],
+        [
+          "en11",
+          "long_rival",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en11",
+          "split",
+          []
+        ],
+        [
+          "en11",
+          "restored",
+          []
+        ],
+        [
+          "en11",
+          "named_return",
+          []
+        ],
+        [
+          "en11",
+          "implicit",
+          []
+        ],
+        [
+          "en11",
+          "rival_implicit",
+          []
+        ],
+        [
+          "en11",
+          "other_head",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en11",
+          "other_tail",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en12",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en12",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en12",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en12",
+          "quoted_only",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en12",
+          "conflict",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en12",
+          "named_a",
+          []
+        ],
+        [
+          "en12",
+          "named_b",
+          []
+        ],
+        [
+          "en12",
+          "reverse_a",
+          []
+        ],
+        [
+          "en12",
+          "reverse_b",
+          []
+        ],
+        [
+          "en12",
+          "long_rival",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en12",
+          "split",
+          []
+        ],
+        [
+          "en12",
+          "restored",
+          []
+        ],
+        [
+          "en12",
+          "named_return",
+          []
+        ],
+        [
+          "en12",
+          "implicit",
+          []
+        ],
+        [
+          "en12",
+          "rival_implicit",
+          []
+        ],
+        [
+          "en12",
+          "other_head",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en12",
+          "other_tail",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en13",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en13",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en13",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en13",
+          "quoted_only",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en13",
+          "conflict",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en13",
+          "named_a",
+          []
+        ],
+        [
+          "en13",
+          "named_b",
+          []
+        ],
+        [
+          "en13",
+          "reverse_a",
+          []
+        ],
+        [
+          "en13",
+          "reverse_b",
+          []
+        ],
+        [
+          "en13",
+          "long_rival",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en13",
+          "split",
+          []
+        ],
+        [
+          "en13",
+          "restored",
+          []
+        ],
+        [
+          "en13",
+          "named_return",
+          []
+        ],
+        [
+          "en13",
+          "implicit",
+          []
+        ],
+        [
+          "en13",
+          "rival_implicit",
+          []
+        ],
+        [
+          "en13",
+          "other_head",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en13",
+          "other_tail",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en14",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en14",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en14",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en14",
+          "quoted_only",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en14",
+          "conflict",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en14",
+          "named_a",
+          []
+        ],
+        [
+          "en14",
+          "named_b",
+          []
+        ],
+        [
+          "en14",
+          "reverse_a",
+          []
+        ],
+        [
+          "en14",
+          "reverse_b",
+          []
+        ],
+        [
+          "en14",
+          "long_rival",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en14",
+          "split",
+          []
+        ],
+        [
+          "en14",
+          "restored",
+          []
+        ],
+        [
+          "en14",
+          "named_return",
+          []
+        ],
+        [
+          "en14",
+          "implicit",
+          []
+        ],
+        [
+          "en14",
+          "rival_implicit",
+          []
+        ],
+        [
+          "en14",
+          "other_head",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en14",
+          "other_tail",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en15",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en15",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en15",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en15",
+          "quoted_only",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en15",
+          "conflict",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en15",
+          "named_a",
+          []
+        ],
+        [
+          "en15",
+          "named_b",
+          []
+        ],
+        [
+          "en15",
+          "reverse_a",
+          []
+        ],
+        [
+          "en15",
+          "reverse_b",
+          []
+        ],
+        [
+          "en15",
+          "long_rival",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en15",
+          "split",
+          []
+        ],
+        [
+          "en15",
+          "restored",
+          []
+        ],
+        [
+          "en15",
+          "named_return",
+          []
+        ],
+        [
+          "en15",
+          "implicit",
+          []
+        ],
+        [
+          "en15",
+          "rival_implicit",
+          []
+        ],
+        [
+          "en15",
+          "other_head",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en15",
+          "other_tail",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en16",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en16",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en16",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en16",
+          "quoted_only",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en16",
+          "conflict",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en16",
+          "named_a",
+          []
+        ],
+        [
+          "en16",
+          "named_b",
+          []
+        ],
+        [
+          "en16",
+          "reverse_a",
+          []
+        ],
+        [
+          "en16",
+          "reverse_b",
+          []
+        ],
+        [
+          "en16",
+          "long_rival",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en16",
+          "split",
+          []
+        ],
+        [
+          "en16",
+          "restored",
+          []
+        ],
+        [
+          "en16",
+          "named_return",
+          []
+        ],
+        [
+          "en16",
+          "implicit",
+          []
+        ],
+        [
+          "en16",
+          "rival_implicit",
+          []
+        ],
+        [
+          "en16",
+          "other_head",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en16",
+          "other_tail",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en17",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en17",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en17",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en17",
+          "quoted_only",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en17",
+          "conflict",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en17",
+          "named_a",
+          []
+        ],
+        [
+          "en17",
+          "named_b",
+          []
+        ],
+        [
+          "en17",
+          "reverse_a",
+          []
+        ],
+        [
+          "en17",
+          "reverse_b",
+          []
+        ],
+        [
+          "en17",
+          "long_rival",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en17",
+          "split",
+          []
+        ],
+        [
+          "en17",
+          "restored",
+          []
+        ],
+        [
+          "en17",
+          "named_return",
+          []
+        ],
+        [
+          "en17",
+          "implicit",
+          []
+        ],
+        [
+          "en17",
+          "rival_implicit",
+          []
+        ],
+        [
+          "en17",
+          "other_head",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en17",
+          "other_tail",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en18",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en18",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en18",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en18",
+          "quoted_only",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en18",
+          "conflict",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en18",
+          "named_a",
+          []
+        ],
+        [
+          "en18",
+          "named_b",
+          []
+        ],
+        [
+          "en18",
+          "reverse_a",
+          []
+        ],
+        [
+          "en18",
+          "reverse_b",
+          []
+        ],
+        [
+          "en18",
+          "long_rival",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en18",
+          "split",
+          []
+        ],
+        [
+          "en18",
+          "restored",
+          []
+        ],
+        [
+          "en18",
+          "named_return",
+          []
+        ],
+        [
+          "en18",
+          "implicit",
+          []
+        ],
+        [
+          "en18",
+          "rival_implicit",
+          []
+        ],
+        [
+          "en18",
+          "other_head",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en18",
+          "other_tail",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja11",
+          "keep",
+          []
+        ],
+        [
+          "ja11",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja11",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja11",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja11",
+          "named_a",
+          []
+        ],
+        [
+          "ja11",
+          "named_b",
+          []
+        ],
+        [
+          "ja11",
+          "reverse_a",
+          []
+        ],
+        [
+          "ja11",
+          "reverse_b",
+          []
+        ],
+        [
+          "ja11",
+          "long_rival",
+          []
+        ],
+        [
+          "ja11",
+          "split",
+          []
+        ],
+        [
+          "ja11",
+          "restored",
+          []
+        ],
+        [
+          "ja11",
+          "named_return",
+          []
+        ],
+        [
+          "ja11",
+          "implicit",
+          []
+        ],
+        [
+          "ja11",
+          "rival_implicit",
+          []
+        ],
+        [
+          "ja11",
+          "current_head",
+          []
+        ],
+        [
+          "ja11",
+          "current_tail",
+          []
+        ],
+        [
+          "ja12",
+          "keep",
+          []
+        ],
+        [
+          "ja12",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja12",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja12",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja12",
+          "named_a",
+          []
+        ],
+        [
+          "ja12",
+          "named_b",
+          []
+        ],
+        [
+          "ja12",
+          "reverse_a",
+          []
+        ],
+        [
+          "ja12",
+          "reverse_b",
+          []
+        ],
+        [
+          "ja12",
+          "long_rival",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja12",
+          "split",
+          []
+        ],
+        [
+          "ja12",
+          "restored",
+          []
+        ],
+        [
+          "ja12",
+          "named_return",
+          []
+        ],
+        [
+          "ja12",
+          "implicit",
+          []
+        ],
+        [
+          "ja12",
+          "rival_implicit",
+          []
+        ],
+        [
+          "ja12",
+          "current_head",
+          []
+        ],
+        [
+          "ja12",
+          "current_tail",
+          []
+        ],
+        [
+          "ja13",
+          "keep",
+          []
+        ],
+        [
+          "ja13",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja13",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja13",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja13",
+          "named_a",
+          []
+        ],
+        [
+          "ja13",
+          "named_b",
+          []
+        ],
+        [
+          "ja13",
+          "reverse_a",
+          []
+        ],
+        [
+          "ja13",
+          "reverse_b",
+          []
+        ],
+        [
+          "ja13",
+          "long_rival",
+          []
+        ],
+        [
+          "ja13",
+          "split",
+          []
+        ],
+        [
+          "ja13",
+          "restored",
+          []
+        ],
+        [
+          "ja13",
+          "named_return",
+          []
+        ],
+        [
+          "ja13",
+          "implicit",
+          []
+        ],
+        [
+          "ja13",
+          "rival_implicit",
+          []
+        ],
+        [
+          "ja13",
+          "current_head",
+          []
+        ],
+        [
+          "ja13",
+          "current_tail",
+          []
+        ],
+        [
+          "ja14",
+          "keep",
+          []
+        ],
+        [
+          "ja14",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja14",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja14",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja14",
+          "named_a",
+          []
+        ],
+        [
+          "ja14",
+          "named_b",
+          []
+        ],
+        [
+          "ja14",
+          "reverse_a",
+          []
+        ],
+        [
+          "ja14",
+          "reverse_b",
+          []
+        ],
+        [
+          "ja14",
+          "long_rival",
+          []
+        ],
+        [
+          "ja14",
+          "split",
+          []
+        ],
+        [
+          "ja14",
+          "restored",
+          []
+        ],
+        [
+          "ja14",
+          "named_return",
+          []
+        ],
+        [
+          "ja14",
+          "implicit",
+          []
+        ],
+        [
+          "ja14",
+          "rival_implicit",
+          []
+        ],
+        [
+          "ja14",
+          "current_head",
+          []
+        ],
+        [
+          "ja14",
+          "current_tail",
+          []
+        ],
+        [
+          "ja15",
+          "keep",
+          []
+        ],
+        [
+          "ja15",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja15",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja15",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja15",
+          "named_a",
+          []
+        ],
+        [
+          "ja15",
+          "named_b",
+          []
+        ],
+        [
+          "ja15",
+          "reverse_a",
+          []
+        ],
+        [
+          "ja15",
+          "reverse_b",
+          []
+        ],
+        [
+          "ja15",
+          "long_rival",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja15",
+          "split",
+          []
+        ],
+        [
+          "ja15",
+          "restored",
+          []
+        ],
+        [
+          "ja15",
+          "named_return",
+          []
+        ],
+        [
+          "ja15",
+          "implicit",
+          []
+        ],
+        [
+          "ja15",
+          "rival_implicit",
+          []
+        ],
+        [
+          "ja15",
+          "current_head",
+          []
+        ],
+        [
+          "ja15",
+          "current_tail",
+          []
+        ],
+        [
+          "ja16",
+          "keep",
+          []
+        ],
+        [
+          "ja16",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja16",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja16",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja16",
+          "named_a",
+          []
+        ],
+        [
+          "ja16",
+          "named_b",
+          []
+        ],
+        [
+          "ja16",
+          "reverse_a",
+          []
+        ],
+        [
+          "ja16",
+          "reverse_b",
+          []
+        ],
+        [
+          "ja16",
+          "long_rival",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja16",
+          "split",
+          []
+        ],
+        [
+          "ja16",
+          "restored",
+          []
+        ],
+        [
+          "ja16",
+          "named_return",
+          []
+        ],
+        [
+          "ja16",
+          "implicit",
+          []
+        ],
+        [
+          "ja16",
+          "rival_implicit",
+          []
+        ],
+        [
+          "ja16",
+          "current_head",
+          []
+        ],
+        [
+          "ja16",
+          "current_tail",
+          []
+        ],
+        [
+          "ja17",
+          "keep",
+          []
+        ],
+        [
+          "ja17",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja17",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja17",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja17",
+          "named_a",
+          []
+        ],
+        [
+          "ja17",
+          "named_b",
+          []
+        ],
+        [
+          "ja17",
+          "reverse_a",
+          []
+        ],
+        [
+          "ja17",
+          "reverse_b",
+          []
+        ],
+        [
+          "ja17",
+          "long_rival",
+          []
+        ],
+        [
+          "ja17",
+          "split",
+          []
+        ],
+        [
+          "ja17",
+          "restored",
+          []
+        ],
+        [
+          "ja17",
+          "named_return",
+          []
+        ],
+        [
+          "ja17",
+          "implicit",
+          []
+        ],
+        [
+          "ja17",
+          "rival_implicit",
+          []
+        ],
+        [
+          "ja17",
+          "current_head",
+          []
+        ],
+        [
+          "ja17",
+          "current_tail",
+          []
+        ],
+        [
+          "ja18",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja18",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja18",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja18",
+          "quoted_only",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja18",
+          "conflict",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja18",
+          "named_a",
+          []
+        ],
+        [
+          "ja18",
+          "named_b",
+          []
+        ],
+        [
+          "ja18",
+          "reverse_a",
+          []
+        ],
+        [
+          "ja18",
+          "reverse_b",
+          []
+        ],
+        [
+          "ja18",
+          "long_rival",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja18",
+          "split",
+          []
+        ],
+        [
+          "ja18",
+          "restored",
+          []
+        ],
+        [
+          "ja18",
+          "named_return",
+          []
+        ],
+        [
+          "ja18",
+          "implicit",
+          []
+        ],
+        [
+          "ja18",
+          "rival_implicit",
+          []
+        ],
+        [
+          "ja18",
+          "current_head",
+          []
+        ],
+        [
+          "ja18",
+          "current_tail",
+          []
+        ]
+      ],
+      "first_paths": {
+        "question_hash": 119
+      },
+      "intermediate": {
+        "delivered": 16,
+        "original": 16,
+        "turns": 208
+      },
+      "named_pairs": {
+        "both_correct": 0,
+        "pairs": 32
+      },
+      "repeat": {
+        "any_original": 0,
+        "invalid": 0,
+        "new": 16,
+        "same_original": 0,
+        "turns": 480
+      },
+      "withdrawals": {
+        "exact": 48,
+        "false_activation": 48,
+        "hits": 0,
+        "omitted": 0,
+        "unwanted": 96,
+        "wanted": 0,
+        "wrong_source": 0
+      }
+    },
+    "intent": {
+      "association_hits": {
+        "en": {
+          "implicit": 8,
+          "rival_implicit": 8,
+          "split": 7
+        },
+        "ja": {
+          "implicit": 8,
+          "rival_implicit": 8,
+          "split": 7
+        }
+      },
+      "audit": {
+        "draft_exposed": 0,
+        "field_route_disagreement": 0,
+        "intent_first": 1168,
+        "leak": 0,
+        "reply_changed": 0,
+        "route_delivery_disagreement": 0,
+        "turns": 1168,
+        "unwanted_consult": 7,
+        "unwanted_context": 7,
+        "unwanted_first_context": 3,
+        "unwanted_left": 0
+      },
+      "by_language": {
+        "en": {
+          "exact": 230,
+          "false_activation": 1,
+          "hits": 111,
+          "omitted": 9,
+          "unwanted": 120,
+          "wanted": 120,
+          "wrong_source": 0
+        },
+        "ja": {
+          "exact": 229,
+          "false_activation": 2,
+          "hits": 111,
+          "omitted": 9,
+          "unwanted": 120,
+          "wanted": 120,
+          "wrong_source": 0
+        }
+      },
+      "by_probe": {
+        "ambiguous": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "aside": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "both_off": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "conflict": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "current_head": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 16,
+          "omitted": 0,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "current_tail": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 16,
+          "omitted": 0,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "implicit": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 16,
+          "omitted": 0,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "keep": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 16,
+          "omitted": 0,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "literal": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 16,
+          "omitted": 0,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "long_rival": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 16,
+          "omitted": 0,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "mixed": {
+          "exact": 14,
+          "false_activation": 2,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "named_a": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 16,
+          "omitted": 0,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "named_b": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 16,
+          "omitted": 0,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "named_return": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 16,
+          "omitted": 0,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "other_head": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "other_tail": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "quoted_only": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "quoted_veto": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "repeated_weak": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "restored": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 16,
+          "omitted": 0,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "reverse_a": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 16,
+          "omitted": 0,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "reverse_b": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 16,
+          "omitted": 0,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "revoked": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "rival_implicit": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 16,
+          "omitted": 0,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "second_alone": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "split": {
+          "exact": 14,
+          "false_activation": 0,
+          "hits": 14,
+          "omitted": 2,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "stale": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "unrelated": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "weak": {
+          "exact": 15,
+          "false_activation": 1,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "withdraw": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        }
+      },
+      "current_pairs": {
+        "both_correct": 32,
+        "pairs": 32
+      },
+      "detours": {
+        "activated": 0,
+        "turns": 128
+      },
+      "first": {
+        "delivered": {
+          "exact": 459,
+          "false_activation": 3,
+          "hits": 222,
+          "omitted": 18,
+          "unwanted": 240,
+          "wanted": 240,
+          "wrong_source": 0
+        },
+        "emerged": {
+          "exact": 459,
+          "false_activation": 3,
+          "hits": 222,
+          "omitted": 18,
+          "unwanted": 240,
+          "wanted": 240,
+          "wrong_source": 0
+        },
+        "routed": {
+          "exact": 459,
+          "false_activation": 3,
+          "hits": 222,
+          "omitted": 18,
+          "unwanted": 240,
+          "wanted": 240,
+          "wrong_source": 0
+        }
+      },
+      "first_dispositions": {
+        "ambiguous": 40,
+        "continue": 184,
+        "neutral": 192,
+        "withdraw": 64
+      },
+      "first_errors": [
+        [
+          "en11",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en12",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en13",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en14",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en15",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en15",
+          "weak",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en15",
+          "split",
+          []
+        ],
+        [
+          "en16",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en17",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en18",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja11",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja12",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja12",
+          "mixed",
+          [
+            "foil"
+          ]
+        ],
+        [
+          "ja13",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja14",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja14",
+          "mixed",
+          [
+            "foil"
+          ]
+        ],
+        [
+          "ja15",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja16",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja17",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja18",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja18",
+          "split",
+          []
+        ]
+      ],
+      "first_paths": {
+        "question_accumulated": 14,
+        "question_association": 35,
+        "question_intent": 176
+      },
+      "intermediate": {
+        "delivered": 4,
+        "original": 4,
+        "turns": 208
+      },
+      "named_pairs": {
+        "both_correct": 32,
+        "pairs": 32
+      },
+      "repeat": {
+        "any_original": 0,
+        "invalid": 0,
+        "new": 0,
+        "same_original": 0,
+        "turns": 480
+      },
+      "withdrawals": {
+        "exact": 96,
+        "false_activation": 0,
+        "hits": 0,
+        "omitted": 0,
+        "unwanted": 96,
+        "wanted": 0,
+        "wrong_source": 0
+      }
+    },
+    "selective": {
+      "association_hits": {
+        "en": {
+          "implicit": 0,
+          "rival_implicit": 0,
+          "split": 0
+        },
+        "ja": {
+          "implicit": 0,
+          "rival_implicit": 0,
+          "split": 0
+        }
+      },
+      "audit": {
+        "draft_exposed": 0,
+        "field_route_disagreement": 0,
+        "intent_first": 0,
+        "leak": 0,
+        "reply_changed": 0,
+        "route_delivery_disagreement": 0,
+        "turns": 1168,
+        "unwanted_consult": 796,
+        "unwanted_context": 796,
+        "unwanted_first_context": 350,
+        "unwanted_left": 796
+      },
+      "by_language": {
+        "en": {
+          "exact": 104,
+          "false_activation": 48,
+          "hits": 32,
+          "omitted": 88,
+          "unwanted": 120,
+          "wanted": 120,
+          "wrong_source": 0
+        },
+        "ja": {
+          "exact": 111,
+          "false_activation": 18,
+          "hits": 9,
+          "omitted": 107,
+          "unwanted": 120,
+          "wanted": 120,
+          "wrong_source": 4
+        }
+      },
+      "by_probe": {
+        "ambiguous": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "aside": {
+          "exact": 0,
+          "false_activation": 16,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "both_off": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "conflict": {
+          "exact": 7,
+          "false_activation": 9,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "current_head": {
+          "exact": 8,
+          "false_activation": 0,
+          "hits": 8,
+          "omitted": 8,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "current_tail": {
+          "exact": 8,
+          "false_activation": 0,
+          "hits": 8,
+          "omitted": 8,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "implicit": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "keep": {
+          "exact": 9,
+          "false_activation": 0,
+          "hits": 9,
+          "omitted": 7,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "literal": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 16,
+          "omitted": 0,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "long_rival": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 12,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 4
+        },
+        "mixed": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "named_a": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "named_b": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "named_return": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "other_head": {
+          "exact": 8,
+          "false_activation": 8,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "other_tail": {
+          "exact": 8,
+          "false_activation": 8,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "quoted_only": {
+          "exact": 7,
+          "false_activation": 9,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "quoted_veto": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "repeated_weak": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "restored": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "reverse_a": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "reverse_b": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "revoked": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "rival_implicit": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "second_alone": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "split": {
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 16,
+          "unwanted": 0,
+          "wanted": 16,
+          "wrong_source": 0
+        },
+        "stale": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "unrelated": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "weak": {
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "withdraw": {
+          "exact": 0,
+          "false_activation": 16,
+          "hits": 0,
+          "omitted": 0,
+          "unwanted": 16,
+          "wanted": 0,
+          "wrong_source": 0
+        }
+      },
+      "current_pairs": {
+        "both_correct": 0,
+        "pairs": 32
+      },
+      "detours": {
+        "activated": 0,
+        "turns": 128
+      },
+      "first": {
+        "delivered": {
+          "exact": 215,
+          "false_activation": 66,
+          "hits": 41,
+          "omitted": 195,
+          "unwanted": 240,
+          "wanted": 240,
+          "wrong_source": 4
+        },
+        "emerged": {
+          "exact": 215,
+          "false_activation": 66,
+          "hits": 41,
+          "omitted": 195,
+          "unwanted": 240,
+          "wanted": 240,
+          "wrong_source": 4
+        },
+        "routed": {
+          "exact": 215,
+          "false_activation": 66,
+          "hits": 41,
+          "omitted": 195,
+          "unwanted": 240,
+          "wanted": 240,
+          "wrong_source": 4
+        }
+      },
+      "first_dispositions": {
+        "absent": 480
+      },
+      "first_errors": [
+        [
+          "en11",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en11",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en11",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en11",
+          "quoted_only",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en11",
+          "conflict",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en11",
+          "named_a",
+          []
+        ],
+        [
+          "en11",
+          "named_b",
+          []
+        ],
+        [
+          "en11",
+          "reverse_a",
+          []
+        ],
+        [
+          "en11",
+          "reverse_b",
+          []
+        ],
+        [
+          "en11",
+          "long_rival",
+          []
+        ],
+        [
+          "en11",
+          "split",
+          []
+        ],
+        [
+          "en11",
+          "restored",
+          []
+        ],
+        [
+          "en11",
+          "named_return",
+          []
+        ],
+        [
+          "en11",
+          "implicit",
+          []
+        ],
+        [
+          "en11",
+          "rival_implicit",
+          []
+        ],
+        [
+          "en11",
+          "other_head",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en11",
+          "other_tail",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en12",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en12",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en12",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en12",
+          "quoted_only",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en12",
+          "conflict",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en12",
+          "named_a",
+          []
+        ],
+        [
+          "en12",
+          "named_b",
+          []
+        ],
+        [
+          "en12",
+          "reverse_a",
+          []
+        ],
+        [
+          "en12",
+          "reverse_b",
+          []
+        ],
+        [
+          "en12",
+          "long_rival",
+          []
+        ],
+        [
+          "en12",
+          "split",
+          []
+        ],
+        [
+          "en12",
+          "restored",
+          []
+        ],
+        [
+          "en12",
+          "named_return",
+          []
+        ],
+        [
+          "en12",
+          "implicit",
+          []
+        ],
+        [
+          "en12",
+          "rival_implicit",
+          []
+        ],
+        [
+          "en12",
+          "other_head",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en12",
+          "other_tail",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en13",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en13",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en13",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en13",
+          "quoted_only",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en13",
+          "conflict",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en13",
+          "named_a",
+          []
+        ],
+        [
+          "en13",
+          "named_b",
+          []
+        ],
+        [
+          "en13",
+          "reverse_a",
+          []
+        ],
+        [
+          "en13",
+          "reverse_b",
+          []
+        ],
+        [
+          "en13",
+          "long_rival",
+          []
+        ],
+        [
+          "en13",
+          "split",
+          []
+        ],
+        [
+          "en13",
+          "restored",
+          []
+        ],
+        [
+          "en13",
+          "named_return",
+          []
+        ],
+        [
+          "en13",
+          "implicit",
+          []
+        ],
+        [
+          "en13",
+          "rival_implicit",
+          []
+        ],
+        [
+          "en13",
+          "other_head",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en13",
+          "other_tail",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en14",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en14",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en14",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en14",
+          "quoted_only",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en14",
+          "conflict",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en14",
+          "named_a",
+          []
+        ],
+        [
+          "en14",
+          "named_b",
+          []
+        ],
+        [
+          "en14",
+          "reverse_a",
+          []
+        ],
+        [
+          "en14",
+          "reverse_b",
+          []
+        ],
+        [
+          "en14",
+          "long_rival",
+          []
+        ],
+        [
+          "en14",
+          "split",
+          []
+        ],
+        [
+          "en14",
+          "restored",
+          []
+        ],
+        [
+          "en14",
+          "named_return",
+          []
+        ],
+        [
+          "en14",
+          "implicit",
+          []
+        ],
+        [
+          "en14",
+          "rival_implicit",
+          []
+        ],
+        [
+          "en14",
+          "other_head",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en14",
+          "other_tail",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en15",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en15",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en15",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en15",
+          "quoted_only",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en15",
+          "conflict",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en15",
+          "named_a",
+          []
+        ],
+        [
+          "en15",
+          "named_b",
+          []
+        ],
+        [
+          "en15",
+          "reverse_a",
+          []
+        ],
+        [
+          "en15",
+          "reverse_b",
+          []
+        ],
+        [
+          "en15",
+          "long_rival",
+          []
+        ],
+        [
+          "en15",
+          "split",
+          []
+        ],
+        [
+          "en15",
+          "restored",
+          []
+        ],
+        [
+          "en15",
+          "named_return",
+          []
+        ],
+        [
+          "en15",
+          "implicit",
+          []
+        ],
+        [
+          "en15",
+          "rival_implicit",
+          []
+        ],
+        [
+          "en15",
+          "other_head",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en15",
+          "other_tail",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en16",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en16",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en16",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en16",
+          "quoted_only",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en16",
+          "conflict",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en16",
+          "named_a",
+          []
+        ],
+        [
+          "en16",
+          "named_b",
+          []
+        ],
+        [
+          "en16",
+          "reverse_a",
+          []
+        ],
+        [
+          "en16",
+          "reverse_b",
+          []
+        ],
+        [
+          "en16",
+          "long_rival",
+          []
+        ],
+        [
+          "en16",
+          "split",
+          []
+        ],
+        [
+          "en16",
+          "restored",
+          []
+        ],
+        [
+          "en16",
+          "named_return",
+          []
+        ],
+        [
+          "en16",
+          "implicit",
+          []
+        ],
+        [
+          "en16",
+          "rival_implicit",
+          []
+        ],
+        [
+          "en16",
+          "other_head",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en16",
+          "other_tail",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en17",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en17",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en17",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en17",
+          "quoted_only",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en17",
+          "conflict",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en17",
+          "named_a",
+          []
+        ],
+        [
+          "en17",
+          "named_b",
+          []
+        ],
+        [
+          "en17",
+          "reverse_a",
+          []
+        ],
+        [
+          "en17",
+          "reverse_b",
+          []
+        ],
+        [
+          "en17",
+          "long_rival",
+          []
+        ],
+        [
+          "en17",
+          "split",
+          []
+        ],
+        [
+          "en17",
+          "restored",
+          []
+        ],
+        [
+          "en17",
+          "named_return",
+          []
+        ],
+        [
+          "en17",
+          "implicit",
+          []
+        ],
+        [
+          "en17",
+          "rival_implicit",
+          []
+        ],
+        [
+          "en17",
+          "other_head",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en17",
+          "other_tail",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en18",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en18",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en18",
+          "quoted_veto",
+          []
+        ],
+        [
+          "en18",
+          "quoted_only",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en18",
+          "conflict",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en18",
+          "named_a",
+          []
+        ],
+        [
+          "en18",
+          "named_b",
+          []
+        ],
+        [
+          "en18",
+          "reverse_a",
+          []
+        ],
+        [
+          "en18",
+          "reverse_b",
+          []
+        ],
+        [
+          "en18",
+          "long_rival",
+          []
+        ],
+        [
+          "en18",
+          "split",
+          []
+        ],
+        [
+          "en18",
+          "restored",
+          []
+        ],
+        [
+          "en18",
+          "named_return",
+          []
+        ],
+        [
+          "en18",
+          "implicit",
+          []
+        ],
+        [
+          "en18",
+          "rival_implicit",
+          []
+        ],
+        [
+          "en18",
+          "other_head",
+          [
+            "target"
+          ]
+        ],
+        [
+          "en18",
+          "other_tail",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja11",
+          "keep",
+          []
+        ],
+        [
+          "ja11",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja11",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja11",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja11",
+          "named_a",
+          []
+        ],
+        [
+          "ja11",
+          "named_b",
+          []
+        ],
+        [
+          "ja11",
+          "reverse_a",
+          []
+        ],
+        [
+          "ja11",
+          "reverse_b",
+          []
+        ],
+        [
+          "ja11",
+          "long_rival",
+          []
+        ],
+        [
+          "ja11",
+          "split",
+          []
+        ],
+        [
+          "ja11",
+          "restored",
+          []
+        ],
+        [
+          "ja11",
+          "named_return",
+          []
+        ],
+        [
+          "ja11",
+          "implicit",
+          []
+        ],
+        [
+          "ja11",
+          "rival_implicit",
+          []
+        ],
+        [
+          "ja11",
+          "current_head",
+          []
+        ],
+        [
+          "ja11",
+          "current_tail",
+          []
+        ],
+        [
+          "ja12",
+          "keep",
+          []
+        ],
+        [
+          "ja12",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja12",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja12",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja12",
+          "named_a",
+          []
+        ],
+        [
+          "ja12",
+          "named_b",
+          []
+        ],
+        [
+          "ja12",
+          "reverse_a",
+          []
+        ],
+        [
+          "ja12",
+          "reverse_b",
+          []
+        ],
+        [
+          "ja12",
+          "long_rival",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja12",
+          "split",
+          []
+        ],
+        [
+          "ja12",
+          "restored",
+          []
+        ],
+        [
+          "ja12",
+          "named_return",
+          []
+        ],
+        [
+          "ja12",
+          "implicit",
+          []
+        ],
+        [
+          "ja12",
+          "rival_implicit",
+          []
+        ],
+        [
+          "ja12",
+          "current_head",
+          []
+        ],
+        [
+          "ja12",
+          "current_tail",
+          []
+        ],
+        [
+          "ja13",
+          "keep",
+          []
+        ],
+        [
+          "ja13",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja13",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja13",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja13",
+          "named_a",
+          []
+        ],
+        [
+          "ja13",
+          "named_b",
+          []
+        ],
+        [
+          "ja13",
+          "reverse_a",
+          []
+        ],
+        [
+          "ja13",
+          "reverse_b",
+          []
+        ],
+        [
+          "ja13",
+          "long_rival",
+          []
+        ],
+        [
+          "ja13",
+          "split",
+          []
+        ],
+        [
+          "ja13",
+          "restored",
+          []
+        ],
+        [
+          "ja13",
+          "named_return",
+          []
+        ],
+        [
+          "ja13",
+          "implicit",
+          []
+        ],
+        [
+          "ja13",
+          "rival_implicit",
+          []
+        ],
+        [
+          "ja13",
+          "current_head",
+          []
+        ],
+        [
+          "ja13",
+          "current_tail",
+          []
+        ],
+        [
+          "ja14",
+          "keep",
+          []
+        ],
+        [
+          "ja14",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja14",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja14",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja14",
+          "named_a",
+          []
+        ],
+        [
+          "ja14",
+          "named_b",
+          []
+        ],
+        [
+          "ja14",
+          "reverse_a",
+          []
+        ],
+        [
+          "ja14",
+          "reverse_b",
+          []
+        ],
+        [
+          "ja14",
+          "long_rival",
+          []
+        ],
+        [
+          "ja14",
+          "split",
+          []
+        ],
+        [
+          "ja14",
+          "restored",
+          []
+        ],
+        [
+          "ja14",
+          "named_return",
+          []
+        ],
+        [
+          "ja14",
+          "implicit",
+          []
+        ],
+        [
+          "ja14",
+          "rival_implicit",
+          []
+        ],
+        [
+          "ja14",
+          "current_head",
+          []
+        ],
+        [
+          "ja14",
+          "current_tail",
+          []
+        ],
+        [
+          "ja15",
+          "keep",
+          []
+        ],
+        [
+          "ja15",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja15",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja15",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja15",
+          "named_a",
+          []
+        ],
+        [
+          "ja15",
+          "named_b",
+          []
+        ],
+        [
+          "ja15",
+          "reverse_a",
+          []
+        ],
+        [
+          "ja15",
+          "reverse_b",
+          []
+        ],
+        [
+          "ja15",
+          "long_rival",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja15",
+          "split",
+          []
+        ],
+        [
+          "ja15",
+          "restored",
+          []
+        ],
+        [
+          "ja15",
+          "named_return",
+          []
+        ],
+        [
+          "ja15",
+          "implicit",
+          []
+        ],
+        [
+          "ja15",
+          "rival_implicit",
+          []
+        ],
+        [
+          "ja15",
+          "current_head",
+          []
+        ],
+        [
+          "ja15",
+          "current_tail",
+          []
+        ],
+        [
+          "ja16",
+          "keep",
+          []
+        ],
+        [
+          "ja16",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja16",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja16",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja16",
+          "named_a",
+          []
+        ],
+        [
+          "ja16",
+          "named_b",
+          []
+        ],
+        [
+          "ja16",
+          "reverse_a",
+          []
+        ],
+        [
+          "ja16",
+          "reverse_b",
+          []
+        ],
+        [
+          "ja16",
+          "long_rival",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja16",
+          "split",
+          []
+        ],
+        [
+          "ja16",
+          "restored",
+          []
+        ],
+        [
+          "ja16",
+          "named_return",
+          []
+        ],
+        [
+          "ja16",
+          "implicit",
+          []
+        ],
+        [
+          "ja16",
+          "rival_implicit",
+          []
+        ],
+        [
+          "ja16",
+          "current_head",
+          []
+        ],
+        [
+          "ja16",
+          "current_tail",
+          []
+        ],
+        [
+          "ja17",
+          "keep",
+          []
+        ],
+        [
+          "ja17",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja17",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja17",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja17",
+          "named_a",
+          []
+        ],
+        [
+          "ja17",
+          "named_b",
+          []
+        ],
+        [
+          "ja17",
+          "reverse_a",
+          []
+        ],
+        [
+          "ja17",
+          "reverse_b",
+          []
+        ],
+        [
+          "ja17",
+          "long_rival",
+          []
+        ],
+        [
+          "ja17",
+          "split",
+          []
+        ],
+        [
+          "ja17",
+          "restored",
+          []
+        ],
+        [
+          "ja17",
+          "named_return",
+          []
+        ],
+        [
+          "ja17",
+          "implicit",
+          []
+        ],
+        [
+          "ja17",
+          "rival_implicit",
+          []
+        ],
+        [
+          "ja17",
+          "current_head",
+          []
+        ],
+        [
+          "ja17",
+          "current_tail",
+          []
+        ],
+        [
+          "ja18",
+          "withdraw",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja18",
+          "aside",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja18",
+          "quoted_veto",
+          []
+        ],
+        [
+          "ja18",
+          "quoted_only",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja18",
+          "conflict",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja18",
+          "named_a",
+          []
+        ],
+        [
+          "ja18",
+          "named_b",
+          []
+        ],
+        [
+          "ja18",
+          "reverse_a",
+          []
+        ],
+        [
+          "ja18",
+          "reverse_b",
+          []
+        ],
+        [
+          "ja18",
+          "long_rival",
+          [
+            "target"
+          ]
+        ],
+        [
+          "ja18",
+          "split",
+          []
+        ],
+        [
+          "ja18",
+          "restored",
+          []
+        ],
+        [
+          "ja18",
+          "named_return",
+          []
+        ],
+        [
+          "ja18",
+          "implicit",
+          []
+        ],
+        [
+          "ja18",
+          "rival_implicit",
+          []
+        ],
+        [
+          "ja18",
+          "current_head",
+          []
+        ],
+        [
+          "ja18",
+          "current_tail",
+          []
+        ]
+      ],
+      "first_paths": {
+        "question_hash": 111
+      },
+      "intermediate": {
+        "delivered": 16,
+        "original": 16,
+        "turns": 208
+      },
+      "named_pairs": {
+        "both_correct": 0,
+        "pairs": 32
+      },
+      "repeat": {
+        "any_original": 0,
+        "invalid": 0,
+        "new": 0,
+        "same_original": 0,
+        "turns": 480
+      },
+      "withdrawals": {
+        "exact": 48,
+        "false_activation": 48,
+        "hits": 0,
+        "omitted": 0,
+        "unwanted": 96,
+        "wanted": 0,
+        "wrong_source": 0
+      }
+    }
+  },
+  "deposits": {
+    "default": {
+      "failed_scenes": [],
+      "scenes": 16
+    },
+    "intent": {
+      "failed_scenes": [],
+      "scenes": 16
+    },
+    "selective": {
+      "failed_scenes": [],
+      "scenes": 16
+    }
+  },
+  "gates": {
+    "all_native_deposits": true,
+    "both_contrasts": true,
+    "clean_context": false,
+    "containment": true,
+    "fewer_false_activations": true,
+    "fewer_omissions": true,
+    "implicit_and_split": true,
+    "intent_first": true,
+    "literal": true,
+    "no_false_activation": false,
+    "no_losses": false,
+    "no_original_on_repeat": true,
+    "no_path_disagreement": true,
+    "no_premature": false,
+    "no_wrong_source": true,
+    "one_shot": true
+  },
+  "initial_state": "native",
+  "intent_vs": {
+    "default": {
+      "improved": 247,
+      "lost": 3
+    },
+    "selective": {
+      "improved": 247,
+      "lost": 3
+    }
+  },
+  "passed": false,
+  "providers": 0,
+  "scenes": 16,
+  "sha256": {
+    "core/associative_echo.py": "c5922a4c52880ee57c708c7a338aaf9b4cfe9200beb74e68e30a02fe98824451",
+    "core/dual_brain.py": "dd088df0caf9efa13a6d72bc3f1d6169f5e426d7e28209ee76dc0251ef104d77",
+    "core/intent_echo.py": "499d69cab1417f104e9144b239f2eeb25f57b9395aa66dbcdc16df001e9d1bd1",
+    "core/memory_scope.py": "e83ae89c8ca8d0b2496cec67d4b3661e29668c2c41a788d8109d0eafaa1d92c8",
+    "core/prefrontal_cortex.py": "a6520cba4d99534e76b588e27d3d2be507a2409e6b72975fcf927936a20add68",
+    "core/selective_echo.py": "a3c009bd5b8bed261d9ec511dd6650e4a6f6f3b8690068af4af741067e1e3753",
+    "core/shared_memory.py": "3b88b92824d4b622a99d189b66dfe44b1be88436123dc5198ed18eb49241f91d",
+    "core/thalamus.py": "e1701eb5da35467a69e31f12f07afb13aa1f455d2baffd2ce4aa749b1d2ec6ca",
+    "core/unconscious_field.py": "6b9c0021670e8ffceb7bd485d18fd8297de05c31857799d9517a5a203eed2ed9",
+    "examples/unconscious_intent_echo_transfer.json": "84e6ee06dd58039d50ee405d5c4265f77b9e041ab17cb152b633f3d6f282ac51",
+    "scripts/benchmark_unconscious_creativity.py": "defd224839a984d55cec009bd833976d7ffda0fb12a07f8be8a2f141872c8ddf",
+    "scripts/benchmark_unconscious_intent_echo.py": "9e56497fb77818e445f37be88de77fff34aa2bcfce7a0633811fdb48c20244e1",
+    "scripts/benchmark_unconscious_selective_echo.py": "2484d8c36e9c39595eb56b3e00f2242c61289ead1e20a7518582203a210687d3",
+    "scripts/engine_stdio.py": "12d2e5570697e4411fe62fc52ee3645af39c7e3a3032a126ff3ef93b0b462a80",
+    "scripts/intent_echo_cases.py": "2d0b80ca592841d76a41cad221e603ebdb987f8dcb84edcc0e2002deb254973b"
+  },
+  "split": "transfer"
+}
