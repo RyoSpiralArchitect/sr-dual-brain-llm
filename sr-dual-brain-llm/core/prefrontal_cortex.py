@@ -86,6 +86,26 @@ _EN_STOPWORDS = {
 }
 
 
+# Boundaries in an already classified directive. These phrases limit the
+# speaker's request, not the identity of the memory. Never apply them to
+# stored narrative, unconstrained questions or a literal name in quotes.
+_RECALL_TAIL = re.compile(
+    r" (?:after all|for (?:a|one|another) (?:minute|moment|second|while|bit)|"
+    r"for (?:the moment|the time being|today|tonight)|"
+    r"from (?:earlier (?:today|on)|this (?:morning|afternoon|evening)|last (?:night|week))|"
+    r"in (?:play|the running)(?: despite (?:that|the) (?:old|earlier|previous))?)$"
+)
+_RECALL_FRAME = re.compile(
+    r"^(?:(?:それでも|とは別に|とはいえ|それなら|その上で|改めて|やっぱり)[、, ]*)?"
+    r"(?:(?:今日|本日|今夜|今朝|今度|今回|今後|明日)(?:は|も|こそ)|"
+    r"(?:私|僕|こちら)(?:自身|として)?(?:は|の方では|の意向では))[、, ]*"
+)
+_RECALL_QUALIFIER = re.compile(
+    r"(?:について|に関して)?(?:は|を|には)(?:私|僕|こちら)(?:自身)?の"
+    r"(?:判断|意向|希望|決定)(?:で|として)$"
+)
+
+
 def _tokenise(text: str) -> List[str]:
     lowered = (text or "").replace("\n", " ").lower()
     return [tok for tok in _WORD_RE.findall(lowered) if tok]
@@ -777,6 +797,17 @@ class PrefrontalCortex:
             parts.append(f"Q:{trace.question}")
             parts.append(f"A:{trace.answer}")
         return "\n".join(parts)
+
+    @staticmethod
+    def focus_recall_object(target: str, *, labels: tuple[str, ...] = ()) -> str:
+        """Keep the governed span, without looking up likely records or padding keywords."""
+        focused = _RECALL_TAIL.sub("", target)
+        for _ in range(2):  # A speaker and a time frame can occur in either order.
+            focused = _RECALL_FRAME.sub("", focused, count=1)
+        focused = _RECALL_QUALIFIER.sub("", focused).strip()
+        if not focused or any(label in target and label not in focused for label in labels):
+            return target
+        return focused
 
     @staticmethod
     def should_include_working_memory(question: str) -> bool:

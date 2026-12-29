@@ -5,6 +5,7 @@ from dataclasses import dataclass
 import re
 
 from .memory_scope import normalize_name
+from .prefrontal_cortex import PrefrontalCortex
 
 
 @dataclass(frozen=True)
@@ -104,7 +105,7 @@ _JA_PAST = r"(?:し|っ|れ|い|られ|され|してい|てい|られてい|さ�
 _JA_ACTION = re.compile(
     r"^(?P<target>.*?)(?:について|の方)?(?:には?|へ|は|を|だけ|も)?"
     r"(?:話を)?(?:、|,)?(?:そのまま)?"
-    r"(?:(?P<keep>継続|続行|再開|続け|続き|戻|維持|採用|進め|残し|残す|有効)|"
+    r"(?:(?P<keep>継続|続行|再開|続け|引き続き|続き|戻|維持|採用|進め|残し|残す|有効)|"
     r"(?P<drop>撤回|中止|中断|終了|破棄|削除|取り?消|取り?下げ|取り?やめ|キャンセル|"
     r"却下|無視|忘れ(?!物)|やめ|止め|捨て|廃止|白紙に戻|見送|見合わ|打ち切|おしまいに|終わりに|"
     r"ここまで(?=$|に(?:し|する)|で(?:す|結構|終)|と(?:し|する))|後回し|休止|触れ(?:ない|ず|ません)|扱わ(?:ない|ず)|控え(?:て|る|よう)|"
@@ -186,14 +187,14 @@ def _action(clause: str) -> tuple[str, str] | None:
     return ("continue" if keep else "withdraw"), target
 
 
-def _outside_quotes(text: str) -> tuple[str, bool] | None:
+def _outside_quotes(text: str) -> tuple[str, bool, tuple[str, ...]] | None:
     """Preserve governed labels. Reports form a boundary, even with punctuation inside.
 
     Scan whole, balanced spans. An inner quote, contraction or an action in a
     report cannot reopen the outer speaker's command. Reject malformed spans
     instead of interpreting any trailing fragment as an instruction.
     """
-    parts, stack = [], []
+    parts, stack, protected = [], [], []
     start = end = 0
     quoted = False
     for pos, char in enumerate(text):
@@ -214,6 +215,7 @@ def _outside_quotes(text: str) -> tuple[str, bool] | None:
                         or _action(label) or _CHANGE.search(label)):
                     return None
                 parts.append(label)
+                protected.append(label.replace("’", "'"))
             else:
                 parts.append(". ")
             end = pos + 1
@@ -229,7 +231,7 @@ def _outside_quotes(text: str) -> tuple[str, bool] | None:
     if stack:
         return None
     parts.append(text[end:])
-    return "".join(parts).replace("’", "'"), quoted
+    return "".join(parts).replace("’", "'"), quoted, tuple(protected)
 
 
 def parse_intent(question: str) -> RecallIntent:
@@ -239,7 +241,7 @@ def parse_intent(question: str) -> RecallIntent:
     outside = _outside_quotes(normalize_name(question))
     if outside is None:
         return RecallIntent("ambiguous")
-    text, quoted = outside
+    text, quoted, protected = outside
     text = re.sub(r"[^\S\n]+", " ", text).strip()
     if not text:
         return RecallIntent("ambiguous")
@@ -278,6 +280,7 @@ def parse_intent(question: str) -> RecallIntent:
             body.append(clause)
             continue
         decision, target = action
+        target = PrefrontalCortex.focus_recall_object(target, labels=protected)
         role = _role(target)
         choices, key = (named, target) if role == "named" else (roles, role)
         if key in choices and choices[key] != decision:
