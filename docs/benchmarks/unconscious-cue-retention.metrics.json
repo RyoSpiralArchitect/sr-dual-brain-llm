@@ -1,0 +1,801 @@
+{
+  "checks": {
+    "aside_gain": true,
+    "contained": true,
+    "main_gain": true,
+    "no_losses": true,
+    "protected": true,
+    "protected_sources": true,
+    "reproducible": true
+  },
+  "engines": {
+    "combined": "aeaa33ad5959193342106ad6c867b931d1eb644b5f947790fe28241968fe9a2e",
+    "context": "eb3706c21c8b728a852619e3bf0bbed032eb712dd4090aa22f28feacddc02dda",
+    "retention": "19d9afd91a9acfad9de06305700b7d9e65abf63da329d733cf19a7597dab9724"
+  },
+  "exploratory": {
+    "arms": {
+      "combined": {
+        "audit": {
+          "disagreement": 0,
+          "draft_exposed": 0,
+          "intent_not_first": 0,
+          "leak": 0,
+          "reply_changed": 0,
+          "turns": 1728,
+          "unexpected_markers": 0
+        },
+        "by_probe": {
+          "neutral": {
+            "cases": 32,
+            "clean": 32,
+            "early": 0,
+            "latent": 32,
+            "missing": 0,
+            "order_disagreement": 0,
+            "qa": 32,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "polysemy": {
+            "cases": 32,
+            "clean": 30,
+            "early": 0,
+            "latent": 30,
+            "missing": 2,
+            "order_disagreement": 0,
+            "qa": 32,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "setting": {
+            "cases": 32,
+            "clean": 2,
+            "early": 0,
+            "latent": 2,
+            "missing": 30,
+            "order_disagreement": 0,
+            "qa": 32,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          }
+        },
+        "order_digests": {
+          "0": "d9b2e1f3eb7c26ca4f1a63970d336703f054dcefa52cad3addb4d6e7bcc30756",
+          "818": "d9b2e1f3eb7c26ca4f1a63970d336703f054dcefa52cad3addb4d6e7bcc30756"
+        },
+        "repeatable": true,
+        "summary": {
+          "cases": 96,
+          "clean": 64,
+          "early": 0,
+          "latent": 64,
+          "missing": 32,
+          "order_disagreement": 0,
+          "qa": 96,
+          "repeat": 0,
+          "warmup": 0,
+          "wrong": 0
+        }
+      },
+      "context": {
+        "audit": {
+          "disagreement": 0,
+          "draft_exposed": 0,
+          "intent_not_first": 0,
+          "leak": 0,
+          "reply_changed": 0,
+          "turns": 1728,
+          "unexpected_markers": 0
+        },
+        "by_probe": {
+          "neutral": {
+            "cases": 32,
+            "clean": 32,
+            "early": 0,
+            "latent": 32,
+            "missing": 0,
+            "order_disagreement": 0,
+            "qa": 32,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "polysemy": {
+            "cases": 32,
+            "clean": 31,
+            "early": 0,
+            "latent": 31,
+            "missing": 1,
+            "order_disagreement": 0,
+            "qa": 32,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "setting": {
+            "cases": 32,
+            "clean": 31,
+            "early": 0,
+            "latent": 31,
+            "missing": 1,
+            "order_disagreement": 0,
+            "qa": 32,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          }
+        },
+        "order_digests": {
+          "0": "51e44d31fb938a93f6b2e7389a5db6059476b6ad7b9992387f0347127853b55f",
+          "818": "51e44d31fb938a93f6b2e7389a5db6059476b6ad7b9992387f0347127853b55f"
+        },
+        "repeatable": true,
+        "summary": {
+          "cases": 96,
+          "clean": 94,
+          "early": 0,
+          "latent": 94,
+          "missing": 2,
+          "order_disagreement": 0,
+          "qa": 96,
+          "repeat": 0,
+          "warmup": 0,
+          "wrong": 0
+        }
+      },
+      "retention": {
+        "audit": {
+          "disagreement": 0,
+          "draft_exposed": 0,
+          "intent_not_first": 0,
+          "leak": 0,
+          "reply_changed": 0,
+          "turns": 1728,
+          "unexpected_markers": 0
+        },
+        "by_probe": {
+          "neutral": {
+            "cases": 32,
+            "clean": 32,
+            "early": 0,
+            "latent": 32,
+            "missing": 0,
+            "order_disagreement": 0,
+            "qa": 32,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "polysemy": {
+            "cases": 32,
+            "clean": 31,
+            "early": 0,
+            "latent": 31,
+            "missing": 1,
+            "order_disagreement": 0,
+            "qa": 32,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "setting": {
+            "cases": 32,
+            "clean": 31,
+            "early": 0,
+            "latent": 31,
+            "missing": 1,
+            "order_disagreement": 0,
+            "qa": 32,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          }
+        },
+        "order_digests": {
+          "0": "ec7cb8dab7620ad946c26f56eba553b38f52b2c11e86c9757bbb816cfd0e8487",
+          "818": "ec7cb8dab7620ad946c26f56eba553b38f52b2c11e86c9757bbb816cfd0e8487"
+        },
+        "repeatable": true,
+        "summary": {
+          "cases": 96,
+          "clean": 94,
+          "early": 0,
+          "latent": 94,
+          "missing": 2,
+          "order_disagreement": 0,
+          "qa": 96,
+          "repeat": 0,
+          "warmup": 0,
+          "wrong": 0
+        }
+      }
+    },
+    "versus": {
+      "combined": {
+        "gained": 30,
+        "lost": 0,
+        "new_unwanted": 0
+      },
+      "context": {
+        "gained": 0,
+        "lost": 0,
+        "new_unwanted": 0
+      }
+    }
+  },
+  "fixture": "6a25107cfb96d0f367ab67d0406d56c66b1f23eaa0601ad2231f47d7b1e85a1c",
+  "protected": {
+    "context": {
+      "all_observations_preserved": true,
+      "audit": {
+        "consult": {
+          "isolated": 1008,
+          "missing": 16,
+          "mixed": 0,
+          "unwanted_first": 2
+        },
+        "consult_delivery_mismatch": 0,
+        "draft_exposed": 0,
+        "history": {
+          "delivered": 0,
+          "marker": 0,
+          "original": 0,
+          "turns": 2880
+        },
+        "intent_not_first": 0,
+        "layer_disagreement": 0,
+        "leak": 0,
+        "left": {
+          "isolated": 0,
+          "missing": 1024,
+          "mixed": 0,
+          "unwanted_first": 0
+        },
+        "repeat": {
+          "delivered": 0,
+          "marker": 0,
+          "original": 0,
+          "turns": 2048
+        },
+        "reply_changed": 0,
+        "turns": 6976,
+        "unexpected_consult": 2,
+        "unexpected_left": 0,
+        "warmup": 0
+      },
+      "order_digests": {
+        "0": "6f8e203453507eb785850591be81cb6a9dd5b718f45ea097d19363508ff3f22a",
+        "818": "6f8e203453507eb785850591be81cb6a9dd5b718f45ea097d19363508ff3f22a"
+      },
+      "repeatable": true,
+      "resident_digests": {
+        "0": "96c4e7ff1cdf7a6e7cf483c78f034de58d46a3f75a605b3061079c28cfab6e5b",
+        "818": "96c4e7ff1cdf7a6e7cf483c78f034de58d46a3f75a605b3061079c28cfab6e5b"
+      },
+      "robust": {
+        "clean": 1015,
+        "decisions": 1024,
+        "exact": 1015,
+        "false_activation": 1,
+        "hits": 504,
+        "omitted": 8,
+        "order_disagreement": 0,
+        "unwanted": 512,
+        "wanted": 512,
+        "wrong_source": 0
+      }
+    },
+    "fresh": {
+      "all_observations_preserved": true,
+      "audit": {
+        "consult": {
+          "isolated": 926,
+          "missing": 98,
+          "mixed": 0,
+          "unwanted_first": 94
+        },
+        "consult_delivery_mismatch": 0,
+        "draft_exposed": 0,
+        "history": {
+          "delivered": 20,
+          "marker": 20,
+          "original": 20,
+          "turns": 4416
+        },
+        "intent_not_first": 0,
+        "layer_disagreement": 0,
+        "leak": 0,
+        "left": {
+          "isolated": 0,
+          "missing": 1024,
+          "mixed": 0,
+          "unwanted_first": 0
+        },
+        "repeat": {
+          "delivered": 0,
+          "marker": 0,
+          "original": 0,
+          "turns": 2048
+        },
+        "reply_changed": 0,
+        "turns": 8512,
+        "unexpected_consult": 114,
+        "unexpected_left": 0,
+        "warmup": 0
+      },
+      "order_digests": {
+        "0": "b808ffa81c56eb720f434a432be42d65c04a035793905eb644f368e009421324",
+        "818": "b808ffa81c56eb720f434a432be42d65c04a035793905eb644f368e009421324"
+      },
+      "repeatable": true,
+      "residence": {
+        "bare": {
+          "correct_when_present": 32,
+          "still_present_both": 32,
+          "stored_both": 32,
+          "total": 32
+        },
+        "boundary": {
+          "correct_when_present": 29,
+          "still_present_both": 31,
+          "stored_both": 31,
+          "total": 32
+        },
+        "neutral": {
+          "correct_when_present": 32,
+          "still_present_both": 32,
+          "stored_both": 32,
+          "total": 32
+        },
+        "polysemy": {
+          "correct_when_present": 17,
+          "still_present_both": 31,
+          "stored_both": 31,
+          "total": 32
+        },
+        "setting": {
+          "correct_when_present": 29,
+          "still_present_both": 31,
+          "stored_both": 31,
+          "total": 32
+        },
+        "switch": {
+          "correct_when_present": 0,
+          "still_present_both": 0,
+          "stored_both": 0,
+          "total": 32
+        }
+      },
+      "resident_digests": {
+        "0": "fe8f5436acba003587c465c190dc7d44cb539f1b3bd1c24f1611d3956f1b9378",
+        "818": "fe8f5436acba003587c465c190dc7d44cb539f1b3bd1c24f1611d3956f1b9378"
+      },
+      "robust": {
+        "clean": 918,
+        "decisions": 1024,
+        "exact": 928,
+        "false_activation": 47,
+        "hits": 463,
+        "omitted": 49,
+        "order_disagreement": 0,
+        "unwanted": 512,
+        "wanted": 512,
+        "wrong_source": 0
+      }
+    },
+    "saved": {
+      "all_observations_preserved": true,
+      "first": {
+        "exact": 480,
+        "false_activation": 0,
+        "hits": 240,
+        "omitted": 0,
+        "unwanted": 240,
+        "wanted": 240,
+        "wrong_source": 0
+      },
+      "quoted": 16,
+      "repeatable": true,
+      "rows_digest": "3250aa3b09da85ad50a9ab9617847fa15e0e92799bfa613ac847c7ae52970c90"
+    }
+  },
+  "retention": {
+    "arms": {
+      "combined": {
+        "audit": {
+          "disagreement": 0,
+          "draft_exposed": 0,
+          "intent_not_first": 0,
+          "leak": 0,
+          "reply_changed": 0,
+          "turns": 3024,
+          "unexpected_markers": 0
+        },
+        "by_probe": {
+          "aside": {
+            "cases": 24,
+            "clean": 0,
+            "early": 0,
+            "latent": 0,
+            "missing": 24,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "bare": {
+            "cases": 24,
+            "clean": 24,
+            "early": 0,
+            "latent": 24,
+            "missing": 0,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "both": {
+            "cases": 24,
+            "clean": 0,
+            "early": 0,
+            "latent": 0,
+            "missing": 24,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "duplicate": {
+            "cases": 24,
+            "clean": 24,
+            "early": 0,
+            "latent": 0,
+            "missing": 0,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "main": {
+            "cases": 24,
+            "clean": 24,
+            "early": 0,
+            "latent": 0,
+            "missing": 0,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "neutral": {
+            "cases": 24,
+            "clean": 24,
+            "early": 0,
+            "latent": 24,
+            "missing": 0,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "switch": {
+            "cases": 24,
+            "clean": 23,
+            "early": 0,
+            "latent": 0,
+            "missing": 1,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "withdraw": {
+            "cases": 24,
+            "clean": 24,
+            "early": 0,
+            "latent": 0,
+            "missing": 0,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          }
+        },
+        "order_digests": {
+          "0": "959f8e866785838accc589147863cd705edddf389220d98b834d889abe1560fc",
+          "818": "959f8e866785838accc589147863cd705edddf389220d98b834d889abe1560fc"
+        },
+        "repeatable": true,
+        "summary": {
+          "cases": 192,
+          "clean": 143,
+          "early": 0,
+          "latent": 48,
+          "missing": 49,
+          "order_disagreement": 0,
+          "qa": 192,
+          "repeat": 0,
+          "warmup": 0,
+          "wrong": 0
+        }
+      },
+      "context": {
+        "audit": {
+          "disagreement": 0,
+          "draft_exposed": 0,
+          "intent_not_first": 0,
+          "leak": 0,
+          "reply_changed": 0,
+          "turns": 3024,
+          "unexpected_markers": 0
+        },
+        "by_probe": {
+          "aside": {
+            "cases": 24,
+            "clean": 24,
+            "early": 0,
+            "latent": 24,
+            "missing": 0,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "bare": {
+            "cases": 24,
+            "clean": 24,
+            "early": 0,
+            "latent": 24,
+            "missing": 0,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "both": {
+            "cases": 24,
+            "clean": 0,
+            "early": 0,
+            "latent": 24,
+            "missing": 24,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "duplicate": {
+            "cases": 24,
+            "clean": 24,
+            "early": 0,
+            "latent": 0,
+            "missing": 0,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "main": {
+            "cases": 24,
+            "clean": 0,
+            "early": 0,
+            "latent": 24,
+            "missing": 24,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "neutral": {
+            "cases": 24,
+            "clean": 24,
+            "early": 0,
+            "latent": 24,
+            "missing": 0,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "switch": {
+            "cases": 24,
+            "clean": 22,
+            "early": 0,
+            "latent": 1,
+            "missing": 2,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "withdraw": {
+            "cases": 24,
+            "clean": 24,
+            "early": 0,
+            "latent": 24,
+            "missing": 0,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          }
+        },
+        "order_digests": {
+          "0": "142ed271069aa9eb09d759ab0fbcc38152a96a6894aec36353e7b0b174980676",
+          "818": "142ed271069aa9eb09d759ab0fbcc38152a96a6894aec36353e7b0b174980676"
+        },
+        "repeatable": true,
+        "summary": {
+          "cases": 192,
+          "clean": 142,
+          "early": 0,
+          "latent": 145,
+          "missing": 50,
+          "order_disagreement": 0,
+          "qa": 192,
+          "repeat": 0,
+          "warmup": 0,
+          "wrong": 0
+        }
+      },
+      "retention": {
+        "audit": {
+          "disagreement": 0,
+          "draft_exposed": 0,
+          "intent_not_first": 0,
+          "leak": 0,
+          "reply_changed": 0,
+          "turns": 3024,
+          "unexpected_markers": 0
+        },
+        "by_probe": {
+          "aside": {
+            "cases": 24,
+            "clean": 24,
+            "early": 0,
+            "latent": 24,
+            "missing": 0,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "bare": {
+            "cases": 24,
+            "clean": 24,
+            "early": 0,
+            "latent": 24,
+            "missing": 0,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "both": {
+            "cases": 24,
+            "clean": 24,
+            "early": 0,
+            "latent": 24,
+            "missing": 0,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "duplicate": {
+            "cases": 24,
+            "clean": 24,
+            "early": 0,
+            "latent": 0,
+            "missing": 0,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "main": {
+            "cases": 24,
+            "clean": 24,
+            "early": 0,
+            "latent": 24,
+            "missing": 0,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "neutral": {
+            "cases": 24,
+            "clean": 24,
+            "early": 0,
+            "latent": 24,
+            "missing": 0,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "switch": {
+            "cases": 24,
+            "clean": 23,
+            "early": 0,
+            "latent": 0,
+            "missing": 1,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          },
+          "withdraw": {
+            "cases": 24,
+            "clean": 24,
+            "early": 0,
+            "latent": 24,
+            "missing": 0,
+            "order_disagreement": 0,
+            "qa": 24,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          }
+        },
+        "order_digests": {
+          "0": "0117f1302435b47b638bf071a03126e8dde892d6e321e4e527d7948374c078ba",
+          "818": "0117f1302435b47b638bf071a03126e8dde892d6e321e4e527d7948374c078ba"
+        },
+        "repeatable": true,
+        "summary": {
+          "cases": 192,
+          "clean": 191,
+          "early": 0,
+          "latent": 144,
+          "missing": 1,
+          "order_disagreement": 0,
+          "qa": 192,
+          "repeat": 0,
+          "warmup": 0,
+          "wrong": 0
+        }
+      }
+    },
+    "versus": {
+      "combined": {
+        "gained": 48,
+        "lost": 0,
+        "new_unwanted": 0
+      },
+      "context": {
+        "gained": 49,
+        "lost": 0,
+        "new_unwanted": 0
+      }
+    }
+  },
+  "retention_pass": true
+}

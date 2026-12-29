@@ -249,9 +249,14 @@ recovered all 16 previously missed continuations next to a quoted withdrawal.
 The [two-order study](docs/benchmarks/unconscious-cue-order-2026-12-30.md)
 shows how a new clue strengthens a partial association, intervening turns
 weaken it, and an actual withdrawal clears it. On a fresh controlled-source
-set the final policy was correct in both deposit orders on 984/1,024 decisions.
-Ten false deliveries, 30 omissions and one lost baseline success keep
-the feature experimental. These offline tests score QA delivery to the consult.
+set that policy was correct in both deposit orders on 984/1,024 decisions.
+A [crossed comparison](docs/benchmarks/unconscious-cue-competition.md)
+recovered 31 of those 40 errors and improved a separate set from 728 to
+928/1,024 with zero lost successes. Separating storage from current
+competition preserved the ability to return to a digression. In 24 more
+scenes, 191/192 complete paths passed. There are still 49 omissions,
+47 false activations and ten early deliveries on the broader challenge.
+These offline tests score QA delivery to the consult.
 To turn any benchmark JSON report into a Markdown brief with summary metrics,
 count breakdowns, tag coverage, and per-case detail rows:
 `python3 sr-dual-brain-llm/scripts/summarize_benchmark_report.py path/to/report.json --output path/to/report.md --top 8`.
