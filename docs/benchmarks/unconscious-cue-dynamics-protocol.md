@@ -94,3 +94,37 @@ scripted reply leaks. Also require complete recovery of the 16, no
 regressions on the old 480, and repeatability before considering promotion.
 A failed condition keeps the work experimental. Passing would not establish
 natural reply quality or authorization to change defaults.
+
+## Code freeze and older regressions
+
+The initial code pair `cac1471` restored 16/16 and had 480/480 on
+the archived transfer. The earlier, separate development set fell to
+479/480. In ja8 a location word on a peer overruled an otherwise
+unambiguous compound. Before authoring any new stimuli, extend the
+existing generic English cue exclusions to the corresponding Japanese
+location, time, colour-question and detail words. The earlier development
+set and the archived transfer now both have 480/480. All of these
+outcomes are development evidence.
+
+The initial cue change alone also lost two old correct decisions when
+incidental stems of adjectives on peers counted as independent objects.
+Restrict short-character competition to a linked noun in the source.
+Keep the more conservative support veto. A separate local worker example
+with a one-character last clue reached the activation threshold and
+was still withheld by the support check.
+
+| Frozen runtime | Git commit |
+| --- | --- |
+| Baseline | `83388af93aa8f53add5251675e32389185053584` |
+| Quotes only | `58853d7e39fff0ce0ad282ce5b5c070219e54a3f` |
+| Cue dynamics only | `32276e71e44fb96466ea94d2eea5f2a7d23fc042` |
+| Both | `138fa6ef1f08bf2dc0b363e855b7b17de47b0c1a` |
+
+Each independent eligible clue contributes four activation units once.
+A duplicate or unrelated turn subtracts one. A new, distinct, locally
+linked clue raising the total to seven permits a proposal. A quoted
+report may age a pending unscoped clue without authorizing retrieval.
+An actual withdrawal clears the pending state even if the draft fails.
+Support and eligibility remain mandatory. For the planned three-clue
+trajectory the end-of-turn levels should be 4, 3, 2, 6, 5, 4 and 0,
+with peak 8 on release. A high score is not a probability.
