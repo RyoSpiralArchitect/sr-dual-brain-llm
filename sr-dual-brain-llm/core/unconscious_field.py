@@ -54,6 +54,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Deque, Dict, Iterable, List, Optional, Sequence, Tuple
 
+from .associative_echo import IntentPlan, WeakCue, screen_intent
+from .intent_echo import RecallIntent, parse_intent
 from .selective_echo import HarvestCandidate, admit_echo
 from .schema import (
     ArchetypeActivation,
@@ -156,6 +158,14 @@ class LatentSeed:
     def short_origin(self) -> str:
         base = self.question.strip() or self.draft.strip()
         return base[:120]
+
+    @property
+    def incubated(self) -> bool:
+        return self.exposures + 1 >= 2
+
+    @property
+    def salient(self) -> bool:
+        return self.intensity >= 0.08
 
 
 class PsychoidArchetypeSampler:
@@ -1058,6 +1068,7 @@ class UnconsciousField:
         recall_mode: str = "question",
         semantic_index=None,
         selective_echo: bool = False,
+        intent_echo: bool = False,
     ) -> None:
         if registry is None:
             registry = ArchetypeRegistry(prototypes)
@@ -1072,8 +1083,12 @@ class UnconsciousField:
             raise ValueError("Unknown recall mode")
         if type(selective_echo) is not bool or (selective_echo and recall_mode != "question"):
             raise ValueError("Selective echo requires a boolean flag and question recall")
+        if type(intent_echo) is not bool or (intent_echo and recall_mode != "question"):
+            raise ValueError("Intent echo requires a boolean flag and question recall")
         self.recall_mode = recall_mode
         self.selective_echo = selective_echo
+        self.intent_echo = intent_echo
+        self._weak_cue: WeakCue | None = None
         self.semantic_index = semantic_index
         self.recall_scope_resolver = None
         self.recall_query = None
@@ -1103,6 +1118,8 @@ class UnconsciousField:
             "scope": "unconscious_cache_and_sampler",
             "recall_mode": self.recall_mode,
             **({"selective_echo": True} if self.selective_echo else {}),
+            **({"intent_echo": True, "weak_cue": dataclasses.asdict(self._weak_cue)
+                if self._weak_cue else None} if self.intent_echo else {}),
             "question_embedding": {"kind": "deterministic_hash", "dim": self._question_embedder.dim,
                                    "seed": self._question_embedder.seed},
             "semantic_index": self.semantic_index.snapshot() if self.semantic_index is not None else None,
@@ -1130,11 +1147,48 @@ class UnconsciousField:
         self._seed_cache.sort(key=lambda seed: seed.created_at)
         self._seed_cache = self._seed_cache[-self._max_cache :]
 
-    def _harvest_emergent(self, vector: List[float], *, question: str) -> List[EmergentIdeaModel]:
+    def plan_intent(self, question: str, intent: RecallIntent | None = None) -> IntentPlan:
+        """Preview admission without advancing incubation or spending a cue."""
+        plan = screen_intent(intent or parse_intent(question), self.recall_query or question,
+                             self._seed_cache, self.recall_scope_resolver, self._weak_cue)
+        if plan.selected:
+            seed = self._seed_cache[plan.vetoes.index(None)]
+            if not seed.incubated or not seed.salient:
+                # The identity was unambiguous but cannot be exposed or sent
+                # for support preparation on this turn.
+                return dataclasses.replace(plan, selected=None)
+        return plan
+
+    def _intent_candidates(self, question: str) -> List[HarvestCandidate]:
+        plan = self.plan_intent(question)
+        self._weak_cue = plan.pending
+        candidates = []
+        for seed, veto in zip(self._seed_cache, plan.vetoes):
+            route, similarity, threshold = "intent_withheld", 0.0, 1.0
+            semantic = None
+            allowed = (self.recall_evidence_allowlist is None
+                       or (seed.seed_id, seed.source_qid) in self.recall_evidence_allowlist)
+            if veto is None:
+                # The question-only decision must precede even a cached semantic
+                # comparison. A prepared negative comparison cannot be rescued.
+                route, similarity = plan.route, 1.0
+                if plan.selected and allowed and self.semantic_index is not None:
+                    scope = None
+                    if self.recall_scope_resolver is not None:
+                        scope = self.recall_scope_resolver.seed_sources[plan.selected][1]
+                    query = self.recall_query or question
+                    semantic = self.semantic_index.similarity(query, seed.question, source_scope=scope)
+                    if semantic is not None:
+                        route, similarity = "question_semantic", semantic
+                        threshold = self.semantic_index.threshold_for(query, seed.question, source_scope=scope)
+            candidates.append(HarvestCandidate(
+                seed, similarity, threshold, route, veto != "scope_mismatch_or_ambiguity", allowed,
+                semantic is not None, "", veto,
+            ))
+        return candidates
+
+    def _similarity_candidates(self, vector: List[float], question: str) -> List[HarvestCandidate]:
         question = self.recall_query if self.recall_query is not None else question
-        ideas: List[EmergentIdeaModel] = []
-        attempts: List[HarvestAttemptModel] = []
-        survivors: List[LatentSeed] = []
         question_vector = self._question_embedder.encode([question])[0] if self.recall_mode == "question" else None
         candidates: List[HarvestCandidate] = []
         for seed in self._seed_cache:
@@ -1171,6 +1225,14 @@ class UnconsciousField:
             ))
         if self.selective_echo:
             admit_echo(question, candidates, self.recall_scope_resolver)
+        return candidates
+
+    def _harvest_emergent(self, vector: List[float], *, question: str) -> List[EmergentIdeaModel]:
+        ideas: List[EmergentIdeaModel] = []
+        attempts: List[HarvestAttemptModel] = []
+        survivors: List[LatentSeed] = []
+        candidates = (self._intent_candidates(question) if self.intent_echo
+                      else self._similarity_candidates(vector, question))
         for candidate in candidates:
             seed = candidate.seed
             similarity, threshold = candidate.similarity, candidate.threshold
@@ -1178,17 +1240,21 @@ class UnconsciousField:
             incubation = seed.exposures + 1
             similarity_pass = (similarity >= threshold and candidate.scope_allowed
                                and candidate.support_allowed and not candidate.veto)
-            incubation_pass = incubation >= 2
-            intensity_pass = seed.intensity >= 0.08
+            incubation_pass = seed.incubated
+            intensity_pass = seed.salient
             emerged = similarity_pass and incubation_pass and intensity_pass
             failure_reasons: List[str] = []
             if not candidate.scope_allowed:
                 failure_reasons.append("scope_mismatch_or_ambiguity")
             if not candidate.support_allowed:
                 failure_reasons.append("evidence_support_not_approved")
-            if candidate.veto:
+            if candidate.veto and candidate.veto not in failure_reasons:
                 failure_reasons.append(candidate.veto)
-            if similarity < threshold or (not self.selective_echo and not similarity_pass):
+            if self.intent_echo:
+                below_threshold = not candidate.veto and similarity < threshold
+            else:
+                below_threshold = similarity < threshold or (not self.selective_echo and not similarity_pass)
+            if below_threshold:
                 failure_reasons.append("similarity_below_threshold")
             if not incubation_pass:
                 failure_reasons.append("insufficient_incubation")
@@ -1216,7 +1282,7 @@ class UnconsciousField:
                     intensity_pass=intensity_pass,
                     failure_reasons=failure_reasons,
                     status=status,
-                    origin=seed.short_origin(),
+                    origin=seed.short_origin() if emerged or not self.intent_echo else "",
                 )
             )
             if emerged:
@@ -1238,6 +1304,8 @@ class UnconsciousField:
                 if seed.intensity >= 0.05:
                     survivors.append(seed)
         self._seed_cache = survivors
+        if self._weak_cue and not any(self._weak_cue.identity == (s.seed_id, s.source_qid) for s in survivors):
+            self._weak_cue = None
         self._last_harvest_attempts = attempts
         return ideas
 
@@ -1261,6 +1329,9 @@ class UnconsciousField:
         self._last_psychoid_signal = self._psychoid_sampler.sample_signal(
             mapping, question=question, draft=draft
         )
+        if self.intent_echo:
+            # Earlier signifiers have no source approval or scope binding.
+            self._last_psychoid_signal.signifier_chain = self._last_psychoid_signal.signifier_chain[-1:]
         return mapping
 
     def integrate_outcome(
@@ -1317,6 +1388,10 @@ class UnconsciousField:
                 or right_source == "right_model_fallback"
             ) and intensity >= 0.1
 
+        if self.intent_echo and (self._last_emergent or parse_intent(question).disposition != "neutral"):
+            # A control utterance or an answer derived from a recalled source
+            # must not silently become a new copy of that source.
+            should_cache = False
         if should_cache:
             seed = LatentSeed(
                 question=question,

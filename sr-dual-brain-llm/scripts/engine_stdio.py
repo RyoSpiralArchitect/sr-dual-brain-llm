@@ -837,6 +837,7 @@ class EngineSession:
         unconscious = UnconsciousField(
             semantic_index=semantic_index,
             selective_echo=os.environ.get("DUALBRAIN_UNCONSCIOUS_SELECTIVE_ECHO") == "1",
+            intent_echo=os.environ.get("DUALBRAIN_UNCONSCIOUS_INTENT_ECHO") == "1",
         )
         default_mode = DefaultModeNetwork()
         psychoid_adapter = PsychoidAttentionAdapter()

@@ -24,6 +24,7 @@ import math
 import time
 from collections import Counter, OrderedDict
 from dataclasses import dataclass, field, replace
+from functools import wraps
 from typing import Any, Dict, Iterable, List, Sequence, Tuple
 
 from .memory_evidence import EVIDENCE_STATUSES, bounded_evidence
@@ -179,6 +180,33 @@ class MemoryTrace:
             object.__setattr__(self, "tags", _derive_tags(self.question))
 
 
+@dataclass(frozen=True)
+class EchoRestriction:
+    """A serial controller turn's upper bound on retrieval, never an approval."""
+    exclusive: bool
+    source: MemoryTrace | None
+    control: bool = False
+
+    def allows(self, trace: MemoryTrace) -> bool:
+        if self.exclusive:
+            return self.source is trace
+        # A consumed or evicted seed must not reappear via ordinary similarity.
+        return not trace.seed_id and not trace.recalled_answer
+
+
+def guard_echo_turn(process):
+    """Keep the restriction visible to the session worker until consultation drains."""
+    @wraps(process)
+    async def guarded(self, *args, **kwargs):
+        if not getattr(self.unconscious_field, "intent_echo", False):
+            return await process(self, *args, **kwargs)
+        try:
+            return await process(self, *args, **kwargs)
+        finally:
+            self.memory.echo_restriction = None
+    return guarded
+
+
 class SharedMemory:
     def __init__(self, *, max_items: int = 1024, max_dialogue_flows: int = 64, semantic_index=None,
                  answerability_gate=None, answerability_scope_expansion=True, conversation_context=False,
@@ -192,6 +220,7 @@ class SharedMemory:
         self.answerability_gate = answerability_gate
         self.answerability_scope_expansion = answerability_scope_expansion
         self._scope_signature = None
+        self.echo_restriction: EchoRestriction | None = None
         self._scope_resolver = MemoryScopeResolver()
         self.conversation_context = bool(conversation_context)
         self.track_persistence = bool(track_persistence)
@@ -212,6 +241,21 @@ class SharedMemory:
         return (not (self.conversation_context and trace.recalled_answer)
                 and not (self.conversation_context and trace.qid in self._pending_supersedes)
                 and trace.evidence_status != "superseded" and (trace.valid_until is None or trace.valid_until > now))
+
+    def restrict_echo(self, *, exclusive: bool, selected: tuple[str, str] | None, control: bool = False) -> None:
+        """Pin the exact resident object before any semantic/support preparation."""
+        source = None
+        if selected:
+            seed_id, qid = selected
+            matches = [t for t in self.past_qas if t.seed_id == seed_id or t.qid == qid]
+            if (len(matches) == 1 and (matches[0].seed_id, matches[0].qid) == selected
+                    and self._available(matches[0], time.time()) and not matches[0].recalled_answer):
+                source = matches[0]
+        self.echo_restriction = EchoRestriction(exclusive, source, control)
+
+    def _retrievable(self, trace: MemoryTrace, now: float) -> bool:
+        return ((self.echo_restriction is None or self.echo_restriction.allows(trace))
+                and self._available(trace, now))
 
     def begin_turn(self, question, qid, metadata=None):
         """Caller-declared scope/write intent; never infer a correction from recency."""
@@ -364,6 +408,7 @@ class SharedMemory:
     def missing_evidence(self, question):
         """A bounded request's missing conditions, without unavailable record text."""
         if (not self.conversation_context or self.primary_write_pending
+                or self.echo_restriction is not None and self.echo_restriction.exclusive
                 or question not in (self._turn_question, self._turn_query)):
             return None
         replay = self.replay_resolution(question)
@@ -426,6 +471,8 @@ class SharedMemory:
 
     def restore_committed_traces(self, traces):
         """Refresh durable memory without discarding this process's conversation focus."""
+        if self.echo_restriction is not None:
+            self.echo_restriction = EchoRestriction(True, None, control=True)
         self.past_qas = list(traces)
         self.pending_memory_writes.clear()
         self.pending_memory_updates.clear()
@@ -497,7 +544,8 @@ class SharedMemory:
         neither the candidate cap nor support decisions can choose the target.
         Recompute each call, including after awaits that may change residency.
         """
-        if not self.conversation_context or self.primary_write_pending or not isinstance(question, str):
+        if (not self.conversation_context or self.primary_write_pending or not isinstance(question, str)
+                or self.echo_restriction is not None and self.echo_restriction.exclusive):
             return RecordReplayResolution('not_requested')
         query = self.retrieval_question(question)
         reference, _, scopes, resolver, declaration = self._reference_state(question)
@@ -570,7 +618,7 @@ class SharedMemory:
         result = {"status": "disabled"}
         if self.semantic_index is not None:
             now = time.time()
-            candidates = [t.question for t in reversed(self.past_qas[-256:]) if self._available(t, now)]
+            candidates = [t.question for t in reversed(self.past_qas[-256:]) if self._retrievable(t, now)]
             questions = self.semantic_index.embedding_questions([question, *seed_questions, *candidates])
             prepared = await self.semantic_index.prepare(questions)
             query_cached = self._scope_resolver.query(question).content in self.semantic_index.vectors
@@ -598,7 +646,7 @@ class SharedMemory:
             return []
         replay = self.replay_resolution(question)
         if replay.intent is not None:
-            return [t for t in self.past_qas if self._available(t, time.time())
+            return [t for t in self.past_qas if self._retrievable(t, time.time())
                     and t.qid == replay.intent.source_qid and t.retrieval_scope == replay.intent.scope
                     and replay.intent.matches(question, self._answerability_source(t))]
         limit = self.answerability_gate.candidate_limit if self.answerability_gate is not None else 3
@@ -609,7 +657,7 @@ class SharedMemory:
             candidates = []
             now = time.time()
             for position, trace in enumerate(self.past_qas):
-                if (not self._available(trace, now) or not resolver.allows_trace(query, trace)
+                if (not self._retrievable(trace, now) or not resolver.allows_trace(query, trace)
                         or not self.answerability_gate.eligible(self._answerability_source(trace))):
                     continue
                 content = resolver.source(trace.question, trace.retrieval_scope).content
@@ -641,10 +689,11 @@ class SharedMemory:
             if len(matches) != 1:
                 continue
             trace = matches[0]
-            if eligible is not None and (self.answerability_gate is not None or trace.retrieval_scope
+            if eligible is not None and (self.echo_restriction is not None
+                                         or self.answerability_gate is not None or trace.retrieval_scope
                                          or cue.scopes or cue.ambiguous) and id(trace) not in eligible:
                 continue
-            if (not self._available(trace, now) or not trace.qid
+            if (not self._retrievable(trace, now) or not trace.qid
                     or sum(item.qid == trace.qid for item in self.past_qas) != 1):
                 continue
             entries.append({"seed_id": trace.seed_id, "source_qid": trace.qid,
@@ -679,7 +728,8 @@ class SharedMemory:
                 tags=_normalise_tags(tags) or _derive_tags(qa_pair["Q"]),
                 retrieval_scope=declaration.retrieval_scope if current and declaration else None,
                 scope_aliases=declaration.scope_aliases if current and declaration else (),
-                recalled_answer=self.conversation_context and not (current and remember),
+                recalled_answer=(not (current and remember) if self.conversation_context else bool(
+                    self.echo_restriction and (self.echo_restriction.control or self.echo_restriction.source))),
             )
             if current and remember:
                 for index, previous in enumerate(self.past_qas):
@@ -699,7 +749,7 @@ class SharedMemory:
 
     # ------------------------------------------------------------------
     def get_context(self, n: int = 5) -> str:
-        if (n <= 0 or self.answerability_gate is not None
+        if (n <= 0 or self.answerability_gate is not None or self.echo_restriction is not None
                 or self._turn_question is not None and self._unbound_record_replay(self._turn_question)):
             return ""
         available = [trace for trace in self.past_qas if self._available(trace, time.time())]
@@ -761,6 +811,9 @@ class SharedMemory:
     def retrieve_related(self, question: str, n: int = 3) -> str:
         """Return a formatted slice of relevant memory traces."""
 
+        if self.echo_restriction is not None and self.echo_restriction.exclusive:
+            # Only checked seed evidence can deliver this source, after drafting.
+            return ""
         text = "\n".join(
             f"Q:{_sanitize_memory_text(trace.question)} A:{_sanitize_memory_text(trace.answer)}"
             for trace in self.retrieve_related_traces(question, n)
@@ -833,7 +886,7 @@ class SharedMemory:
         now = time.time()
         has_semantic_scores = False
         for idx, trace in enumerate(self.past_qas):
-            if not self._available(trace, now) or not resolver.allows_trace(query, trace):
+            if not self._retrievable(trace, now) or not resolver.allows_trace(query, trace):
                 continue
             recency_weight = (idx + 1) / total
             score = self._score_trace(trace, q_tokens, q_tags, recency_weight,
@@ -875,6 +928,8 @@ class SharedMemory:
         consolidation job (e.g., `scripts/sleep_consolidate.py`).
         """
 
+        if self.echo_restriction is not None:
+            return ""
         raw = self.kv.get("schema_memories")
         if not raw:
             return ""
@@ -980,6 +1035,8 @@ class SharedMemory:
 
         highest_overlap = 0.0
         for trace in self.past_qas:
+            if self.echo_restriction is not None and not self.echo_restriction.allows(trace):
+                continue
             past_tokens = set(trace.question_tokens)
             if not past_tokens:
                 continue

@@ -621,22 +621,26 @@ class PrefrontalCortex:
         seed evidence without new calls or restoration after a memory drop.
         Ordinary semantic context keeps its existing behavior.
         """
-        resolve = getattr(memory, "replay_resolution", None)
-        if not getattr(memory, "conversation_context", False) or not callable(resolve):
-            return context
-        if not resolve(question).requested:
-            return context
-
-        current = memory.retrieve_related(question)
-        retained = current if current and current in (context or "") else ""
-        reference = getattr(memory, "reference_resolution", None)
-        missing = getattr(memory, "missing_evidence", None)
-        refreshed = "\n".join(part for part in (
-            retained,
-            PrefrontalCortex.reference_context(reference(question) if callable(reference) else None,
-                                              approved_qa_supplied=bool(retained)),
-            PrefrontalCortex.clarification_context(missing(question) if callable(missing) else None),
-        ) if part)
+        restriction = getattr(memory, "echo_restriction", None)
+        if restriction and restriction.exclusive:
+            # The only eligible context on this path is the checked evidence
+            # packet below. Never retain a previously rendered copy across waits.
+            refreshed = ""
+        else:
+            resolve = getattr(memory, "replay_resolution", None)
+            if (not getattr(memory, "conversation_context", False) or not callable(resolve)
+                    or not resolve(question).requested):
+                return context
+            current = memory.retrieve_related(question)
+            retained = current if current and current in (context or "") else ""
+            reference = getattr(memory, "reference_resolution", None)
+            missing = getattr(memory, "missing_evidence", None)
+            refreshed = "\n".join(part for part in (
+                retained,
+                PrefrontalCortex.reference_context(reference(question) if callable(reference) else None,
+                                                  approved_qa_supplied=bool(retained)),
+                PrefrontalCortex.clarification_context(missing(question) if callable(missing) else None),
+            ) if part)
         if request is not None:
             previous = request.get("memory_evidence")
             if isinstance(previous, (list, tuple)):
@@ -650,6 +654,9 @@ class PrefrontalCortex:
                 else:
                     request.pop("memory_evidence", None)
                     request.pop("memory_evidence_format", None)
+            if restriction and restriction.exclusive and not request.get("memory_evidence"):
+                request.pop("unconscious_hints", None)
+                request.pop("unconscious_seed_ids", None)
             request["context"] = refreshed
             refreshed = request_memory_context(request)
         return refreshed

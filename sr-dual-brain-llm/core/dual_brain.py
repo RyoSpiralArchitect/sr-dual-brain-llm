@@ -19,6 +19,8 @@ from .director_reasoner import DirectorAdvice, DirectorReasonerModel
 from .executive_reasoner import ExecutiveAdvice, ExecutiveReasonerModel
 from .temporal_hippocampal_indexing import TemporalHippocampalIndexing
 from .memory_evidence import request_memory_context
+from .intent_echo import parse_intent
+from .shared_memory import guard_echo_turn
 from .turn_lifecycle import begin_turn_commit, create_turn_task, cancel_task, remaining_turn_ms, turn_abandoned
 from .advisor_timing import AdvisorWork, LatencyEstimate, RecoveryStatus, model_profile
 from .advisor_delivery import compact_model
@@ -1069,7 +1071,8 @@ class DualBrainController:
         """Blend working-memory recall with hippocampal episodic cues."""
 
         cortex = self.prefrontal_cortex
-        guarded_memory = bool(getattr(self.memory, "conversation_context", False))
+        restriction = getattr(self.memory, "echo_restriction", None)
+        guarded_memory = bool(getattr(self.memory, "conversation_context", False) or restriction)
         recall_question = self.memory.retrieval_question(question) if guarded_memory else question
         is_trivial = bool(cortex is not None and cortex.is_trivial_chat_turn(recall_question))
         include_working_memory = bool(
@@ -1079,6 +1082,7 @@ class DualBrainController:
         )
         include_long_term = bool(
             not is_trivial
+            and not (restriction and restriction.exclusive)
             and (
                 cortex is None
                 or cortex.should_include_long_term_memory(recall_question)
@@ -1164,7 +1168,10 @@ class DualBrainController:
         context_parts: Dict[str, str],
     ) -> tuple[str, FocusSummary | None]:
         rebuilt: List[str] = []
-        guarded_memory = bool(getattr(self.memory, "conversation_context", False))
+        restriction = getattr(self.memory, "echo_restriction", None)
+        guarded_memory = bool(getattr(self.memory, "conversation_context", False) or restriction)
+        if restriction and restriction.exclusive:
+            context_parts["memory"] = ""
         if guarded_memory:
             # These summaries lack exact source identity/lifecycle approvals and
             # may be truncated. Only the checked complete QA route may deliver
@@ -1210,7 +1217,9 @@ class DualBrainController:
             rebuilt.append(f"[Hippocampal replay] {replay_ctx}")
 
         resolver = getattr(self.memory, "reference_resolution", None)
-        resolution = resolver(question) if guarded_memory and callable(resolver) else None
+        conversation = (getattr(self.memory, "conversation_context", False)
+                        and not (restriction and restriction.exclusive))
+        resolution = resolver(question) if conversation and callable(resolver) else None
         if resolution:
             # Keep reference identity separate from approved QA evidence and its
             # salience/gating counts. This carries no source text, values or IDs.
@@ -1219,7 +1228,7 @@ class DualBrainController:
             )
 
         missing = getattr(self.memory, "missing_evidence", None)
-        if guarded_memory and callable(missing):
+        if conversation and callable(missing):
             clarification = PrefrontalCortex.clarification_context(missing(question))
             if clarification:
                 rebuilt.append(clarification)
@@ -1884,6 +1893,8 @@ class DualBrainController:
             focus_metric = self.prefrontal_cortex.focus_metric(focus)
 
         context_signal_len = self._context_signal_len(context_parts)
+        pending_evidence = bool(getattr(self.unconscious_field, "intent_echo", False)
+                                and self.unconscious_field.recall_evidence_allowlist)
         question_affect = self._sense_affect(question, "")
         novelty = self.memory.novelty_score(question)
         q_type_hint = self._infer_question_type(
@@ -1903,7 +1914,7 @@ class DualBrainController:
                 context_signal_len=context_signal_len,
                 has_working_memory=bool(context_parts.get("working_memory")),
                 has_long_term_memory=bool(
-                    context_parts.get("memory")
+                    pending_evidence or context_parts.get("memory")
                     or context_parts.get("schema")
                     or context_parts.get("pitfalls")
                     or context_parts.get("hippocampal")
@@ -1920,7 +1931,7 @@ class DualBrainController:
                 is_trivial_chat=is_trivial_chat,
                 has_working_memory=bool(context_parts.get("working_memory")),
                 has_long_term_memory=bool(
-                    context_parts.get("memory")
+                    pending_evidence or context_parts.get("memory")
                     or context_parts.get("schema")
                     or context_parts.get("pitfalls")
                     or context_parts.get("replay")
@@ -1944,6 +1955,7 @@ class DualBrainController:
                 context_parts=context_parts,
                 salience=salience_signal,
                 context_relevance=relevance,
+                **({"pending_evidence": True} if pending_evidence else {}),
             )
             if not thalamic_relay.keep_working_memory:
                 context_parts["working_memory"] = ""
@@ -2399,7 +2411,10 @@ class DualBrainController:
         lt = str(mem_obj.get("long_term") or "auto").strip().lower()
 
         cortex = self.prefrontal_cortex
-        guarded_memory = bool(getattr(self.memory, "conversation_context", False))
+        restriction = getattr(self.memory, "echo_restriction", None)
+        guarded_memory = bool(getattr(self.memory, "conversation_context", False) or restriction)
+        if restriction and restriction.exclusive:
+            return self._build_context_frame(question=question, context_parts=context_parts)
         if wm == "drop":
             context_parts["working_memory"] = ""
         elif wm == "keep" and not guarded_memory and not context_parts.get("working_memory") and cortex is not None:
@@ -3365,6 +3380,9 @@ class DualBrainController:
         )
 
     def _allow_recalled_evidence(self, question: str, relay, control) -> bool:
+        restriction = getattr(self.memory, "echo_restriction", None)
+        if restriction and restriction.exclusive and restriction.source is None:
+            return False
         if getattr(self.memory, "conversation_context", False):
             question = self.memory.retrieval_question(question)
         memory_control = control.get("memory") if isinstance(control, dict) else None
@@ -3380,13 +3398,25 @@ class DualBrainController:
 
     def _echo_sources(self, question: str, relay, control) -> tuple:
         """Snapshot resident, currently supported records without preparing new evidence."""
+        intent_echo = getattr(self.unconscious_field, "intent_echo", False)
+        restriction = getattr(self.memory, "echo_restriction", None)
+        if intent_echo and (not restriction or restriction.source is None):
+            return ()
         selector = getattr(self.memory, "retrieve_related_traces", None)
         if (not callable(selector) or not callable(getattr(self.memory, "scope_resolver", None))
                 or not self._allow_recalled_evidence(question, relay, control)):
             return ()
         gate = getattr(self.memory, "answerability_gate", None)
-        return tuple(t for t in selector(question, gate.candidate_limit if gate is not None else 3)
-                     if t.seed_id and t.qid)
+        records = tuple(t for t in selector(question, gate.candidate_limit if gate is not None else 3)
+                        if t.seed_id and t.qid)
+        if intent_echo:
+            # Bounded evidence may exclude a trace even after lexical retrieval.
+            # A hint alone must never spend a seed when its QA cannot be delivered.
+            if not any(t is restriction.source for t in records):
+                return ()
+            evidence = self.memory.evidence_for_seeds([restriction.source.seed_id], question=question)
+            return (restriction.source,) if evidence else ()
+        return records
 
     def _build_consult_request(
         self,
@@ -5660,6 +5690,7 @@ class DualBrainController:
             )
 
     @guard_source_completions
+    @guard_echo_turn
     @guard_constraint_turn
     @guard_task_turn
     @guard_answer_generation
@@ -5685,6 +5716,10 @@ class DualBrainController:
             self.coherence_resonator.reset()
         requested_leading = (leading_brain or "").strip().lower()
         qid_value = str(qid) if qid else str(uuid.uuid4())
+        intent = None
+        if getattr(self.unconscious_field, "intent_echo", False):
+            intent = parse_intent(question)
+            self.telemetry.log("unconscious_intent", qid=qid_value, **intent.summary())
         begin_turn = getattr(self.memory, "begin_turn", None)
         if callable(begin_turn):
             begin_turn(question, qid_value, memory_context)
@@ -5692,12 +5727,22 @@ class DualBrainController:
             self.unconscious_field.recall_query = self.memory.retrieval_question(question)
         scope_resolver = getattr(self.memory, "scope_resolver", None)
         if callable(scope_resolver) and hasattr(self.unconscious_field, "recall_scope_resolver"):
-            self.unconscious_field.recall_scope_resolver = scope_resolver()
+            self.unconscious_field.recall_scope_resolver = None if intent and intent.blocked else scope_resolver()
+        if intent is not None:
+            # Explicit, bounded whole-record quotation has a separate source
+            # binding and approval policy. It never falls back to seed recall.
+            if not (intent.disposition == "neutral" and self.memory.replay_resolution(question).requested):
+                plan = self.unconscious_field.plan_intent(question, intent)
+                control = intent.disposition != "neutral"
+                self.memory.restrict_echo(exclusive=control or plan.related, control=control, selected=plan.selected)
         prepare_retrieval = getattr(self.memory, "prepare_retrieval", None)
         if (callable(prepare_retrieval) and (getattr(self.memory, "semantic_index", None) is not None
                                            or getattr(self.memory, "answerability_gate", None) is not None)
                 and self._allow_recalled_evidence(question, None, None)):
             seeds = getattr(self.unconscious_field, "_seed_cache", [])
+            if intent is not None:
+                restriction = self.memory.echo_restriction
+                seeds = [restriction.source] if restriction and restriction.source else []
             index = getattr(self.memory, "semantic_index", None)
             gate = getattr(self.memory, "answerability_gate", None)
             backend = index.backend if index is not None else None
@@ -5722,7 +5767,7 @@ class DualBrainController:
             prepared["latency_ms"] = (time.perf_counter() - prepare_started) * 1000
             self.telemetry.log("memory_semantic_preparation", qid=qid_value, **prepared)
         echo_sources = None
-        if getattr(self.unconscious_field, "selective_echo", False):
+        if intent is not None or getattr(self.unconscious_field, "selective_echo", False):
             echo_sources = self._echo_sources(question, None, None)
             self.unconscious_field.recall_evidence_allowlist = frozenset((t.seed_id, t.qid) for t in echo_sources)
         elif hasattr(self.unconscious_field, "recall_evidence_allowlist"):
@@ -6107,7 +6152,8 @@ class DualBrainController:
             # record. A late arrival (even with recycled IDs) cannot replace it.
             current = self._echo_sources(question, thalamic_relay, director_control)
             resolver = getattr(self.memory, "scope_resolver", None)
-            self.unconscious_field.recall_scope_resolver = resolver() if callable(resolver) else None
+            self.unconscious_field.recall_scope_resolver = (
+                resolver() if callable(resolver) and not (intent and intent.blocked) else None)
             self.unconscious_field.recall_evidence_allowlist = frozenset(
                 (t.seed_id, t.qid) for t in current if any(t is original for original in echo_sources)
             )

@@ -54,10 +54,13 @@ class Thalamus:
         context_parts: Dict[str, str],
         salience: SalienceSignal,
         context_relevance: Dict[str, float] | None = None,
+        pending_evidence: bool = False,
     ) -> ThalamicRelay:
         memory_gate = str(salience.memory_gate or "balanced").strip().lower()
         has_working = bool(context_parts.get("working_memory"))
-        has_memory = bool(context_parts.get("memory"))
+        # A checked seed may be available only to a later consult. Its text
+        # stays out of the draft, while normal relay suppression still applies.
+        has_memory = bool(context_parts.get("memory") or pending_evidence)
         has_schema = bool(context_parts.get("schema"))
         has_pitfalls = bool(context_parts.get("pitfalls"))
         has_hippocampal = bool(context_parts.get("hippocampal"))
