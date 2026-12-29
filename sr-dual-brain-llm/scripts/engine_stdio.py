@@ -212,6 +212,21 @@ def _extract_metrics(events: list[dict[str, Any]]) -> dict[str, Any]:
             "cache_depth": raw_unconscious.get("cache_depth"),
             "psychoid_tension": psychoid.get("psychoid_tension") if isinstance(psychoid, dict) else None,
         }
+    intent = _last_event(events, "unconscious_intent")
+    if intent and intent.get("disposition") in ("neutral", "continue", "withdraw", "ambiguous"):
+        # Expose only decisions and the release mechanism. The harvest
+        # record can also include private origin text and source identities.
+        attempts = raw_unconscious.get("harvest_attempts")
+        allowed = ("question_intent", "question_association", "question_accumulated", "question_semantic")
+        unconscious_payload["intent"] = {
+            "disposition": intent["disposition"],
+            "named": intent.get("named") is True,
+            **{key: intent[key] if intent.get(key) in ("continue", "withdraw") else None
+               for key in ("current", "alternative")},
+            "emerged_via": [a["similarity_source"] for a in (attempts if isinstance(attempts, list) else [])
+                            if isinstance(a, dict) and a.get("emerged") is True
+                            and a.get("similarity_source") in allowed],
+        }
     projection_payload = {}
     raw_projection = projection_ev.get("projection") if isinstance(projection_ev.get("projection"), dict) else {}
     if isinstance(raw_projection, dict):

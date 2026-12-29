@@ -441,3 +441,23 @@ def test_only_linked_terms_complete_a_weak_association(source, first, last, want
     assert bool(summary.emergent_ideas) == wanted
     if wanted:
         assert summary.harvest_attempts[0].similarity_source == "question_accumulated"
+
+
+def test_stdio_metrics_disclose_only_intent_and_emergence_categories():
+    from scripts.engine_stdio import _extract_metrics
+
+    record = {"event": "unconscious_field", "summary": {"harvest_attempts": [
+        {"emerged": True, "similarity_source": "question_accumulated", "origin": "private text"},
+        {"emerged": False, "similarity_source": "question_intent"},
+        {"emerged": True, "similarity_source": "private text"},
+    ]}}
+    assert "intent" not in _extract_metrics([record])["brain"]["unconscious"]
+    intent = {"event": "unconscious_intent", "disposition": "neutral", "current": "private text",
+              "alternative": None, "named": False, "content": "private text"}
+    result = _extract_metrics([intent, record])["brain"]["unconscious"]["intent"]
+    assert result == {"disposition": "neutral", "current": None, "alternative": None, "named": False,
+                      "emerged_via": ["question_accumulated"]}
+    blocked = dict(intent, disposition="withdraw", current="withdraw", alternative="continue")
+    assert _extract_metrics([blocked])["brain"]["unconscious"]["intent"] == {
+        "disposition": "withdraw", "named": False, "current": "withdraw",
+        "alternative": "continue", "emerged_via": []}

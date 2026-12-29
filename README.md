@@ -241,6 +241,10 @@ grading alongside confirmed results.
 For the creativity and multi-turn incubation suites, see
 [`docs/unconscious_benchmark_results.md`](docs/unconscious_benchmark_results.md)
 for run commands and metric interpretation.
+The experimental [intent echo evaluation](docs/benchmarks/unconscious-intent-echo-2026-12-30.md)
+checks which topic survives a withdrawal and whether two clues separated by
+a conversation turn can reactivate an eligible record. The option stays
+off by default after three unwanted deliveries on the new transfer set.
 To turn any benchmark JSON report into a Markdown brief with summary metrics,
 count breakdowns, tag coverage, and per-case detail rows:
 `python3 sr-dual-brain-llm/scripts/summarize_benchmark_report.py path/to/report.json --output path/to/report.md --top 8`.
