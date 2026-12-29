@@ -43,11 +43,13 @@ async def observe(branch, question):
     return dict(turn, cue=report() if report else None)
 
 
-async def collect(study, data, result):
+async def collect(study, data, result, *, setup=None):
+    if setup is None:
+        setup = study.setup
     for scene in data["scenes"]:
         key = scene["id"]
         try:
-            field, traces, premature = study.setup(
+            field, traces, premature = setup(
                 "intent", scene, False, [data["warmup"][scene["language"]]], native=True)
         except ValueError as exc:
             # Preserve the other scenes for diagnosis, never grade a subset.
@@ -65,19 +67,23 @@ async def collect(study, data, result):
             result["rows"].append(dict(label(scene, case), history=history, first=first, repeat=repeat))
 
 
+def engine_at(engine):
+    sys.path.insert(0, str(engine / "scripts"))
+    import benchmark_unconscious_intent_echo as study
+    if study.ROOT != engine or Path(sys.modules["core.dual_brain"].__file__).resolve().parents[1] != engine:
+        raise ValueError("Wrong controller checkout")
+    if digest(study.hashes(True)) not in ARMS.values():
+        raise ValueError("Unpinned runtime for this study")
+    return study
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine-root", type=Path, default=ROOT, help="Checkout directory containing core/")
     parser.add_argument("--rows", type=Path, required=True, help="New role-only observation file")
     args = parser.parse_args()
-    engine = args.engine_root.resolve()
-    sys.path.insert(0, str(engine / "scripts"))
-    import benchmark_unconscious_intent_echo as study
-    if study.ROOT != engine or Path(sys.modules["core.dual_brain"].__file__).resolve().parents[1] != engine:
-        raise ValueError("Wrong controller checkout")
+    study = engine_at(args.engine_root.resolve())
     runtime = study.hashes(True)
-    if digest(runtime) not in ARMS.values():
-        raise ValueError("Unpinned runtime for this study")
     data = load()
     result = dict(fixture=SHA256, runtime=runtime, hash_seed=os.environ.get("PYTHONHASHSEED"),
                   warmup={}, rows=[], failures=[], blocked_requests=None, complete=False)

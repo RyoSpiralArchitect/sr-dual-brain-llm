@@ -91,3 +91,24 @@ def test_archive_refuses_digest_mismatch(tmp_path):
     (tmp_path / "transfer.rows.json").write_text("[]")
     with pytest.raises(ValueError, match="Unexpected archived"):
         replay.archived(tmp_path)
+
+
+def test_intake_diagnostic_keeps_every_question_and_cannot_grade_as_a_complete_run(monkeypatch):
+    data = score.load()
+    observed = score.subset(data, "observed")
+    retained = score.subset(data, "as_retained")
+    changed = score.subset(data, "reworded")
+    assert len(observed["scenes"]) == 31
+    a, = retained["scenes"]
+    b, = changed["scenes"]
+    assert a["id"] == b["id"] == "ja35" and a["foil"] != b["foil"]
+    assert score.cases(a, data) == score.cases(b, data)
+    data["scenes"] = data["scenes"][:1]
+    monkeypatch.setitem(score.ARMS, "baseline", score.digest({}))
+    record = dict(runtime={}, fixture=score.SHA256, hash_seed="0", warmup={"en21": 0},
+                  complete=False, rows=list(mock_rows()), failures=score.FAILED, blocked_requests=0)
+    with pytest.raises(ValueError, match="Incomplete"):
+        score.validate(record, "baseline", "0", data)
+    score.validate(record, "baseline", "0", data, failures=score.FAILED)
+    with pytest.raises(ValueError, match="Incomplete"):
+        score.validate(record | {"complete": True}, "baseline", "0", data, failures=score.FAILED)

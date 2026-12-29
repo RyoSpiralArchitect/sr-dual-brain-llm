@@ -11,6 +11,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import benchmark_unconscious_intent_echo as study
 import replay_unconscious_quoted as replay
+from probe_cue_intake import DIAGNOSTICS, FAILED, subset
 from benchmark_unconscious_cue_dynamics import ARMS, digest, label
 from cue_dynamics_cases import ASSOCIATIONS, PAIRS, SHA256, TIMING, cases, load
 
@@ -39,9 +40,10 @@ def check_turn(turn, telemetry):
         raise ValueError("Invalid cue telemetry")
 
 
-def validate(record, arm, seed, data):
+def validate(record, arm, seed, data, *, failures=None):
     if (record["fixture"] != SHA256 or digest(record["runtime"]) != ARMS[arm] or record["hash_seed"] != seed
-            or record["complete"] is not True or record["failures"] or record["blocked_requests"] != 0
+            or record["complete"] is not (not failures) or record["failures"] != (failures or [])
+            or record["blocked_requests"] != 0
             or set(record["warmup"]) != {s["id"] for s in data["scenes"]}
             or any(type(v) is not int or v not in (0, 1) for v in record["warmup"].values())):
         raise ValueError(f"Incomplete or unpinned {arm} run for hash seed {seed}")
@@ -191,14 +193,20 @@ def saved_results(directory):
     return output
 
 
-def score(directory, saved=None):
-    data = load()
+def score(directory, saved=None, *, mode=None):
+    data = subset(load(), mode) if mode else load()
     plan = [p for s in data["scenes"] for p in cases(s, data)]
     arms, rows = {}, {}
     for arm in ARMS:
         a, b = [read(directory / f"{arm}.{seed}.json") for seed in SEEDS]
         for record, seed in zip((a, b), SEEDS, strict=True):
-            validate(record, arm, seed, data)
+            if mode in DIAGNOSTICS:
+                record = record[mode]
+            if record.get("mode") != (mode if mode in DIAGNOSTICS else None):
+                raise ValueError("Wrong intake record type")
+            validate(record, arm, seed, data, failures=FAILED if mode == "observed" else None)
+        if mode in DIAGNOSTICS:
+            a, b = a[mode], b[mode]
         rows[arm] = a["rows"]
         arms[arm] = dict(runtime=ARMS[arm], rows_digest=digest(a["rows"]), replica_digest=digest(b["rows"]),
                          repeatable=a["rows"] == b["rows"] and a["warmup"] == b["warmup"],
@@ -208,6 +216,8 @@ def score(directory, saved=None):
         ("quotes", "both"), ("dynamics", "both"))}
     decisions = gates(arms["baseline"], arms["both"], comparisons["baseline_to_both"])
     decisions["repeatable"] = all(a["repeatable"] for a in arms.values())
+    if mode:
+        decisions["complete_primary_pairing"] = False
     saved_arms = saved_results(saved) if saved is not None else None
     if saved_arms:
         updated = saved_arms["both"]
@@ -227,8 +237,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="Contains {arm}.{seed}.json for the eight captures")
     parser.add_argument("--saved", type=Path, help="Contains archived/ plus the paired replay summaries and rows")
+    parser.add_argument("--intake", type=Path, help="Audit the incomplete first run with separate intake probes")
     args = parser.parse_args()
-    report = score(args.directory, args.saved)
+    if args.intake:
+        report = score(args.directory, args.saved, mode="observed")
+        report.update(failures=FAILED, planned_branches=1408, missing_wanted=22, missing_unwanted=22,
+                      intake={k: score(args.intake, mode=k) for k in DIAGNOSTICS})
+    else:
+        report = score(args.directory, args.saved)
     print(json.dumps(report, sort_keys=True, indent=2, ensure_ascii=False))
     raise SystemExit(0 if report["passed"] else 1)
 
