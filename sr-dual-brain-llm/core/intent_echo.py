@@ -167,14 +167,16 @@ _JA_END_DISCUSSION = (
     r"(?:この(?:へん|辺)で|そろそろ)?(?:切り上げ|終わりにし)(?:よう|て(?:ください)?|ます|ましょう)|"
     r"(?:取り上げ|話さ|触れ|扱わ|掘り下げ|言及し|検討し|進め|続け)"
     r"(?:なくて(?:も)?(?:いい|良い|結構)|ずに(?:おこう|しましょう|しておいて))|"
-    r"(?:また(?:今度|後日)|後日|次回)(?:に(?:して|しよう|しましょう|回そう|回して))?)"
+    r"(?:また(?:今度|後日)|後日|次回)(?:に(?:して|しよう|しましょう|回そう|回して)|で(?:いい|結構))?)"
     r"(?:です|だ|よ|ね|よね|ください)?$"
 )
 _JA_CLOSING = re.compile(r"^(?P<object>.+?)" + _JA_END_DISCUSSION)
-_EN_CLOSING_REPORT = re.compile(
-    rf"\b(?:said|wrote|says|writes|told (?:me|us)) (?:that )?(?:{_EN_CLOSING}|"
-    r"(?:she|he|they) (?:is|was|were|are) (?:done|finished|through) with)\b"
+_EN_RELAY = re.compile(r"\b(?:said|wrote|says|writes|(?:told|asked) (?:me|us)) (?:that |to )?")
+_EN_OTHER_CLOSING = re.compile(
+    r"^(?:she|he|they)(?:(?: is| was| were| are|'s|'re) (?:done|finished|through) with|"
+    r"(?: has| have| had|'ve|'s) (?:had enough of|no (?:more |further )?interest in))\b"
 )
+_JA_RELAY = re.compile(r"^(?:彼女|彼|先方|相手|他の人)の(?:意向|希望|判断|決定)(?:では|で|によれば)")
 
 
 def _soft_stop(clause: str) -> str | None:
@@ -185,6 +187,19 @@ def _soft_stop(clause: str) -> str | None:
     if match := _JA_CLOSING.fullmatch(clause):
         return match["object"].strip(" 、,")
     return None
+
+
+def _reports_stop(clause: str) -> bool:
+    # Only suppress a report. A quoted or third-person preference never
+    # supplies a positive decision or a target to the surrounding speaker.
+    relay = _EN_RELAY.search(clause)
+    text = clause[relay.end():] if relay else clause
+    if _EN_OTHER_CLOSING.match(text) or (relay and _soft_stop(text)):
+        return True
+    if _JA_RELAY.match(clause) and _soft_stop(clause):
+        return True
+    report = _JA_REPORTED.search(clause)
+    return bool(report and (_JA_ACTION.fullmatch(clause) or _soft_stop(clause[:report.start()])))
 
 
 def _role(target: str) -> str:
@@ -319,9 +334,7 @@ def parse_intent(question: str) -> RecallIntent:
         # Indirect speech cannot select a source. An explicit first-person
         # request ("I want to ...", "I say ...") is still an instruction.
         if ((_EN_REPORTED.search(clause) and not (_EN_ACTION.fullmatch(clause) or _SPEAKER.match(clause)))
-                or _EN_CLOSING_REPORT.search(clause)
-                or ((report := _JA_REPORTED.search(clause)) and
-                    (_JA_ACTION.fullmatch(clause) or _soft_stop(clause[:report.start()])))):
+                or _reports_stop(clause)):
             quoted = True
             continue
         label, separator, description = clause.partition(":")

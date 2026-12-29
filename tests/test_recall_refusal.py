@@ -17,6 +17,7 @@ from test_intent_echo import observe, process, sources
     "We're finished with the velvet seal for now.",
     "We would rather not discuss the velvet seal.",
     "い草の敷物の相談はそろそろ切り上げましょう。",
+    "い草の敷物の検討はまた今度でいい。",
     "い草の敷物は今日の議題から外して。",
     "い草の敷物についてはこれ以上話さずにおこう。",
     "い草の敷物を今は取り上げなくていいです。",
@@ -27,14 +28,21 @@ def test_implicit_stop_has_an_object_and_does_not_consume_evidence(text):
     intent = parse_intent(text)
     assert intent.disposition == "withdraw"
     assert intent.excluded == (("い草の敷物",) if "敷物" in text else ("the velvet seal",))
-    field,_ = sources("The velvet seal holds a stamp.", "い草の敷物は畳の隣にある。")
-    assert not observe(field,text).emergent_ideas
+    field, _ = sources("The velvet seal holds a stamp.", "い草の敷物は畳の隣にある。")
+    assert not observe(field, text).emergent_ideas
     assert len(field._seed_cache) == 2
 
 
 @pytest.mark.parametrize("text", [
     "The manager said they were done with the velvet seal.",
     "He says I'm done with the velvet seal.",
+    "She wrote that I would prefer to set the velvet seal aside.",
+    "They said to leave the velvet seal for another day.",
+    "The manager asked us to put the velvet seal on hold.",
+    "They've had enough of the velvet seal.",
+    "He says he's done with the velvet seal.",
+    "She said she has no interest in the velvet seal.",
+    "彼女の希望ではい草の敷物は次回に回そう。",
     "The manager wrote “We are finished with the velvet seal.”",
     "『い草の敷物はまた今度』と手紙にあった。",
     "先輩はい草の敷物を今は取り上げなくていいと言っていた。",
@@ -72,7 +80,7 @@ def test_competing_decision_and_identical_subject_are_distinguished():
 
 @pytest.mark.asyncio
 async def test_failure_after_an_indirect_stop_does_not_restore_the_cue():
-    f,(record,) = sources("The velvet seal holds a stamp.")
+    f, (record,) = sources("The velvet seal holds a stamp.")
     memory = SharedMemory()
     memory.store(record)
     observe(f, "How is velvet dyed?")
