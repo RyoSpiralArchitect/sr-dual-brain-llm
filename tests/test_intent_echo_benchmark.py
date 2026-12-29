@@ -81,3 +81,24 @@ async def test_scripted_baseline_captures_repeat_and_both_model_inputs():
     assert first["left"] == first["consult"] == ["foil", "target"]
     assert not first["intent_first"] and not first["leak"] and not first["draft_exposed"]
     assert not repeat["delivered"]
+
+
+def test_transfer_changes_the_subjects_language_and_bridge_gap():
+    def material(data):
+        result = set(data["detours"])
+        for s in data["scenes"]:
+            result.update((s["target"], s["foil"], s["focus"], s["rival"]))
+            for p in study.probes(s, data):
+                result.update((p.question, *p.history))
+        return result
+
+    data = study.load(transfer=True)
+    assert not material(data).intersection(material(study.load()))
+    assert Counter(s["language"] for s in data["scenes"]) == {"en": 8, "ja": 8}
+    for s in data["scenes"]:
+        items = {p.name: p for p in study.probes(s, data)}
+        assert len(items) == 30 and sum(bool(p.expected) for p in items.values()) == 15
+        assert items["split"].history == (s["weak"], data["detours"][1])
+        assert sum(len(p.history) for p in items.values()) == 13
+        assert s["focus"] in s["target"] and s["rival"] in s["foil"]
+        assert s["shared"] in s["target"] and s["shared"] in s["foil"]

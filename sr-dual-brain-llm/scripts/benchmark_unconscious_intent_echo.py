@@ -15,7 +15,7 @@ from types import SimpleNamespace
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import benchmark_unconscious_selective_echo as echo
-from intent_echo_cases import ASSOCIATIONS, CONTRASTS, DATA, WITHDRAWALS, load, probes
+from intent_echo_cases import ASSOCIATIONS, CONTRASTS, DATA, TRANSFER, WITHDRAWALS, load, probes
 from offline_provider_guard import forbid_provider_network
 
 
@@ -229,7 +229,7 @@ def disallowed(turn, expected):
     return bool((set(turn["left"]) | set(turn["consult"])) - set(expected))
 
 
-def summarize(rows, detours):
+def summarize(rows, detours, *, transfer=False):
     groups = {r["probe"]: [] for r in rows}
     pairs = {}
     prefix = []
@@ -240,7 +240,8 @@ def summarize(rows, detours):
         prefix.extend(r["history"])
         observed.extend((t, []) for t in r["history"])
         observed.extend((r[k], r["expected"]) for k in ("first", "repeat"))
-    if (len(pairs) != 480 or len(rows) != len(pairs) or len(prefix) != 192
+    expected_history = 208 if transfer else 192
+    if (len(pairs) != 480 or len(rows) != len(pairs) or len(prefix) != expected_history
             or any(len(group) != 16 for group in groups.values())):
         raise ValueError("Incomplete paired study")
 
@@ -304,8 +305,8 @@ def decision(reference, new, comparison):
     }
 
 
-def hashes():
-    files = [DATA, Path(__file__).resolve(), ROOT / "scripts/intent_echo_cases.py",
+def hashes(transfer):
+    files = [TRANSFER if transfer else DATA, Path(__file__).resolve(), ROOT / "scripts/intent_echo_cases.py",
              ROOT / "scripts/benchmark_unconscious_selective_echo.py", ROOT / "scripts/benchmark_unconscious_creativity.py",
              ROOT / "scripts/engine_stdio.py"]
     files += [ROOT / "core" / (f + ".py") for f in
@@ -314,31 +315,38 @@ def hashes():
     return {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
 
 
-async def run(*, native=False):
-    data = load()
+async def run(*, native=False, transfer=False):
+    data = load(transfer=transfer)
     summaries, records = {}, {}
     with forbid_provider_network():
         deposits = {arm: deposit_audit(arm, data) for arm in ARMS}
         for arm in ARMS:
             rows, detours = await collect(arm, data, native=native)
-            summaries[arm] = summarize(rows, detours)
+            summaries[arm] = summarize(rows, detours, transfer=transfer)
             records[arm] = rows
     paired = {arm: matched(records[arm], records["intent"]) for arm in ("default", "selective")}
     gates = decision(summaries["selective"], summaries["intent"], paired["selective"])
     gates["all_native_deposits"] = not deposits["intent"]["failed_scenes"]
+    if transfer:
+        selected = summaries["intent"]
+        gates["no_original_on_repeat"] = not selected["repeat"]["any_original"]
+        gates["no_path_disagreement"] = not any(selected["audit"][k] for k in (
+            "field_route_disagreement", "route_delivery_disagreement"))
     return {
+        "split": "transfer" if transfer else "development",
         "deposits": deposits, "initial_state": "native" if native else "shared_deposits",
-        "sha256": hashes(), "providers": 0, "scenes": len(data["scenes"]), "arms": summaries,
+        "sha256": hashes(transfer), "providers": 0, "scenes": len(data["scenes"]), "arms": summaries,
         "intent_vs": paired, "gates": gates, "passed": all(gates.values()),
     }, records
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--transfer", action="store_true", help="New subjects, new wording and one intervening turn")
     parser.add_argument("--native", action="store_true", help="Also enable each policy during deposit")
     parser.add_argument("--rows", type=Path, help="Optional new JSON file with question-free traces")
     args = parser.parse_args()
-    report, records = asyncio.run(run(native=args.native))
+    report, records = asyncio.run(run(native=args.native, transfer=args.transfer))
     if args.rows:
         with args.rows.open("x", encoding="utf-8") as out:
             json.dump(records, out, sort_keys=True, ensure_ascii=False, separators=(",", ":"))

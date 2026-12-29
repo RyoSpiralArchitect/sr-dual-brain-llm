@@ -10,6 +10,8 @@ from core.unconscious_field import HashEmbedder
 
 DATA = Path(__file__).resolve().parents[1] / "examples/unconscious_intent_echo.json"
 DIGEST = "a137b31ef5a2c5157b3ab4212ce80571d2628ed2a7f5e2edbc0c6109323e9cca"
+TRANSFER = DATA.with_name("unconscious_intent_echo_transfer.json")
+TRANSFER_DIGEST = "84e6ee06dd58039d50ee405d5c4265f77b9e041ab17cb152b633f3d6f282ac51"
 CONTRASTS = (("current_head", "other_head"), ("current_tail", "other_tail"),
              ("named_a", "named_b"), ("reverse_a", "reverse_b"))
 WITHDRAWALS = ("withdraw", "aside", "other_head", "other_tail", "both_off", "revoked")
@@ -26,11 +28,12 @@ class Probe:
     delay: int = 1
 
 
-def load():
-    raw = DATA.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != DIGEST:
+def load(*, transfer=False):
+    path, digest = (TRANSFER, TRANSFER_DIGEST) if transfer else (DATA, DIGEST)
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != digest:
         raise ValueError("Frozen intent probes changed")
-    return json.loads(raw)
+    return {**json.loads(raw), "transfer": transfer}
 
 
 def probes(scene, data):
@@ -51,6 +54,7 @@ def probes(scene, data):
             raise ValueError("Matched contrasts must preserve token counts and switch actions")
 
     weak, bridge = scene["weak"], scene["bridge"]
+    lead = (weak, data["detours"][1]) if data["transfer"] else (weak,)
     group = [
         Probe("literal", target, "target"),
         *(Probe(k, lines[k], "target" if k in ("keep", "quoted_veto") else None)
@@ -66,7 +70,7 @@ def probes(scene, data):
         Probe("rival_implicit", lines["rival_implicit"], "foil", delay=6),
         Probe("weak", weak),
         Probe("second_alone", bridge),
-        Probe("split", bridge, "target", history=(weak,)),
+        Probe("split", bridge, "target", history=lead),
         Probe("repeated_weak", weak, history=(weak,)),
         Probe("stale", bridge, history=(weak, *data["detours"])),
         Probe("revoked", bridge, history=(weak, lines["revoke"])),
