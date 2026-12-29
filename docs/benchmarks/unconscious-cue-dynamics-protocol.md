@@ -128,3 +128,30 @@ An actual withdrawal clears the pending state even if the draft fails.
 Support and eligibility remain mandatory. For the planned three-clue
 trajectory the end-of-turn levels should be 4, 3, 2, 6, 5, 4 and 0,
 with peak 8 on release. A high score is not a probability.
+
+## Intake failure and diagnostic plan
+
+The first sealed run of `886f4564beac7553eb3a30ac8aadb0be31f61ebd`
+failed before branching in scene ja35. All four revisions and both hash
+seeds returned status 2. Each captured 1,364 of the 1,408 branches.
+The second source contains `忘れられた銀杏の根付`, a forgotten ornament.
+The parser reads the attributive passive as a withdrawal, so the native
+field refuses the deposit. Keep the eight original records unchanged.
+The complete-pairing requirement has failed. No aggregate can pass it.
+
+Before examining the fresh branch scores, freeze this supplemental
+analysis. Report counts for the 31 jointly observed scenes, with 22
+positive and 22 negative endpoints missing across the planned set.
+Show the missing terms separately. Never silently replace the scene or
+credit its negatives as correct. Preserve the same roles and 44 branches
+in two independent, diagnostic-only continuations of ja35.
+
+* With the original sources, attempt both deposits and confirm the same
+  refusal. Continue with the actual retained source only. Still grade every
+  requested second source as wanted, even though unavailable.
+* Replace only `忘れられた` with `見つかった` (found) in that second source.
+  Require both native deposits. Keep every question and expected role
+  unchanged. This tests sensitivity to intake wording after seeing failure.
+
+Use both hash seeds in both diagnostics. Neither continuation enters
+the primary comparison. Keep the four frozen runtimes unchanged.
