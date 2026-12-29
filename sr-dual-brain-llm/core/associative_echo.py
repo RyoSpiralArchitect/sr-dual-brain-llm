@@ -25,7 +25,7 @@ _STOP = _NOISE | frozenset((
     "look looks looked looking seem seems seemed feel feels felt saw notice noticed "
     "design plan request prompt task proposal question version option one another scene set "
     "story project using use change revise find see recall answer detail details color place "
-    "件 案 依頼 話題 質問 提案 場面 説明 教 描 書 考 作 見 使 前 後 今 続 頃 時 今回"
+    "件 案 依頼 話題 質問 提案 場面 説明 場所 詳細 何色 時間 教 描 書 考 作 見 使 前 後 今 続 頃 時 今回"
 ).split())
 # Treat an inflected stem in a Japanese compound as one lexical clue.
 # Particles such as の still separate the material from the object.
