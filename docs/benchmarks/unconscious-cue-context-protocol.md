@@ -52,3 +52,26 @@ deliveries, matched gains and losses and all pair and timing gates from
 the order study. Use all prior references for the challenge gates.
 Missing orders or deposits fail coverage. Keep the opt-in default off
 independently of these results. There is no model quality claim.
+
+## Freeze
+
+| Revision | Commit |
+| --- | --- |
+| Baseline | `83388af93aa8f53add5251675e32389185053584` |
+| Joint | `138fa6ef1f08bf2dc0b363e855b7b17de47b0c1a` |
+| Speaker | `0ee8783729d08c29a78b513d5b0b9ffa4a95c59b` |
+| Context | `3421e4a6771bee5d7c849ad4ea097bbcc0c6f1bd` |
+
+The new engine map digest is
+`e687e29203729096ac13a8d4e0b7af58f787094689da61946bf3a3c8b1969220`.
+The third revision remains labelled `speaker` in the scorer even when
+the fourth revision is the candidate. Keep preregistered order metrics
+and all three reference comparisons.
+
+Before writing the cases, an intermediate development revision rejected
+the earlier Japanese ja3 source. A spatial use of `ここまで` was incorrectly
+classified as ending a task. Constrain that reading to a terminal form.
+The corrected version passed all 480 known development decisions as
+well as the 480 saved regression checks. Tests verify that both orders
+can now admit the original sources for ja35 and en41, en42, en49 and
+en53. That is an intake test only.
