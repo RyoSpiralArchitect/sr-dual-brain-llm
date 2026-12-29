@@ -33,7 +33,9 @@ _UNCERTAIN = re.compile(
     r"\b(?:maybe|perhaps|possibly|unsure|uncertain|undecided|not (?:yet )?(?:decided|sure)|"
     r"whether|either|should (?:we|i)|if (?:we|i|you)|which (?:one|request|idea)|"
     r"can't decide|cannot decide|for example|hypothetically|suppose|translate|translation)\b"
-    r"|どちら|どっち|迷って|決めかね|決めていな|未定|未決|保留|かもしれ|例えば|たとえば|翻訳|訳して"
+    r"|\b(?:still deciding|haven't (?:yet )?decided|can't (?:choose|tell)|not clear|up in the air)\b"
+    r"|どちら|どっち|迷って|決めかね|決めていな|決められな|決めてな|判断がつか|かどうか|未定|未決|保留"
+    r"|かもしれ|例えば|たとえば|翻訳|訳して"
 )
 _CHANGE = re.compile(
     r"\b(?:(?:switch|change) (?:the )?(?:topics?|subjects?|focus)|(?:new|different|another) topic|"
@@ -43,29 +45,40 @@ _CHANGE = re.compile(
 _EN_KEEP = (r"keep|continue|retain|resume|revisit|revive|return to|back to|go back to|bring back|pick up|"
             r"carry on with|proceed with|go ahead with|stick (?:to|with)|follow up on|work on")
 _EN_DROP = (r"cancel|withdraw|retract|drop|abandon|discard|scrap|ignore|disregard|forget|shelve|"
-            r"stop(?: working on)?|skip|ditch|reject|set aside|leave out")
+            r"stop(?: working on)?|skip|ditch|reject|set aside|put aside|leave out|pause|suspend|"
+            r"hold off on|move on from|no more (?:work on|discussion of)|put an end to")
 _EN_OBJECT = re.compile(rf"\b(?:{_EN_KEEP}|{_EN_DROP})(?: the)?$")
-_JA_OBJECT = re.compile(r"^(?:には?|を|は|へ|だけ)(?:、|,)?(?:そのまま)?"
-                        r"(?:継続|続行|再開|続け|戻|撤回|中止|取り?消|取り?下げ|やめ|維持)")
+_JA_OBJECT = re.compile(r"^(?:の(?:話|件|案|依頼))?(?:には?|を|は|へ|だけ)(?:、|,)?(?:そのまま)?"
+                        r"(?:継続|続行|再開|続け|戻|撤回|中止|取り?消|取り?下げ|やめ|維持|進め|採用|残す|"
+                        r"キャンセル|却下|無視|見送|中断|終了|廃止|打ち切)")
+# Remove a first-person frame only at the start of its own clause. Neither a
+# third-person report nor an embedded possessive licenses an imperative.
 _SPEAKER = re.compile(
-    r"^(?:(?:my (?:instruction|decision|request|choice)(?: is)?|i (?:say|ask you to))[:,]?\s+|"
-    r"(?:personally|actually|as for me|in fact|on my end)[,:]?\s+|"
-    r"(?:実際(?:には|は|に)|私(?:自身)?は|私の(?:指示|希望|判断|依頼)は|こちらとしては|本当は|やはり|やっぱり)[、,: ]*)"
+    r"^(?:(?:my (?:own )?(?:instruction|decision|request|choice|intention)(?: is(?: to)?)?|"
+    r"i (?:say|ask you to|intend to)|i(?:'ve| have)? decided to)[:,]?\s+|"
+    r"(?:personally|actually|as for me|in fact|on my end|for my part)[,:]?\s+|"
+    r"(?:実際(?:には|は|に)|(?:私|僕|こちら)(?:自身|として)?は|(?:今の)?(?:私|僕|こちら)の"
+    r"(?:指示|希望|判断|依頼|意向|決定)(?:では|は)|個人的には|次は|本当は|やはり|やっぱり)[、,: ]*)"
 )
 _EN_PREFIX = r"(?:(?:please|now|let's|(?:can|could|would) (?:we|you)|i(?:'d like to| would like to| (?:still |actually )?want to)?) )*"
-_EN_NEG = r"do not |don't |never |not "
+_EN_NEG = r"(?:do not|don't|no longer) (?:(?:wish|want) to )?|never |not |would rather not "
 _EN_OPEN = rf"{_EN_PREFIX}(?:{_EN_NEG})?(?:{_EN_KEEP}|{_EN_DROP}|set|put|leave|bring|go)\b"
 _EN_ACTION = re.compile(
     rf"^{_EN_PREFIX}(?P<neg>{_EN_NEG})?(?:(?P<keep>{_EN_KEEP})|(?P<drop>{_EN_DROP}))\b\s*(?P<target>.*)$"
 )
 _EN_SEPARABLE = re.compile(
     rf"^{_EN_PREFIX}(?P<neg>{_EN_NEG})?(?:(?P<keep>bring) (?P<object>.+?) back|"
-    r"(?:set|put|leave) (?P<ignored>.+?) (?:aside|out|on hold|alone))$"
+    r"(?:set|put|leave) (?P<ignored>.+?) (?:aside|out|on hold|alone)(?: (?:of|for) .+)?)$"
 )
 _EN_PASSIVE = re.compile(
     r"^(?P<target>.+?)\s*(?:[:,]\s*| (?:is |remains |should be |has been )+)"
     r"(?P<neg>not )?(?:(?P<keep>kept|retained|active|continued|keep|continue)|"
     r"cancel(?:l?ed)?|withdrawn?|retracted|dropped|abandoned|drop|ignored)$"
+)
+_EN_REPORTED = re.compile(
+    rf"\b(?:said|says|wrote|writes|asked|suggests?|requested|recommended|told|wants|"
+    rf"(?:his|her|their) (?:decision|instruction) is)(?: (?:me|us|you))?(?: to| that)? "
+    rf"(?:please )?(?:{_EN_KEEP}|{_EN_DROP})\b"
 )
 _EN_SPLIT = re.compile(rf"(?:,\s*|\s+(?:and|but|then|while|instead)\s+)(?={_EN_OPEN})")
 _EN_END = re.compile(
@@ -73,18 +86,25 @@ _EN_END = re.compile(
     r"\s+and\s+(?=(?:add|explain|show|give|draw|write|tell|make|describe|try|change|suggest|"
     r"introduce|include|use|check|find|see|ask|build|create|say|briefly|please)\b)"
 )
+# Skip attributive verbs inside the noun phrase so a later instruction
+# remains visible, including a request to drop a forgotten object.
+_JA_PAST = r"(?:し|っ|れ|い|られ|され|してい|てい|られてい|されてい)?た[一-鿿々ァ-ヺー]"
 _JA_ACTION = re.compile(
     r"^(?P<target>.*?)(?:について|の方)?(?:には?|へ|は|を|だけ|も)?"
     r"(?:話を)?(?:、|,)?(?:そのまま)?"
     r"(?:(?P<keep>継続|続行|再開|続け|続き|戻|維持|採用|進め|残し|残す|有効)|"
     r"(?P<drop>撤回|中止|中断|終了|破棄|削除|取り?消|取り?下げ|取り?やめ|キャンセル|"
-    r"却下|無視|忘れ|やめ|止め|捨て|廃止|見送|なしに|置いてお|脇に置|棚上げ))(?P<ending>.*)$"
+    r"却下|無視|忘れ(?!物)|やめ|止め|捨て|廃止|白紙に戻|見送|見合わ|打ち切|おしまいに|終わりに|"
+    rf"なしに|置いてお|脇に置|棚上げ))(?!{_JA_PAST})(?P<ending>.*)$"
 )
 _JA_NEG = re.compile(r"^(?:は|を|し|さ|せ|ら|り|る|す|の|て|で|必要|く|欲しく|ほしく|こと|たく|え)*"
-                     r"(?:無し|な[いく]|ず|ません|ぬ|やめ|止め)")
-# An attributive past verb inside a description is not an instruction.
-# For example, 忘れた旅人 describes a traveller who forgot something.
-_JA_MODIFIER = re.compile(r"^(?:し|っ|れ|い|てい|してい)?た[一-鿿々ァ-ヺー]")
+                     r"(?:無し|な[いくし]|ず|ません|ぬ|やめ|止め)")
+_JA_NO_INTENT = re.compile(
+    r"^(?:する|させる|る|す|りたい|したい)?(?:気|つもり|意向|考え|意思|予定|必要)(?:は|が|も)?"
+    r"(?:もう|今は|全く|まったく|一切)?(?:無い|ない|ありません)"
+)
+_JA_REPORTED = re.compile(r"(?:と|って)(?:言|書|語|伝|頼|記|のこと|聞|報告)")
+_JA_DISAVOW = re.compile(r"^(?:を|は)(?:、|,)?(?:取り?消し|取り?消す|撤回)(?:する|して|します)?(?:[\s。.!]|$)")
 _JA_SEP = re.compile(r"(?:[、,]|(?:けれども|けど|一方で|その代わり|しかし))\s*")
 _EN_CURRENT = re.compile(
     r"(?:(?:the |our |my )?(?:this|current|same|original|main|primary|present|first|above|following|previous|earlier|initial|that)"
@@ -140,12 +160,11 @@ def _action(clause: str) -> tuple[str, str] | None:
         target = match["object"] or match["ignored"]
         keep = bool(match["keep"]) != bool(match["neg"])
     elif match := _JA_ACTION.fullmatch(clause):
-        if _JA_MODIFIER.match(match["ending"]) or (match["drop"] == "忘れ" and match["ending"].startswith("物")):
-            return None
         target = match["target"].strip(" 、,")
         if _role(target) == "named":
-            target = re.sub(r"の(?:話|件|依頼|案|部分)$", "", target)
-        keep = bool(match["keep"]) != bool(_JA_NEG.match(match["ending"]))
+            target = re.sub(r"の(?:話|件|依頼|案|部分)?$", "", target)
+        negative = _JA_NEG.match(match["ending"]) or _JA_NO_INTENT.match(match["ending"])
+        keep = bool(match["keep"]) != bool(negative)
     else:
         return None
     return ("continue" if keep else "withdraw"), target
@@ -163,6 +182,7 @@ def _outside_quotes(text: str) -> tuple[str, bool] | None:
     quoted = False
     for pos, char in enumerate(text):
         if (char in "'’" and pos and pos + 1 < len(text)
+                and text[pos - 1].isascii() and text[pos + 1].isascii()
                 and text[pos - 1].isalnum() and text[pos + 1].isalnum()):
             continue
         if stack and stack[-1] == char:
@@ -173,7 +193,7 @@ def _outside_quotes(text: str) -> tuple[str, bool] | None:
             label = text[start + 1:pos].strip()
             before, after = text[:start].rstrip(), text[pos + 1:].lstrip()
             governed = (_EN_OBJECT.search(before) or _JA_OBJECT.match(after))
-            if governed:
+            if governed and not (_JA_DISAVOW.match(after) and _action(label)):
                 if (not label or len(label) > 96 or _NOT_LABEL.search(label)
                         or _action(label) or _CHANGE.search(label)):
                     return None
@@ -212,6 +232,12 @@ def parse_intent(question: str) -> RecallIntent:
     named = {}
     body = []
     for clause in _clauses(text):
+        # Indirect speech cannot select a source. An explicit first-person
+        # request ("I want to ...", "I say ...") is still an instruction.
+        if ((_EN_REPORTED.search(clause) and not (_EN_ACTION.fullmatch(clause) or _SPEAKER.match(clause)))
+                or (_JA_REPORTED.search(clause) and _JA_ACTION.fullmatch(clause))):
+            quoted = True
+            continue
         label, separator, description = clause.partition(":")
         role = _role(label.strip())
         if separator and label.strip() and role != "named":

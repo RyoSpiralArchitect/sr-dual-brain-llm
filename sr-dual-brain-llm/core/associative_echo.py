@@ -21,6 +21,7 @@ _STOP = _NOISE | frozenset((
     "it its they their at by from as be been being have has had could would should can will "
     "may might did does where why when who whom there here now still any some more very new "
     "just into then than me we us time about during after before under over through near "
+    "inside outside alongside within against toward towards across next past above below between behind beside "
     "first last next back return continue remember tell add write draw sketch create imagine "
     "look looks looked looking seem seems seemed feel feels felt saw notice noticed "
     "design plan request prompt task proposal question version option one another scene set "
@@ -33,9 +34,23 @@ _WORD = re.compile(r"[一-鿿々]+(?:[きぎしじちびみりれ][一-鿿々]+)
 _CLAUSE = re.compile(r"[.,;:!?、。\n—]")
 
 
+_NOMINAL = frozenset({"felt", "saw", "look", "notice", "feel"})
+_NOUN_PREFIX = re.compile(r"\b(?:the|an?|this|that|my|our|some|your|of|with|from|into)\s+$")
+
+
+def _words(text: str):
+    """Distinguish a noun after a determiner from common perception verbs."""
+    for match in _WORD.finditer(text):
+        word = match[0]
+        if word in _NOMINAL and _NOUN_PREFIX.search(text, max(0, match.start() - 12), match.start()):
+            yield word
+        elif word not in _STOP and not word.isdigit():
+            yield word
+
+
 def _windows(text: str):
     for clause in _CLAUSE.split(text):
-        words = [w for w in _WORD.findall(clause) if w not in _STOP and not w.isdigit()]
+        words = list(_words(clause))
         if not words:
             continue
         for i in range(max(1, len(words) - 7)):
@@ -43,7 +58,7 @@ def _windows(text: str):
 
 
 def _terms(text: str) -> frozenset[str]:
-    return frozenset(w for w in _WORD.findall(text) if w not in _STOP and not w.isdigit())
+    return frozenset(_words(text))
 
 
 @dataclass(frozen=True)
@@ -239,7 +254,10 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
     elif matches:
         # A third distinguishing cue can separate two common motifs. Neither
         # cache order nor a larger score breaks a tie between distinct sets.
-        plausible = [i for i, terms in matches.items() if not any(terms < other for other in matches.values())]
+        # A weak stem or stray character on just one side cannot settle a tie.
+        plausible = [i for i, terms in matches.items() if not any(
+            terms < other and any(_specific(sources[j], w) for w in other - terms)
+            for j, other in matches.items())]
         route = "question_intent" if intent.disposition == "continue" else "question_association"
     else:
         plausible = []
