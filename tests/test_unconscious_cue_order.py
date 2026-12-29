@@ -12,8 +12,9 @@ from scripts import score_cue_order as scorer
 from test_score_cue_dynamics import turn
 
 
-def test_new_order_study_has_independent_text_and_matched_interventions():
-    data = suite.load()
+@pytest.mark.parametrize("context", [False, True])
+def test_new_order_study_has_independent_text_and_matched_interventions(context):
+    data = suite.load(context=context)
     scenes = data["scenes"]
     assert Counter((s["language"], s["register"]) for s in scenes) == {
         (lang, r): 4 for lang in ("en", "ja") for r in range(4)}
@@ -48,9 +49,13 @@ def test_new_order_study_has_independent_text_and_matched_interventions():
             new.update(p.history)
     assert len(endings) == 800
     new.update(endings)
-    for old, expand in ((previous.load(), previous.cases), (earlier.load(), earlier.probes),
-                        (earlier.load(transfer=True), earlier.probes)):
-        assert new.isdisjoint(old.get("detours", []) if expand == earlier.probes else old["warmup"].values())
+    older = [(previous.load(), previous.cases), (earlier.load(), earlier.probes),
+             (earlier.load(transfer=True), earlier.probes)]
+    if context:
+        older.append((suite.load(), suite.cases))
+        assert not any("?" in s[k] or "？" in s[k] for s in scenes for k in ("target", "foil"))
+    for old, expand in older:
+        assert new.isdisjoint(old["detours"] if expand == earlier.probes else old["warmup"].values())
         for s in old["scenes"]:
             assert new.isdisjoint({s[k] for k in ("target", "foil", "focus", "rival")})
             for q in expand(s, old):
@@ -118,6 +123,11 @@ def test_failure_cannot_be_hidden_by_a_shorter_ledger(monkeypatch):
         scorer.verify(record, "baseline", "0", data, common_deposits=True)
     with pytest.raises(ValueError, match="Mixed"):
         scorer.verify(record | {"deposits": "common"}, "baseline", "0", data)
+    with pytest.raises(ValueError, match="Unpaired"):
+        monkeypatch.setitem(scorer.CONTEXT_ARMS, "baseline", scorer.digest({}))
+        scorer.verify(record, "baseline", "0", data, context=True)
+    with pytest.raises(ValueError, match="native"):
+        scorer.score(None, None, context=True, common_deposits=True)
     block = record["orders"]["foil_first"]
     block["rows"].pop()
     with pytest.raises(ValueError):

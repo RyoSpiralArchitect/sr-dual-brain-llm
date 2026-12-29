@@ -10,10 +10,11 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from benchmark_unconscious_cue_dynamics import ARMS, collect, compact, engine_at
-from cue_order_cases import ORDERS, SHA256, cases, load
+from cue_order_cases import CONTEXT_SHA, ORDERS, SHA256, cases, load
 
 FINGERPRINTS = {"baseline": ARMS["baseline"], "joint": ARMS["both"],
                 "speaker": "0224dddf14ba51c38340813183f015e07b0edfb63dee2cd649e2aa4c2c50bcc6"}
+CONTEXT_ARMS = {**FINGERPRINTS, "context": "e687e29203729096ac13a8d4e0b7af58f787094689da61946bf3a3c8b1969220"}
 
 
 def setup_order(study, order, *, common=False):
@@ -44,14 +45,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine-root", type=Path, required=True, help="Checkout directory containing core/")
     parser.add_argument("--rows", type=Path, required=True, help="New role-only observation file")
-    parser.add_argument("--common-deposits", action="store_true", help="Diagnostic with neutral initial deposits")
+    split = parser.add_mutually_exclusive_group()
+    split.add_argument("--context", action="store_true", help="Controlled-source replication with a fourth arm")
+    split.add_argument("--common-deposits", action="store_true", help="Diagnostic with neutral initial deposits")
     args = parser.parse_args()
-    study = engine_at(args.engine_root.resolve(), fingerprints=FINGERPRINTS)
-    result = dict(fixture=SHA256, runtime=study.hashes(True), hash_seed=os.environ.get("PYTHONHASHSEED"),
+    study = engine_at(args.engine_root.resolve(), fingerprints=CONTEXT_ARMS if args.context else FINGERPRINTS)
+    result = dict(fixture=CONTEXT_SHA if args.context else SHA256, runtime=study.hashes(True),
+                  hash_seed=os.environ.get("PYTHONHASHSEED"),
                   orders={}, blocked_requests=None, complete=False)
     if args.common_deposits:
         result["deposits"] = "common"
-    data = load()
+    data = load(context=args.context)
     with args.rows.open("x", encoding="utf-8") as file:
         try:
             with study.forbid_provider_network() as guard:

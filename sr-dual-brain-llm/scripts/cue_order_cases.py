@@ -13,13 +13,15 @@ from cue_dynamics_cases import Case
 
 FIXTURE = Path(__file__).resolve().parents[1] / "examples/unconscious_cue_order.json"
 SHA256 = "e85ee63d26fd3e6ac7e9559f08d5cd4c001344d8180e2a5abe6ae4fbf5cdb1f8"
+CONTEXT = FIXTURE.with_name("unconscious_cue_context.json")
+CONTEXT_SHA = "25f471e500c2683d522dace971943918b96a49af275823f91317a3c01cb24894"
 PAIRS = (("before_keep", "before_drop"), ("nested_keep", "nested_drop"), ("keep_a", "keep_b"))
 ORDERS = ("target_first", "foil_first")
 
 
-def load():
-    raw = FIXTURE.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != SHA256:
+def load(*, context=False):
+    raw = (CONTEXT if context else FIXTURE).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != (CONTEXT_SHA if context else SHA256):
         raise ValueError("Frozen deposit order fixture changed")
     return json.loads(raw)
 

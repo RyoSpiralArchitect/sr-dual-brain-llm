@@ -10,18 +10,19 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import score_cue_dynamics as prior
 from benchmark_unconscious_cue_dynamics import digest, label
-from benchmark_unconscious_cue_order import FINGERPRINTS
-from cue_order_cases import ORDERS, PAIRS, SHA256, cases, load
+from benchmark_unconscious_cue_order import CONTEXT_ARMS, FINGERPRINTS
+from cue_order_cases import CONTEXT_SHA, ORDERS, PAIRS, SHA256, cases, load
 
 CONTROLS = ("adjacent", "reported", "reinforced", "reverse", "revive", "rival", "cancelled",
             "too_far", "omit_first", "omit_second", "interrupt", "duplicate")
 ASSOCIATIONS = ("adjacent", "reported", "reinforced", "reverse", "rival")
 
 
-def verify(record, arm, seed, data, *, common_deposits=False):
+def verify(record, arm, seed, data, *, common_deposits=False, context=False):
     if record.get("deposits", "native") != ("common" if common_deposits else "native"):
         raise ValueError("Mixed native and common deposit records")
-    if (digest(record["runtime"]) != FINGERPRINTS[arm] or record["fixture"] != SHA256
+    pins = CONTEXT_ARMS if context else FINGERPRINTS
+    if (digest(record["runtime"]) != pins[arm] or record["fixture"] != (CONTEXT_SHA if context else SHA256)
             or record["hash_seed"] != seed or record["blocked_requests"] != 0
             or set(record["orders"]) != set(ORDERS)):
         raise ValueError(f"Unpaired controller record for {arm} seed {seed}")
@@ -120,8 +121,8 @@ def compare(before, after):
                 scenes_worse=sum(v < 0 for v in changes.values()), scenes_tied=sum(v == 0 for v in changes.values()))
 
 
-def gates(arms, comparisons):
-    new = arms["speaker"]
+def gates(arms, comparisons, *, candidate):
+    new = arms[candidate]
     checks = {}
     for ref, change in comparisons.items():
         checks[ref + "_no_loss"] = change["lost"] == 0
@@ -145,17 +146,21 @@ def gates(arms, comparisons):
     return checks
 
 
-def score(directory, saved, *, common_deposits=False):
-    data = load()
+def score(directory, saved, *, common_deposits=False, context=False):
+    if common_deposits and context:
+        raise ValueError("The controlled-source replication requires native deposits")
+    candidate = "context" if context else "speaker"
+    pins = CONTEXT_ARMS if context else FINGERPRINTS
+    data = load(context=context)
     plan = [p for s in data["scenes"] for p in cases(s, data)]
     common = {s["id"] for s in data["scenes"]}
     captures, repeatable = {}, {}
     digests = {}
-    for arm in FINGERPRINTS:
+    for arm in pins:
         copies = []
         for seed in prior.SEEDS:
             captured = prior.read(directory / f"{arm}.{seed}.json")
-            verify(captured, arm, seed, data, common_deposits=common_deposits)
+            verify(captured, arm, seed, data, common_deposits=common_deposits, context=context)
             for block in captured["orders"].values():
                 common.intersection_update(block["warmup"])
             copies.append(captured["orders"])
@@ -172,29 +177,31 @@ def score(directory, saved, *, common_deposits=False):
             by_order[order] = dict(failures=block["failures"], **{k: v for k, v in summary.items()
                                                                 if k not in ("by_scene", "by_probe")})
         pairs[arm] = paired(*([r for r in blocks[k]["rows"] if r["scene"] in common] for k in ORDERS))
-        arms[arm] = dict(runtime=FINGERPRINTS[arm], order_digests=digests[arm], orders=by_order, **grade(pairs[arm]))
+        arms[arm] = dict(runtime=pins[arm], order_digests=digests[arm], orders=by_order, **grade(pairs[arm]))
 
-    comparisons = {ref: compare(pairs[ref], pairs["speaker"]) for ref in ("baseline", "joint")}
-    checks = gates(arms, comparisons) if len(common) == len(data["scenes"]) else {}
-    regression = prior.saved_results(saved, fingerprints={"speaker": FINGERPRINTS["speaker"]})["speaker"]
+    comparisons = {ref: compare(pairs[ref], pairs[candidate]) for ref in pins if ref != candidate}
+    checks = gates(arms, comparisons, candidate=candidate) if len(common) == len(data["scenes"]) else {}
+    regression = prior.saved_results(saved, fingerprints={candidate: pins[candidate]})[candidate]
     checks.update(complete=len(common) == 32, repeatable=all(repeatable.values()),
                   replay=regression["repeatable"] and len(regression["recovered"]) == 16
                   and regression["paired"]["lost"] == 0)
     if common_deposits:
         checks["native_deposition"] = False
-    return dict(fixture=SHA256, planned=len(plan), unique_endings=len({p.question for p in plan}),
-                common_scenes=sorted(common), paired_decisions=len(pairs["speaker"]),
+    return dict(fixture=CONTEXT_SHA if context else SHA256, planned=len(plan), unique_endings=len({p.question for p in plan}),
+                common_scenes=sorted(common), paired_decisions=len(pairs[candidate]),
                 hash_seeds=list(prior.SEEDS), repeatable=repeatable, arms=arms, comparisons=comparisons,
                 replay=regression, checks=checks, passed=all(checks.values()))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("directory", type=Path, help="Contains {arm}.{seed}.json for six captures")
-    parser.add_argument("--saved", type=Path, required=True, help="Original archive and speaker replay files")
-    parser.add_argument("--common-deposits", action="store_true", help="Grade the separate intake diagnostic")
+    parser.add_argument("directory", type=Path, help="Contains {arm}.{seed}.json for all captures")
+    parser.add_argument("--saved", type=Path, required=True, help="Original archive and replay files")
+    split = parser.add_mutually_exclusive_group()
+    split.add_argument("--context", action="store_true", help="Grade the controlled-source replication")
+    split.add_argument("--common-deposits", action="store_true", help="Grade the separate intake diagnostic")
     args = parser.parse_args()
-    report = score(args.directory, args.saved, common_deposits=args.common_deposits)
+    report = score(args.directory, args.saved, common_deposits=args.common_deposits, context=args.context)
     print(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2))
     raise SystemExit(0 if report["passed"] else 1)
 
