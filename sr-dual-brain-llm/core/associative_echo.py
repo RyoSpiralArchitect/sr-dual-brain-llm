@@ -7,6 +7,7 @@ import hashlib
 import re
 from typing import TYPE_CHECKING
 
+from .hippocampal_lexicon import content_tokens
 from .intent_echo import RecallIntent, parse_intent
 from .memory_scope import MemoryScopeResolver, normalize_name
 from .selective_echo import _TERM, _NOISE
@@ -153,6 +154,25 @@ def _linked(source: str, words: frozenset[str]) -> bool:
             and any(words <= window for window in _windows(source)))
 
 
+def _competing_clues(single: dict[int, str], sources: dict[int, str],
+                     focus: frozenset[str], pending: WeakCue | None) -> dict[int, str]:
+    """An incidental overlap can cost a turn without voting for any memory."""
+    if not pending or not single:
+        return single
+    # Use the same lexical floor as episodic retrieval. Preserve a linked
+    # one-character noun across *all* its owners, even an ineligible rival.
+    anchors = content_tokens(single.values())
+    anchors |= {word for i, word in single.items() if word not in anchors and _specific(sources[i], word)}
+    competing = {i: word for i, word in single.items() if word in anchors}
+    if (len(competing) >= 2 and len(anchors) == 1 and len(pending.terms) >= 2
+            and content_tokens(focus.difference(single.values()))):
+        # The only overlap is common to several records in a question
+        # about something else. Neither promote nor consume a candidate.
+        # A bare shared word or distinct rival anchors still break the chain.
+        return {}
+    return competing
+
+
 def _advance(pending: WeakCue | None, source: str, identity: tuple[str, str],
              scope: str | None, terms: frozenset[str]) -> WeakCue | None:
     """One vote per utterance. Do not accumulate scores across source boundaries."""
@@ -272,6 +292,7 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
         pending = None
     weak, peak = None, 0
     if not plausible and intent.disposition == "neutral":
+        single = _competing_clues(single, sources, focus, pending)
         if not single:
             weak = pending.faded() if pending else None
         elif len(single) == 1:
