@@ -15,6 +15,7 @@ class RecallIntent:
     excluded: tuple[str, ...] = ()
     current: str | None = None
     alternative: str | None = None
+    reported_only: bool = False
 
     @property
     def blocked(self) -> bool:
@@ -26,9 +27,8 @@ class RecallIntent:
                 "alternative": self.alternative, "named": self.named, "excluded": len(self.excluded)}
 
 
-_QUOTED = re.compile(
-    r'''"[^"]*"|“[^”]*”|‘[^’]*’|(?<!\w)'[^']*'(?!\w)|「[^」]*」|『[^』]*』|`[^`]*`'''
-)
+_QUOTES = {'"': '"', "'": "'", "“": "”", "‘": "’", "「": "」", "『": "』", "`": "`", "«": "»", "‹": "›"}
+_NOT_LABEL = re.compile(r"""[.;!?。,、:\n"“”‘’「」『』«»‹›\x60]|(?<!\w)'|'(?!\w)""")
 _UNCERTAIN = re.compile(
     r"\b(?:maybe|perhaps|possibly|unsure|uncertain|undecided|not (?:yet )?(?:decided|sure)|"
     r"whether|either|should (?:we|i)|if (?:we|i|you)|which (?:one|request|idea)|"
@@ -44,7 +44,15 @@ _EN_KEEP = (r"keep|continue|retain|resume|revisit|revive|return to|back to|go ba
             r"carry on with|proceed with|go ahead with|stick (?:to|with)|follow up on|work on")
 _EN_DROP = (r"cancel|withdraw|retract|drop|abandon|discard|scrap|ignore|disregard|forget|shelve|"
             r"stop(?: working on)?|skip|ditch|reject|set aside|leave out")
-_EN_PREFIX = r"(?:(?:please|now|let's|(?:can|could|would) (?:we|you)|i(?:'d like to| want to)?) )*"
+_EN_OBJECT = re.compile(rf"\b(?:{_EN_KEEP}|{_EN_DROP})(?: the)?$")
+_JA_OBJECT = re.compile(r"^(?:には?|を|は|へ|だけ)(?:、|,)?(?:そのまま)?"
+                        r"(?:継続|続行|再開|続け|戻|撤回|中止|取り?消|取り?下げ|やめ|維持)")
+_SPEAKER = re.compile(
+    r"^(?:(?:my (?:instruction|decision|request|choice)(?: is)?|i (?:say|ask you to))[:,]?\s+|"
+    r"(?:personally|actually|as for me|in fact|on my end)[,:]?\s+|"
+    r"(?:実際(?:には|は|に)|私(?:自身)?は|私の(?:指示|希望|判断|依頼)は|こちらとしては|本当は|やはり|やっぱり)[、,: ]*)"
+)
+_EN_PREFIX = r"(?:(?:please|now|let's|(?:can|could|would) (?:we|you)|i(?:'d like to| would like to| (?:still |actually )?want to)?) )*"
 _EN_NEG = r"do not |don't |never |not "
 _EN_OPEN = rf"{_EN_PREFIX}(?:{_EN_NEG})?(?:{_EN_KEEP}|{_EN_DROP}|set|put|leave|bring|go)\b"
 _EN_ACTION = re.compile(
@@ -120,6 +128,8 @@ def _clauses(text: str):
 
 
 def _action(clause: str) -> tuple[str, str] | None:
+    # A speaker frame qualifies the act. Keep it out of the noun phrase.
+    clause = _SPEAKER.sub("", clause, count=1)
     match = _EN_ACTION.fullmatch(clause) or _EN_PASSIVE.fullmatch(clause)
     if match:
         target = _EN_END.split(match["target"], maxsplit=1)[0].strip(" :")
@@ -141,29 +151,61 @@ def _action(clause: str) -> tuple[str, str] | None:
     return ("continue" if keep else "withdraw"), target
 
 
-def _quoted_label(match: re.Match) -> str:
-    """Keep only a short noun label governed by an *outside* command."""
-    label = match[0][1:-1].strip()
-    if not label or len(label) > 96 or re.search(r"[.;!?。\n]", label) or _action(label):
-        return " "
-    before = match.string[:match.start()].rstrip()
-    after = match.string[match.end():].lstrip()
-    if (re.search(rf"\b(?:{_EN_KEEP}|{_EN_DROP})(?: the)?$", before)
-            or re.match(r"^(?:には?|を|は|へ)(?:、|,)?(?:継続|続行|再開|続け|戻|撤回|中止|取り?消|取り?下げ)", after)):
-        return label
-    return " "
+def _outside_quotes(text: str) -> tuple[str, bool] | None:
+    """Preserve governed labels. Reports form a boundary, even with punctuation inside.
+
+    Scan whole, balanced spans. An inner quote, contraction or an action in a
+    report cannot reopen the outer speaker's command. Reject malformed spans
+    instead of interpreting any trailing fragment as an instruction.
+    """
+    parts, stack = [], []
+    start = end = 0
+    quoted = False
+    for pos, char in enumerate(text):
+        if (char in "'’" and pos and pos + 1 < len(text)
+                and text[pos - 1].isalnum() and text[pos + 1].isalnum()):
+            continue
+        if stack and stack[-1] == char:
+            stack.pop()
+            if stack:
+                continue
+            quoted = True
+            label = text[start + 1:pos].strip()
+            before, after = text[:start].rstrip(), text[pos + 1:].lstrip()
+            governed = (_EN_OBJECT.search(before) or _JA_OBJECT.match(after))
+            if governed:
+                if (not label or len(label) > 96 or _NOT_LABEL.search(label)
+                        or _action(label) or _CHANGE.search(label)):
+                    return None
+                parts.append(label)
+            else:
+                parts.append(". ")
+            end = pos + 1
+        elif char in _QUOTES:
+            if not stack:
+                parts.append(text[end:pos])
+                start = pos
+            if len(stack) >= 4:
+                return None
+            stack.append(_QUOTES[char])
+        elif char in _QUOTES.values():
+            return None
+    if stack:
+        return None
+    parts.append(text[end:])
+    return "".join(parts).replace("’", "'"), quoted
 
 
 def parse_intent(question: str) -> RecallIntent:
     """Bind actions to local targets. Never infer an unnamed alternative by elimination."""
     if not question or len(question) > 2048:
         return RecallIntent("ambiguous")
-    text = normalize_name(question)
-    quoted = _QUOTED.search(text)
-    text = _QUOTED.sub(_quoted_label, text).replace("’", "'")
+    outside = _outside_quotes(normalize_name(question))
+    if outside is None:
+        return RecallIntent("ambiguous")
+    text, quoted = outside
     text = re.sub(r"[^\S\n]+", " ", text).strip()
-    if (not text or re.search(r'["“”「」『』`]|(?<!\w)\'|\'(?!\w)', text)
-            or _UNCERTAIN.search(text)):
+    if not text or _UNCERTAIN.search(text):
         return RecallIntent("ambiguous")
     roles = {}
     labels = {}
@@ -213,6 +255,8 @@ def parse_intent(question: str) -> RecallIntent:
     content = ". ".join(body)
     if current == "withdraw" or not current and (dropped or alternative == "continue"):
         return RecallIntent("withdraw", current=current, alternative=alternative, excluded=dropped)
-    if not content or (quoted and not roles and not named):
+    if quoted and not roles and not named:
+        return RecallIntent("ambiguous", reported_only=True)
+    if not content:
         return RecallIntent("ambiguous", current=current, alternative=alternative)
     return RecallIntent("continue" if roles else "neutral", content, False, dropped, current, alternative)
