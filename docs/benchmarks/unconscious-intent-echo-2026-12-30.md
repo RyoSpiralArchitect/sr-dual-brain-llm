@@ -1,9 +1,12 @@
 # Intent before recall in the unconscious field
 
 **Keep this experimental.** On new English and Japanese scenes the
-controller supplied the requested QA on 222 of 240 wanted probes and
-supplied a record on 3 of 240 unwanted probes. The earlier selective
-policy scored 41 and 66 respectively. All 64 pairs with opposite
+field supplied the requested QA as verified evidence on 222 of 240
+wanted probes and supplied a record on 3 of 240 unwanted probes. The
+earlier selective policy scored 41 and 66 respectively on this path.
+In the full consult input, the requested answer alone appeared on 119
+probes with selective and 222 with intent. The new policy also withheld
+18 requested answers that used to be present. All 64 pairs with opposite
 instructions were distinguished correctly. The new policy still confused
 some mixed subjects, activated too early once, and missed every explicit
 continuation following a quoted veto in this split.
@@ -116,7 +119,8 @@ Both sides of the 32 current/alternative and 32 named-source contrasts
 were correct, up from zero complete pairs. All 32 single-turn implicit
 returns after six detours worked. Fourteen of 16 split associations worked
 with a full unrelated turn between the clues. Neither older control
-recovered a record on those 48 association probes.
+supplied field evidence on those 48 association probes. Ordinary
+memory could still put the original answer into the consult.
 
 - The 16 quoted-veto positives were all omitted. In English, removing
   the quoted clause also removed the sentence boundary before the
@@ -139,6 +143,31 @@ seven unwanted consult contexts. No unwanted original QA reached the
 draft. The three delivery layers agreed. No unresolved draft or final
 answer canary leaked into the plain reply, and no scripted reply changed.
 
+### What the consult could see through all paths
+
+The primary grade above checks the ordered list of validated seed
+records in `memory_evidence`. As a secondary check, count original
+answer markers anywhere in the same consult payload, including ordinary
+memory. A marker indicates that an answer was present. It does not
+establish that a complete QA was verified or used. These counts come
+from the saved first-turn observations and do not change the decision.
+
+| First probes | Selective | Intent |
+| --- | ---: | ---: |
+| Wanted marker alone / 240 | 119 | 222 |
+| Wanted marker and competitor / 240 | 121 | 0 |
+| Wanted marker absent / 240 | 0 | 18 |
+| Any original marker when none wanted / 240 | 229 | 3 |
+| Same measure on the withdrawal subset / 96 | 96 | 0 |
+
+Across all 480 first probes, unwanted original content appeared on
+350 with selective and three with intent. The cost of this filtering
+was lower coverage of wanted answers, from 240 to 222. Both policies
+showed the wanted answer alone on 46 of the 48 association probes.
+On the other two, selective included both answers and intent omitted
+both. A benefit on the field route alone cannot establish that the
+whole system remembers more.
+
 These are correlated forks of 16 authored topics per split with 402
 distinct final question strings per split. This checks source delivery,
 with no live model, no semantic backend and no inference about the quality
@@ -160,6 +189,25 @@ use the commit indicated in the table.
 ```sh
 python3 -m pytest -q tests/test_intent_echo.py tests/test_intent_echo_benchmark.py
 PYTHONHASHSEED=0 python3 sr-dual-brain-llm/scripts/benchmark_unconscious_intent_echo.py --transfer --native
+```
+
+For the secondary check append `--rows transfer.rows.json` using a new
+file. Count the markers in that file after the expected exit code 1.
+
+```python
+import json
+from pathlib import Path
+
+traces = json.loads(Path("transfer.rows.json").read_bytes())
+withdrawals = {"withdraw", "aside", "other_head", "other_tail", "both_off", "revoked"}
+for arm in ("selective", "intent"):
+    rows = traces[arm]
+    wanted = [(r["expected"][0], r["first"]["consult"]) for r in rows if r["expected"]]
+    exposed = [r for r in rows if not r["expected"] and r["first"]["consult"]]
+    print(arm, sum(got == [w] for w, got in wanted),
+          sum(w in got and len(got) > 1 for w, got in wanted),
+          sum(w not in got for w, got in wanted), len(exposed),
+          sum(r["probe"] in withdrawals for r in exposed))
 ```
 
 All three complete reports and their role-only traces reproduced byte
