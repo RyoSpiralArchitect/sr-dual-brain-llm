@@ -120,6 +120,38 @@ association. It can still fail support checks outside this harness.
   cloud colour shares the stem `変` with ja62. The original cases and
   scores are retained. The timing results include this interference.
 
+### Same question, different histories
+
+This **post-hoc** check uses the frozen final captures. It has no effect on
+the original score, gates or promotion decision. For each scene, group
+all cases with identical final text and retain groups where the correct
+delivery changes across histories. Each scene contributes one group of
+four histories and one of five. The other 736 questions occur once.
+
+| Policy | Exact / 288 | All histories correct / 64 | Also quiet before and on repeat / 64 |
+| --- | ---: | ---: | ---: |
+| Baseline | 190 | 0 | 0 |
+| Joint | 248 | 44 | 44 |
+| Speaker | 248 | 44 | 44 |
+| Context | 280 | 60 | 60 |
+
+Both source orders must agree with the requested delivery. Even a lookup
+that knows the best fixed response for each scene and final question
+could get at most 160/288 decisions right. It can cover two histories
+per four-way group and three per five-way group. This is a descriptive
+ceiling for a fixed choice that ignores the prefix. The baseline already
+uses history. The context revision missed two histories each in en68,
+ja62, ja68 and ja75. In all four, the two long positive paths failed
+together. These are eight errors across four distinct endings.
+
+To reproduce this [separate analysis](../../sr-dual-brain-llm/scripts/audit_cue_histories.py),
+set `study_output` to the study output directory printed by the script
+below. The audit verifies the archived digests and both hash seeds.
+
+```sh
+python3 sr-dual-brain-llm/scripts/audit_cue_histories.py "$study_output/context"
+```
+
 ## Earlier crossed-order study
 
 In the [earlier order set](../../sr-dual-brain-llm/examples/unconscious_cue_order.json),
