@@ -22,16 +22,20 @@ _STOP = _NOISE | frozenset((
     "may might did does where why when who whom there here now still any some more very new "
     "just into then than me we us time about during after before under over through near "
     "first last next back return continue remember tell add write draw sketch create imagine "
+    "look looks looked looking seem seems seemed feel feels felt saw notice noticed "
     "design plan request prompt task proposal question version option one another scene set "
     "story project using use change revise find see recall answer detail details color place "
     "件 案 依頼 話題 質問 提案 場面 説明 教 描 書 考 作 見 使 前 後 今 続 頃 時 今回"
 ).split())
+# Treat an inflected stem in a Japanese compound as one lexical clue.
+# Particles such as の still separate the material from the object.
+_WORD = re.compile(r"[一-鿿々]+(?:[きぎしじちびみりれ][一-鿿々]+)+|" + _TERM.pattern)
 _CLAUSE = re.compile(r"[.,;:!?、。\n—]")
 
 
 def _windows(text: str):
     for clause in _CLAUSE.split(text):
-        words = [w for w in _TERM.findall(clause) if w not in _STOP and not w.isdigit()]
+        words = [w for w in _WORD.findall(clause) if w not in _STOP and not w.isdigit()]
         if not words:
             continue
         for i in range(max(1, len(words) - 7)):
@@ -39,15 +43,32 @@ def _windows(text: str):
 
 
 def _terms(text: str) -> frozenset[str]:
-    return frozenset(w for w in _TERM.findall(text) if w not in _STOP and not w.isdigit())
+    return frozenset(w for w in _WORD.findall(text) if w not in _STOP and not w.isdigit())
 
 
 @dataclass(frozen=True)
 class WeakCue:
     identity: tuple[str, str]
     scope: str | None
-    term: str
-    remaining: int = 2
+    terms: frozenset[str]
+    strength: int
+
+    def faded(self) -> WeakCue | None:
+        return replace(self, strength=self.strength - 1) if self.strength > 1 else None
+
+    def snapshot(self) -> dict:
+        # Keep the older "remaining" diagnostic for the two-clue horizon.
+        # Neither raw clue words nor their source text are needed here.
+        return {"identity": self.identity, "scope": self.scope,
+                "terms": sorted(map(_key, self.terms)), "strength": self.strength,
+                "remaining": max(0, self.strength + CUE_GAIN - CUE_THRESHOLD + 1)}
+
+
+# Integer activation units, not a probability. A gap (or a duplicate) costs
+# one unit. Two independent cues span one detour, while two separated by
+# two detours stay subthreshold and can support a third distinct cue.
+CUE_GAIN = 4
+CUE_THRESHOLD = 7
 
 
 def _key(word: str) -> str:
@@ -86,14 +107,44 @@ def _strong(term: str) -> bool:
     return len(term) >= (3 if term.isascii() else 2)
 
 
-def _bridge(source: str, previous: str, current: str) -> bool:
-    if previous == current or not _strong(current):
+def _han_link(source: str, a: str, b: str) -> bool:
+    if not (re.fullmatch(r"[一-鿿]", a) and _strong(b)):
         return False
-    # A single Han character can prime a longer noun only when the original
-    # explicitly links them. Two isolated characters cannot cause a release.
-    if not _strong(previous):
-        return bool(re.fullmatch(r"[一-鿿]", previous) and previous + "の" + current in source)
-    return any({previous, current} <= window for window in _windows(source))
+    # Bound a single-character noun on both sides. A stem at the start
+    # of a longer adjective is not a complementary anchor.
+    if a + "の" not in source and "の" + a not in source:
+        return False
+    if a + "の" + b in source and re.search(
+            rf"(?<![一-鿿々]){re.escape(a)}の{re.escape(b)}(?![一-鿿々])", source):
+        return True
+    return (b + "の" + a in source and re.search(
+        rf"(?<![一-鿿々]){re.escape(b)}の{re.escape(a)}(?=$|[はがをでのにとやもへか、。!?.,\s])", source) is not None)
+
+
+def _specific(source: str, term: str) -> bool:
+    return _strong(term) or (len(term) == 1 and any(_han_link(source, term, w) for w in _terms(source)))
+
+
+def _linked(source: str, words: frozenset[str]) -> bool:
+    # A single Han character cannot supply a second independent anchor unless
+    # the stored subject ties it directly to a longer noun.
+    return (all(_strong(w) or any(_han_link(source, w, t) for t in words) for w in words)
+            and any(words <= window for window in _windows(source)))
+
+
+def _advance(pending: WeakCue | None, source: str, identity: tuple[str, str],
+             scope: str | None, terms: frozenset[str]) -> WeakCue | None:
+    """One vote per utterance. Do not accumulate scores across source boundaries."""
+    eligible = {w for w in terms if _specific(source, w)}
+    if pending and pending.identity == identity and pending.scope == scope:
+        novel = eligible - pending.terms
+        linked = [w for w in novel if _linked(source, pending.terms | {w})]
+        if len(linked) == 1:
+            return replace(pending, terms=pending.terms | {linked[0]}, strength=pending.strength + CUE_GAIN)
+        return pending.faded() if not novel else None
+    if len(eligible) != 1:
+        return None
+    return WeakCue(identity, scope, frozenset(eligible), CUE_GAIN)
 
 
 @dataclass(frozen=True)
@@ -103,6 +154,7 @@ class IntentPlan:
     route: str
     vetoes: tuple[str | None, ...]
     pending: WeakCue | None = None
+    peak: int = 0
 
     @property
     def related(self) -> bool:
@@ -120,7 +172,12 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
         return IntentPlan(None, "intent_withheld", (reason,) * len(seeds))
 
     if intent.blocked:
-        return withhold("intent_" + intent.disposition)
+        plan = withhold("intent_" + intent.disposition)
+        # A report has no vote. Like an unrelated turn, it can only age an
+        # unscoped association. Older parsers have no report-only category.
+        if pending and pending.scope is None and getattr(intent, "reported_only", False):
+            return replace(plan, pending=pending.faded())
+        return plan
     query = resolver.query(question) if resolver else None
     if query and (query.ambiguous or len(query.scopes) > 1 or resolver.mentions_unknown_project(question)):
         return withhold("intent_ambiguous_scope")
@@ -168,6 +225,12 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
             if reasons[i] == "intent_unrelated":
                 reasons[i] = "intent_single_cue"
 
+    # A partial mention of each of two different topics cannot resolve
+    # a hybrid just because one word was tokenized into more fragments.
+    if intent.disposition == "neutral" and not exact and matches and single:
+        if any(_specific(sources[i], term) and all(term not in overlap for overlap in matches.values())
+               for i, term in single.items()):
+            return withhold("intent_mixed_subject")
     # Competition precedes age, proximity, decay, semantic scoring and support.
     # An exact whole request is stronger than an incidental shared phrase.
     route = "question_intent"
@@ -180,25 +243,22 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
         route = "question_intent" if intent.disposition == "continue" else "question_association"
     else:
         plausible = []
-    weak = None
+    if pending and (scope != pending.scope or not any(
+            (seeds[i].seed_id, seeds[i].source_qid) == pending.identity for i in sources)):
+        pending = None
+    weak, peak = None, 0
     if not plausible and intent.disposition == "neutral":
-        if pending and pending.scope == scope and pending.remaining > 1 and any(
-                (seeds[i].seed_id, seeds[i].source_qid) == pending.identity for i in sources):
-            weak = replace(pending, remaining=pending.remaining - 1)
-        if len(single) == 1:
+        if not single:
+            weak = pending.faded() if pending else None
+        elif len(single) == 1:
             i, term = next(iter(single.items()))
             seed = seeds[i]
-            identity = seed.seed_id, seed.source_qid
-            specific = _strong(term) or (re.fullmatch(r"[一-鿿]", term) and term + "の" in sources[i])
-            if specific and seed.exposures >= 1:
-                if pending and pending.scope == scope and pending.identity == identity:
-                    if _bridge(sources[i], pending.term, term):
-                        matches[i] = frozenset((term, pending.term))
-                        plausible, route = [i], "question_accumulated"
-                else:
-                    weak = WeakCue(identity, scope, term)
-        elif single:
-            weak = None
+            if seed.incubated and seed.salient:
+                weak = _advance(pending, sources[i], (seed.seed_id, seed.source_qid),
+                                scope, frozenset({term}))
+                if weak and weak.strength >= CUE_THRESHOLD:
+                    matches[i], peak = weak.terms, weak.strength
+                    plausible, route = [i], "question_accumulated"
     if not plausible:
         return IntentPlan(None, "intent_withheld", tuple(reasons), weak)
     if len(plausible) > 1:
@@ -215,14 +275,16 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
         else:
             windows = [window & common for window in _windows(sources[winner]) if len(window & common) >= 2]
             local = any(len(a & b) >= 2 for a in _windows(content) for b in windows)
-            # A second cue may also match a distant word in another sentence.
-            # Allow the adjacent pair on the same unique source to stand alone.
-            if (not local and pending and pending.scope == scope and pending.identity == identity
-                    and intent.disposition == "neutral"):
-                pair = next((w for w in sorted(common) if _bridge(sources[winner], pending.term, w)), None)
-                if pair:
-                    common = frozenset((pending.term, pair))
+            # Dispersed terms are never a same-turn pair. A unique strong
+            # term can still prime a later cue, or join an earlier local one.
+            if not local and intent.disposition == "neutral" and not single and len(matches) == 1:
+                weak = _advance(pending, sources[winner], identity, scope, common)
+                if weak and weak.strength >= CUE_THRESHOLD:
+                    common, peak = weak.terms, weak.strength
                     local, route = True, "question_accumulated"
+                elif weak:
+                    reasons[winner] = "intent_dispersed_cues"
+                    return IntentPlan(None, "intent_withheld", tuple(reasons), weak)
         if not local:
             return withhold("intent_dispersed_cues")
         if consumed:
@@ -230,4 +292,4 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
             if any(identity in c.peers and codes.issubset(c.terms) for c in consumed):
                 return withhold("intent_shared_with_consumed")
     reasons[winner] = None
-    return IntentPlan(identity, route, tuple(reasons))
+    return IntentPlan(identity, route, tuple(reasons), peak=peak)

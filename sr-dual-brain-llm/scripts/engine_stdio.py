@@ -227,6 +227,15 @@ def _extract_metrics(events: list[dict[str, Any]]) -> dict[str, Any]:
                             if isinstance(a, dict) and a.get("emerged") is True
                             and a.get("similarity_source") in allowed],
         }
+        cue = _last_event(events, "unconscious_cue")
+        if cue and cue.get("transition") in ("idle", "primed", "strengthened", "faded",
+                                              "released", "withheld", "withdrawn", "cleared"):
+            from core.associative_echo import CUE_GAIN, CUE_THRESHOLD
+            bounds = {"before": CUE_THRESHOLD - 1, "level": CUE_THRESHOLD - 1,
+                      "peak": CUE_THRESHOLD - 1 + CUE_GAIN, "threshold": CUE_THRESHOLD}
+            if (cue.get("threshold") == CUE_THRESHOLD and all(
+                    type(cue.get(k)) is int and 0 <= cue[k] <= limit for k, limit in bounds.items())):
+                unconscious_payload["cue"] = {"event": cue["transition"], **{k: cue[k] for k in bounds}}
     projection_payload = {}
     raw_projection = projection_ev.get("projection") if isinstance(projection_ev.get("projection"), dict) else {}
     if isinstance(raw_projection, dict):

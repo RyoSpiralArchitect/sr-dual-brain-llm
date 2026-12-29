@@ -54,7 +54,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Deque, Dict, Iterable, List, Optional, Sequence, Tuple
 
-from .associative_echo import IntentPlan, SharedCues, WeakCue, screen_intent, shared_cues
+from .associative_echo import CUE_THRESHOLD, IntentPlan, SharedCues, WeakCue, screen_intent, shared_cues
 from .intent_echo import RecallIntent, parse_intent
 from .selective_echo import HarvestCandidate, admit_echo
 from .schema import (
@@ -1089,6 +1089,9 @@ class UnconsciousField:
         self.selective_echo = selective_echo
         self.intent_echo = intent_echo
         self._weak_cue: WeakCue | None = None
+        self._cue_event = "idle"
+        self._cue_peak = 0
+        self._echo_related = False
         self._consumed_cues: tuple[SharedCues, ...] = ()
         self.semantic_index = semantic_index
         self.recall_scope_resolver = None
@@ -1120,7 +1123,7 @@ class UnconsciousField:
             "recall_mode": self.recall_mode,
             **({"selective_echo": True} if self.selective_echo else {}),
             **({"intent_echo": True, "shared_cues": [dataclasses.asdict(c) for c in self._consumed_cues],
-                "weak_cue": dataclasses.asdict(self._weak_cue)
+                "weak_cue": self._weak_cue.snapshot()
                 if self._weak_cue else None} if self.intent_echo else {}),
             "question_embedding": {"kind": "deterministic_hash", "dim": self._question_embedder.dim,
                                    "seed": self._question_embedder.seed},
@@ -1149,6 +1152,16 @@ class UnconsciousField:
         self._seed_cache.sort(key=lambda seed: seed.created_at)
         self._seed_cache = self._seed_cache[-self._max_cache :]
 
+    def clear_cue(self) -> None:
+        """Drop a partial association without deleting the original QA."""
+        self._weak_cue = None
+        self._cue_event, self._cue_peak = "withdrawn", 0
+
+    def cue_activity(self) -> dict:
+        """A bounded decision trace. No source IDs, questions or clue words."""
+        return {"event": self._cue_event, "threshold": CUE_THRESHOLD, "peak": self._cue_peak,
+                "level": self._weak_cue.strength if self._weak_cue else 0}
+
     def plan_intent(self, question: str, intent: RecallIntent | None = None) -> IntentPlan:
         """Preview admission without advancing incubation or spending a cue."""
         plan = screen_intent(intent or parse_intent(question), self.recall_query or question,
@@ -1162,8 +1175,20 @@ class UnconsciousField:
         return plan
 
     def _intent_candidates(self, question: str) -> List[HarvestCandidate]:
-        plan = self.plan_intent(question)
-        self._weak_cue = plan.pending
+        intent = parse_intent(question)
+        plan = self.plan_intent(question, intent)
+        previous, current = self._weak_cue, plan.pending
+        self._echo_related = plan.related
+        self._cue_peak = current.strength if current else plan.peak
+        if intent.disposition == "withdraw":
+            self._cue_event = "withdrawn"
+        elif current is None:
+            self._cue_event = "cleared" if previous else "idle"
+        elif previous is None or current.identity != previous.identity or current.scope != previous.scope:
+            self._cue_event = "primed"
+        else:
+            self._cue_event = "strengthened" if current.strength > previous.strength else "faded"
+        self._weak_cue = current
         candidates = []
         for seed, veto in zip(self._seed_cache, plan.vetoes):
             route, similarity, threshold = "intent_withheld", 0.0, 1.0
@@ -1315,6 +1340,9 @@ class UnconsciousField:
                 self._consumed_cues = (*self._consumed_cues, overlap)[-self._max_cache:]
         if self._weak_cue and not any(self._weak_cue.identity == (s.seed_id, s.source_qid) for s in survivors):
             self._weak_cue = None
+            self._cue_event = "cleared"
+        if self.intent_echo and self._cue_peak >= CUE_THRESHOLD:
+            self._cue_event = "released" if ideas else "withheld"
         self._last_harvest_attempts = attempts
         return ideas
 
@@ -1397,9 +1425,10 @@ class UnconsciousField:
                 or right_source == "right_model_fallback"
             ) and intensity >= 0.1
 
-        if self.intent_echo and (self._last_emergent or parse_intent(question).disposition != "neutral"):
-            # A control utterance or an answer derived from a recalled source
-            # must not silently become a new copy of that source.
+        if self.intent_echo and (self._last_emergent or (self._echo_related and self._weak_cue is not None)
+                                 or parse_intent(question).disposition != "neutral"):
+            # A control utterance, partial cue or recalled answer must not
+            # turn into another source that could confirm itself.
             should_cache = False
         if should_cache:
             seed = LatentSeed(
