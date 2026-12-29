@@ -68,9 +68,9 @@ def plan_for(split):
     return fixture, plan
 
 
-def validate(record, arm, seed, fixture, plan):
+def validate(record, arm, seed, fixture, plan, *, fingerprints=ENGINES):
     if (record["complete"] is not True or record["fixture"] != fixture
-            or record["hash_seed"] != seed or digest(record["runtime"]) != ENGINES[arm]
+            or record["hash_seed"] != seed or digest(record["runtime"]) != fingerprints[arm]
             or type(record["blocked_requests"]) is not int or record["blocked_requests"] != 0
             or set(record["orders"]) != set(order.ORDERS) or set(record["resident"]) != set(order.ORDERS)):
         raise ValueError(f"Incomplete or unpinned {arm} record for {seed}")

@@ -74,7 +74,7 @@ async def run(study, data, builder, record):
         await collect(observed, data, block, setup=setup_order(study, order), case_builder=builder)
 
 
-def main():
+def main(*, fingerprints=ENGINES):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine-root", type=Path, required=True)
     parser.add_argument("--split", choices=("context", "fresh"), required=True)
@@ -83,7 +83,7 @@ def main():
     engine = args.engine_root.resolve()
     files = runtime(engine)
     seed = os.environ.get("PYTHONHASHSEED")
-    if seed not in SEEDS or digest(files) not in ENGINES.values():
+    if seed not in SEEDS or digest(files) not in fingerprints.values():
         raise ValueError("Unpinned engine or hash seed")
     fixture, data, builder = stimuli(args.split)
     sys.path.insert(0, str(engine / "scripts"))
