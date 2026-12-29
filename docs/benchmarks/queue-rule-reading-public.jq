@@ -17,3 +17,9 @@ def results:
     historical: (.historical | map_values({observed, exact, missing, calls, vs_reference})),
     by_group: (.by_group | map_values({recorded, paired, drafts,
        arms: (.arms | {reference, combined} | map_values({observed, exact, wrong_to_exact, exact_to_nonexact, calls}))}))})}
++ (if .inventory_sha256 then
+     {panel_sizes, panel_sha256, inventory_sha256, history_sha256, previous_journal_sha256, previous_source,
+      panel_results: [.panels[] | select(.summary) | {panel, interruption,
+        summary: (.summary | {recorded, paired, drafts, physical, reading, arms: (.arms | map_values(results))})}],
+      reasons: (.pooled.arms | map_values(.reasons))}
+   else {} end)
