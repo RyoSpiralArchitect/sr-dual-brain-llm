@@ -244,7 +244,14 @@ for run commands and metric interpretation.
 The experimental [intent echo evaluation](docs/benchmarks/unconscious-intent-echo-2026-12-30.md)
 checks which topic survives a withdrawal and whether two clues separated by
 a conversation turn can reactivate an eligible record. The option stays
-off by default after three unwanted deliveries on the new transfer set.
+off by default. A [literal replay](docs/benchmarks/unconscious-cue-dynamics-2026-12-30.md)
+recovered all 16 previously missed continuations next to a quoted withdrawal.
+The [two-order study](docs/benchmarks/unconscious-cue-order-2026-12-30.md)
+shows how a new clue strengthens a partial association, intervening turns
+weaken it, and an actual withdrawal clears it. On a fresh controlled-source
+set the final policy was correct in both deposit orders on 984/1,024 decisions.
+Ten false deliveries, 30 omissions and one lost baseline success keep
+the feature experimental. These offline tests score QA delivery to the consult.
 To turn any benchmark JSON report into a Markdown brief with summary metrics,
 count breakdowns, tag coverage, and per-case detail rows:
 `python3 sr-dual-brain-llm/scripts/summarize_benchmark_report.py path/to/report.json --output path/to/report.md --top 8`.
