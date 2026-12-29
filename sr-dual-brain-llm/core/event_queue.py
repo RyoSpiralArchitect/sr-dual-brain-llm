@@ -7,7 +7,7 @@ from operator import itemgetter, le, lt
 import re
 from string import Formatter
 
-from .event_queue_wording import extended_expiry_phase, extended_tie_order
+from .event_queue_wording import composed_order, composed_phase, extended_expiry_phase, extended_tie_order
 
 
 _RULES = (
@@ -172,7 +172,8 @@ class QueueDerivation:
     answer: dict[str, int | str]
 
 
-def _rule_profile(rules, rule_wording, wording_extension, archived_group_scope, extended_semantics):
+def _rule_profile(rules, rule_wording, wording_extension, archived_group_scope, extended_semantics,
+                  composed_wording=False):
     profiles = _EXTENDED_PROFILES if extended_semantics else _PROFILES
     profile = profiles.get(rules)
     if profile is not None or not rule_wording:
@@ -180,7 +181,12 @@ def _rule_profile(rules, rule_wording, wording_extension, archived_group_scope, 
     header = _RULE_HEADER.fullmatch(rules)
     if header is None:
         return None
-    clauses = header.groupdict()
+    clauses = _normalize(header.groupdict(), wording_extension, archived_group_scope,
+                         extended_semantics, composed_wording)
+    return profiles.get(_RULES.format(**clauses))
+
+
+def _normalize(clauses, wording_extension, archived_group_scope, extended_semantics, composed_wording):
     if (_FIFO_WORDING.fullmatch(clauses["tie"])
             or wording_extension and _FIFO_EXTENSION.fullmatch(clauses["tie"])):
         clauses["tie"] = _TIE_CLAUSES["fifo"]
@@ -188,12 +194,16 @@ def _rule_profile(rules, rule_wording, wording_extension, archived_group_scope, 
         clauses["phase"] = _PHASE_CLAUSES["timestamp"]
     if extended_semantics:
         phase = extended_expiry_phase(clauses["phase"])
+        if phase is None and composed_wording:
+            phase = composed_phase(clauses["phase"])
         if phase is not None:
             clauses["phase"] = _EXTENDED_PHASES[phase]
         order = extended_tie_order(clauses["tie"])
+        if order is None and composed_wording:
+            order = composed_order(clauses["tie"])
         if order is not None:
             clauses["tie"] = _EXTENDED_TIES[order]
-    return profiles.get(_RULES.format(**clauses))
+    return clauses
 
 
 def _prune_expired(pending, time, expires):
@@ -248,16 +258,58 @@ def queue_trace_size(question: str, fields) -> int | None:
     return len(events) if events is not None else None
 
 
+@dataclass(frozen=True)
+class QueueInterpretation:
+    """Keep unknown clauses distinct from the fixed priority and expiry boundary."""
+
+    rules: str
+    phase: str | None
+    tie: str | None
+    inclusive: bool
+    events: tuple[QueueEvent, ...]
+
+    @property
+    def missing(self):
+        return tuple(key for key in ("phase", "tie") if getattr(self, key) is None)
+
+    def resolve(self, choices):
+        """Only unresolved clauses may be supplied. Preserve token boundaries for auditing."""
+        if not isinstance(choices, dict) or set(choices) != set(self.missing):
+            return None
+        phase = self.phase or choices["phase"]
+        tie = self.tie or choices["tie"]
+        if (not isinstance(phase, str) or not isinstance(tie, str)
+                or phase not in _EXTENDED_PHASES or tie not in _EXTENDED_TIES):
+            return None
+        return _simulate(QueueRuleProfile(phase, tie, self.inclusive), self.events)
+
+
+def queue_interpretation(question, fields, *, composed_wording=False):
+    """Expose the two independently recognizable clauses for the research route."""
+    parsed = _parse_queue(question, fields)
+    if parsed is None:
+        return None
+    rules, events = parsed
+    slots = _RULE_HEADER.fullmatch(rules).groupdict()
+    if slots["expiry"] not in _EXPIRY_CLAUSES.values() or len(rules.splitlines()) != 8:
+        return None
+    normalized = _normalize(slots, True, False, True, composed_wording)
+    phase = next((k for k, text in _EXTENDED_PHASES.items() if normalized["phase"] == text), None)
+    tie = next((k for k, text in _EXTENDED_TIES.items() if normalized["tie"] == text), None)
+    return QueueInterpretation(rules, phase, tie, slots["expiry"] == _EXPIRY_CLAUSES["inclusive"], events)
+
+
 def derive_queue(question: str, fields, *, rule_variants=False, post_event_expiry=False,
                  insertion_order=False, timestamp_expiry=False, rule_wording=False,
                  wording_extension=False, archived_group_scope=False,
-                 extended_semantics=False) -> QueueDerivation | None:
+                 extended_semantics=False, composed_wording=False) -> QueueDerivation | None:
     """Identify the complete rule profile before interpreting a bounded inline trace."""
     parsed = _parse_queue(question, fields)
     if parsed is None:
         return None
     rules, events = parsed
-    profile = _rule_profile(rules, rule_wording, wording_extension, archived_group_scope, extended_semantics)
+    profile = _rule_profile(rules, rule_wording, wording_extension, archived_group_scope, extended_semantics,
+                            composed_wording)
     if profile is None:
         return None
     if not rule_variants and (profile.expires_inclusively or profile.tie == "latest"):
@@ -268,6 +320,10 @@ def derive_queue(question: str, fields, *, rule_variants=False, post_event_expir
         return None
     if profile.tie in ("fifo", "lifo") and not insertion_order:
         return None
+    return _simulate(profile, events)[0]
+
+
+def _simulate(profile, events):
     expires = le if profile.expires_inclusively else lt
     # Dict iteration keeps the current insertion order, including deletion and reinsertion.
     tie_winner = {"earliest": min, "latest": max, "fifo": itemgetter(0), "lifo": itemgetter(-1)}[profile.tie]
@@ -303,7 +359,7 @@ def derive_queue(question: str, fields, *, rule_variants=False, post_event_expir
     return QueueDerivation(profile.name, {
         "served": "".join(served), "successes": len(served), "expired": expired,
         "ignored": ignored, "pending": len(pending),
-    })
+    }), tuple(served)
 
 
 def derive_queue_answer(question: str, fields, *, rule_variants=False,

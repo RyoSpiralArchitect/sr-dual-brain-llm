@@ -79,10 +79,15 @@ def _can_serve(text, count, names, arrivals, tail, expired, pending):
             for bit, end in words[start]:
                 if available & bit and sizes[end] & (1 << (left - 1)):
                     stack.append((slot + 1, end, left - 1, available ^ bit, remaining))
-    return False
+    return None if stack else False
 
 
 def _consistent(answer, events):
+    return _projection(answer, events) is True
+
+
+def _projection(answer, events):
+    """True for a witness, False for a contradiction, None for exhausted search."""
     successes, expired, pending = answer["successes"], answer["expired"], answer["pending"]
     accepted = successes + expired + pending
     if accepted + successes + answer["ignored"] != len(events):
@@ -99,6 +104,34 @@ def _consistent(answer, events):
     return (pending <= len(names) <= accepted <= len(events) - len(arrivals)
             and successes <= len(arrivals)
             and _can_serve(answer["served"], successes, names, arrivals, added, expired, pending))
+
+
+def corroborate_rule_answer(draft, checks, result, events, *, spaces=False):
+    """A rule read does not itself justify discarding a plausible draft."""
+    derived, served_names = result
+    expected = derived.answer
+    verified = usable_values(checks)
+    if set(verified) != set(_FIELDS) or not all(_field_value(k, v) for k, v in verified.items()):
+        return "verification_incomplete", None
+    if not all(_field_value(k, draft[k]) for k in _COUNTERS):
+        return "invalid_counter", None
+    if any(not _equal(verified[k], expected[k]) for k in _COUNTERS):
+        return "counter_disagreement", None
+    text = draft["served"]
+    if not _field_value("served", text):
+        # A separate, secondary condition. A concatenation is not a segmentation.
+        if (spaces and isinstance(text, str) and " " in text and tuple(text.split(" ")) == served_names
+                and all(_equal(draft[k], expected[k]) for k in _COUNTERS)):
+            return "confirmed_name_boundaries", expected
+        return "invalid_served", None
+    if verified["served"] != expected["served"]:
+        return "order_disagreement", None
+    feasible = _projection(draft, events)
+    if feasible is None:
+        return "search_exhausted", None
+    if feasible:
+        return "plausible_draft", None
+    return "confirmed_rule_correction", expected
 
 
 def reconcile_queue_answer(draft_stage, draft, checks, regenerated, *, events):

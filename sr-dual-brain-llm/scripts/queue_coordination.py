@@ -51,3 +51,36 @@ def plan_coordination(question, draft, verifier_text, claims, *, retain_incomple
             if queue_reconciliation_values(draft, recovered_checks, event_count=len(events)):
                 return Coordination(route, recovered_checks, [], events)
     return Coordination(route, checks, approved)
+
+
+def apply_rule_read(question, draft_stage, fields, verifier, parsed, reading, *, composed=False, spaces=False):
+    """Deliver from a blind rule read, without access to any revised answer."""
+    import json
+
+    from coordinated_policy import answer_fields
+    from core.event_queue import queue_interpretation
+    from queue_field_reconciliation import corroborate_rule_answer, inspect_queue_verification
+    from queue_rule_reader import parse_read
+
+    if parsed is None or parsed != queue_interpretation(question, fields):
+        raise ValueError("Rule read does not match the queue question")
+    draft = answer_fields(draft_stage["output"], fields)
+    reason, labels = parse_read(parsed, reading)
+    if reason == "read" and composed:
+        # Both arms reuse the exact same request. Extra local knowledge can
+        # veto a disputed clause but cannot supply a missing model quote.
+        refined = queue_interpretation(question, fields, composed_wording=True)
+        if any(getattr(refined, k) not in (None, v) for k, v in labels.items()):
+            reason = "reader_conflict"
+    answer = None
+    if reason == "read":
+        if (draft is None or draft_stage["output_status"] != "complete" or draft_stage["fatal"]
+                or verifier["output_status"] != "complete" or verifier["fatal"]):
+            reason = "incomplete_inputs"
+        else:
+            checks = inspect_queue_verification(question, draft, verifier["output"])
+            reason, answer = corroborate_rule_answer(draft, checks, parsed.resolve(labels),
+                                                      parsed.events, spaces=spaces)
+    output = draft_stage["output"] if answer is None else json.dumps(answer, separators=(",", ":"))
+    return {"output": output, "output_status": draft_stage["output_status"],
+            "terminal": "retain_rule_draft" if answer is None else "commit_rule_read"}, reason, labels

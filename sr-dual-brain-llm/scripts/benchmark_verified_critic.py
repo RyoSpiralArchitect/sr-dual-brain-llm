@@ -75,13 +75,15 @@ class VerifiedTrial(Trial):
         return {"output": result, "output_status": result["critic_status"], "generation_status": None}
 
     async def verify(self, fields):
-        client = self.make_client("verifier")
+        return await self.independent_call("verifier", verify_prompt(self.question, fields), VERIFIER_SYSTEM)
+
+    async def independent_call(self, name, prompt, system):
+        client = self.make_client(name)
         clock = asyncio.get_running_loop().time
-        prompt = verify_prompt(self.question, fields)
         started = clock()
         with reasoning_profile(self.effort):
             task = asyncio.create_task(client.complete(
-                prompt, system=VERIFIER_SYSTEM, max_output_tokens=CAP, timeout_seconds=SECONDS,
+                prompt, system=system, max_output_tokens=CAP, timeout_seconds=SECONDS,
                 require_complete=True, allow_continuation=False,
             ))
         done = await wait_for_stage(task, SECONDS)

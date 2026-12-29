@@ -1,0 +1,92 @@
+{
+  "kind": "unsubmitted_inventory_only",
+  "original_status": "stopped",
+  "source": "eeb392716de8138aedc496a02ffa80a726b19a93",
+  "journal_sha256": "7a784ba37780136760ba5feb5348c2af79b0b2bfc4c1879f8dfc5f6bee9614fa",
+  "original_fixture_sha256": "c4a39867bd6fa08698c339632798d30242fd17b49157fdff0e2c7ef25955e834",
+  "previously_attempted_excluded": [
+    "reading_outside01",
+    "reading_single06",
+    "reading_both01",
+    "reading_known01",
+    "reading_both06",
+    "reading_outside06"
+  ],
+  "unsubmitted_count": 34,
+  "unsubmitted_cases": [
+    {
+      "source_panel": 1,
+      "ordered_ids": [
+        "reading_known06",
+        "reading_single02",
+        "reading_known02",
+        "reading_single01"
+      ],
+      "ordered_cases_sha256": "c36bd29cd10d75e79ea8115c116714830ecddf932629a702e8dc3109c8835ab3",
+      "waves_of_two": 2,
+      "max_additional_admissions": 32
+    },
+    {
+      "source_panel": 2,
+      "ordered_ids": [
+        "reading_outside02",
+        "reading_single08",
+        "reading_both07",
+        "reading_known07",
+        "reading_both03",
+        "reading_outside07",
+        "reading_known03",
+        "reading_both02",
+        "reading_single07",
+        "reading_single03"
+      ],
+      "ordered_cases_sha256": "1b6471c6288e9c88570a2228f144ff8c0f0a0a81393a73d9765a0addc3c4837b",
+      "waves_of_two": 5,
+      "max_additional_admissions": 80
+    },
+    {
+      "source_panel": 3,
+      "ordered_ids": [
+        "reading_outside08",
+        "reading_both08",
+        "reading_both09",
+        "reading_known08",
+        "reading_outside03",
+        "reading_outside04",
+        "reading_known04",
+        "reading_both04",
+        "reading_single04",
+        "reading_single09"
+      ],
+      "ordered_cases_sha256": "9875d90dd374f161a247af3add86a8601a391d0982e7060ac60d2a99cffcfcb7",
+      "waves_of_two": 5,
+      "max_additional_admissions": 80
+    },
+    {
+      "source_panel": 4,
+      "ordered_ids": [
+        "reading_outside05",
+        "reading_single10",
+        "reading_both10",
+        "reading_known09",
+        "reading_outside09",
+        "reading_outside10",
+        "reading_known05",
+        "reading_both05",
+        "reading_known10",
+        "reading_single05"
+      ],
+      "ordered_cases_sha256": "31d95b4c44f2e6cd4c615cf77f2b01ff717a1fc7f862a5e2e47792ae4d167c85",
+      "waves_of_two": 5,
+      "max_additional_admissions": 80
+    }
+  ],
+  "logical_ceiling_per_arm": 4,
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "completion_tokens": 4096,
+  "seconds": 24,
+  "max_possible_additional_admissions": 272,
+  "original_admissions": 30,
+  "new_requests_made": 0
+}

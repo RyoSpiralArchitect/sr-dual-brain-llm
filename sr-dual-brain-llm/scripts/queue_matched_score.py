@@ -6,7 +6,7 @@ from benchmark_critic_reviewer_only import CAP, MODEL, SECONDS, canonical, sha
 from benchmark_event_queue_check import BATCH_SIZE, CALL_STAGES, local_answer, schedule, summarize
 from benchmark_queue_matched import (
     EFFORT, EXACT_POLICY, FIELD_RECONCILIATION_POLICY, FIELDS, MAX_PHYSICAL_CALLS,
-    RETAIN_INCOMPLETE_POLICY, SELF_REFINE_NOTE, TRIAL_BY_POLICY, TRANSFER_POLICIES,
+    RETAIN_INCOMPLETE_POLICY, RULE_READING_POLICY, SELF_REFINE_NOTE, TRIAL_BY_POLICY, TRANSFER_POLICIES,
     VERIFIER_JSON_POLICY, WORDING_POLICY, experiment_stop_reason, next_revision_input, row_stop_reason,
 )
 from coordinated_receipt import validate_coordinated_row, validate_revision
@@ -71,6 +71,8 @@ def _quality(rows):
 
 def validate_shadow_policy(policy, row):
     """Only the matching policy auditor may authorize a shadow measurement."""
+    if {"rule_check", "rule_deliveries"} & row.keys() and policy != RULE_READING_POLICY:
+        raise ValueError(f"Unexpected rule comparison for {policy}")
     if "previous_route_shadow" in row and policy not in TRANSFER_POLICIES:
         raise ValueError(f"Unexpected previous_route_shadow for {policy}")
     if "previous_regeneration" in row and policy not in (RETAIN_INCOMPLETE_POLICY, VERIFIER_JSON_POLICY):
@@ -219,4 +221,8 @@ def score(cases, journal):
         from queue_verifier_json_score import compare_strict
 
         metrics["v3_comparison"] = compare_strict(cases, journal, metrics, seen)
+    if policy == RULE_READING_POLICY:
+        from queue_rule_score import compare_rules
+
+        metrics["rule_comparison"] = compare_rules(cases, raw, metrics, seen)
     return metrics

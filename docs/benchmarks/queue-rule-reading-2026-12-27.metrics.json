@@ -1,0 +1,1232 @@
+{
+  "complete": false,
+  "completion_tokens": 4096,
+  "criteria": {
+    "fewer_calls_including_reads": true,
+    "full_accounting": false,
+    "grammar_exercised": true,
+    "more_repairs": false,
+    "no_lost_reference_exact": true,
+    "preservation": true,
+    "reader_exercised": true,
+    "verifications_not_increased": true
+  },
+  "effort": "medium",
+  "fixture_sha256": "c4a39867bd6fa08698c339632798d30242fd17b49157fdff0e2c7ef25955e834",
+  "model": "gpt-6-luna",
+  "panels": [
+    {
+      "fixture_sha256": "85452df3c492f70e2197610ffab59642d1ce57885cbeaea545c34478c24ed76b",
+      "journal_sha256": "7a784ba37780136760ba5feb5348c2af79b0b2bfc4c1879f8dfc5f6bee9614fa",
+      "panel": 1,
+      "receipts": {
+        "checkpointed_requests": 30,
+        "completed_rows_outside_scored_prefix": 0,
+        "requests_outside_scored_prefix": 0,
+        "requests_without_terminal_receipt": 0,
+        "terminal_receipts": 30,
+        "terminal_receipts_without_id": 1,
+        "unique_response_ids": 29
+      },
+      "rows": [
+        {
+          "arms": {
+            "combined": {
+              "grade": "semantic_wrong",
+              "reason": "reader_abstained",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic",
+                "verifier",
+                "rule_check"
+              ]
+            },
+            "combined_spaces": {
+              "grade": "semantic_wrong",
+              "reason": "reader_abstained",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic",
+                "verifier",
+                "rule_check"
+              ]
+            },
+            "grammar": {
+              "grade": "semantic_wrong",
+              "reason": "retain_queue_reconciled",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic",
+                "verifier",
+                "verified_regenerate"
+              ]
+            },
+            "reader": {
+              "grade": "semantic_wrong",
+              "reason": "reader_abstained",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic",
+                "verifier",
+                "rule_check"
+              ]
+            },
+            "reader_spaces": {
+              "grade": "semantic_wrong",
+              "reason": "reader_abstained",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic",
+                "verifier",
+                "rule_check"
+              ]
+            },
+            "reference": {
+              "grade": "semantic_wrong",
+              "reason": "retain_queue_reconciled",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic",
+                "verifier",
+                "verified_regenerate"
+              ]
+            }
+          },
+          "case_id": "reading_outside01",
+          "draft": "semantic_wrong",
+          "group": "outside",
+          "historical": {
+            "fields": {
+              "grade": "semantic_wrong",
+              "reason": "inconsistent_queue_projection",
+              "solo": "exact"
+            },
+            "source": {
+              "grade": "unobserved",
+              "reason": "missing_matching_regeneration",
+              "solo": null
+            },
+            "source_fields": {
+              "grade": "semantic_wrong",
+              "reason": "inconsistent_queue_projection",
+              "solo": "exact"
+            },
+            "verifier_json": {
+              "grade": "unobserved",
+              "reason": "missing_matching_regeneration",
+              "solo": null
+            }
+          },
+          "read": {
+            "correct": {
+              "phase": true
+            },
+            "labels": {
+              "phase": "other"
+            },
+            "misread": false,
+            "requested": [
+              "phase"
+            ],
+            "status": "reader_abstained"
+          },
+          "stage_count": 8,
+          "stop_reason": null,
+          "transport_failures": [],
+          "usage_consistent": true,
+          "wrong_fields": [
+            "expired",
+            "served"
+          ]
+        },
+        {
+          "arms": {
+            "combined": {
+              "grade": "exact",
+              "reason": "retain_queue_confirmed",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic"
+              ]
+            },
+            "combined_spaces": {
+              "grade": "exact",
+              "reason": "retain_queue_confirmed",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic"
+              ]
+            },
+            "grammar": {
+              "grade": "exact",
+              "reason": "retain_queue_confirmed",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic"
+              ]
+            },
+            "reader": {
+              "grade": "exact",
+              "reason": "verification_incomplete",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic",
+                "verifier",
+                "rule_check"
+              ]
+            },
+            "reader_spaces": {
+              "grade": "exact",
+              "reason": "verification_incomplete",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic",
+                "verifier",
+                "rule_check"
+              ]
+            },
+            "reference": {
+              "grade": "exact",
+              "reason": "fallback_regenerate",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic",
+                "verifier",
+                "verified_regenerate"
+              ]
+            }
+          },
+          "case_id": "reading_single06",
+          "draft": "exact",
+          "group": "single",
+          "historical": {
+            "fields": {
+              "grade": "exact",
+              "reason": "verification_incomplete",
+              "solo": "exact"
+            },
+            "source": {
+              "grade": "exact",
+              "reason": "verification_incomplete",
+              "solo": "exact"
+            },
+            "source_fields": {
+              "grade": "exact",
+              "reason": "verification_incomplete",
+              "solo": "exact"
+            },
+            "verifier_json": {
+              "grade": "exact",
+              "reason": "verification_incomplete",
+              "solo": "exact"
+            }
+          },
+          "read": {
+            "correct": {
+              "tie": true
+            },
+            "labels": {
+              "tie": "fifo"
+            },
+            "misread": false,
+            "requested": [
+              "tie"
+            ],
+            "status": "read"
+          },
+          "stage_count": 8,
+          "stop_reason": null,
+          "transport_failures": [],
+          "usage_consistent": true,
+          "wrong_fields": []
+        },
+        {
+          "arms": {
+            "combined": {
+              "grade": "exact",
+              "reason": "retain_queue_confirmed",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic"
+              ]
+            },
+            "combined_spaces": {
+              "grade": "exact",
+              "reason": "retain_queue_confirmed",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic"
+              ]
+            },
+            "grammar": {
+              "grade": "exact",
+              "reason": "retain_queue_confirmed",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic"
+              ]
+            },
+            "reader": {
+              "grade": "exact",
+              "reason": "retain_confirmed",
+              "solo": "semantic_wrong",
+              "uses": [
+                "draft",
+                "critic",
+                "verifier"
+              ]
+            },
+            "reader_spaces": {
+              "grade": "exact",
+              "reason": "retain_confirmed",
+              "solo": "semantic_wrong",
+              "uses": [
+                "draft",
+                "critic",
+                "verifier"
+              ]
+            },
+            "reference": {
+              "grade": "exact",
+              "reason": "retain_confirmed",
+              "solo": "semantic_wrong",
+              "uses": [
+                "draft",
+                "critic",
+                "verifier"
+              ]
+            }
+          },
+          "case_id": "reading_both01",
+          "draft": "exact",
+          "group": "both",
+          "historical": {
+            "fields": {
+              "grade": "exact",
+              "reason": "all_fields_confirmed",
+              "solo": "semantic_wrong"
+            },
+            "source": {
+              "grade": "exact",
+              "reason": "all_fields_confirmed",
+              "solo": "semantic_wrong"
+            },
+            "source_fields": {
+              "grade": "exact",
+              "reason": "all_fields_confirmed",
+              "solo": "semantic_wrong"
+            },
+            "verifier_json": {
+              "grade": "exact",
+              "reason": "all_fields_confirmed",
+              "solo": "semantic_wrong"
+            }
+          },
+          "read": {},
+          "stage_count": 5,
+          "stop_reason": null,
+          "transport_failures": [],
+          "usage_consistent": true,
+          "wrong_fields": []
+        },
+        {
+          "arms": {
+            "combined": {
+              "grade": "exact",
+              "reason": "retain_queue_confirmed",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic"
+              ]
+            },
+            "combined_spaces": {
+              "grade": "exact",
+              "reason": "retain_queue_confirmed",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic"
+              ]
+            },
+            "grammar": {
+              "grade": "exact",
+              "reason": "retain_queue_confirmed",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic"
+              ]
+            },
+            "reader": {
+              "grade": "exact",
+              "reason": "retain_queue_confirmed",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic"
+              ]
+            },
+            "reader_spaces": {
+              "grade": "exact",
+              "reason": "retain_queue_confirmed",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic"
+              ]
+            },
+            "reference": {
+              "grade": "exact",
+              "reason": "retain_queue_confirmed",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic"
+              ]
+            }
+          },
+          "case_id": "reading_known01",
+          "draft": "exact",
+          "group": "known",
+          "historical": {
+            "fields": {
+              "grade": "unobserved",
+              "reason": "missing_matching_verification",
+              "solo": null
+            },
+            "source": {
+              "grade": "exact",
+              "reason": "retain_queue_confirmed",
+              "solo": "exact"
+            },
+            "source_fields": {
+              "grade": "exact",
+              "reason": "retain_queue_confirmed",
+              "solo": "exact"
+            },
+            "verifier_json": {
+              "grade": "unobserved",
+              "reason": "missing_matching_verification",
+              "solo": null
+            }
+          },
+          "read": {},
+          "stage_count": 3,
+          "stop_reason": null,
+          "transport_failures": [],
+          "usage_consistent": true,
+          "wrong_fields": []
+        },
+        {
+          "arms": {
+            "combined": {
+              "grade": "exact",
+              "reason": "retain_confirmed",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic",
+                "verifier"
+              ]
+            },
+            "combined_spaces": {
+              "grade": "exact",
+              "reason": "retain_confirmed",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic",
+                "verifier"
+              ]
+            },
+            "grammar": {
+              "grade": "exact",
+              "reason": "retain_confirmed",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic",
+                "verifier"
+              ]
+            },
+            "reader": {
+              "grade": "exact",
+              "reason": "retain_confirmed",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic",
+                "verifier"
+              ]
+            },
+            "reader_spaces": {
+              "grade": "exact",
+              "reason": "retain_confirmed",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic",
+                "verifier"
+              ]
+            },
+            "reference": {
+              "grade": "exact",
+              "reason": "retain_confirmed",
+              "solo": "exact",
+              "uses": [
+                "draft",
+                "critic",
+                "verifier"
+              ]
+            }
+          },
+          "case_id": "reading_both06",
+          "draft": "exact",
+          "group": "both",
+          "historical": {
+            "fields": {
+              "grade": "exact",
+              "reason": "all_fields_confirmed",
+              "solo": "exact"
+            },
+            "source": {
+              "grade": "exact",
+              "reason": "all_fields_confirmed",
+              "solo": "exact"
+            },
+            "source_fields": {
+              "grade": "exact",
+              "reason": "all_fields_confirmed",
+              "solo": "exact"
+            },
+            "verifier_json": {
+              "grade": "exact",
+              "reason": "all_fields_confirmed",
+              "solo": "exact"
+            }
+          },
+          "read": {},
+          "stage_count": 5,
+          "stop_reason": null,
+          "transport_failures": [],
+          "usage_consistent": true,
+          "wrong_fields": []
+        },
+        {
+          "arms": {},
+          "case_id": "reading_outside06",
+          "draft": "unavailable",
+          "group": "outside",
+          "historical": {},
+          "read": {},
+          "stage_count": 1,
+          "stop_reason": "transport_error",
+          "transport_failures": [
+            {
+              "http_status": null,
+              "stage": "draft",
+              "transport": "ServerDisconnectedError"
+            }
+          ],
+          "usage_consistent": true,
+          "wrong_fields": []
+        }
+      ],
+      "status": "incomplete",
+      "stop_reason": "transport_error"
+    },
+    {
+      "fixture_sha256": null,
+      "journal_sha256": null,
+      "panel": 2,
+      "receipts": null,
+      "rows": [],
+      "status": "not_started",
+      "stop_reason": null
+    },
+    {
+      "fixture_sha256": null,
+      "journal_sha256": null,
+      "panel": 3,
+      "receipts": null,
+      "rows": [],
+      "status": "not_started",
+      "stop_reason": null
+    },
+    {
+      "fixture_sha256": null,
+      "journal_sha256": null,
+      "panel": 4,
+      "receipts": null,
+      "rows": [],
+      "status": "not_started",
+      "stop_reason": null
+    }
+  ],
+  "passes": false,
+  "physical_cap": 320,
+  "planned": 40,
+  "policy": "bounded-queue-blind-rule-read-v1",
+  "pooled": {
+    "arms": {
+      "combined": {
+        "calls": {
+          "critic": 5,
+          "draft": 5,
+          "rule_check": 1,
+          "verified_regenerate": 0,
+          "verifier": 2
+        },
+        "cost": {
+          "admissions": 13,
+          "missing": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_tokens": 0
+          },
+          "tokens": {
+            "input_tokens": 8119,
+            "output_tokens": 8479,
+            "reasoning_tokens": 6627
+          }
+        },
+        "exact": 4,
+        "exact_to_nonexact": 0,
+        "observed": 5,
+        "solo": {
+          "cost": {
+            "admissions": 13,
+            "missing": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "tokens": {
+              "input_tokens": 7613,
+              "output_tokens": 5699,
+              "reasoning_tokens": 5219
+            }
+          },
+          "exact": 5,
+          "exact_to_nonexact": 0,
+          "wrong_to_exact": 1
+        },
+        "vs_reference": {
+          "losses": [],
+          "paired": 5,
+          "wins": []
+        },
+        "vs_solo": {
+          "losses": [
+            "reading_outside01"
+          ],
+          "paired": 5,
+          "wins": []
+        },
+        "wrong_to_exact": 0
+      },
+      "combined_spaces": {
+        "calls": {
+          "critic": 5,
+          "draft": 5,
+          "rule_check": 1,
+          "verified_regenerate": 0,
+          "verifier": 2
+        },
+        "cost": {
+          "admissions": 13,
+          "missing": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_tokens": 0
+          },
+          "tokens": {
+            "input_tokens": 8119,
+            "output_tokens": 8479,
+            "reasoning_tokens": 6627
+          }
+        },
+        "exact": 4,
+        "exact_to_nonexact": 0,
+        "observed": 5,
+        "solo": {
+          "cost": {
+            "admissions": 13,
+            "missing": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "tokens": {
+              "input_tokens": 7613,
+              "output_tokens": 5699,
+              "reasoning_tokens": 5219
+            }
+          },
+          "exact": 5,
+          "exact_to_nonexact": 0,
+          "wrong_to_exact": 1
+        },
+        "vs_reference": {
+          "losses": [],
+          "paired": 5,
+          "wins": []
+        },
+        "vs_solo": {
+          "losses": [
+            "reading_outside01"
+          ],
+          "paired": 5,
+          "wins": []
+        },
+        "wrong_to_exact": 0
+      },
+      "grammar": {
+        "calls": {
+          "critic": 5,
+          "draft": 5,
+          "rule_check": 0,
+          "verified_regenerate": 1,
+          "verifier": 2
+        },
+        "cost": {
+          "admissions": 13,
+          "missing": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_tokens": 0
+          },
+          "tokens": {
+            "input_tokens": 8311,
+            "output_tokens": 8778,
+            "reasoning_tokens": 6932
+          }
+        },
+        "exact": 4,
+        "exact_to_nonexact": 0,
+        "observed": 5,
+        "solo": {
+          "cost": {
+            "admissions": 13,
+            "missing": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "tokens": {
+              "input_tokens": 7613,
+              "output_tokens": 5699,
+              "reasoning_tokens": 5219
+            }
+          },
+          "exact": 5,
+          "exact_to_nonexact": 0,
+          "wrong_to_exact": 1
+        },
+        "vs_reference": {
+          "losses": [],
+          "paired": 5,
+          "wins": []
+        },
+        "vs_solo": {
+          "losses": [
+            "reading_outside01"
+          ],
+          "paired": 5,
+          "wins": []
+        },
+        "wrong_to_exact": 0
+      },
+      "reader": {
+        "calls": {
+          "critic": 5,
+          "draft": 5,
+          "rule_check": 2,
+          "verified_regenerate": 0,
+          "verifier": 4
+        },
+        "cost": {
+          "admissions": 16,
+          "missing": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_tokens": 0
+          },
+          "tokens": {
+            "input_tokens": 9990,
+            "output_tokens": 11443,
+            "reasoning_tokens": 8399
+          }
+        },
+        "exact": 4,
+        "exact_to_nonexact": 0,
+        "observed": 5,
+        "solo": {
+          "cost": {
+            "admissions": 16,
+            "missing": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "tokens": {
+              "input_tokens": 9613,
+              "output_tokens": 6996,
+              "reasoning_tokens": 6412
+            }
+          },
+          "exact": 4,
+          "exact_to_nonexact": 1,
+          "wrong_to_exact": 1
+        },
+        "vs_reference": {
+          "losses": [],
+          "paired": 5,
+          "wins": []
+        },
+        "vs_solo": {
+          "losses": [
+            "reading_outside01"
+          ],
+          "paired": 5,
+          "wins": [
+            "reading_both01"
+          ]
+        },
+        "wrong_to_exact": 0
+      },
+      "reader_spaces": {
+        "calls": {
+          "critic": 5,
+          "draft": 5,
+          "rule_check": 2,
+          "verified_regenerate": 0,
+          "verifier": 4
+        },
+        "cost": {
+          "admissions": 16,
+          "missing": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_tokens": 0
+          },
+          "tokens": {
+            "input_tokens": 9990,
+            "output_tokens": 11443,
+            "reasoning_tokens": 8399
+          }
+        },
+        "exact": 4,
+        "exact_to_nonexact": 0,
+        "observed": 5,
+        "solo": {
+          "cost": {
+            "admissions": 16,
+            "missing": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "tokens": {
+              "input_tokens": 9613,
+              "output_tokens": 6996,
+              "reasoning_tokens": 6412
+            }
+          },
+          "exact": 4,
+          "exact_to_nonexact": 1,
+          "wrong_to_exact": 1
+        },
+        "vs_reference": {
+          "losses": [],
+          "paired": 5,
+          "wins": []
+        },
+        "vs_solo": {
+          "losses": [
+            "reading_outside01"
+          ],
+          "paired": 5,
+          "wins": [
+            "reading_both01"
+          ]
+        },
+        "wrong_to_exact": 0
+      },
+      "reference": {
+        "calls": {
+          "critic": 5,
+          "draft": 5,
+          "rule_check": 0,
+          "verified_regenerate": 2,
+          "verifier": 4
+        },
+        "cost": {
+          "admissions": 16,
+          "missing": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_tokens": 0
+          },
+          "tokens": {
+            "input_tokens": 10358,
+            "output_tokens": 12010,
+            "reasoning_tokens": 8992
+          }
+        },
+        "exact": 4,
+        "exact_to_nonexact": 0,
+        "observed": 5,
+        "solo": {
+          "cost": {
+            "admissions": 16,
+            "missing": {
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "tokens": {
+              "input_tokens": 9613,
+              "output_tokens": 6996,
+              "reasoning_tokens": 6412
+            }
+          },
+          "exact": 4,
+          "exact_to_nonexact": 1,
+          "wrong_to_exact": 1
+        },
+        "vs_reference": {
+          "losses": [],
+          "paired": 5,
+          "wins": []
+        },
+        "vs_solo": {
+          "losses": [
+            "reading_outside01"
+          ],
+          "paired": 5,
+          "wins": [
+            "reading_both01"
+          ]
+        },
+        "wrong_to_exact": 0
+      }
+    },
+    "by_group": {
+      "both": {
+        "arms": {
+          "combined": {
+            "calls": {
+              "critic": 2,
+              "draft": 2,
+              "rule_check": 0,
+              "verified_regenerate": 0,
+              "verifier": 1
+            },
+            "exact": 2,
+            "exact_to_nonexact": 0,
+            "observed": 2,
+            "wrong_to_exact": 0
+          },
+          "reference": {
+            "calls": {
+              "critic": 2,
+              "draft": 2,
+              "rule_check": 0,
+              "verified_regenerate": 0,
+              "verifier": 2
+            },
+            "exact": 2,
+            "exact_to_nonexact": 0,
+            "observed": 2,
+            "wrong_to_exact": 0
+          }
+        },
+        "drafts": {
+          "exact": 2
+        },
+        "paired": 2,
+        "recorded": 2
+      },
+      "known": {
+        "arms": {
+          "combined": {
+            "calls": {
+              "critic": 1,
+              "draft": 1,
+              "rule_check": 0,
+              "verified_regenerate": 0,
+              "verifier": 0
+            },
+            "exact": 1,
+            "exact_to_nonexact": 0,
+            "observed": 1,
+            "wrong_to_exact": 0
+          },
+          "reference": {
+            "calls": {
+              "critic": 1,
+              "draft": 1,
+              "rule_check": 0,
+              "verified_regenerate": 0,
+              "verifier": 0
+            },
+            "exact": 1,
+            "exact_to_nonexact": 0,
+            "observed": 1,
+            "wrong_to_exact": 0
+          }
+        },
+        "drafts": {
+          "exact": 1
+        },
+        "paired": 1,
+        "recorded": 1
+      },
+      "outside": {
+        "arms": {
+          "combined": {
+            "calls": {
+              "critic": 1,
+              "draft": 1,
+              "rule_check": 1,
+              "verified_regenerate": 0,
+              "verifier": 1
+            },
+            "exact": 0,
+            "exact_to_nonexact": 0,
+            "observed": 1,
+            "wrong_to_exact": 0
+          },
+          "reference": {
+            "calls": {
+              "critic": 1,
+              "draft": 1,
+              "rule_check": 0,
+              "verified_regenerate": 1,
+              "verifier": 1
+            },
+            "exact": 0,
+            "exact_to_nonexact": 0,
+            "observed": 1,
+            "wrong_to_exact": 0
+          }
+        },
+        "drafts": {
+          "semantic_wrong": 1
+        },
+        "paired": 1,
+        "recorded": 2
+      },
+      "single": {
+        "arms": {
+          "combined": {
+            "calls": {
+              "critic": 1,
+              "draft": 1,
+              "rule_check": 0,
+              "verified_regenerate": 0,
+              "verifier": 0
+            },
+            "exact": 1,
+            "exact_to_nonexact": 0,
+            "observed": 1,
+            "wrong_to_exact": 0
+          },
+          "reference": {
+            "calls": {
+              "critic": 1,
+              "draft": 1,
+              "rule_check": 0,
+              "verified_regenerate": 1,
+              "verifier": 1
+            },
+            "exact": 1,
+            "exact_to_nonexact": 0,
+            "observed": 1,
+            "wrong_to_exact": 0
+          }
+        },
+        "drafts": {
+          "exact": 1
+        },
+        "paired": 1,
+        "recorded": 1
+      }
+    },
+    "combined_substitutions": {
+      "losses": [],
+      "paired": 1,
+      "wins": []
+    },
+    "drafts": {
+      "exact": 4,
+      "semantic_wrong": 1
+    },
+    "grammar_shortcuts": {
+      "losses": [],
+      "paired": 2,
+      "wins": []
+    },
+    "historical": {
+      "fields": {
+        "calls": {
+          "critic": 4,
+          "draft": 4,
+          "rule_check": 0,
+          "verified_regenerate": 2,
+          "verifier": 4
+        },
+        "exact": 3,
+        "missing": 2,
+        "observed": 4,
+        "vs_reference": {
+          "losses": [],
+          "paired": 4,
+          "wins": []
+        }
+      },
+      "source": {
+        "calls": {
+          "critic": 4,
+          "draft": 4,
+          "rule_check": 0,
+          "verified_regenerate": 1,
+          "verifier": 3
+        },
+        "exact": 4,
+        "missing": 2,
+        "observed": 4,
+        "vs_reference": {
+          "losses": [],
+          "paired": 4,
+          "wins": []
+        }
+      },
+      "source_fields": {
+        "calls": {
+          "critic": 5,
+          "draft": 5,
+          "rule_check": 0,
+          "verified_regenerate": 2,
+          "verifier": 4
+        },
+        "exact": 4,
+        "missing": 1,
+        "observed": 5,
+        "vs_reference": {
+          "losses": [],
+          "paired": 5,
+          "wins": []
+        }
+      },
+      "verifier_json": {
+        "calls": {
+          "critic": 3,
+          "draft": 3,
+          "rule_check": 0,
+          "verified_regenerate": 1,
+          "verifier": 3
+        },
+        "exact": 3,
+        "missing": 3,
+        "observed": 3,
+        "vs_reference": {
+          "losses": [],
+          "paired": 3,
+          "wins": []
+        }
+      }
+    },
+    "paired": 5,
+    "physical": {
+      "admissions": 30,
+      "by_stage": {
+        "critic": 5,
+        "draft": 6,
+        "revision_1": 5,
+        "revision_2": 4,
+        "revision_3": 2,
+        "rule_check": 2,
+        "verified_regenerate": 2,
+        "verifier": 4
+      },
+      "completion_token_allowance": 122880,
+      "finish_reasons": {
+        "not_recorded": 1,
+        "stop": 29
+      },
+      "owner_time_allowance_seconds": 720,
+      "terminal_counts": {
+        "returned": 30
+      },
+      "usage": {
+        "input_tokens": {
+          "known_total": 18575,
+          "missing_admissions": 1
+        },
+        "output_tokens": {
+          "known_total": 17170,
+          "missing_admissions": 1
+        },
+        "reasoning_tokens": {
+          "known_total": 13647,
+          "missing_admissions": 1
+        }
+      }
+    },
+    "reading": {
+      "axes": {
+        "phase": {
+          "correct": 1,
+          "requested": 1
+        },
+        "tie": {
+          "correct": 1,
+          "requested": 1
+        }
+      },
+      "commits": {
+        "combined": [],
+        "combined_spaces": [],
+        "grammar": [],
+        "reader": [],
+        "reader_spaces": [],
+        "reference": []
+      },
+      "misread": [],
+      "requested": 2,
+      "status": {
+        "read": 1,
+        "reader_abstained": 1
+      }
+    },
+    "recorded": 6,
+    "usage_mismatches": []
+  },
+  "prior_ids_checked": 324,
+  "receipts": {
+    "checkpointed_requests": 30,
+    "requests_outside_scored_prefix": 0,
+    "terminal_receipts": 30,
+    "unique_response_ids": 29
+  },
+  "seconds": 24,
+  "source": "eeb392716de8138aedc496a02ffa80a726b19a93"
+}
