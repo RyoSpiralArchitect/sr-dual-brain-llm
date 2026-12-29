@@ -98,17 +98,18 @@ def extra_turns(turns):
                 marker=sum(bool(t["left"] or t["consult"]) for t in turns))
 
 
-def summarize(rows, warmup):
+def summarize(rows, warmup, *, opposites=PAIRS, controls=TIMING, associations=ASSOCIATIONS,
+              read_trace=temporal):
     by_scene = {r["scene"]: {} for r in rows}
     for r in rows:
         by_scene[r["scene"]][r["probe"]] = r
     indices = list(by_scene.values())
-    timing = [temporal(index) for index in indices]
+    timing = [read_trace(index) for index in indices]
     prefixes = [t for r in rows for t in r["history"]]
     observed = ([(t, []) for t in prefixes] + [(r["first"], r["expected"]) for r in rows]
                 + [(r["repeat"], []) for r in rows])
     counts = Counter(t["cue"]["event"] for t, _ in observed if t["cue"] is not None)
-    pairs = {a: sum(study.correct(i[a]) and study.correct(i[b]) for i in indices) for a, b in PAIRS}
+    pairs = {a: sum(study.correct(i[a]) and study.correct(i[b]) for i in indices) for a, b in opposites}
     audit = dict(turns=len(observed), intent_first=sum(t["intent_first"] for t, _ in observed),
                  field_route_disagreement=sum(t["emerged"] != t["routed"] for t, _ in observed),
                  route_delivery_disagreement=sum(t["routed"] != t["delivered"] for t, _ in observed),
@@ -123,9 +124,9 @@ def summarize(rows, warmup):
         by_language=group("language"), by_family=group("family"), by_probe=group("probe"),
         by_scene={k: study.tally(list(i.values()))["exact"] for k, i in by_scene.items()},
         perfect_scenes=sum(all(clean(r) for r in i.values()) for i in indices),
-        clean_associations={k: sum(clean(i[k]) for i in indices) for k in ASSOCIATIONS},
-        opposite_pairs=dict(total=len(indices) * len(PAIRS), both_correct=sum(pairs.values()), by_pair=pairs),
-        time_contrasts=dict(total=len(indices), all_clean=sum(all(clean(i[k]) for k in TIMING) for i in indices)),
+        clean_associations={k: sum(clean(i[k]) for i in indices) for k in associations},
+        opposite_pairs=dict(total=len(indices) * len(opposites), both_correct=sum(pairs.values()), by_pair=pairs),
+        time_contrasts=dict(total=len(indices), all_clean=sum(all(clean(i[k]) for k in controls) for i in indices)),
         trajectories=({k: sum(t[k] for t in timing) for k in timing[0]} if timing[0] is not None else None),
         cue_events=dict(counts) if counts else None,
         first_paths=dict(Counter(p for r in rows for p in r["first"]["paths"])),
@@ -167,10 +168,10 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def saved_results(directory):
+def saved_results(directory, *, fingerprints=ARMS):
     _, _, original = replay.archived(directory / "archived")
     output = {}
-    for arm, expected in ARMS.items():
+    for arm, expected in fingerprints.items():
         copies = []
         for seed in SEEDS:
             report = read(directory / f"{arm}.{seed}.json")

@@ -43,7 +43,7 @@ async def observe(branch, question):
     return dict(turn, cue=report() if report else None)
 
 
-async def collect(study, data, result, *, setup=None):
+async def collect(study, data, result, *, setup=None, case_builder=cases):
     if setup is None:
         setup = study.setup
     for scene in data["scenes"]:
@@ -57,7 +57,7 @@ async def collect(study, data, result, *, setup=None):
             continue
         result["warmup"][key] = premature
         state = field.memory_state()
-        for case in cases(scene, data):
+        for case in case_builder(scene, data):
             branch = study.Branch(field.fork(), traces)
             history = [await observe(branch, text) for text in case.history]
             first = await observe(branch, case.question)
@@ -67,12 +67,12 @@ async def collect(study, data, result, *, setup=None):
             result["rows"].append(dict(label(scene, case), history=history, first=first, repeat=repeat))
 
 
-def engine_at(engine):
+def engine_at(engine, *, fingerprints=ARMS):
     sys.path.insert(0, str(engine / "scripts"))
     import benchmark_unconscious_intent_echo as study
     if study.ROOT != engine or Path(sys.modules["core.dual_brain"].__file__).resolve().parents[1] != engine:
         raise ValueError("Wrong controller checkout")
-    if digest(study.hashes(True)) not in ARMS.values():
+    if digest(study.hashes(True)) not in fingerprints.values():
         raise ValueError("Unpinned runtime for this study")
     return study
 
