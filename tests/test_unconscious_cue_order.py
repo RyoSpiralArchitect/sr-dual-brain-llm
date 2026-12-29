@@ -114,6 +114,10 @@ def test_failure_cannot_be_hidden_by_a_shorter_ledger(monkeypatch):
                   complete=True, orders={k: dict(rows=list(simulated(data)), warmup={sid: 0}, failures=[])
                                          for k in suite.ORDERS})
     scorer.verify(record, "baseline", "0", data)
+    with pytest.raises(ValueError, match="Mixed"):
+        scorer.verify(record, "baseline", "0", data, common_deposits=True)
+    with pytest.raises(ValueError, match="Mixed"):
+        scorer.verify(record | {"deposits": "common"}, "baseline", "0", data)
     block = record["orders"]["foil_first"]
     block["rows"].pop()
     with pytest.raises(ValueError):

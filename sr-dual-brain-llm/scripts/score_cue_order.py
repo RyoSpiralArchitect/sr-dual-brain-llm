@@ -18,7 +18,9 @@ CONTROLS = ("adjacent", "reported", "reinforced", "reverse", "revive", "rival", 
 ASSOCIATIONS = ("adjacent", "reported", "reinforced", "reverse", "rival")
 
 
-def verify(record, arm, seed, data):
+def verify(record, arm, seed, data, *, common_deposits=False):
+    if record.get("deposits", "native") != ("common" if common_deposits else "native"):
+        raise ValueError("Mixed native and common deposit records")
     if (digest(record["runtime"]) != FINGERPRINTS[arm] or record["fixture"] != SHA256
             or record["hash_seed"] != seed or record["blocked_requests"] != 0
             or set(record["orders"]) != set(ORDERS)):
@@ -143,7 +145,7 @@ def gates(arms, comparisons):
     return checks
 
 
-def score(directory, saved):
+def score(directory, saved, *, common_deposits=False):
     data = load()
     plan = [p for s in data["scenes"] for p in cases(s, data)]
     common = {s["id"] for s in data["scenes"]}
@@ -153,7 +155,7 @@ def score(directory, saved):
         copies = []
         for seed in prior.SEEDS:
             captured = prior.read(directory / f"{arm}.{seed}.json")
-            verify(captured, arm, seed, data)
+            verify(captured, arm, seed, data, common_deposits=common_deposits)
             for block in captured["orders"].values():
                 common.intersection_update(block["warmup"])
             copies.append(captured["orders"])
@@ -178,6 +180,8 @@ def score(directory, saved):
     checks.update(complete=len(common) == 32, repeatable=all(repeatable.values()),
                   replay=regression["repeatable"] and len(regression["recovered"]) == 16
                   and regression["paired"]["lost"] == 0)
+    if common_deposits:
+        checks["native_deposition"] = False
     return dict(fixture=SHA256, planned=len(plan), unique_endings=len({p.question for p in plan}),
                 common_scenes=sorted(common), paired_decisions=len(pairs["speaker"]),
                 hash_seeds=list(prior.SEEDS), repeatable=repeatable, arms=arms, comparisons=comparisons,
@@ -188,8 +192,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="Contains {arm}.{seed}.json for six captures")
     parser.add_argument("--saved", type=Path, required=True, help="Original archive and speaker replay files")
+    parser.add_argument("--common-deposits", action="store_true", help="Grade the separate intake diagnostic")
     args = parser.parse_args()
-    report = score(args.directory, args.saved)
+    report = score(args.directory, args.saved, common_deposits=args.common_deposits)
     print(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2))
     raise SystemExit(0 if report["passed"] else 1)
 

@@ -16,7 +16,7 @@ FINGERPRINTS = {"baseline": ARMS["baseline"], "joint": ARMS["both"],
                 "speaker": "0224dddf14ba51c38340813183f015e07b0edfb63dee2cd649e2aa4c2c50bcc6"}
 
 
-def setup_order(study, order):
+def setup_order(study, order, *, common=False):
     """Reuse the original harness without changing the question, source role, or gold."""
     expected = {"target_first": ["target", "foil"], "foil_first": ["foil", "target"]}[order]
 
@@ -25,7 +25,7 @@ def setup_order(study, order):
         # this local setup index nor the evaluation ID enters a controller.
         setup_input = dict(target=scene["target"], foil=scene["foil"],
                            id="zz1" if order == "target_first" else "zz2")
-        field, traces, premature = study.setup(arm, setup_input, single, detours, native=native)
+        field, traces, premature = study.setup(arm, setup_input, single, detours, native=native and not common)
         if list(traces) != expected:
             raise RuntimeError("Harness did not counterbalance deposit order")
         return field, traces, premature
@@ -36,17 +36,21 @@ async def run(study, data, result):
     for order in ORDERS:
         block = dict(rows=[], failures=[], warmup={})
         result["orders"][order] = block
-        await collect(study, data, block, setup=setup_order(study, order), case_builder=cases)
+        await collect(study, data, block, setup=setup_order(study, order, common=result.get("deposits") == "common"),
+                      case_builder=cases)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine-root", type=Path, required=True, help="Checkout directory containing core/")
     parser.add_argument("--rows", type=Path, required=True, help="New role-only observation file")
+    parser.add_argument("--common-deposits", action="store_true", help="Diagnostic with neutral initial deposits")
     args = parser.parse_args()
     study = engine_at(args.engine_root.resolve(), fingerprints=FINGERPRINTS)
     result = dict(fixture=SHA256, runtime=study.hashes(True), hash_seed=os.environ.get("PYTHONHASHSEED"),
                   orders={}, blocked_requests=None, complete=False)
+    if args.common_deposits:
+        result["deposits"] = "common"
     data = load()
     with args.rows.open("x", encoding="utf-8") as file:
         try:
