@@ -123,3 +123,20 @@ def test_scores_refuse_unpaired_incomplete_or_impossible_captures(monkeypatch, m
     mutate(record)
     with pytest.raises(ValueError):
         score.validate(record, *args)
+
+
+def test_intervention_is_limited_to_one_requested_turn_on_a_fork():
+    from types import SimpleNamespace
+    from scripts.probe_cue_interference import intervene
+
+    cache = [SimpleNamespace(source_qid=q) for q in ["origin", "turn-1", "turn-2", "turn-5"]]
+    state = SimpleNamespace(_seed_cache=cache, pending="held")
+    other = deepcopy(state)
+    assert not intervene(other, None) and not intervene(other, 3)
+    assert other == state
+    assert intervene(other, 5)
+    assert other._seed_cache == cache[:-1] and state._seed_cache == cache
+    assert other.pending == state.pending
+    other._seed_cache.append(other._seed_cache[-1])
+    with pytest.raises(ValueError):
+        intervene(other, 2)
