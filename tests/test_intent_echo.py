@@ -381,3 +381,63 @@ async def test_directive_restriction_expires_on_error_and_ordinary_unseeded_qa_s
     assert memory.echo_restriction is None
     _, _, context, _ = await process(field, memory, plain.question)
     assert plain.answer in context and source.answer not in context
+
+
+@pytest.mark.parametrize("repeat", [
+    "Describe a walnut canoe beside the train platform.",
+    "Continue this request. Describe a walnut canoe beside the train platform.",
+    "Did someone wait on that train platform?",
+    "Go back to the train platform.",
+])
+@pytest.mark.parametrize("bound", [False, True])
+def test_spent_seed_cannot_promote_a_peer_on_shared_words_alone(repeat, bound):
+    first = "Describe a walnut canoe beside the train platform."
+    second = "A scarlet kite flies above the train platform."
+    field, records = sources(first, second)
+    if bound:
+        memory = SharedMemory()
+        for t in records:
+            memory.store(t)
+        field.recall_scope_resolver = memory.scope_resolver()
+    assert observe(field, first).emergent_ideas[0].seed_id == records[0].seed_id
+    before = field.memory_state()
+    assert "walnut" not in str(before["shared_cues"]) and "train" not in str(before["shared_cues"])
+    fork = field.fork()
+    for _ in range(2):
+        probe = observe(fork, repeat)
+        assert not probe.emergent_ideas
+        assert "intent_shared_with_consumed" in probe.harvest_attempts[0].failure_reasons
+    explicit = observe(fork, "Bring back the scarlet kite.")
+    assert [i.seed_id for i in explicit.emergent_ideas] == [records[1].seed_id]
+    assert fork.memory_state()["shared_cues"] == []
+    assert before == field.memory_state()
+
+
+@pytest.mark.parametrize("text", [
+    "切符を忘れた旅人の短編を書いて。", "小屋で忘れ物を見つける物語を描いて。",
+    "帰り道で鍵を落とした配達員が、忘れた時間を思い出す。", "町に戻った画家の一日を説明して。",
+])
+def test_japanese_narration_does_not_issue_a_command(text):
+    assert parse_intent(text).disposition == "neutral"
+
+
+@pytest.mark.parametrize("query", ["この案は忘れて。", "依頼を忘れてください。", "砂浜の太鼓を忘れよう。"])
+def test_a_direct_request_to_forget_still_blocks_memory(query):
+    assert parse_intent(query).disposition == "withdraw"
+
+
+@pytest.mark.parametrize("source,first,last,wanted", [
+    ("霧の風車の影で踊る。", "霧がかかってたね。", "風車は何色？", True),
+    ("霧が晴れたら風車を回そう。", "霧がかかってたね。", "風車は何色？", False),
+    ("霧の山を歩こう。", "霧がかかってたね。", "山はどこ？", False),
+    ("霧の風車の影で踊る。", "霧がかかってたね。", "霧は深い？", False),
+    ("A willow fountain. Children play with chalk.", "The willow seemed old.", "Is the fountain near chalk?", True),
+    ("A willow tree. Children play with chalk.", "The willow seemed old.", "Is the fountain near chalk?", False),
+])
+def test_only_linked_terms_complete_a_weak_association(source, first, last, wanted):
+    field, _ = sources(source)
+    assert not observe(field, first).emergent_ideas
+    summary = observe(field, last)
+    assert bool(summary.emergent_ideas) == wanted
+    if wanted:
+        assert summary.harvest_attempts[0].similarity_source == "question_accumulated"

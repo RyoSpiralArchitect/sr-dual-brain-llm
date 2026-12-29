@@ -74,6 +74,9 @@ _JA_ACTION = re.compile(
 )
 _JA_NEG = re.compile(r"^(?:は|を|し|さ|せ|ら|り|る|す|の|て|で|必要|く|欲しく|ほしく|こと|たく|え)*"
                      r"(?:無し|な[いく]|ず|ません|ぬ|やめ|止め)")
+# An attributive past verb inside a description is not an instruction.
+# For example, 忘れた旅人 describes a traveller who forgot something.
+_JA_MODIFIER = re.compile(r"^(?:し|っ|れ|い|てい|してい)?た[一-鿿々ァ-ヺー]")
 _JA_SEP = re.compile(r"(?:[、,]|(?:けれども|けど|一方で|その代わり|しかし))\s*")
 _EN_CURRENT = re.compile(
     r"(?:(?:the |our |my )?(?:this|current|same|original|main|primary|present|first|above|following|previous|earlier|initial|that)"
@@ -127,6 +130,8 @@ def _action(clause: str) -> tuple[str, str] | None:
         target = match["object"] or match["ignored"]
         keep = bool(match["keep"]) != bool(match["neg"])
     elif match := _JA_ACTION.fullmatch(clause):
+        if _JA_MODIFIER.match(match["ending"]) or (match["drop"] == "忘れ" and match["ending"].startswith("物")):
+            return None
         target = match["target"].strip(" 、,")
         if _role(target) == "named":
             target = re.sub(r"の(?:話|件|依頼|案|部分)$", "", target)

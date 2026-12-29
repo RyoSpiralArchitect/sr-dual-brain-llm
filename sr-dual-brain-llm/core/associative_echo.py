@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass, replace
+import hashlib
 import re
 from typing import TYPE_CHECKING
 
@@ -49,6 +50,52 @@ class WeakCue:
     remaining: int = 2
 
 
+def _key(word: str) -> str:
+    return hashlib.sha256(word.encode()).hexdigest()
+
+
+@dataclass(frozen=True)
+class SharedCues:
+    """Negative evidence only. A consumed winner cannot promote an older rival."""
+    peers: tuple[tuple[str, str], ...]
+    terms: tuple[str, ...]
+
+
+def shared_cues(released: LatentSeed, survivors: list[LatentSeed],
+                resolver: MemoryScopeResolver | None) -> SharedCues | None:
+    """Keep only digests of competing words, for peers already in this scope."""
+    active = _terms(parse_intent(released.question).content)
+    if not survivors or len(active) < 2:
+        return None
+    own = resolver.source_for_seed(released.question, released.seed_id, released.source_qid) if resolver else None
+    peers, shared = [], set()
+    for seed in survivors:
+        if not seed.source_qid:
+            continue
+        if resolver and not resolver.compatible(own, resolver.source_for_seed(
+                seed.question, seed.seed_id, seed.source_qid)):
+            continue
+        overlap = active & _terms(parse_intent(seed.question).content)
+        if len(overlap) >= 2:
+            peers.append((seed.seed_id, seed.source_qid))
+            shared.update(overlap)
+    return SharedCues(tuple(sorted(peers)), tuple(sorted(map(_key, shared)))) if peers else None
+
+
+def _strong(term: str) -> bool:
+    return len(term) >= (3 if term.isascii() else 2)
+
+
+def _bridge(source: str, previous: str, current: str) -> bool:
+    if previous == current or not _strong(current):
+        return False
+    # A single Han character can prime a longer noun only when the original
+    # explicitly links them. Two isolated characters cannot cause a release.
+    if not _strong(previous):
+        return bool(re.fullmatch(r"[一-鿿]", previous) and previous + "の" + current in source)
+    return any({previous, current} <= window for window in _windows(source))
+
+
 @dataclass(frozen=True)
 class IntentPlan:
     """An admission proposal, never a support approval. Indexed in cache order."""
@@ -66,7 +113,8 @@ class IntentPlan:
 
 
 def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
-                  resolver: MemoryScopeResolver | None, pending: WeakCue | None) -> IntentPlan:
+                  resolver: MemoryScopeResolver | None, pending: WeakCue | None,
+                  consumed: tuple[SharedCues, ...] = ()) -> IntentPlan:
     """Compute a non-mutating proposal before scoring, preparation or reading any QA answer."""
     def withhold(reason):
         return IntentPlan(None, "intent_withheld", (reason,) * len(seeds))
@@ -141,10 +189,10 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
             i, term = next(iter(single.items()))
             seed = seeds[i]
             identity = seed.seed_id, seed.source_qid
-            specific = len(term) >= (3 if term.isascii() else 2)
+            specific = _strong(term) or (re.fullmatch(r"[一-鿿]", term) and term + "の" in sources[i])
             if specific and seed.exposures >= 1:
                 if pending and pending.scope == scope and pending.identity == identity:
-                    if term != pending.term:
+                    if _bridge(sources[i], pending.term, term):
                         matches[i] = frozenset((term, pending.term))
                         plausible, route = [i], "question_accumulated"
                 else:
@@ -158,6 +206,8 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
     winner = plausible[0]
     if reasons[winner] == "intent_withdrawn_target":
         return withhold("intent_conflicting_target")
+    selected = seeds[winner]
+    identity = selected.seed_id, selected.source_qid
     if not exact:
         common = matches[winner]
         if intent.named or route == "question_accumulated":
@@ -165,8 +215,19 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
         else:
             windows = [window & common for window in _windows(sources[winner]) if len(window & common) >= 2]
             local = any(len(a & b) >= 2 for a in _windows(content) for b in windows)
+            # A second cue may also match a distant word in another sentence.
+            # Allow the adjacent pair on the same unique source to stand alone.
+            if (not local and pending and pending.scope == scope and pending.identity == identity
+                    and intent.disposition == "neutral"):
+                pair = next((w for w in sorted(common) if _bridge(sources[winner], pending.term, w)), None)
+                if pair:
+                    common = frozenset((pending.term, pair))
+                    local, route = True, "question_accumulated"
         if not local:
             return withhold("intent_dispersed_cues")
+        if consumed:
+            codes = set(map(_key, common))
+            if any(identity in c.peers and codes.issubset(c.terms) for c in consumed):
+                return withhold("intent_shared_with_consumed")
     reasons[winner] = None
-    selected = seeds[winner]
-    return IntentPlan((selected.seed_id, selected.source_qid), route, tuple(reasons))
+    return IntentPlan(identity, route, tuple(reasons))

@@ -54,7 +54,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Deque, Dict, Iterable, List, Optional, Sequence, Tuple
 
-from .associative_echo import IntentPlan, WeakCue, screen_intent
+from .associative_echo import IntentPlan, SharedCues, WeakCue, screen_intent, shared_cues
 from .intent_echo import RecallIntent, parse_intent
 from .selective_echo import HarvestCandidate, admit_echo
 from .schema import (
@@ -1089,6 +1089,7 @@ class UnconsciousField:
         self.selective_echo = selective_echo
         self.intent_echo = intent_echo
         self._weak_cue: WeakCue | None = None
+        self._consumed_cues: tuple[SharedCues, ...] = ()
         self.semantic_index = semantic_index
         self.recall_scope_resolver = None
         self.recall_query = None
@@ -1118,7 +1119,8 @@ class UnconsciousField:
             "scope": "unconscious_cache_and_sampler",
             "recall_mode": self.recall_mode,
             **({"selective_echo": True} if self.selective_echo else {}),
-            **({"intent_echo": True, "weak_cue": dataclasses.asdict(self._weak_cue)
+            **({"intent_echo": True, "shared_cues": [dataclasses.asdict(c) for c in self._consumed_cues],
+                "weak_cue": dataclasses.asdict(self._weak_cue)
                 if self._weak_cue else None} if self.intent_echo else {}),
             "question_embedding": {"kind": "deterministic_hash", "dim": self._question_embedder.dim,
                                    "seed": self._question_embedder.seed},
@@ -1150,7 +1152,7 @@ class UnconsciousField:
     def plan_intent(self, question: str, intent: RecallIntent | None = None) -> IntentPlan:
         """Preview admission without advancing incubation or spending a cue."""
         plan = screen_intent(intent or parse_intent(question), self.recall_query or question,
-                             self._seed_cache, self.recall_scope_resolver, self._weak_cue)
+                             self._seed_cache, self.recall_scope_resolver, self._weak_cue, self._consumed_cues)
         if plan.selected:
             seed = self._seed_cache[plan.vetoes.index(None)]
             if not seed.incubated or not seed.salient:
@@ -1231,6 +1233,7 @@ class UnconsciousField:
         ideas: List[EmergentIdeaModel] = []
         attempts: List[HarvestAttemptModel] = []
         survivors: List[LatentSeed] = []
+        released = None
         candidates = (self._intent_candidates(question) if self.intent_echo
                       else self._similarity_candidates(vector, question))
         for candidate in candidates:
@@ -1286,6 +1289,7 @@ class UnconsciousField:
                 )
             )
             if emerged:
+                released = seed
                 ideas.append(
                     EmergentIdeaModel(
                         seed_id=seed.seed_id,
@@ -1304,6 +1308,11 @@ class UnconsciousField:
                 if seed.intensity >= 0.05:
                     survivors.append(seed)
         self._seed_cache = survivors
+        if self.intent_echo:
+            live = {(s.seed_id, s.source_qid) for s in survivors}
+            self._consumed_cues = tuple(c for c in self._consumed_cues if live.intersection(c.peers))
+            if released and (overlap := shared_cues(released, survivors, self.recall_scope_resolver)):
+                self._consumed_cues = (*self._consumed_cues, overlap)[-self._max_cache:]
         if self._weak_cue and not any(self._weak_cue.identity == (s.seed_id, s.source_qid) for s in survivors):
             self._weak_cue = None
         self._last_harvest_attempts = attempts
