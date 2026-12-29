@@ -12,7 +12,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sr-dual-brain-llm/scripts"))
 from benchmark_critic_reviewer_only import MODEL
 from benchmark_queue_matched import FIELDS, RULE_READING_POLICY, SELF_REFINE_NOTE, FIELD_RECONCILIATION_POLICY
-from benchmark_queue_rule_read import run, score_directory
+from benchmark_queue_rule_read import _run_panels, _score_panels, run, score_directory
+from benchmark_queue_rule_followup import frozen_plan
 from core.event_queue import queue_interpretation
 from core.llm_client import LLMClient
 from core.models import _RIGHT_CRITIC_GUARDRAILS, _SYSTEM_GUARDRAILS
@@ -75,8 +76,12 @@ def test_disjoint_panels_independent_slots_and_negative_readings():
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("failure", [None, "rule", "draft"])
-async def test_rule_arms_are_blind_budget_matched_and_auditable(tmp_path, monkeypatch, failure):
-    panels, digest = load_panels()
+@pytest.mark.parametrize("followup", [False, True])
+async def test_rule_arms_are_blind_budget_matched_and_auditable(tmp_path, monkeypatch, failure, followup):
+    if followup:
+        panels, manifest, inventory = frozen_plan("test")
+    else:
+        panels, digest = load_panels()
     cases = [c for panel, _ in panels for c in panel]
     by_header = {c["question"].split("\nEvents (each starts with time):")[0]: c for c in cases}
     count = 0
@@ -133,8 +138,17 @@ async def test_rule_arms_are_blind_budget_matched_and_auditable(tmp_path, monkey
     monkeypatch.setattr(LLMClient, "_post_json", scripted)
     root = tmp_path / "run"
     with forbid_provider_network():
-        assert await run(panels, digest, "test", root) == (failure is None)
-        report = score_directory(panels, digest, root)
+        if followup:
+            assert await _run_panels(panels, root, manifest, {"prior"}) == (failure is None)
+            report = _score_panels(panels, root, manifest, {"prior"})
+            assert report["prior_ids_checked"] == 1
+            assert count <= report["physical_cap"] == 272
+            assert (report["planned"], report["panel_sizes"]) == (34, [4, 10, 10, 10])
+            with pytest.raises(ValueError, match="Unexpected experiment manifest"):
+                score_directory(*load_panels(), root)
+        else:
+            assert await run(panels, digest, "test", root) == (failure is None)
+            report = score_directory(panels, digest, root)
     assert report == json.loads((root / "metrics.json").read_bytes())
     assert report["receipts"]["checkpointed_requests"] == count <= 320
     if failure:
@@ -144,6 +158,16 @@ async def test_rule_arms_are_blind_budget_matched_and_auditable(tmp_path, monkey
             assert report["panels"][0]["stop_reason"] == "rule_check:http_401"
         else:
             assert count == 2 and report["panels"][0]["stop_reason"] == "http_429"
+        return
+    if followup:
+        assert count == 227 and report["passes"] and report["pooled"]["paired"] == 34
+        ordered = [r["case_id"] for p in report["panels"] for r in p["rows"]]
+        assert ordered == [i for p in inventory["unsubmitted_cases"] for i in p["ordered_ids"]]
+        assert not set(ordered).intersection(inventory["previously_attempted_excluded"])
+        with pytest.raises(ValueError, match="repeated native response ID"):
+            _score_panels(panels, root, manifest, {"test-rule-1"})
+        with pytest.raises(FileExistsError):
+            await _run_panels(panels, root, manifest, set())
         return
     assert count == 270 and report["passes"]
     pooled = report["pooled"]
@@ -196,3 +220,23 @@ async def test_rule_arms_are_blind_budget_matched_and_auditable(tmp_path, monkey
             score(panels[0][0], bad)
     with pytest.raises(FileExistsError):
         await run(panels, digest, "test", root)
+
+
+@pytest.mark.asyncio
+async def test_followup_requires_exact_tail_and_private_provenance(tmp_path, monkeypatch):
+    import benchmark_queue_rule_followup as followup
+    from benchmark_queue_matched import live
+
+    panels, _, inventory = frozen_plan("test")
+    cases, digest = panels[0]
+    with forbid_provider_network():
+        for panel, policy in [(cases[::-1], RULE_READING_POLICY), (cases, FIELD_RECONCILIATION_POLICY)]:
+            with pytest.raises(ValueError, match="cohort size"):
+                await live(panel, digest, "test", tmp_path, policy=policy)
+        with pytest.raises(ValueError, match="six frozen"):
+            followup.audit_previous(tmp_path, [], inventory)
+        changed = tmp_path / "changed.json"
+        changed.write_bytes(followup.INVENTORY.read_bytes() + b"\n")
+        monkeypatch.setattr(followup, "INVENTORY", changed)
+        with pytest.raises(ValueError, match="inventory changed"):
+            frozen_plan("test")

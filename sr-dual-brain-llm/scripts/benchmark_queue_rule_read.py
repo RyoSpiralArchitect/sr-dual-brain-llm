@@ -37,10 +37,14 @@ def _manifest(panels, digest, source):
 
 
 def score_directory(panels, digest, root, *, excluded_journals=()):
-    manifest = json.loads((root / "protocol.json").read_bytes())
-    if manifest != _manifest(panels, digest, manifest.get("source")):
+    source = json.loads((root / "protocol.json").read_bytes()).get("source")
+    return _score_panels(panels, root, _manifest(panels, digest, source), prior_ids(excluded_journals))
+
+
+def _score_panels(panels, root, manifest, identifiers):
+    if json.loads((root / "protocol.json").read_bytes()) != manifest:
         raise ValueError("Unexpected experiment manifest")
-    seen = prior_ids(excluded_journals)
+    seen = set(identifiers)
     excluded = len(seen)
     rows, results = [], []
     complete = True
@@ -65,7 +69,7 @@ def score_directory(panels, digest, root, *, excluded_journals=()):
         scored = score(cases, journal)["rule_comparison"]
         audit = _audit_receipts(path, cases, journal, seen, max_per_case=MAX_PER_CASE)
         complete = journal["complete"]
-        if (audit["checkpointed_requests"] > MAX_PER_CASE * CASES or
+        if (audit["checkpointed_requests"] > MAX_PER_CASE * len(cases) or
                 (complete and (scored["physical"]["admissions"] != audit["checkpointed_requests"]
                                or journal.get("interrupted") or audit["completed_rows_outside_scored_prefix"]))):
             raise ValueError("Panel exceeds cap or contains unaccounted requests")
@@ -77,15 +81,19 @@ def score_directory(panels, digest, root, *, excluded_journals=()):
                         "receipts": audit, "summary": summarize_rules(scored["rows"]), "rows": scored["rows"]})
     receipts = {name: sum(p.get("receipts", {}).get(name, 0) for p in results) for name in (
         "checkpointed_requests", "terminal_receipts", "unique_response_ids", "requests_outside_scored_prefix")}
-    if receipts["checkpointed_requests"] > PHYSICAL_CAP:
+    if receipts["checkpointed_requests"] > manifest["physical_cap"]:
         raise ValueError("Experiment exceeded the physical cap")
     pooled = pooled_report(rows)
     return {**manifest, "complete": complete, "panels": results, "pooled": pooled,
-            "receipts": receipts, "prior_ids_checked": excluded, **verdict(pooled, complete, PLANNED, receipts)}
+            "receipts": receipts, "prior_ids_checked": excluded,
+            **verdict(pooled, complete, manifest["planned"], receipts)}
 
 
 async def run(panels, digest, source, root):
-    manifest = _manifest(panels, digest, source)
+    return await _run_panels(panels, root, _manifest(panels, digest, source), set())
+
+
+async def _run_panels(panels, root, manifest, identifiers):
     root.mkdir(mode=0o700, parents=True, exist_ok=False)
     write_json(root / "protocol.json", manifest)
     for index, (cases, panel_sha) in enumerate(panels, 1):
@@ -93,11 +101,11 @@ async def run(panels, digest, source, root):
         path.mkdir(mode=0o700)
         print(f"Panel {index}/{PANELS}", flush=True)
         try:
-            if not await live(cases, panel_sha, source, path, policy=RULE_READING_POLICY):
+            if not await live(cases, panel_sha, manifest["source"], path, policy=RULE_READING_POLICY):
                 return False
         finally:
             with forbid_provider_network():
-                write_json(root / "metrics.json", score_directory(panels, digest, root))
+                write_json(root / "metrics.json", _score_panels(panels, root, manifest, identifiers))
     return True
 
 

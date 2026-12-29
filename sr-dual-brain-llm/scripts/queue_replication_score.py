@@ -78,7 +78,8 @@ def _audit_receipts(path, cases, journal, identifiers, *, max_per_case=7):
         parts = p.name.split("-")
         index, sequence = int(parts[0]), int(parts[1])
         before = json.loads(p.read_bytes())
-        if (not 0 <= index < CASES or before["case_id"] != schedule_ids[index] or before["phase"] != "before"
+        if (not 0 <= index < min(CASES, len(schedule_ids))
+                or before["case_id"] != schedule_ids[index] or before["phase"] != "before"
                 or sequence != len(grouped[index]) + 1 or sequence > max_per_case):
             raise ValueError("Checkpoint sequence differs from frozen schedule or cap")
         receipt = before["receipt"]

@@ -10,7 +10,7 @@ from pathlib import Path
 import subprocess
 from time import perf_counter_ns
 
-from benchmark_critic_reviewer_only import CAP, ENV, MODEL, ROOT, SECONDS, now, write_json
+from benchmark_critic_reviewer_only import CAP, ENV, MODEL, ROOT, SECONDS, canonical, now, sha, write_json
 from benchmark_event_queue_check import BATCH_SIZE, CALL_STAGES, FINAL, local_answer, schedule
 from benchmark_queue_order import QueueOrderTrial
 from core.llm_client import LLMConfig
@@ -36,6 +36,8 @@ VERIFIER_JSON_POLICY = "bounded-wording-v3-verifier-json"
 VERIFIER_JSON_CAP = 80
 FIELD_RECONCILIATION_POLICY = "bounded-queue-field-reconciliation"
 RULE_READING_POLICY = "bounded-queue-blind-rule-read-v1"
+# The four never-admitted rows at the end of the interrupted first rule panel.
+RULE_TAIL_SHA256 = "2a7177ec6c28b8ac44bccdc6fdbea910c865c3e05de0916d8109830d3d970a31"
 
 
 def next_revision_input(previous, revision):
@@ -249,7 +251,9 @@ async def _run_pairs(cases, digest, source, path, policy):
 
     trial_type = TRIAL_BY_POLICY[policy]
     trials = schedule(cases, "natural")
-    if len(trials) * (2 * len(CALL_STAGES) - 1) != MAX_PHYSICAL_CALLS:
+    tail = (policy == RULE_READING_POLICY and len(trials) == 4
+            and digest == RULE_TAIL_SHA256 == sha(canonical(cases)))
+    if not tail and len(trials) * (2 * len(CALL_STAGES) - 1) != MAX_PHYSICAL_CALLS:
         raise ValueError("Unexpected cohort size for the frozen physical admission limit")
     config = LLMConfig("openai", MODEL, os.environ["OPENAI_API_KEY"],
                        api_base="https://api.openai.com/v1", max_output_tokens=CAP,
