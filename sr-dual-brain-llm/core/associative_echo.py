@@ -196,6 +196,9 @@ class IntentPlan:
     vetoes: tuple[str | None, ...]
     pending: WeakCue | None = None
     peak: int = 0
+    # Incidental overlap can restrict this turn's retrieval without
+    # treating the new question as part of the pending association.
+    incidental_overlap: bool = False
 
     @property
     def related(self) -> bool:
@@ -290,13 +293,16 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
     if pending and (scope != pending.scope or not any(
             (seeds[i].seed_id, seeds[i].source_qid) == pending.identity for i in sources)):
         pending = None
-    weak, peak = None, 0
+    weak, peak, incidental = None, 0, False
     if not plausible and intent.disposition == "neutral":
-        single = _competing_clues(single, sources, focus, pending)
-        if not single:
+        competitors = _competing_clues(single, sources, focus, pending)
+        if not competitors:
             weak = pending.faded() if pending else None
-        elif len(single) == 1:
-            i, term = next(iter(single.items()))
+            # Only a discarded overlap with independent material qualifies.
+            # A duplicate clue, bare topic or genuine rival cannot opt in.
+            incidental = bool(single and focus.difference(single.values()))
+        elif len(competitors) == 1:
+            i, term = next(iter(competitors.items()))
             seed = seeds[i]
             if seed.incubated and seed.salient:
                 weak = _advance(pending, sources[i], (seed.seed_id, seed.source_qid),
@@ -305,7 +311,7 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
                     matches[i], peak = weak.terms, weak.strength
                     plausible, route = [i], "question_accumulated"
     if not plausible:
-        return IntentPlan(None, "intent_withheld", tuple(reasons), weak)
+        return IntentPlan(None, "intent_withheld", tuple(reasons), weak, incidental_overlap=incidental)
     if len(plausible) > 1:
         return withhold("echo_ambiguous_source")
     winner = plausible[0]

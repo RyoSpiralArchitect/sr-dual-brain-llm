@@ -1091,7 +1091,7 @@ class UnconsciousField:
         self._weak_cue: WeakCue | None = None
         self._cue_event = "idle"
         self._cue_peak = 0
-        self._echo_related = False
+        self._echo_partial = False
         self._consumed_cues: tuple[SharedCues, ...] = ()
         self.semantic_index = semantic_index
         self.recall_scope_resolver = None
@@ -1178,7 +1178,9 @@ class UnconsciousField:
         intent = parse_intent(question)
         plan = self.plan_intent(question, intent)
         previous, current = self._weak_cue, plan.pending
-        self._echo_related = plan.related
+        # Retrieval remains exclusive on incidental overlap. Only a
+        # genuine partial cue must be barred from becoming its own seed.
+        self._echo_partial = plan.related and not plan.incidental_overlap
         self._cue_peak = current.strength if current else plan.peak
         if intent.disposition == "withdraw":
             self._cue_event = "withdrawn"
@@ -1425,7 +1427,7 @@ class UnconsciousField:
                 or right_source == "right_model_fallback"
             ) and intensity >= 0.1
 
-        if self.intent_echo and (self._last_emergent or (self._echo_related and self._weak_cue is not None)
+        if self.intent_echo and (self._last_emergent or (self._echo_partial and self._weak_cue is not None)
                                  or parse_intent(question).disposition != "neutral"):
             # A control utterance, partial cue or recalled answer must not
             # turn into another source that could confirm itself.
