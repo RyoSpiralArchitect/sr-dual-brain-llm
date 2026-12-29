@@ -17,6 +17,10 @@ from test_intent_echo import observe, sources
     ("砂浜の階段の話を引き続き聞きたい。", "砂浜の階段"),
     ("砂浜の階段については僕の意向で再開しよう。", "砂浜の階段"),
     ("本日は僕としては砂浜の階段を維持したい。", "砂浜の階段"),
+    ("引き続き風車の塗装を続けよう。", "風車の塗装"),
+    ("本日は『風車の塗装』を引き続きお願い。", "風車の塗装"),
+    ("本日は『今日も雨』については私の判断で採用しよう。", "今日も雨"),
+    ("「僕は小舟」を続けて。", "僕は小舟"),
 ])
 def test_directive_frame_does_not_expand_a_name(query, subject):
     intent = parse_intent(query)
@@ -45,10 +49,12 @@ def test_literal_title_and_extra_subject_are_not_lost():
 
 
 def test_focus_cannot_fill_in_or_select_an_unmentioned_subject():
+    assert parse_intent("引き続き、風車の塗装を見送ろう。").blocked
     assert parse_intent("Discard the other idea after all.").blocked
     f, rec = sources("An umber parasol for the exhibition.", "A cherry wheel for the exhibition.")
+
     def ask(query):
-        return [v.seed_id for v in observe(f.fork(),query).emergent_ideas]
+        return [v.seed_id for v in observe(f.fork(), query).emergent_ideas]
     assert ask("Drop the umber parasol for now but keep the cherry wheel for a second.") == [rec[1].seed_id]
     assert ask("Resume the exhibition for today.") == []
     assert ask("Resume the umber wheel after all.") == []

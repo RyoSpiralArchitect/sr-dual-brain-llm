@@ -100,10 +100,8 @@ _RECALL_FRAME = re.compile(
     r"(?:(?:今日|本日|今夜|今朝|今度|今回|今後|明日)(?:は|も|こそ)|"
     r"(?:私|僕|こちら)(?:自身|として)?(?:は|の方では|の意向では))[、, ]*"
 )
-_RECALL_QUALIFIER = re.compile(
-    r"(?:について|に関して)?(?:は|を|には)(?:私|僕|こちら)(?:自身)?の"
-    r"(?:判断|意向|希望|決定)(?:で|として)$"
-)
+RECALL_OWNER_JA = r"(?:私|僕|こちら)(?:自身)?の(?:判断|意向|希望|決定)(?:で|として)"
+_RECALL_QUALIFIER = re.compile(r"(?:について|に関して)?(?:は|を|には)" + RECALL_OWNER_JA + r"$")
 
 
 def _tokenise(text: str) -> List[str]:
@@ -801,12 +799,16 @@ class PrefrontalCortex:
     @staticmethod
     def focus_recall_object(target: str, *, labels: tuple[str, ...] = ()) -> str:
         """Keep the governed span, without looking up likely records or padding keywords."""
-        focused = _RECALL_TAIL.sub("", target)
-        for _ in range(2):  # A speaker and a time frame can occur in either order.
-            focused = _RECALL_FRAME.sub("", focused, count=1)
-        focused = _RECALL_QUALIFIER.sub("", focused).strip()
-        if not focused or any(label in target and label not in focused for label in labels):
-            return target
+        focused = target
+        # A speaker and a time frame can occur in either order. Check
+        # each boundary separately so an outer qualifier can still go
+        # when the literal name itself looks like a second qualifier.
+        for rule in (_RECALL_TAIL, _RECALL_FRAME, _RECALL_FRAME, _RECALL_QUALIFIER):
+            shorter = rule.sub("", focused, count=1).strip()
+            if not shorter:
+                return target
+            if all(shorter.count(label) == focused.count(label) for label in labels):
+                focused = shorter
         return focused
 
     @staticmethod

@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import re
 
 from .memory_scope import normalize_name
-from .prefrontal_cortex import PrefrontalCortex
+from .prefrontal_cortex import PrefrontalCortex, RECALL_OWNER_JA
 
 
 @dataclass(frozen=True)
@@ -61,8 +61,9 @@ _FACTUAL = re.compile(
 )
 _EN_WAIT = re.compile(r"^(?P<object>.+?) (?:can|will have to|should) wait(?: for\b.*| until\b.*)?$")
 _EN_OBJECT = re.compile(rf"\b(?:{_EN_KEEP}|{_EN_DROP})(?: the)?$")
-_JA_OBJECT = re.compile(r"^(?:の(?:話|件|案|依頼))?(?:には?|を|は|へ|だけ)(?:、|,)?(?:そのまま)?"
-                        r"(?:継続|続行|再開|続け|戻|撤回|中止|取り?消|取り?下げ|やめ|維持|進め|採用|残す|"
+_JA_OBJECT = re.compile(r"^(?:の(?:話|件|案|依頼))?(?:について|に関して)?(?:には?|を|は|へ|だけ)(?:、|,)?"
+                        rf"(?:そのまま|{RECALL_OWNER_JA})?"
+                        r"(?:継続|続行|再開|続け|引き続き|戻|撤回|中止|取り?消|取り?下げ|やめ|維持|進め|採用|残す|"
                         r"キャンセル|却下|無視|見送|中断|終了|廃止|打ち切)")
 # Remove a first-person frame only at the start of its own clause. Neither a
 # third-person report nor an embedded possessive licenses an imperative.
@@ -157,13 +158,16 @@ def _clauses(text: str):
                     if _EN_ACTION.fullmatch(command) and description.strip():
                         yield command
                         piece = description.strip()
-                if piece:
+                if piece and piece != "引き続き":
                     yield piece
 
 
-def _action(clause: str) -> tuple[str, str] | None:
+def _action(clause: str, *, labels: tuple[str, ...] = ()) -> tuple[str, str] | None:
     # A speaker frame qualifies the act. Keep it out of the noun phrase.
-    clause = _SPEAKER.sub("", clause, count=1)
+    if not clause.startswith(labels):
+        clause = _SPEAKER.sub("", clause, count=1)
+        # A leading adverb cannot mask a later decision, including a veto.
+        clause = clause.removeprefix("引き続き").lstrip()
     match = _EN_ACTION.fullmatch(clause) or _EN_PASSIVE.fullmatch(clause)
     if match:
         target = _EN_END.split(match["target"], maxsplit=1)[0].strip(" :")
@@ -269,7 +273,7 @@ def parse_intent(question: str) -> RecallIntent:
                 return RecallIntent("ambiguous")
             labels[role] = description.strip()
             continue
-        action = _action(clause)
+        action = _action(clause, labels=protected)
         if action is None:
             if _CHANGE.search(clause):
                 return RecallIntent("withdraw")
