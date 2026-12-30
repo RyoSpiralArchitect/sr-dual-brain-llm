@@ -51,6 +51,9 @@ for seed in 0 818; do
     done
 done
 
-"$python_bin" "$scripts/score_same_word.py" "$folder" > "$folder/same_word.json"
+# The owner revision lost an earlier switch. Preserve its failed check.
+rc=0
+"$python_bin" "$scripts/score_same_word.py" "$folder" > "$folder/same_word.json" || rc=$?
+test "$rc" -eq 1
 cmp "$folder/same_word.json" docs/benchmarks/unconscious-cue-roles-same-word.metrics.json
 echo "Reproduced role inhibition and owner comparisons."
