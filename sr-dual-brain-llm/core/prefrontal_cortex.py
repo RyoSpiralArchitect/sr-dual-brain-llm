@@ -28,7 +28,7 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from .hippocampal_roles import (
-    bound_collision, different_partners, named_adjective, names_noun, opposed_uses, word_use,
+    bound_collision, different_partners, named_adjective, names_noun, opposed_uses, relation, word_use,
 )
 from .memory_clarification import MissingEvidenceCondition, record_choice_clarifications
 from .memory_evidence import request_memory_context
@@ -813,6 +813,14 @@ class PrefrontalCortex:
             if all(shorter.count(label) == focused.count(label) for label in labels):
                 focused = shorter
         return focused
+
+    @staticmethod
+    def episode_agreement(question: str, candidates: dict[int, str]) -> dict[int, bool | None]:
+        """Distinguish a known reversal from unresolved roles in direct matches."""
+        current = relation(question)
+        if current is None:
+            return {}
+        return {i: current.agrees(relation(source)) for i, source in candidates.items()}
 
     # A role can invalidate a pending episode's own vote as well as a rival's.
     conflicts_with_episode = staticmethod(opposed_uses)

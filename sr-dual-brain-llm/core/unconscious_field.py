@@ -1123,7 +1123,7 @@ class UnconsciousField:
             "scope": "unconscious_cache_and_sampler",
             "recall_mode": self.recall_mode,
             **({"selective_echo": True} if self.selective_echo else {}),
-            **({"intent_echo": True, "shared_cues": [dataclasses.asdict(c) for c in self._consumed_cues],
+            **({"intent_echo": True, "shared_cues": [c.snapshot() for c in self._consumed_cues],
                 "weak_cue": self._weak_cue.snapshot()
                 if self._weak_cue else None} if self.intent_echo else {}),
             "question_embedding": {"kind": "deterministic_hash", "dim": self._question_embedder.dim,

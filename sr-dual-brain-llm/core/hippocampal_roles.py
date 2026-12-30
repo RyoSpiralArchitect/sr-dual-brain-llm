@@ -196,3 +196,69 @@ def names_noun(question: str, source: str, word: str) -> bool:
         head = re.sub(r"^(?:この|その|あの)", "", _JA_LEAD.sub("", question, count=1))
         return head.startswith(word) and head[len(word):].startswith(("は", "が", "を", "の", "で", "に"))
     return False
+
+
+# Direct retrieval already has multiple lexical votes. Compare the entire
+# relation, including the direction of each argument, before spending a QA.
+# These transient slots never enter a seed, embedding, trace or cache.
+_ACTIVE = re.compile(rf"{_AUX} {_DET} ({_N}) ({_N}) {_NP}")
+_FRONTED = re.compile(rf"(?:what|which) ({_N}) {_AUX} {_DET} ({_N}) ({_N})")
+_PASSIVE = re.compile(rf"(?:{_BE}|{_AUX}) {_DET} ({_N}) (be )?([a-z]+ed) by {_DET} ({_N})")
+_JA_VERB = rf"({_JA_WORD})(?:する|した|できる|している|していた|します|しました|できます)(?:の|か|かな|のか)?"
+_AGENT_FIRST = re.compile(rf"(?:({_JA_WORD})が)?({_JA_WORD})を{_JA_VERB}")
+_OBJECT_FIRST = re.compile(rf"({_JA_WORD})を({_JA_WORD})が{_JA_VERB}")
+
+
+@dataclass(frozen=True, repr=False)
+class Relation:
+    actor: str | None
+    action: str
+    patient: str
+    passive: bool = False
+
+    def agrees(self, other: Relation | None) -> bool | None:
+        """Only a confirmed permutation can count as a contradiction."""
+        if other is None:
+            return None
+        if self.passive != other.passive:
+            past, base = (self, other) if self.passive else (other, self)
+            # The two overt passive arguments leave one possible base
+            # form, even when a noun and a verb have traded places.
+            remainder = {base.actor, base.action, base.patient} - {past.actor, past.patient}
+            if len(remainder) != 1:
+                return None
+            verb = remainder.pop()
+            if not verb or past.action != verb + ("d" if verb.endswith("e") else "ed"):
+                return None
+            return self.actor == other.actor and self.patient == other.patient
+        if {self.actor, self.action, self.patient} != {other.actor, other.action, other.patient}:
+            return None
+        return self == other
+
+
+def relation(text: str) -> Relation | None:
+    """Bind all nonrepeated roles in one short, uncoordinated question."""
+    if len(text) > 160:
+        return None
+    if _EN.fullmatch(text) and not _COORD.search(text):
+        if m := _ACTIVE.fullmatch(text):
+            frame = Relation(m[1], m[2], m[3])
+        elif m := _FRONTED.fullmatch(text):
+            frame = Relation(m[2], m[3], m[1])
+        elif (m := _PASSIVE.fullmatch(text)) and bool(m[2]) == bool(re.fullmatch(_AUX, text.split()[0])):
+            frame = Relation(m[4], m[3], m[1], passive=True)
+        else:
+            return None
+    elif m := _AGENT_FIRST.fullmatch(text):
+        frame = Relation(m[1], m[3], m[2])
+    elif m := _OBJECT_FIRST.fullmatch(text):
+        frame = Relation(m[2], m[3], m[1])
+    else:
+        return None
+    words = [x for x in (frame.actor, frame.action, frame.patient) if x]
+    if len(content_tokens(words)) != len(words) or any(
+        _UNNAMED.fullmatch(x) or re.fullmatch(rf"{_DET}|{_AUX}|never|誰|何", x)
+        or (x.isascii() and len(x) < 3) for x in words
+    ):
+        return None
+    return frame

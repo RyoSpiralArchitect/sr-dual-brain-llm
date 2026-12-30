@@ -100,30 +100,46 @@ def _key(word: str) -> str:
 
 @dataclass(frozen=True)
 class SharedCues:
-    """Negative evidence only. A consumed winner cannot promote an older rival."""
+    """A consumed winner cannot promote an older rival by lexical overlap alone."""
     peers: tuple[tuple[str, str], ...]
     terms: tuple[str, ...]
+    # The only exception requires a complete relation matching an explicitly
+    # opposed peer. Retain its identity, never the participant or action text.
+    opposed: tuple[tuple[str, str], ...] = ()
+
+    def snapshot(self) -> dict:
+        state = {"peers": self.peers, "terms": self.terms}
+        if self.opposed:
+            state["opposed"] = self.opposed
+        return state
 
 
 def shared_cues(released: LatentSeed, survivors: list[LatentSeed],
                 resolver: MemoryScopeResolver | None) -> SharedCues | None:
     """Keep only digests of competing words, for peers already in this scope."""
-    active = _terms(parse_intent(released.question).content)
+    original = parse_intent(released.question).content
+    active = _terms(original)
     if not survivors or len(active) < 2:
         return None
     own = resolver.source_for_seed(released.question, released.seed_id, released.source_qid) if resolver else None
-    peers, shared = [], set()
+    peers, shared, sources = [], set(), {}
     for seed in survivors:
         if not seed.source_qid:
             continue
         if resolver and not resolver.compatible(own, resolver.source_for_seed(
                 seed.question, seed.seed_id, seed.source_qid)):
             continue
-        overlap = active & _terms(parse_intent(seed.question).content)
+        other = parse_intent(seed.question).content
+        overlap = active & _terms(other)
         if len(overlap) >= 2:
+            sources[len(peers)] = other
             peers.append((seed.seed_id, seed.source_qid))
             shared.update(overlap)
-    return SharedCues(tuple(sorted(peers)), tuple(sorted(map(_key, shared)))) if peers else None
+    if not peers:
+        return None
+    votes = PrefrontalCortex.episode_agreement(original, sources)
+    opposed = tuple(sorted(peers[i] for i, aligned in votes.items() if aligned is False))
+    return SharedCues(tuple(sorted(peers)), tuple(sorted(map(_key, shared))), opposed)
 
 
 def _strong(term: str) -> bool:
@@ -313,9 +329,22 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
     # Competition precedes age, proximity, decay, semantic scoring and support.
     # An exact whole request is stronger than an incidental shared phrase.
     route = "question_intent"
+    agreement = {}
     if exact:
         plausible = exact
     elif matches:
+        if intent.disposition == "neutral" and not intent.excluded:
+            agreement = PrefrontalCortex.episode_agreement(content, {i: sources[i] for i in matches})
+            if False in agreement.values():
+                # Do not let eliminating a contradiction promote a fragment,
+                # an unparsed record, or one of several equivalent matches.
+                aligned = [i for i in matches if agreement[i]]
+                if single or None in agreement.values() or len(aligned) != 1:
+                    return withhold("intent_role_conflict")
+                for i in matches:
+                    if not agreement[i]:
+                        reasons[i] = "intent_role_conflict"
+                matches = {aligned[0]: matches[aligned[0]]}
         # A third distinguishing cue can separate two common motifs. Neither
         # cache order nor a larger score breaks a tie between distinct sets.
         # A weak stem or stray character on just one side cannot settle a tie.
@@ -380,7 +409,8 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
             return withhold("intent_dispersed_cues")
         if consumed:
             codes = set(map(_key, common))
-            if any(identity in c.peers and codes.issubset(c.terms) for c in consumed):
+            if any(identity in c.peers and codes.issubset(c.terms)
+                   and not (identity in c.opposed and agreement.get(winner)) for c in consumed):
                 return withhold("intent_shared_with_consumed")
     reasons[winner] = None
     return IntentPlan(identity, route, tuple(reasons), peak=peak)
