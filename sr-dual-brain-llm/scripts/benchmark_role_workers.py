@@ -22,13 +22,14 @@ bench = experiment.bench
 PROBES = ("category", "referent", "authored", "reversed", "reversed_referent",
           "both", "both_referent", "aside", "withdraw", "switch")
 ENGINES = {"baseline": bench.PINS["baseline"], **direct.word.REPAIR_PINS, **direct.COMPACT,
-           **speech.BOUNDARIES, "forms": speech.FORMS["forms"]}
+           **speech.BOUNDARIES, **speech.REPEAT}
 SHA256 = "f97ea7166eb76e1e7e9d1f2dbbbe170ba8bb07d529673f2ba0ff8b83cb623ef6"
 FIXTURES = {"worker": experiment.SHA256, "direct": direct.SHA256, "extra": SHA256,
             **{name: v[1] for name, v in speech.INVENTORIES.items()}}
-PANELS = {"worker": tuple(ENGINES), "direct": ("repair", "direction", "compact", "speech", *speech.FORMS),
-          "extra": ("direction", "compact", "speech", *speech.FORMS),
-          "speech": ("compact", "speech", *speech.FORMS), "boundaries": ("speech", *speech.FORMS)}
+REVISIONS = ("speech", "boundaries", *speech.REPEAT)
+PANELS = {"worker": tuple(ENGINES), "direct": ("repair", "direction", "compact", *REVISIONS),
+          "extra": ("direction", "compact", *REVISIONS),
+          "speech": ("compact", *REVISIONS), "boundaries": REVISIONS}
 
 
 def extra():

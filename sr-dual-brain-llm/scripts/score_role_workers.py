@@ -24,8 +24,13 @@ def read(directory, panel, arm, seed, *, first_captures=None):
             or not 1 <= run["parallel_paths"] <= 32):
         raise ValueError("Worker run does not match its label")
     if first_captures is not None:
-        raw = (study.bench.compact(data) + "\n").encode()
-        if raw != (first_captures / name).read_bytes():
+        # A few later serial processes already recorded the run envelope.
+        # Never backfill it in the first captures. Match the rest byte for byte.
+        original = (first_captures / name).read_bytes()
+        expected = data
+        if "run" in json.loads(original):
+            expected = dict(data, run=dict(run, parallel_paths=1))
+        if (study.bench.compact(expected) + "\n").encode() != original:
             raise ValueError(f"Different serial capture for {name}")
     if (data["complete"] is not True or type(data["blocked"]) is not int or data["blocked"] != 0
             or data["fixture"] != study.FIXTURES[panel] or data["runtime"] != study.ENGINES[arm]):
@@ -153,7 +158,10 @@ def score(directory, *, first_captures=None):
             obs[arm] = a
         revision = compare(obs["speech"], obs["boundaries"])
         forms = compare(obs["boundaries"], obs["forms"])
-        panels[panel] = dict(summary=summary, speech_to_boundaries=revision, boundaries_to_forms=forms)
+        repeat = compare(obs["forms"], obs["repeat"])
+        panels[panel] = dict(summary=summary, speech_to_boundaries=revision, boundaries_to_forms=forms,
+                             forms_to_repeat=repeat)
+        checks[panel + "_repeat"] = protected(summary["repeat"], repeat)
         checks[panel + "_forms"] = protected(summary["forms"], forms)
         checks[panel + "_seeds"] = all(v["repeatable"] for v in summary.values())
         if "direction" in obs:
