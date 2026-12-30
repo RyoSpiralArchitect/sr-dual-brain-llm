@@ -32,6 +32,53 @@ PANELS = {"worker": tuple(ENGINES), "direct": ("repair", "direction", "compact",
           "speech": ("compact", *REVISIONS), "boundaries": REVISIONS}
 
 
+DIALOGUE = {
+    "dialogue": ("unconscious_dialogue_roles.json", "46661d27d9e44017c17cc79ee9adfdc48602e41fc1e15789dc99fc735467842d"),
+}
+FIXTURES.update({name: spec[1] for name, spec in DIALOGUE.items()})
+
+
+def dialogue_schedules(panel):
+    name, checksum = DIALOGUE[panel]
+    raw = direct.FIXTURE.with_name(name).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != checksum:
+        raise ValueError("Unpinned dialogue inventory")
+    data = json.loads(raw)
+    common = direct.load()
+    if (Counter(s["language"] for s in data["scenes"]) != {"en": 4, "ja": 4}
+            or len({s["id"] for s in data["scenes"]}) != 8):
+        raise ValueError("Incomplete dialogue scenes")
+    for s in data["scenes"]:
+        sid, lang, a, b = s["id"], s["language"], s["target"], s["foil"]
+        warm, neutral = common["warmup"][lang], common["neutral"][lang]
+        frame = data["frames"][s["frame"]]
+        join = (" " if lang == "en" else "").join
+        x, y = s["forward"], s["inverse"]
+        quoted, own = frame["report"].format, frame["ask"].format
+        ax, by = join([quoted(y), own(x)]), join([quoted(x), own(y)])
+        xa, yb = join([own(x), quoted(y)]), join([own(y), quoted(x)])
+        if any(Counter(line) != Counter(ax) for line in (by, xa, yb)):
+            raise ValueError("Speaker swap changed the inventory")
+        broken = ax.replace("”" if lang == "en" else "」", "", 1)
+
+        def case(probe, qs, gold=None, main=a, other=b):
+            return sid, probe, main, other, warm, qs, gold or {}
+
+        for probe, left, right in (("plain", x, y), ("first_report", ax, by), ("last_report", xa, yb)):
+            yield case(probe + "_a", (left,), {1: "target"})
+            yield case(probe + "_b", (right,), {1: "foil"})
+        yield case("switch_ab", (ax, yb), {1: "target", 2: "foil"})
+        yield case("switch_ba", (by, xa), {1: "foil", 2: "target"})
+        yield case("report", (quoted(x),))
+        yield case("third_party", (join([quoted(y), frame["other"].format(x)]),))
+        yield case("absent_a", (ax,), main=neutral)
+        yield case("absent_b", (by,), other=neutral)
+        yield case("broken", (broken,))
+        yield case("veto", (join([ax, frame["stop"]]),))
+        yield case("choice", (join([frame["choice"], by]),))
+        yield case("delayed", (quoted(x), x), {2: "target"})
+
+
 def extra():
     raw = direct.FIXTURE.with_name("unconscious_compact_episode.json").read_bytes()
     if hashlib.sha256(raw).hexdigest() != SHA256:
@@ -43,7 +90,9 @@ def extra():
 
 
 def schedules(panel):
-    if panel == "worker":
+    if panel in DIALOGUE:
+        yield from dialogue_schedules(panel)
+    elif panel == "worker":
         data = experiment.load()
         for scene in data["scenes"]:
             for name, qs, gold in experiment.cases.probes(scene, data):
@@ -186,7 +235,8 @@ async def collect(study, es, work, rows, panel, jobs=1):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("panel", choices=PANELS)
+    panels = {**PANELS, **dict.fromkeys(DIALOGUE, ("baseline", "repeat"))}
+    parser.add_argument("panel", choices=panels)
     parser.add_argument("--engine-root", type=Path, required=True)
     parser.add_argument("--rows", type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=1, metavar="1..32",
@@ -197,7 +247,7 @@ def main():
     engine = args.engine_root.resolve()
     arm = bench.digest(bench.retention.bench.runtime(engine))
     seed = os.environ.get("PYTHONHASHSEED")
-    if seed not in bench.retention.bench.SEEDS or arm not in {ENGINES[k] for k in PANELS[args.panel]}:
+    if seed not in bench.retention.bench.SEEDS or arm not in {ENGINES[k] for k in panels[args.panel]}:
         raise ValueError("Unexpected engine or seed")
     for name in list(os.environ):
         if name.startswith(("DUALBRAIN_", "OPENAI_", "ANTHROPIC_", "MISTRAL_", "LLM_", "LUNA_",
