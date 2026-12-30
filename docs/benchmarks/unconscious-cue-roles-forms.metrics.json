@@ -1,0 +1,204 @@
+{
+  "boundaries": {
+    "clean": 256,
+    "decisions": 256,
+    "exact": 256,
+    "false_activation": 0,
+    "hits": 128,
+    "omitted": 0,
+    "order_disagreement": 0,
+    "unwanted": 128,
+    "wanted": 128,
+    "wrong_source": 0
+  },
+  "changed": {
+    "boundaries": {
+      "0": [
+        [
+          "en1002",
+          "close"
+        ]
+      ],
+      "818": [
+        [
+          "en1002",
+          "close"
+        ]
+      ]
+    },
+    "roles": {
+      "0": [
+        [
+          "ja302",
+          "authored"
+        ],
+        [
+          "ja305",
+          "authored"
+        ]
+      ],
+      "818": [
+        [
+          "ja302",
+          "authored"
+        ],
+        [
+          "ja305",
+          "authored"
+        ]
+      ]
+    }
+  },
+  "checks": {
+    "boundaries": true,
+    "context": true,
+    "direction": true,
+    "fresh": true,
+    "literal": true,
+    "new_words": true,
+    "proposals": true,
+    "returns": true,
+    "roles": true,
+    "same_word": true,
+    "speech": true,
+    "transfer": true,
+    "weak_clues": true
+  },
+  "engines": {
+    "boundaries": "d6004b8382955e74b6beb4ee130df30e86193c3c6c57084a30b06429782d369e",
+    "forms": "0437ed5ebc5911a5da67a04b76f172411a213b049f8fab5495da738d26fd1951"
+  },
+  "forms_pass": true,
+  "literal": {
+    "boundaries": "3250aa3b09da85ad50a9ab9617847fa15e0e92799bfa613ac847c7ae52970c90",
+    "forms": "3250aa3b09da85ad50a9ab9617847fa15e0e92799bfa613ac847c7ae52970c90"
+  },
+  "observations": {
+    "boundaries": {
+      "boundaries": {
+        "0": "8276b63f902a64e2a25d77c358af72cd94d7ea85b78496232a10a73041f62212",
+        "818": "d91d6361fe257fe478594a1b5908bf39e87169fe2583ed4d5526e063687026de"
+      },
+      "forms": {
+        "0": "04109b0ea8578b8f05eb1815163f257e6018f2724c08d03e82f52134b7b44d65",
+        "818": "47df70af3596cb5689cbcb4f3f422797d46dba4d2509601ce67803f5a9568b96"
+      }
+    },
+    "context": {
+      "boundaries": {
+        "0": "3fee32bd16f373fcb0d0e7d725eb4d421f3899ac82ce02c21aa43059f3fbb8dd",
+        "818": "7c70b7f5beffa20de43142da4ad4b9dae936ba549c95ab36404b5d7018f029ec"
+      },
+      "forms": {
+        "0": "3fee32bd16f373fcb0d0e7d725eb4d421f3899ac82ce02c21aa43059f3fbb8dd",
+        "818": "7c70b7f5beffa20de43142da4ad4b9dae936ba549c95ab36404b5d7018f029ec"
+      }
+    },
+    "direction": {
+      "boundaries": {
+        "0": "ef2dcf461f13f9fff17a30e38cbbac34b5f7c9f03fc02785a12e36bb9fe1f8c8",
+        "818": "f1db50f8d30c502cf5e084861177fdc55f96960858341d035076013c5dccb0e1"
+      },
+      "forms": {
+        "0": "ef2dcf461f13f9fff17a30e38cbbac34b5f7c9f03fc02785a12e36bb9fe1f8c8",
+        "818": "f1db50f8d30c502cf5e084861177fdc55f96960858341d035076013c5dccb0e1"
+      }
+    },
+    "fresh": {
+      "boundaries": {
+        "0": "284ede097fb8e30452c9b42ad70de543bb380bc0aa21fb242156f3211abf59b6",
+        "818": "5af5a7e197c1d97739692a1d53444e7682d068560550084e508c27815708a8ba"
+      },
+      "forms": {
+        "0": "284ede097fb8e30452c9b42ad70de543bb380bc0aa21fb242156f3211abf59b6",
+        "818": "5af5a7e197c1d97739692a1d53444e7682d068560550084e508c27815708a8ba"
+      }
+    },
+    "new_words": {
+      "boundaries": {
+        "0": "128b3d0da7523edc8cc70ef42d7879bfe909d919ad283b68c887d64670c321e2",
+        "818": "2351a076cefd9297103bc5cd4dd8f349e6a60a2b287674ccb3a66c80cdd03d30"
+      },
+      "forms": {
+        "0": "128b3d0da7523edc8cc70ef42d7879bfe909d919ad283b68c887d64670c321e2",
+        "818": "2351a076cefd9297103bc5cd4dd8f349e6a60a2b287674ccb3a66c80cdd03d30"
+      }
+    },
+    "returns": {
+      "boundaries": {
+        "0": "d04c6846aece253ec9f65ae9e0b0ac33795aa8a37d6e091a401bf58fab1432c5",
+        "818": "ca7879d09be933da0729ec3f952554c5b3e7fc7f37aca681b50b768efbb07768"
+      },
+      "forms": {
+        "0": "d04c6846aece253ec9f65ae9e0b0ac33795aa8a37d6e091a401bf58fab1432c5",
+        "818": "ca7879d09be933da0729ec3f952554c5b3e7fc7f37aca681b50b768efbb07768"
+      }
+    },
+    "roles": {
+      "boundaries": {
+        "0": "dc70636568061827f8e5c3169ef28d0d078be9f4e0a8b25c018abb108f71bbc4",
+        "818": "85484768777717b32281f8c6f54cf39881e5fb53a6082ae616aaa5726f205090"
+      },
+      "forms": {
+        "0": "d58f0908c918ee364314ceaabd5b2b3534136e623567c3f5de7437a209c20f6f",
+        "818": "59bf78a0a48a000ee9a21c57bdb9cc6084c4a6dbc1794b7c5953d0bb5386020e"
+      }
+    },
+    "same_word": {
+      "boundaries": {
+        "0": "fc96882c7fc10cefa3da4251c8829ebbf698b7235c1b20f96aa68326eca4a66d",
+        "818": "2c52c357ad21b85044eebb46cf1bce803dc129139f278cfd12dc3e693141b156"
+      },
+      "forms": {
+        "0": "fc96882c7fc10cefa3da4251c8829ebbf698b7235c1b20f96aa68326eca4a66d",
+        "818": "2c52c357ad21b85044eebb46cf1bce803dc129139f278cfd12dc3e693141b156"
+      }
+    },
+    "speech": {
+      "boundaries": {
+        "0": "7c6930783ee397d92965914644bf500c90f028e98fee9bf4fe0dee8b2fb2b788",
+        "818": "f02c935017ccd1de43205cdcea9414a782a928d464de709ab8a4ab22a2e05dd6"
+      },
+      "forms": {
+        "0": "7c6930783ee397d92965914644bf500c90f028e98fee9bf4fe0dee8b2fb2b788",
+        "818": "f02c935017ccd1de43205cdcea9414a782a928d464de709ab8a4ab22a2e05dd6"
+      }
+    },
+    "transfer": {
+      "boundaries": {
+        "0": "2d20bebfeb14ca8a01258d4865ab10f1816dd04e68b11a545e3ccb5a739251c5",
+        "818": "25190329ede34cd80c91a3778ed8703202b623c4416a146c05ca4513c577d7c6"
+      },
+      "forms": {
+        "0": "2d20bebfeb14ca8a01258d4865ab10f1816dd04e68b11a545e3ccb5a739251c5",
+        "818": "25190329ede34cd80c91a3778ed8703202b623c4416a146c05ca4513c577d7c6"
+      }
+    }
+  },
+  "roles": {
+    "cases": 640,
+    "clean": 640,
+    "correct": {
+      "detour": 128,
+      "foil": 32,
+      "target": 224
+    },
+    "early": 0,
+    "latent": 576,
+    "missing": 0,
+    "negatives": 320,
+    "order_disagreement": 0,
+    "positives": 320,
+    "qa": 640,
+    "repeat": 0,
+    "scheduled": {
+      "detour": 128,
+      "foil": 32,
+      "target": 224
+    },
+    "unwanted": 0,
+    "warmup": 0,
+    "wrong": 0,
+    "wrong_source": 0
+  }
+}
