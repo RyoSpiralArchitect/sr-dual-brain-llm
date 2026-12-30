@@ -27,7 +27,7 @@ from collections import deque
 from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
-from .hippocampal_roles import bound_collision, different_partners, opposed_uses, word_use
+from .hippocampal_roles import bound_collision, different_partners, names_noun, opposed_uses, word_use
 from .memory_clarification import MissingEvidenceCondition, record_choice_clarifications
 from .memory_evidence import request_memory_context
 
@@ -818,6 +818,10 @@ class PrefrontalCortex:
     @staticmethod
     def incidental_recall_role(question: str, source: str, rival: str, anchor: str, overlap: str) -> bool:
         """Can this occurrence be discounted as a vote for a different episode?"""
+        if anchor == overlap:
+            # One surface form with two owners. The current utterance must
+            # name the pending noun and contradict the other word use.
+            return names_noun(question, source, anchor) and opposed_uses(question, rival, overlap)
         roles = bound_collision(question, source, rival, anchor, overlap)
         if not roles:
             return False

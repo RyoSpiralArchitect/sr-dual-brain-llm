@@ -175,7 +175,7 @@ def _competing_clues(single: dict[int, str], sources: dict[int, str],
 
 
 def _resolve_collision(single: dict[int, str], sources: dict[int, str], seeds: list[LatentSeed],
-                       question: str, pending: WeakCue | None) -> dict[int, str]:
+                       question: str, focus: frozenset[str], pending: WeakCue | None) -> dict[int, str]:
     """An incidental frame can age a cue. Only independent clues can release it."""
     if len(single) == 1:
         i, word = next(iter(single.items()))
@@ -194,7 +194,8 @@ def _resolve_collision(single: dict[int, str], sources: dict[int, str], seeds: l
             continue
         j = next(index for index in single if index != i)
         overlap = single[j]
-        if (anchor != overlap and anchor not in pending.terms and seed.incubated and seed.salient
+        if (anchor not in pending.terms and seed.incubated and seed.salient
+                and (anchor != overlap or content_tokens(focus - {anchor}))
                 and _strong(anchor) and _strong(overlap) and _linked(sources[i], pending.terms | {anchor})
                 and PrefrontalCortex.incidental_recall_role(question, sources[i], sources[j], anchor, overlap)):
             return {i: anchor}
@@ -328,9 +329,12 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
         pending = None
     weak, peak, incidental = None, 0, False
     if not plausible and intent.disposition == "neutral":
-        competitors = _competing_clues(single, sources, focus, pending)
-        if not matches and len(competitors) == len(single) and not intent.excluded:
-            competitors = _resolve_collision(competitors, sources, seeds, content, pending)
+        # Resolve grounded differences before reducing shared words to an
+        # undirected overlap. Preserve the full set if the roles are unclear.
+        candidates = single
+        if not matches and not intent.excluded:
+            candidates = _resolve_collision(single, sources, seeds, content, focus, pending)
+        competitors = _competing_clues(candidates, sources, focus, pending)
         if not competitors:
             weak = pending.faded() if pending else None
             # Only a discarded overlap with independent material qualifies.

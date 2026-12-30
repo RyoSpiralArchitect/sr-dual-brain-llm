@@ -167,3 +167,16 @@ def opposed_uses(question: str, source: str, word: str) -> bool:
     verb, noun = (current, stored) if current.predicative else (stored, current)
     return bool(verb.slot in {"predicate", "action"} and noun.slot not in {"modifier", "dependent"}
                 and verb.partner and content_tokens([verb.partner]))
+
+
+def names_noun(question: str, source: str, word: str) -> bool:
+    """Positive binding needs an explicit nominal subject, not a bare mention."""
+    stored, current = word_use(source, word), word_use(question, word)
+    if not stored or not current or stored.slot not in {"noun", "subject", "object", "property"}:
+        return False
+    if current.slot == "subject":
+        return True
+    if current.slot == "noun" and re.fullmatch(_JA_WORD, word):
+        head = re.sub(r"^(?:この|その|あの)", "", _JA_LEAD.sub("", question, count=1))
+        return head.startswith(word) and head[len(word):].startswith(("は", "が", "を", "の", "で", "に"))
+    return False
