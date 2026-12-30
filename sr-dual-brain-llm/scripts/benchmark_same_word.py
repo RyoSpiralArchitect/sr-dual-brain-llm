@@ -24,16 +24,27 @@ PINS = {
 
 FIXTURE = Path(__file__).resolve().parents[1] / "examples/unconscious_same_word.json"
 SHA256 = "541aa8d6142734fa34f6e05469e05f977e07d1d3def6639d558c519c165d179b"
+REPAIR_PINS = {
+    "clause": PINS["clause"],
+    "owner": PINS["owner"],
+    "repair": "6c2888ea3a96bb180d4bd4d9c1cc37948e0a27cfe38e192734fa3ea3417efad3",
+}
+INVENTORIES = {
+    "same_word": (FIXTURE, SHA256, 8),
+    "new_words": (FIXTURE.with_name("unconscious_role_repair.json"),
+                  "2c08c59fe122979b67ae3b22bae993644a7c0022e8d11f97b2df0c5336c2d489", 4),
+}
 
 
-def load():
-    raw = FIXTURE.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != SHA256:
+def load(panel="same_word"):
+    path, checksum, per_language = INVENTORIES[panel]
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != checksum:
         raise ValueError("Unpinned same-word inventory")
     data = json.loads(raw)
     scenes = data["scenes"]
-    if (Counter(s["language"] for s in scenes) != {"en": 8, "ja": 8}
-            or any(len({s[k] for s in scenes}) != 16 for k in ("id", "word", "target", "action", "peer"))):
+    if (Counter(s["language"] for s in scenes) != {"en": per_language, "ja": per_language}
+            or any(len({s[k] for s in scenes}) != per_language * 2 for k in ("id", "word", "target", "action", "peer"))):
         raise ValueError("Incomplete word inventory")
     return data
 
@@ -114,7 +125,7 @@ async def collect(study, data, capture):
                                  **trace, warmup=premature, sixth=branch.sixth))
 
 
-def main():
+def main(panel, pins):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine-root", type=Path, required=True)
     parser.add_argument("--rows", type=Path, required=True)
@@ -122,7 +133,7 @@ def main():
     engine = args.engine_root.resolve()
     runtime = bench.retention.bench.runtime(engine)
     seed = os.environ.get("PYTHONHASHSEED")
-    if seed not in bench.retention.bench.SEEDS or digest(runtime) not in PINS.values():
+    if seed not in bench.retention.bench.SEEDS or digest(runtime) not in pins.values():
         raise ValueError("Unpinned engine or seed")
     sys.path.insert(0, str(engine / "scripts"))
     import benchmark_unconscious_intent_echo as study
@@ -132,12 +143,12 @@ def main():
         for k, mod in sys.modules.items() if k.startswith("core.") and getattr(mod, "__file__", None)
     ):
         raise ValueError("Mixed controller checkouts")
-    record = dict(runtime=runtime, hash_seed=seed, fixture=SHA256, complete=False, orders={},
+    record = dict(runtime=runtime, hash_seed=seed, fixture=INVENTORIES[panel][1], complete=False, orders={},
                   refused={}, blocked_requests=None)
     with args.rows.open("x", encoding="utf-8") as file:
         try:
             with study.forbid_provider_network() as guard:
-                asyncio.run(collect(study, load(), record))
+                asyncio.run(collect(study, load(panel), record))
             record.update(complete=True, blocked_requests=guard.blocked_requests)
         finally:
             print(compact(record), file=file)
@@ -145,13 +156,19 @@ def main():
 
 if __name__ == "__main__":
     task = sys.argv.pop(1)
+    pins = PINS
+    if task == "repair":
+        task = sys.argv.pop(1)
+        pins = REPAIR_PINS
     if task == "recheck":
-        bench.retention.bench.main(fingerprints=PINS)
+        bench.retention.bench.main(fingerprints=pins)
     elif task == "returns":
-        bench.retention.main(pins=PINS)
+        bench.retention.main(pins=pins)
     elif task in ("roles", "transfer"):
-        bench.main(pins=PINS, arms=tuple(PINS), fixture=previous if task == "transfer" else None)
+        bench.main(pins=pins, arms=tuple(pins), fixture=previous if task == "transfer" else None)
     elif task == "word":
-        main()
+        main("same_word", pins)
+    elif task == "new_words" and pins is REPAIR_PINS:
+        main(task, pins)
     else:
-        raise SystemExit("Expected recheck, returns, roles, transfer or word")
+        raise SystemExit("Expected recheck, returns, roles, transfer, word or repair new_words")

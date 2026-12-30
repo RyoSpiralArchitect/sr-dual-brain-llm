@@ -21,10 +21,10 @@ EDGES = (("clause", "inhibit"), ("inhibit", "owner"), ("clause", "owner"))
 NEGATIVES = ("verb_absent", "verb_resident", "verb_arrives")
 
 
-def validate(record, arm, seed, plan):
+def validate(record, arm, seed, plan, *, pins=PINS, fixture=experiment.SHA256):
     orders = experiment.bench.retention.ORDERS
-    if (record["complete"] is not True or record["fixture"] != experiment.SHA256
-            or record["hash_seed"] != seed or digest(record["runtime"]) != PINS[arm]
+    if (record["complete"] is not True or record["fixture"] != fixture
+            or record["hash_seed"] != seed or digest(record["runtime"]) != pins[arm]
             or type(record["blocked_requests"]) is not int or record["blocked_requests"] != 0
             or set(record["refused"]) != set(orders)):
         raise ValueError("Unpinned or incomplete word study")
@@ -53,16 +53,17 @@ def summarize(rows):
     return dict(first.summarize(rows), two_owners=len(live), two_clean=sum(map(grade.clean, live)))
 
 
-def primary(directory):
-    data = experiment.load()
+def primary(directory, *, panel="same_word", pins=PINS, edges=EDGES):
+    data = experiment.load(panel)
+    checksum = experiment.INVENTORIES[panel][1]
     plan = [experiment.bench.retention.metadata(s, name, questions, gold)
             for s in data["scenes"] for name, _, questions, gold in experiment.probes(s, data)]
     arms, reports = {}, {}
-    for arm in PINS:
+    for arm in pins:
         observations = {}
         for seed in first.SEEDS:
-            record = grade.read(directory / "same_word" / f"{arm}.{seed}.json")
-            pairs = validate(record, arm, seed, plan)
+            record = grade.read(directory / panel / f"{arm}.{seed}.json")
+            pairs = validate(record, arm, seed, plan, pins=pins, fixture=checksum)
             observations[seed] = digest([record["orders"], record["refused"]])
             if seed == first.SEEDS[0]:
                 arms[arm] = pairs
@@ -79,7 +80,7 @@ def primary(directory):
             by_language={l: summarize([p for p in rows if p[0]["language"] == l]) for l in ("en", "ja")},
             by_probe=by_probe, observations=observations, repeatable=len(set(observations.values())) == 1,
             remaining=[[p[0]["scene"], p[0]["probe"]] for p in rows if not grade.clean(p)])
-    return dict(arms=reports, paired={a + "_to_" + b: previous.compare(arms[a], arms[b]) for a, b in EDGES})
+    return dict(arms=reports, paired={a + "_to_" + b: previous.compare(arms[a], arms[b]) for a, b in edges})
 
 
 def score(directory):

@@ -9,8 +9,9 @@ from scripts import score_same_word as score
 from test_cue_roles import sample
 
 
-def test_all_declared_owners_really_do_share_exactly_one_word():
-    data = bench.load()
+@pytest.mark.parametrize("panel", bench.INVENTORIES)
+def test_all_declared_owners_really_do_share_exactly_one_word(panel):
+    data = bench.load(panel)
     endings = set()
     for scene in data["scenes"]:
         keys = {k: _terms(normalize_name(scene[k])) for k in ("noun", "verb", "target", "action", "peer")}
@@ -28,7 +29,7 @@ def test_all_declared_owners_really_do_share_exactly_one_word():
         assert index["verb_resident"][1] == index["verb_absent"][1]
         assert index["arrives"][1][4] == index["resident"][0] == index["aside"][1][-1]
         endings.update((scene["noun"], scene["verb"]))
-    assert len(endings) == 32
+    assert len(endings) == len(data["scenes"]) * 2
 
 
 def test_owner_observations_do_not_impute_a_missing_detour(monkeypatch):
