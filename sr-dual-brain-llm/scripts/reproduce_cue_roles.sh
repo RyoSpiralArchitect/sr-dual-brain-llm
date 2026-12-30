@@ -60,6 +60,22 @@ for seed in 0 818; do
     done
 done
 
+
+# Preserve the first failure of every arm, including the 340 observed paths.
+mkdir "$folder/interrupted"
+git show "c7468bd02fa356d12d19cb720fe072c6d889748b:$scripts/benchmark_cue_roles.py" > "$folder/interrupted/collector.py"
+export PYTHONHASHSEED=0
+for arm in baseline grammar bound shortcut; do
+    variant=$arm
+    if [ "$arm" = shortcut ]; then variant=bound; fi
+    rc=0
+    PYTHONPATH="$scripts" "$python_bin" "$folder/interrupted/collector.py" --arm "$arm" \
+        --engine-root "$folder/engines/$variant/$src" --rows "$folder/interrupted/$arm.0.json" \
+        2> "$folder/interrupted/$arm.log" || rc=$?
+    test "$rc" -eq 1
+    grep -q '^ValueError: Source deposit failed$' "$folder/interrupted/$arm.log"
+done
+
 for seed in 0 818; do
     export PYTHONHASHSEED=$seed
     for arm in baseline grammar bound shortcut; do
@@ -71,6 +87,9 @@ for seed in 0 818; do
     done
 done
 
-"$python_bin" "$scripts/score_cue_roles.py" "$folder" > "$folder/roles.json"
+# The complete-coverage check fails, even when the run reproduces exactly.
+rc=0
+"$python_bin" "$scripts/score_cue_roles.py" "$folder" > "$folder/roles.json" || rc=$?
+test "$rc" -eq 1
 cmp "$folder/roles.json" docs/benchmarks/unconscious-cue-roles.metrics.json
 echo "Reproduced role histories and earlier comparisons."

@@ -60,8 +60,16 @@ async def collect(study, data, record):
     for order in retention.ORDERS:
         setup = retention.bench.setup_order(study, order)
         rows = record["orders"][order] = []
+        refused = record["refused"][order] = []
         for scene in data["scenes"]:
-            field, traces, premature = setup("intent", scene, False, [data["warmup"][scene["language"]]], native=True)
+            try:
+                field, traces, premature = setup(
+                    "intent", scene, False, [data["warmup"][scene["language"]]], native=True)
+            except ValueError as exc:
+                if str(exc) != "Source deposit failed":
+                    raise
+                refused.append(scene["id"])
+                continue
             state = field.memory_state()
             for probe in cases.probes(scene, data):
                 branch = branch_type(field.fork(), traces)
@@ -99,7 +107,7 @@ def main():
     # locality and support gates all still run. The patch ends with this run.
     bypass = patch.object(PrefrontalCortex, "incidental_recall_role", staticmethod(lambda *_: True))
     record = dict(arm=arm, shortcut=shortcut, fixture=cases.SHA256, runtime=runtime, hash_seed=seed,
-                  complete=False, orders={}, blocked_requests=None)
+                  complete=False, orders={}, refused={}, blocked_requests=None)
     with args.rows.open("x", encoding="utf-8") as file:
         guard = None
         try:

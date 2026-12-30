@@ -72,7 +72,8 @@ def sample(monkeypatch):
     files = {"core/fake": "fixture"}
     monkeypatch.setitem(score.PINS, "bound", bench.digest(files))
     record = dict(arm="bound", shortcut=False, complete=True, runtime=files, hash_seed="0",
-                  blocked_requests=0, fixture=cases.SHA256, orders={k: deepcopy(rows) for k in old.ORDERS})
+                  blocked_requests=0, fixture=cases.SHA256, refused={k: [] for k in old.ORDERS},
+                  orders={k: deepcopy(rows) for k in old.ORDERS})
     return record, ("bound", "0", plan)
 
 
@@ -96,6 +97,7 @@ def test_second_return_does_not_hide_a_miss_and_a_reversal_requires_both_orders(
 
 
 @pytest.mark.parametrize("tamper", [
+    lambda a: a["refused"]["target_first"].append("en301"),
     lambda a: a.update(arm="shortcut"),
     lambda a: a.update(shortcut=True),
     lambda a: a.update(blocked_requests=False),

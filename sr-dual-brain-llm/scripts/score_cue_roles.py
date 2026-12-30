@@ -28,7 +28,13 @@ def validate(record, arm, seed, plan):
             or record["complete"] is not True or digest(record["runtime"]) != PINS["bound" if shortcut else arm]
             or type(record["blocked_requests"]) is not int or record["blocked_requests"] != 0):
         raise ValueError("Unpinned or incomplete role run")
-    pairs = path.validate_orders(record, plan)
+    if set(record["refused"]) != set(path.experiment.ORDERS):
+        raise ValueError("Incomplete coverage log")
+    a, b = [record["refused"][key] for key in path.experiment.ORDERS]
+    scenes = dict.fromkeys(p["scene"] for p in plan)
+    if a != b or a != [s for s in scenes if s in a] or len(a) == len(scenes):
+        raise ValueError("Unpaired or invalid deposit refusals")
+    pairs = path.validate_orders(record, [p for p in plan if p["scene"] not in a])
     for pair in pairs:
         for row in pair:
             seen = row["sixth"]
@@ -89,19 +95,36 @@ def compare(before, after):
                 scenes_down=sum(v < 0 for v in delta.values()))
 
 
+def interrupted_prefix(directory, arm, complete):
+    initial = path.read(directory / "interrupted" / f"{arm}.0.json")
+    first = path.experiment.ORDERS[0]
+    prefix = initial["orders"][first]
+    if (initial["complete"] is not False or set(initial["orders"]) != {first}
+            or len(prefix) != 340 or prefix[-1]["scene"] != "ja301"
+            or prefix != complete["orders"][first][:len(prefix)]
+            or any(initial[k] != complete[k] for k in
+                   ("hash_seed", "arm", "shortcut", "runtime", "fixture", "blocked_requests"))):
+        raise ValueError("Incomplete runs differ from the observed prefix")
+    return digest(initial)
+
+
 def primary(directory):
     data = cases.load()
     plan = [experiment.retention.metadata(s, *probe) for s in data["scenes"] for probe in cases.probes(s, data)]
     focus = {s["id"]: s["focus"] for s in data["scenes"]}
-    reports, arms = {}, {}
+    reports, arms, coverage = {}, {}, None
     for arm in experiment.ARMS:
         observations = {}
         for seed in SEEDS:
             record = path.read(directory / "roles" / f"{arm}.{seed}.json")
             pairs = validate(record, arm, seed, plan)
+            if coverage is not None and coverage != record["refused"]:
+                raise ValueError("Different coverage among conditions")
+            coverage = record["refused"]
             observations[seed] = digest(record["orders"])
             if seed == SEEDS[0]:
                 arms[arm] = pairs
+                first_digest = interrupted_prefix(directory, arm, record)
         rows = arms[arm]
         collision = [p for p in rows if p[0]["probe"] in cases.COLLISIONS]
         probes = {}
@@ -112,6 +135,7 @@ def primary(directory):
                                 live_at_six=sum(map(live, group)))
         reports[arm] = dict(
             summary=summarize(rows), audit=audit(rows), by_probe=probes, reversal=contrast(rows),
+            interrupted_digest=first_digest,
             by_language={v: summarize([p for p in rows if p[0]["language"] == v]) for v in ("en", "ja")},
             by_focus={v: summarize([p for p in rows if focus[p[0]["scene"]] == v]) for v in sorted(set(focus.values()))},
             assigned=len(collision), live_at_six=summarize([p for p in collision if live(p)]),
@@ -120,7 +144,9 @@ def primary(directory):
     edges = [("baseline", "grammar"), ("grammar", "bound"), ("baseline", "bound"),
              ("baseline", "shortcut"), ("shortcut", "bound")]
     deltas = {a + "_to_" + b: compare(arms[a], arms[b]) for a, b in edges}
-    return dict(arms=reports, paired=deltas)
+    refused = coverage[path.experiment.ORDERS[0]]
+    return dict(arms=reports, paired=deltas, coverage=dict(assigned=len(plan), refused=refused,
+                observed=len(rows), unavailable=len(plan)-len(rows), first_prefix=340))
 
 
 def unexpected(rows):
@@ -200,6 +226,7 @@ def score(directory):
     delta = new["paired"]["baseline_to_bound"]
     changes = [r["versus_baseline"]["bound"] for r in old.values()]
     checks = {
+        "all_deposits": new["coverage"]["unavailable"] == 0,
         "gains_en_and_ja": all(bound["by_language"][l]["clean"] > base["by_language"][l]["clean"]
                                for l in ("en", "ja")),
         "no_lost_paths": delta["lost"] == 0,
