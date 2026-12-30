@@ -176,9 +176,15 @@ def _competing_clues(single: dict[int, str], sources: dict[int, str],
 
 def _resolve_collision(single: dict[int, str], sources: dict[int, str], seeds: list[LatentSeed],
                        question: str, pending: WeakCue | None) -> dict[int, str]:
-    """Break only a two-way collision at an independently supported release."""
-    if (len(single) != 2 or not pending or len(pending.terms) < 2
-            or pending.strength + CUE_GAIN < CUE_THRESHOLD):
+    """An incidental frame can age a cue. Only independent clues can release it."""
+    if not pending or len(pending.terms) < 2:
+        return single
+    if len(single) == 1:
+        i, word = next(iter(single.items()))
+        if ((seeds[i].seed_id, seeds[i].source_qid) != pending.identity
+                and PrefrontalCortex.repeated_recall_frame(question, sources[i], word)):
+            return {}
+    if len(single) != 2 or pending.strength + CUE_GAIN < CUE_THRESHOLD:
         return single
     for i, anchor in single.items():
         seed = seeds[i]

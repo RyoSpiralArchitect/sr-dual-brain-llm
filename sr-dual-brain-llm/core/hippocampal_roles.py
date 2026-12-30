@@ -15,13 +15,14 @@ class WordUse:
 
     @property
     def predicative(self) -> bool:
-        return self.slot in {"predicate", "attribute"}
+        return self.slot in {"predicate", "attribute", "action", "agent_question"}
 
 
 # Match the entire small clause. Marking one token lets the same patterns
 # describe a stored question and a new one without learning topic names.
 _EN = re.compile(r"[a-z]+(?:[- ][a-z]+){0,15}")
-_COORD = re.compile(r"\b(?:or|and|nor|but|while|versus|vs|either|both|also|plus|except|unless|without)\b")
+_COORD = re.compile(r"\b(?:or|and|nor|but|then|while|whereas|versus|vs|either|both|also|plus|except|unless|without|"
+                    r"although|because|instead|including|before|after|alongside)\b")
 _DET = r"(?:an?|the|this|that|my|our|your|its|these|those)"
 _AUX = r"(?:can|could|will|would|should|may|might|do|does|did)"
 _BE = r"(?:is|are|was|were)"
@@ -42,9 +43,11 @@ def _english(text: str) -> WordUse | None:
     if m := re.fullmatch(rf"{_START}{_DET} {_N} ({_N}) @(?: (?:in|on|to|at|from|by) {_NP})?", text):
         return WordUse("predicate", m[1])
     if m := re.fullmatch(rf"(?:{_START}{_PERSON}|who {_AUX}) @ (?:up )?{_NP}", text):
-        return WordUse("predicate", m[1])
+        return WordUse("action", m[1])
     if re.fullmatch(rf"(?:{_START}{_PERSON}|who {_AUX}) @(?: .+)?", text):
-        return WordUse("predicate")
+        return WordUse("action")
+    if m := re.fullmatch(rf"who @ (?:{_DET} |{_N} )({_N})", text):
+        return WordUse("agent_question", m[1])
     # Explicit subject/object pairs, and the subject of a copular property.
     if m := re.fullmatch(rf"{_START}{_DET} @ {_N} {_DET} ({_N})", text):
         return WordUse("subject", m[1])
@@ -63,9 +66,9 @@ def _english(text: str) -> WordUse | None:
         return WordUse("subject")
     if re.fullmatch(rf"{_PREAMBLE}(?:{_AUX}|{_BE}) {_DET} @(?: .+)?", text):
         return WordUse("subject")
-    if (re.search(rf"(?:^| ){_DET} (?:{_N} ){{0,2}}@$", text)
-            or re.search(rf"(?:^| ){_DET} (?:{_N} )?@ (?:of |for )", text)
-            or re.search(rf"(?:^| ){_DET} @ ", text)):
+    if (re.search(rf"(?:^| ){_DET} @(?: |$)", text)
+            or re.search(rf"(?:^| ){_DET} {_N} @ (?:of |for )", text)
+            or re.fullmatch(rf"who {_N} {_DET} (?:{_N} ){{1,2}}@", text)):
         return WordUse("noun")
     if re.fullmatch(rf"who {_N} (?:{_DET} )?@ {_N}", text):
         return WordUse("modifier")
@@ -74,8 +77,8 @@ def _english(text: str) -> WordUse | None:
 
 _JA_WORD = r"(?:[一-鿿々]+|[ァ-ヺー]+)"
 _JA = re.compile(r"[ぁ-ん一-鿿々ァ-ヺー]{1,64}")
-_JA_PREDICATE = re.compile(r"(?:す[るれべ]|し[たてなまよ]|され|でき|出来|可能)")
-_JA_BOUNDARY = re.compile(r"(?:または|あるいは|それとも|および|それから|もしくは|けれど|けど|一方|と@|や@|も@)")
+_JA_PREDICATE = re.compile(r"(?:す[るれべ]|し[たてなまよ]|され|でき)")
+_JA_BOUNDARY = re.compile(r"(?:または|あるいは|それとも|および|それから|もしくは|けれど|けど|一方|てから|て次に|ついでに|と@|や@|も@)")
 
 
 def _japanese(text: str) -> WordUse | None:
@@ -83,9 +86,11 @@ def _japanese(text: str) -> WordUse | None:
         return None
     left, _, right = text.partition("@")
     if _JA_PREDICATE.match(right):
-        m = re.fullmatch(rf"(?:この|その|あの)?({_JA_WORD})(?:を|が|で|は|に|から)(?:は)?", left)
+        m = re.fullmatch(rf"(?:この|その|あの)?({_JA_WORD})(?:を|が|で|は|に|から|では|には)", left)
         return WordUse("predicate", m[1] if m else None)
-    if not right or right.startswith(("は", "が", "の", "に", "を", "で", "から", "って", "です")):
+    if right.startswith(("と", "や", "も")):
+        return None
+    if not right or right.startswith(("は", "が", "の", "に", "を", "で", "から", "って")):
         if m := re.fullmatch(rf"(?:この|その|あの)?({_JA_WORD})の", left):
             return WordUse("property", m[1])
         return WordUse("noun")
@@ -106,6 +111,12 @@ def word_use(text: str, word: str) -> WordUse | None:
     if len(hits) != 1:
         return None
     return analyse(text[:hits[0].start()] + "@" + text[hits[0].end():])
+
+
+def different_partners(past: WordUse, current: WordUse) -> bool:
+    """Compare two explicit content nouns. Unspecified partners never differ."""
+    a, b = past.partner, current.partner
+    return bool(a and b and len(content_tokens([a, b])) == 2)
 
 
 def bound_collision(

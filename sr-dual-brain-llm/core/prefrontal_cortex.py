@@ -27,7 +27,7 @@ from collections import deque
 from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
-from .hippocampal_roles import bound_collision
+from .hippocampal_roles import bound_collision, different_partners, word_use
 from .memory_clarification import MissingEvidenceCondition, record_choice_clarifications
 from .memory_evidence import request_memory_context
 
@@ -819,7 +819,25 @@ class PrefrontalCortex:
         if not roles:
             return False
         past, current = roles
-        return past.predicative != current.predicative
+        if past.predicative != current.predicative:
+            return True
+        # The same action can describe a different concrete subject. With
+        # a pronoun alone, swapping a direct object is too weak to decide.
+        if current.slot == "predicate" and past.slot in {"predicate", "action"}:
+            return different_partners(past, current)
+        if current.slot == past.slot == "property":
+            return different_partners(past, current)
+        # A previous subject is now secondary to the named anchor.
+        return past.slot == "subject" and current.slot in {"object", "dependent"}
+
+    @staticmethod
+    def repeated_recall_frame(question: str, rival: str, overlap: str) -> bool:
+        """A repeated 'who did X' frame can age a cue but never release one."""
+        if not overlap.endswith(("ed", "s")):
+            return False
+        past, current = word_use(rival, overlap), word_use(question, overlap)
+        return bool(past and current and past.slot == current.slot == "agent_question"
+                    and different_partners(past, current))
 
     @staticmethod
     def should_include_working_memory(question: str) -> bool:
