@@ -1,0 +1,126 @@
+"""Local word use in an episode's question. Nothing here scores or stores a QA."""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+import re
+
+from .hippocampal_lexicon import content_tokens
+
+
+@dataclass(frozen=True)
+class WordUse:
+    """One occurrence and, where explicit, the noun it is bound to."""
+    slot: str
+    partner: str | None = field(default=None, repr=False)
+
+    @property
+    def predicative(self) -> bool:
+        return self.slot in {"predicate", "attribute"}
+
+
+# Match the entire small clause. Marking one token lets the same patterns
+# describe a stored question and a new one without learning topic names.
+_EN = re.compile(r"[a-z]+(?:[- ][a-z]+){0,15}")
+_COORD = re.compile(r"\b(?:or|and|nor|but|while|versus|vs|either|both|also|plus|except|unless|without)\b")
+_DET = r"(?:an?|the|this|that|my|our|your|its|these|those)"
+_AUX = r"(?:can|could|will|would|should|may|might|do|does|did)"
+_BE = r"(?:is|are|was|were)"
+_PREAMBLE = r"(?:(?:when|where|why|which way|how(?: [a-z]+)?) )?"
+_N = r"[a-z]+(?:-[a-z]+)?"
+_NP = rf"(?:{_DET} )?({_N})"
+_START = rf"{_PREAMBLE}{_AUX} "
+_PERSON = r"(?:i|we|you|he|she|it|they)"
+
+
+def _english(text: str) -> WordUse | None:
+    # Which noun performs the action? An unbound pronoun gives no referent.
+    if m := re.fullmatch(rf"{_START}{_DET} ({_N}) be @", text):
+        return WordUse("attribute", m[1])
+    if m := re.fullmatch(_START + _NP + r" @(?: .+)?", text):
+        if not re.fullmatch(rf"{_PERSON}|{_DET}", m[1]):
+            return WordUse("predicate", m[1])
+    if m := re.fullmatch(rf"{_START}{_DET} {_N} ({_N}) @(?: (?:in|on|to|at|from|by) {_NP})?", text):
+        return WordUse("predicate", m[1])
+    if m := re.fullmatch(rf"(?:{_START}{_PERSON}|who {_AUX}) @ (?:up )?{_NP}", text):
+        return WordUse("predicate", m[1])
+    if re.fullmatch(rf"(?:{_START}{_PERSON}|who {_AUX}) @(?: .+)?", text):
+        return WordUse("predicate")
+    # Explicit subject/object pairs, and the subject of a copular property.
+    if m := re.fullmatch(rf"{_START}{_DET} @ {_N} {_DET} ({_N})", text):
+        return WordUse("subject", m[1])
+    if m := re.fullmatch(rf"{_START}{_DET} ({_N}) {_N} {_DET} @", text):
+        return WordUse("object", m[1])
+    if m := re.fullmatch(rf"{_START}{_DET} ({_N}) {_N} {_DET} {_N} of @", text):
+        return WordUse("dependent", m[1])
+    # "a cost for the item", "the width of a table"
+    if m := re.fullmatch(rf"(?:.+ )?{_DET} @ (?:for|of) {_NP}", text):
+        return WordUse("property", m[1])
+    if m := re.fullmatch(rf"(?:what|which) @ {_AUX} {_PERSON} give {_DET} ({_N})(?: {_N})?", text):
+        return WordUse("property", m[1])
+    if re.fullmatch(rf"(?:what|which) @ {_N} {_DET} .+", text):
+        return WordUse("subject")
+    if re.fullmatch(rf"{_PREAMBLE}{_BE} {_DET} {_N} @", text):
+        return WordUse("subject")
+    if re.fullmatch(rf"{_PREAMBLE}(?:{_AUX}|{_BE}) {_DET} @(?: .+)?", text):
+        return WordUse("subject")
+    if (re.search(rf"(?:^| ){_DET} (?:{_N} ){{0,2}}@$", text)
+            or re.search(rf"(?:^| ){_DET} (?:{_N} )?@ (?:of |for )", text)
+            or re.search(rf"(?:^| ){_DET} @ ", text)):
+        return WordUse("noun")
+    if re.fullmatch(rf"who {_N} (?:{_DET} )?@ {_N}", text):
+        return WordUse("modifier")
+    return None
+
+
+_JA_WORD = r"(?:[一-鿿々]+|[ァ-ヺー]+)"
+_JA = re.compile(r"[ぁ-ん一-鿿々ァ-ヺー]{1,64}")
+_JA_PREDICATE = re.compile(r"(?:す[るれべ]|し[たてなまよ]|され|でき|出来|可能)")
+_JA_BOUNDARY = re.compile(r"(?:または|あるいは|それとも|および|それから|もしくは|けれど|けど|一方|と@|や@|も@)")
+
+
+def _japanese(text: str) -> WordUse | None:
+    if _JA_BOUNDARY.search(text):
+        return None
+    left, _, right = text.partition("@")
+    if _JA_PREDICATE.match(right):
+        m = re.fullmatch(rf"(?:この|その|あの)?({_JA_WORD})(?:を|が|で|は|に|から)(?:は)?", left)
+        return WordUse("predicate", m[1] if m else None)
+    if not right or right.startswith(("は", "が", "の", "に", "を", "で", "から", "って", "です")):
+        if m := re.fullmatch(rf"(?:この|その|あの)?({_JA_WORD})の", left):
+            return WordUse("property", m[1])
+        return WordUse("noun")
+    return None
+
+
+def word_use(text: str, word: str) -> WordUse | None:
+    """Unknown, repeated, coordinated or cross-clause uses supply no override."""
+    if len(text) > 160 or not word or len(word) > len(text):
+        return None
+    if _EN.fullmatch(text) and word.isascii() and not _COORD.search(text):
+        tokens, analyse = _N, _english
+    elif _JA.fullmatch(text) and re.fullmatch(_JA_WORD, word):
+        tokens, analyse = _JA_WORD, _japanese
+    else:
+        return None
+    hits = [m for m in re.finditer(tokens, text) if m[0] == word]
+    if len(hits) != 1:
+        return None
+    return analyse(text[:hits[0].start()] + "@" + text[hits[0].end():])
+
+
+def bound_collision(
+    query: str, source: str, rival: str, anchor: str, overlap: str,
+) -> tuple[WordUse, WordUse] | None:
+    """Require the original noun as the new partner of the rival word."""
+    original = word_use(source, anchor)
+    if not original or original.predicative or content_tokens([anchor, overlap]) != {anchor, overlap}:
+        return None
+    current = word_use(query, overlap)
+    past = word_use(rival, overlap)
+    if not current or not past or current.partner != anchor:
+        return None
+    # A second mention anywhere in the query leaves the binding unclear.
+    noun = word_use(query, anchor)
+    if not noun or noun.predicative or " with " in query:
+        return None
+    return past, current

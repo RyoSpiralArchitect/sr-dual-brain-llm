@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 from .hippocampal_lexicon import content_tokens
 from .intent_echo import RecallIntent, parse_intent
 from .memory_scope import MemoryScopeResolver, normalize_name
+from .prefrontal_cortex import PrefrontalCortex
 from .selective_echo import _TERM, _NOISE
 
 if TYPE_CHECKING:
@@ -173,6 +174,25 @@ def _competing_clues(single: dict[int, str], sources: dict[int, str],
     return competing
 
 
+def _resolve_collision(single: dict[int, str], sources: dict[int, str], seeds: list[LatentSeed],
+                       question: str, pending: WeakCue | None) -> dict[int, str]:
+    """Break only a two-way collision at an independently supported release."""
+    if (len(single) != 2 or not pending or len(pending.terms) < 2
+            or pending.strength + CUE_GAIN < CUE_THRESHOLD):
+        return single
+    for i, anchor in single.items():
+        seed = seeds[i]
+        if (seed.seed_id, seed.source_qid) != pending.identity:
+            continue
+        j = next(index for index in single if index != i)
+        overlap = single[j]
+        if (anchor != overlap and anchor not in pending.terms and seed.incubated and seed.salient
+                and _strong(anchor) and _strong(overlap) and _linked(sources[i], pending.terms | {anchor})
+                and PrefrontalCortex.incidental_recall_role(question, sources[i], sources[j], anchor, overlap)):
+            return {i: anchor}
+    return single
+
+
 def _advance(pending: WeakCue | None, source: str, identity: tuple[str, str],
              scope: str | None, terms: frozenset[str]) -> WeakCue | None:
     """One vote per utterance. Do not accumulate scores across source boundaries."""
@@ -296,6 +316,8 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
     weak, peak, incidental = None, 0, False
     if not plausible and intent.disposition == "neutral":
         competitors = _competing_clues(single, sources, focus, pending)
+        if not matches and len(competitors) == len(single) and not intent.excluded:
+            competitors = _resolve_collision(competitors, sources, seeds, content, pending)
         if not competitors:
             weak = pending.faded() if pending else None
             # Only a discarded overlap with independent material qualifies.

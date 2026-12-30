@@ -27,6 +27,7 @@ from collections import deque
 from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
+from .hippocampal_roles import bound_collision
 from .memory_clarification import MissingEvidenceCondition, record_choice_clarifications
 from .memory_evidence import request_memory_context
 
@@ -810,6 +811,15 @@ class PrefrontalCortex:
             if all(shorter.count(label) == focused.count(label) for label in labels):
                 focused = shorter
         return focused
+
+    @staticmethod
+    def incidental_recall_role(question: str, source: str, rival: str, anchor: str, overlap: str) -> bool:
+        """Can this occurrence be discounted as a vote for a different episode?"""
+        roles = bound_collision(question, source, rival, anchor, overlap)
+        if not roles:
+            return False
+        past, current = roles
+        return past.predicative != current.predicative
 
     @staticmethod
     def should_include_working_memory(question: str) -> bool:
