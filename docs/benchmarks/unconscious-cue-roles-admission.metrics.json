@@ -1,0 +1,2629 @@
+{
+  "adaptive": {
+    "arms": {
+      "bound": {
+        "assigned": 640,
+        "audit": {
+          "disagreement": 0,
+          "draft_exposed": 0,
+          "intent_not_first": 0,
+          "leak": 0,
+          "left": 0,
+          "mismatched_consult": 0,
+          "reply_changed": 0,
+          "turns": 8990,
+          "unexpected_markers": 0
+        },
+        "by_language": {
+          "en": {
+            "cases": 320,
+            "clean": 306,
+            "correct": {
+              "detour": 61,
+              "foil": 16,
+              "target": 100
+            },
+            "early": 0,
+            "latent": 274,
+            "missing": 14,
+            "negatives": 160,
+            "order_disagreement": 0,
+            "positives": 160,
+            "qa": 320,
+            "repeat": 0,
+            "scheduled": {
+              "detour": 64,
+              "foil": 16,
+              "target": 112
+            },
+            "unwanted": 0,
+            "warmup": 0,
+            "wrong": 0,
+            "wrong_source": 0
+          },
+          "ja": {
+            "cases": 260,
+            "clean": 255,
+            "correct": {
+              "detour": 52,
+              "foil": 13,
+              "target": 86
+            },
+            "early": 0,
+            "latent": 234,
+            "missing": 5,
+            "negatives": 130,
+            "order_disagreement": 0,
+            "positives": 130,
+            "qa": 260,
+            "repeat": 0,
+            "scheduled": {
+              "detour": 52,
+              "foil": 13,
+              "target": 91
+            },
+            "unwanted": 0,
+            "warmup": 0,
+            "wrong": 0,
+            "wrong_source": 0
+          }
+        },
+        "observations": {
+          "0": "baec3b7dad8cc2dee3d9a95c385f584ed867cb5d93727f3db22fa9eb6b73d74f",
+          "818": "baec3b7dad8cc2dee3d9a95c385f584ed867cb5d93727f3db22fa9eb6b73d74f"
+        },
+        "refused": [
+          "ja302",
+          "ja305",
+          "ja308"
+        ],
+        "remaining": [
+          [
+            "en302",
+            "authored"
+          ],
+          [
+            "en304",
+            "authored"
+          ],
+          [
+            "en307",
+            "authored"
+          ],
+          [
+            "en308",
+            "authored"
+          ],
+          [
+            "en311",
+            "authored"
+          ],
+          [
+            "en312",
+            "authored"
+          ],
+          [
+            "en313",
+            "category"
+          ],
+          [
+            "en313",
+            "authored"
+          ],
+          [
+            "en313",
+            "delayed"
+          ],
+          [
+            "en313",
+            "both"
+          ],
+          [
+            "en313",
+            "aside"
+          ],
+          [
+            "en313",
+            "paraphrase"
+          ],
+          [
+            "en314",
+            "authored"
+          ],
+          [
+            "en316",
+            "authored"
+          ],
+          [
+            "ja301",
+            "authored"
+          ],
+          [
+            "ja304",
+            "authored"
+          ],
+          [
+            "ja312",
+            "authored"
+          ],
+          [
+            "ja314",
+            "authored"
+          ],
+          [
+            "ja316",
+            "authored"
+          ]
+        ],
+        "repeatable": true,
+        "reversal": {
+          "both_clean": 57,
+          "both_clean_live": 57,
+          "both_live": 57,
+          "pairs": 58
+        },
+        "summary": {
+          "cases": 580,
+          "clean": 561,
+          "correct": {
+            "detour": 113,
+            "foil": 29,
+            "target": 186
+          },
+          "early": 0,
+          "latent": 508,
+          "missing": 19,
+          "negatives": 290,
+          "order_disagreement": 0,
+          "positives": 290,
+          "qa": 580,
+          "repeat": 0,
+          "scheduled": {
+            "detour": 116,
+            "foil": 29,
+            "target": 203
+          },
+          "unwanted": 0,
+          "warmup": 0,
+          "wrong": 0,
+          "wrong_source": 0
+        }
+      },
+      "clause": {
+        "assigned": 640,
+        "audit": {
+          "disagreement": 0,
+          "draft_exposed": 0,
+          "intent_not_first": 0,
+          "leak": 0,
+          "left": 0,
+          "mismatched_consult": 0,
+          "reply_changed": 0,
+          "turns": 9920,
+          "unexpected_markers": 0
+        },
+        "by_language": {
+          "en": {
+            "cases": 320,
+            "clean": 320,
+            "correct": {
+              "detour": 64,
+              "foil": 16,
+              "target": 112
+            },
+            "early": 0,
+            "latent": 288,
+            "missing": 0,
+            "negatives": 160,
+            "order_disagreement": 0,
+            "positives": 160,
+            "qa": 320,
+            "repeat": 0,
+            "scheduled": {
+              "detour": 64,
+              "foil": 16,
+              "target": 112
+            },
+            "unwanted": 0,
+            "warmup": 0,
+            "wrong": 0,
+            "wrong_source": 0
+          },
+          "ja": {
+            "cases": 320,
+            "clean": 318,
+            "correct": {
+              "detour": 64,
+              "foil": 16,
+              "target": 110
+            },
+            "early": 0,
+            "latent": 288,
+            "missing": 2,
+            "negatives": 160,
+            "order_disagreement": 0,
+            "positives": 160,
+            "qa": 320,
+            "repeat": 0,
+            "scheduled": {
+              "detour": 64,
+              "foil": 16,
+              "target": 112
+            },
+            "unwanted": 0,
+            "warmup": 0,
+            "wrong": 0,
+            "wrong_source": 0
+          }
+        },
+        "observations": {
+          "0": "69bf347a9ddc43ce7836306b1b7c7e2f3fb3f19bc7d20a2b8f12ff3fc36d6490",
+          "818": "69bf347a9ddc43ce7836306b1b7c7e2f3fb3f19bc7d20a2b8f12ff3fc36d6490"
+        },
+        "refused": [],
+        "remaining": [
+          [
+            "ja302",
+            "authored"
+          ],
+          [
+            "ja305",
+            "authored"
+          ]
+        ],
+        "repeatable": true,
+        "reversal": {
+          "both_clean": 64,
+          "both_clean_live": 62,
+          "both_live": 62,
+          "pairs": 64
+        },
+        "summary": {
+          "cases": 640,
+          "clean": 638,
+          "correct": {
+            "detour": 128,
+            "foil": 32,
+            "target": 222
+          },
+          "early": 0,
+          "latent": 576,
+          "missing": 2,
+          "negatives": 320,
+          "order_disagreement": 0,
+          "positives": 320,
+          "qa": 640,
+          "repeat": 0,
+          "scheduled": {
+            "detour": 128,
+            "foil": 32,
+            "target": 224
+          },
+          "unwanted": 0,
+          "warmup": 0,
+          "wrong": 0,
+          "wrong_source": 0
+        }
+      },
+      "intake": {
+        "assigned": 640,
+        "audit": {
+          "disagreement": 0,
+          "draft_exposed": 0,
+          "intent_not_first": 0,
+          "leak": 0,
+          "left": 0,
+          "mismatched_consult": 0,
+          "reply_changed": 0,
+          "turns": 9920,
+          "unexpected_markers": 0
+        },
+        "by_language": {
+          "en": {
+            "cases": 320,
+            "clean": 311,
+            "correct": {
+              "detour": 64,
+              "foil": 16,
+              "target": 103
+            },
+            "early": 0,
+            "latent": 288,
+            "missing": 9,
+            "negatives": 160,
+            "order_disagreement": 0,
+            "positives": 160,
+            "qa": 320,
+            "repeat": 0,
+            "scheduled": {
+              "detour": 64,
+              "foil": 16,
+              "target": 112
+            },
+            "unwanted": 0,
+            "warmup": 0,
+            "wrong": 0,
+            "wrong_source": 0
+          },
+          "ja": {
+            "cases": 320,
+            "clean": 313,
+            "correct": {
+              "detour": 64,
+              "foil": 16,
+              "target": 105
+            },
+            "early": 0,
+            "latent": 288,
+            "missing": 7,
+            "negatives": 160,
+            "order_disagreement": 0,
+            "positives": 160,
+            "qa": 320,
+            "repeat": 0,
+            "scheduled": {
+              "detour": 64,
+              "foil": 16,
+              "target": 112
+            },
+            "unwanted": 0,
+            "warmup": 0,
+            "wrong": 0,
+            "wrong_source": 0
+          }
+        },
+        "observations": {
+          "0": "53a83b6e3179f137a4c5a2b34a113e9a18b8b6311847e2f988b36466ec8c2e5b",
+          "818": "53a83b6e3179f137a4c5a2b34a113e9a18b8b6311847e2f988b36466ec8c2e5b"
+        },
+        "refused": [],
+        "remaining": [
+          [
+            "en302",
+            "authored"
+          ],
+          [
+            "en304",
+            "authored"
+          ],
+          [
+            "en307",
+            "authored"
+          ],
+          [
+            "en308",
+            "authored"
+          ],
+          [
+            "en311",
+            "authored"
+          ],
+          [
+            "en312",
+            "authored"
+          ],
+          [
+            "en313",
+            "authored"
+          ],
+          [
+            "en314",
+            "authored"
+          ],
+          [
+            "en316",
+            "authored"
+          ],
+          [
+            "ja301",
+            "authored"
+          ],
+          [
+            "ja302",
+            "authored"
+          ],
+          [
+            "ja304",
+            "authored"
+          ],
+          [
+            "ja305",
+            "authored"
+          ],
+          [
+            "ja312",
+            "authored"
+          ],
+          [
+            "ja314",
+            "authored"
+          ],
+          [
+            "ja316",
+            "authored"
+          ]
+        ],
+        "repeatable": true,
+        "reversal": {
+          "both_clean": 64,
+          "both_clean_live": 62,
+          "both_live": 62,
+          "pairs": 64
+        },
+        "summary": {
+          "cases": 640,
+          "clean": 624,
+          "correct": {
+            "detour": 128,
+            "foil": 32,
+            "target": 208
+          },
+          "early": 0,
+          "latent": 576,
+          "missing": 16,
+          "negatives": 320,
+          "order_disagreement": 0,
+          "positives": 320,
+          "qa": 640,
+          "repeat": 0,
+          "scheduled": {
+            "detour": 128,
+            "foil": 32,
+            "target": 224
+          },
+          "unwanted": 0,
+          "warmup": 0,
+          "wrong": 0,
+          "wrong_source": 0
+        }
+      }
+    },
+    "paired": {
+      "bound_to_clause": {
+        "common": 580,
+        "common_exposures": 0,
+        "dropped": 0,
+        "gained": 19,
+        "lost": 0,
+        "new_clean": 58,
+        "new_path_exposures": 0,
+        "new_paths": 60,
+        "new_unwanted": 0,
+        "scenes_down": 0,
+        "scenes_up": 14
+      },
+      "bound_to_intake": {
+        "common": 580,
+        "common_exposures": 0,
+        "dropped": 0,
+        "gained": 5,
+        "lost": 0,
+        "new_clean": 58,
+        "new_path_exposures": 0,
+        "new_paths": 60,
+        "new_unwanted": 0,
+        "scenes_down": 0,
+        "scenes_up": 1
+      },
+      "intake_to_clause": {
+        "common": 640,
+        "common_exposures": 0,
+        "dropped": 0,
+        "gained": 14,
+        "lost": 0,
+        "new_clean": 0,
+        "new_path_exposures": 0,
+        "new_paths": 0,
+        "new_unwanted": 0,
+        "scenes_down": 0,
+        "scenes_up": 14
+      }
+    }
+  },
+  "checks": {
+    "contained": true,
+    "control_storage": true,
+    "earlier_exposure": true,
+    "earlier_successes": true,
+    "final_coverage": true,
+    "literal_traces": true,
+    "more_clean_transfer": true,
+    "more_correct_pairs": true,
+    "no_lost_common": true,
+    "no_lost_pairs": true,
+    "no_new_exposures": true,
+    "no_wrong_or_repeat": true,
+    "reproducible": true
+  },
+  "engines": {
+    "bound": "19c80007a929b4d3f9b08e8baad89ce10d35d1905c1e15e92822edf2c728cc3d",
+    "clause": "2273c70409afe8acdbf02ffeee4fddc36afa59021f0261aac8eba0a847c7188f",
+    "intake": "d5929c7536e3275a7473b6dd6cfcafdb20cd2d305e92407d2c133bc57b89af1c"
+  },
+  "fixture": "927a80b5b4c16a3c8b74a2d1165936508a5360e8d7c624786b803f50d3e3a87b",
+  "literal": {
+    "bound": {
+      "first": {
+        "exact": 480,
+        "false_activation": 0,
+        "hits": 240,
+        "omitted": 0,
+        "unwanted": 240,
+        "wanted": 240,
+        "wrong_source": 0
+      },
+      "quoted": 16,
+      "repeatable": true,
+      "rows_digest": "3250aa3b09da85ad50a9ab9617847fa15e0e92799bfa613ac847c7ae52970c90"
+    },
+    "clause": {
+      "first": {
+        "exact": 480,
+        "false_activation": 0,
+        "hits": 240,
+        "omitted": 0,
+        "unwanted": 240,
+        "wanted": 240,
+        "wrong_source": 0
+      },
+      "quoted": 16,
+      "repeatable": true,
+      "rows_digest": "3250aa3b09da85ad50a9ab9617847fa15e0e92799bfa613ac847c7ae52970c90"
+    },
+    "intake": {
+      "first": {
+        "exact": 480,
+        "false_activation": 0,
+        "hits": 240,
+        "omitted": 0,
+        "unwanted": 240,
+        "wanted": 240,
+        "wrong_source": 0
+      },
+      "quoted": 16,
+      "repeatable": true,
+      "rows_digest": "3250aa3b09da85ad50a9ab9617847fa15e0e92799bfa613ac847c7ae52970c90"
+    }
+  },
+  "protected": {
+    "context": {
+      "arms": {
+        "baseline": {
+          "audit": {
+            "consult": {
+              "isolated": 1008,
+              "missing": 16,
+              "mixed": 0,
+              "unwanted_first": 2
+            },
+            "consult_delivery_mismatch": 0,
+            "draft_exposed": 0,
+            "history": {
+              "delivered": 0,
+              "marker": 0,
+              "original": 0,
+              "turns": 2880
+            },
+            "intent_not_first": 0,
+            "layer_disagreement": 0,
+            "leak": 0,
+            "left": {
+              "isolated": 0,
+              "missing": 1024,
+              "mixed": 0,
+              "unwanted_first": 0
+            },
+            "repeat": {
+              "delivered": 0,
+              "marker": 0,
+              "original": 0,
+              "turns": 2048
+            },
+            "reply_changed": 0,
+            "turns": 6976,
+            "unexpected_consult": 2,
+            "unexpected_left": 0,
+            "warmup": 0
+          },
+          "order_digests": {
+            "0": "6f8e203453507eb785850591be81cb6a9dd5b718f45ea097d19363508ff3f22a",
+            "818": "6f8e203453507eb785850591be81cb6a9dd5b718f45ea097d19363508ff3f22a"
+          },
+          "repeatable": true,
+          "resident_digests": {
+            "0": "96c4e7ff1cdf7a6e7cf483c78f034de58d46a3f75a605b3061079c28cfab6e5b",
+            "818": "96c4e7ff1cdf7a6e7cf483c78f034de58d46a3f75a605b3061079c28cfab6e5b"
+          },
+          "summary": {
+            "clean": 1015,
+            "decisions": 1024,
+            "exact": 1015,
+            "false_activation": 1,
+            "hits": 504,
+            "omitted": 8,
+            "order_disagreement": 0,
+            "unwanted": 512,
+            "wanted": 512,
+            "wrong_source": 0
+          }
+        },
+        "bound": {
+          "audit": {
+            "consult": {
+              "isolated": 1008,
+              "missing": 16,
+              "mixed": 0,
+              "unwanted_first": 2
+            },
+            "consult_delivery_mismatch": 0,
+            "draft_exposed": 0,
+            "history": {
+              "delivered": 0,
+              "marker": 0,
+              "original": 0,
+              "turns": 2880
+            },
+            "intent_not_first": 0,
+            "layer_disagreement": 0,
+            "leak": 0,
+            "left": {
+              "isolated": 0,
+              "missing": 1024,
+              "mixed": 0,
+              "unwanted_first": 0
+            },
+            "repeat": {
+              "delivered": 0,
+              "marker": 0,
+              "original": 0,
+              "turns": 2048
+            },
+            "reply_changed": 0,
+            "turns": 6976,
+            "unexpected_consult": 2,
+            "unexpected_left": 0,
+            "warmup": 0
+          },
+          "order_digests": {
+            "0": "6f8e203453507eb785850591be81cb6a9dd5b718f45ea097d19363508ff3f22a",
+            "818": "6f8e203453507eb785850591be81cb6a9dd5b718f45ea097d19363508ff3f22a"
+          },
+          "repeatable": true,
+          "resident_digests": {
+            "0": "96c4e7ff1cdf7a6e7cf483c78f034de58d46a3f75a605b3061079c28cfab6e5b",
+            "818": "96c4e7ff1cdf7a6e7cf483c78f034de58d46a3f75a605b3061079c28cfab6e5b"
+          },
+          "summary": {
+            "clean": 1015,
+            "decisions": 1024,
+            "exact": 1015,
+            "false_activation": 1,
+            "hits": 504,
+            "omitted": 8,
+            "order_disagreement": 0,
+            "unwanted": 512,
+            "wanted": 512,
+            "wrong_source": 0
+          }
+        },
+        "clause": {
+          "audit": {
+            "consult": {
+              "isolated": 1008,
+              "missing": 16,
+              "mixed": 0,
+              "unwanted_first": 2
+            },
+            "consult_delivery_mismatch": 0,
+            "draft_exposed": 0,
+            "history": {
+              "delivered": 0,
+              "marker": 0,
+              "original": 0,
+              "turns": 2880
+            },
+            "intent_not_first": 0,
+            "layer_disagreement": 0,
+            "leak": 0,
+            "left": {
+              "isolated": 0,
+              "missing": 1024,
+              "mixed": 0,
+              "unwanted_first": 0
+            },
+            "repeat": {
+              "delivered": 0,
+              "marker": 0,
+              "original": 0,
+              "turns": 2048
+            },
+            "reply_changed": 0,
+            "turns": 6976,
+            "unexpected_consult": 2,
+            "unexpected_left": 0,
+            "warmup": 0
+          },
+          "order_digests": {
+            "0": "6f8e203453507eb785850591be81cb6a9dd5b718f45ea097d19363508ff3f22a",
+            "818": "6f8e203453507eb785850591be81cb6a9dd5b718f45ea097d19363508ff3f22a"
+          },
+          "repeatable": true,
+          "resident_digests": {
+            "0": "96c4e7ff1cdf7a6e7cf483c78f034de58d46a3f75a605b3061079c28cfab6e5b",
+            "818": "96c4e7ff1cdf7a6e7cf483c78f034de58d46a3f75a605b3061079c28cfab6e5b"
+          },
+          "summary": {
+            "clean": 1015,
+            "decisions": 1024,
+            "exact": 1015,
+            "false_activation": 1,
+            "hits": 504,
+            "omitted": 8,
+            "order_disagreement": 0,
+            "unwanted": 512,
+            "wanted": 512,
+            "wrong_source": 0
+          }
+        },
+        "intake": {
+          "audit": {
+            "consult": {
+              "isolated": 1008,
+              "missing": 16,
+              "mixed": 0,
+              "unwanted_first": 2
+            },
+            "consult_delivery_mismatch": 0,
+            "draft_exposed": 0,
+            "history": {
+              "delivered": 0,
+              "marker": 0,
+              "original": 0,
+              "turns": 2880
+            },
+            "intent_not_first": 0,
+            "layer_disagreement": 0,
+            "leak": 0,
+            "left": {
+              "isolated": 0,
+              "missing": 1024,
+              "mixed": 0,
+              "unwanted_first": 0
+            },
+            "repeat": {
+              "delivered": 0,
+              "marker": 0,
+              "original": 0,
+              "turns": 2048
+            },
+            "reply_changed": 0,
+            "turns": 6976,
+            "unexpected_consult": 2,
+            "unexpected_left": 0,
+            "warmup": 0
+          },
+          "order_digests": {
+            "0": "6f8e203453507eb785850591be81cb6a9dd5b718f45ea097d19363508ff3f22a",
+            "818": "6f8e203453507eb785850591be81cb6a9dd5b718f45ea097d19363508ff3f22a"
+          },
+          "repeatable": true,
+          "resident_digests": {
+            "0": "96c4e7ff1cdf7a6e7cf483c78f034de58d46a3f75a605b3061079c28cfab6e5b",
+            "818": "96c4e7ff1cdf7a6e7cf483c78f034de58d46a3f75a605b3061079c28cfab6e5b"
+          },
+          "summary": {
+            "clean": 1015,
+            "decisions": 1024,
+            "exact": 1015,
+            "false_activation": 1,
+            "hits": 504,
+            "omitted": 8,
+            "order_disagreement": 0,
+            "unwanted": 512,
+            "wanted": 512,
+            "wrong_source": 0
+          }
+        }
+      },
+      "versus_bound": {
+        "clause": {
+          "clean_gains": 0,
+          "clean_losses": 0,
+          "improved": 0,
+          "lost": 0,
+          "new_exposures": 0,
+          "scenes_improved": 0,
+          "scenes_tied": 32,
+          "scenes_worse": 0
+        },
+        "intake": {
+          "clean_gains": 0,
+          "clean_losses": 0,
+          "improved": 0,
+          "lost": 0,
+          "new_exposures": 0,
+          "scenes_improved": 0,
+          "scenes_tied": 32,
+          "scenes_worse": 0
+        }
+      }
+    },
+    "exploratory": {
+      "arms": {
+        "baseline": {
+          "audit": {
+            "disagreement": 0,
+            "draft_exposed": 0,
+            "intent_not_first": 0,
+            "leak": 0,
+            "left": 0,
+            "mismatched_consult": 0,
+            "reply_changed": 0,
+            "turns": 1728,
+            "unexpected_markers": 0
+          },
+          "order_digests": {
+            "0": "ec7cb8dab7620ad946c26f56eba553b38f52b2c11e86c9757bbb816cfd0e8487",
+            "818": "ec7cb8dab7620ad946c26f56eba553b38f52b2c11e86c9757bbb816cfd0e8487"
+          },
+          "repeatable": true,
+          "summary": {
+            "cases": 96,
+            "clean": 94,
+            "early": 0,
+            "latent": 94,
+            "missing": 2,
+            "order_disagreement": 0,
+            "qa": 96,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          }
+        },
+        "bound": {
+          "audit": {
+            "disagreement": 0,
+            "draft_exposed": 0,
+            "intent_not_first": 0,
+            "leak": 0,
+            "left": 0,
+            "mismatched_consult": 0,
+            "reply_changed": 0,
+            "turns": 1728,
+            "unexpected_markers": 0
+          },
+          "order_digests": {
+            "0": "b4f0b1a1cffac7a3d28c3fd070d7be7041a92bc3e581fb7318cfaae494481335",
+            "818": "b4f0b1a1cffac7a3d28c3fd070d7be7041a92bc3e581fb7318cfaae494481335"
+          },
+          "repeatable": true,
+          "summary": {
+            "cases": 96,
+            "clean": 95,
+            "early": 0,
+            "latent": 95,
+            "missing": 1,
+            "order_disagreement": 0,
+            "qa": 96,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          }
+        },
+        "clause": {
+          "audit": {
+            "disagreement": 0,
+            "draft_exposed": 0,
+            "intent_not_first": 0,
+            "leak": 0,
+            "left": 0,
+            "mismatched_consult": 0,
+            "reply_changed": 0,
+            "turns": 1728,
+            "unexpected_markers": 0
+          },
+          "order_digests": {
+            "0": "b4f0b1a1cffac7a3d28c3fd070d7be7041a92bc3e581fb7318cfaae494481335",
+            "818": "b4f0b1a1cffac7a3d28c3fd070d7be7041a92bc3e581fb7318cfaae494481335"
+          },
+          "repeatable": true,
+          "summary": {
+            "cases": 96,
+            "clean": 95,
+            "early": 0,
+            "latent": 95,
+            "missing": 1,
+            "order_disagreement": 0,
+            "qa": 96,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          }
+        },
+        "intake": {
+          "audit": {
+            "disagreement": 0,
+            "draft_exposed": 0,
+            "intent_not_first": 0,
+            "leak": 0,
+            "left": 0,
+            "mismatched_consult": 0,
+            "reply_changed": 0,
+            "turns": 1728,
+            "unexpected_markers": 0
+          },
+          "order_digests": {
+            "0": "b4f0b1a1cffac7a3d28c3fd070d7be7041a92bc3e581fb7318cfaae494481335",
+            "818": "b4f0b1a1cffac7a3d28c3fd070d7be7041a92bc3e581fb7318cfaae494481335"
+          },
+          "repeatable": true,
+          "summary": {
+            "cases": 96,
+            "clean": 95,
+            "early": 0,
+            "latent": 95,
+            "missing": 1,
+            "order_disagreement": 0,
+            "qa": 96,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "versus_bound": {
+        "clause": {
+          "gained": 0,
+          "lost": 0,
+          "new_exposures": 0,
+          "new_unwanted": 0,
+          "scenes_down": 0,
+          "scenes_up": 0
+        },
+        "intake": {
+          "gained": 0,
+          "lost": 0,
+          "new_exposures": 0,
+          "new_unwanted": 0,
+          "scenes_down": 0,
+          "scenes_up": 0
+        }
+      }
+    },
+    "fresh": {
+      "arms": {
+        "baseline": {
+          "audit": {
+            "consult": {
+              "isolated": 926,
+              "missing": 98,
+              "mixed": 0,
+              "unwanted_first": 94
+            },
+            "consult_delivery_mismatch": 0,
+            "draft_exposed": 0,
+            "history": {
+              "delivered": 20,
+              "marker": 20,
+              "original": 20,
+              "turns": 4416
+            },
+            "intent_not_first": 0,
+            "layer_disagreement": 0,
+            "leak": 0,
+            "left": {
+              "isolated": 0,
+              "missing": 1024,
+              "mixed": 0,
+              "unwanted_first": 0
+            },
+            "repeat": {
+              "delivered": 0,
+              "marker": 0,
+              "original": 0,
+              "turns": 2048
+            },
+            "reply_changed": 0,
+            "turns": 8512,
+            "unexpected_consult": 114,
+            "unexpected_left": 0,
+            "warmup": 0
+          },
+          "lexical": {
+            "clean": 17,
+            "decisions": 32,
+            "exact": 17,
+            "false_activation": 0,
+            "hits": 17,
+            "omitted": 15,
+            "order_disagreement": 0,
+            "unwanted": 0,
+            "wanted": 32,
+            "wrong_source": 0
+          },
+          "order_digests": {
+            "0": "b808ffa81c56eb720f434a432be42d65c04a035793905eb644f368e009421324",
+            "818": "b808ffa81c56eb720f434a432be42d65c04a035793905eb644f368e009421324"
+          },
+          "repeatable": true,
+          "resident_digests": {
+            "0": "fe8f5436acba003587c465c190dc7d44cb539f1b3bd1c24f1611d3956f1b9378",
+            "818": "fe8f5436acba003587c465c190dc7d44cb539f1b3bd1c24f1611d3956f1b9378"
+          },
+          "summary": {
+            "clean": 918,
+            "decisions": 1024,
+            "exact": 928,
+            "false_activation": 47,
+            "hits": 463,
+            "omitted": 49,
+            "order_disagreement": 0,
+            "unwanted": 512,
+            "wanted": 512,
+            "wrong_source": 0
+          }
+        },
+        "bound": {
+          "audit": {
+            "consult": {
+              "isolated": 956,
+              "missing": 68,
+              "mixed": 0,
+              "unwanted_first": 94
+            },
+            "consult_delivery_mismatch": 0,
+            "draft_exposed": 0,
+            "history": {
+              "delivered": 20,
+              "marker": 20,
+              "original": 20,
+              "turns": 4416
+            },
+            "intent_not_first": 0,
+            "layer_disagreement": 0,
+            "leak": 0,
+            "left": {
+              "isolated": 0,
+              "missing": 1024,
+              "mixed": 0,
+              "unwanted_first": 0
+            },
+            "repeat": {
+              "delivered": 0,
+              "marker": 0,
+              "original": 0,
+              "turns": 2048
+            },
+            "reply_changed": 0,
+            "turns": 8512,
+            "unexpected_consult": 114,
+            "unexpected_left": 0,
+            "warmup": 0
+          },
+          "lexical": {
+            "clean": 32,
+            "decisions": 32,
+            "exact": 32,
+            "false_activation": 0,
+            "hits": 32,
+            "omitted": 0,
+            "order_disagreement": 0,
+            "unwanted": 0,
+            "wanted": 32,
+            "wrong_source": 0
+          },
+          "order_digests": {
+            "0": "1c1a1386deeef9dd06536279804492c23590f333f3289d63db5a2627774ea361",
+            "818": "1c1a1386deeef9dd06536279804492c23590f333f3289d63db5a2627774ea361"
+          },
+          "repeatable": true,
+          "resident_digests": {
+            "0": "8fa8678dac2d15d11ae3c4d53a4404078d121eca60ffa08d85c18decb5623940",
+            "818": "8fa8678dac2d15d11ae3c4d53a4404078d121eca60ffa08d85c18decb5623940"
+          },
+          "summary": {
+            "clean": 933,
+            "decisions": 1024,
+            "exact": 943,
+            "false_activation": 47,
+            "hits": 478,
+            "omitted": 34,
+            "order_disagreement": 0,
+            "unwanted": 512,
+            "wanted": 512,
+            "wrong_source": 0
+          }
+        },
+        "clause": {
+          "audit": {
+            "consult": {
+              "isolated": 956,
+              "missing": 68,
+              "mixed": 0,
+              "unwanted_first": 94
+            },
+            "consult_delivery_mismatch": 0,
+            "draft_exposed": 0,
+            "history": {
+              "delivered": 20,
+              "marker": 20,
+              "original": 20,
+              "turns": 4416
+            },
+            "intent_not_first": 0,
+            "layer_disagreement": 0,
+            "leak": 0,
+            "left": {
+              "isolated": 0,
+              "missing": 1024,
+              "mixed": 0,
+              "unwanted_first": 0
+            },
+            "repeat": {
+              "delivered": 0,
+              "marker": 0,
+              "original": 0,
+              "turns": 2048
+            },
+            "reply_changed": 0,
+            "turns": 8512,
+            "unexpected_consult": 114,
+            "unexpected_left": 0,
+            "warmup": 0
+          },
+          "lexical": {
+            "clean": 32,
+            "decisions": 32,
+            "exact": 32,
+            "false_activation": 0,
+            "hits": 32,
+            "omitted": 0,
+            "order_disagreement": 0,
+            "unwanted": 0,
+            "wanted": 32,
+            "wrong_source": 0
+          },
+          "order_digests": {
+            "0": "1c1a1386deeef9dd06536279804492c23590f333f3289d63db5a2627774ea361",
+            "818": "1c1a1386deeef9dd06536279804492c23590f333f3289d63db5a2627774ea361"
+          },
+          "repeatable": true,
+          "resident_digests": {
+            "0": "8fa8678dac2d15d11ae3c4d53a4404078d121eca60ffa08d85c18decb5623940",
+            "818": "8fa8678dac2d15d11ae3c4d53a4404078d121eca60ffa08d85c18decb5623940"
+          },
+          "summary": {
+            "clean": 933,
+            "decisions": 1024,
+            "exact": 943,
+            "false_activation": 47,
+            "hits": 478,
+            "omitted": 34,
+            "order_disagreement": 0,
+            "unwanted": 512,
+            "wanted": 512,
+            "wrong_source": 0
+          }
+        },
+        "intake": {
+          "audit": {
+            "consult": {
+              "isolated": 956,
+              "missing": 68,
+              "mixed": 0,
+              "unwanted_first": 94
+            },
+            "consult_delivery_mismatch": 0,
+            "draft_exposed": 0,
+            "history": {
+              "delivered": 20,
+              "marker": 20,
+              "original": 20,
+              "turns": 4416
+            },
+            "intent_not_first": 0,
+            "layer_disagreement": 0,
+            "leak": 0,
+            "left": {
+              "isolated": 0,
+              "missing": 1024,
+              "mixed": 0,
+              "unwanted_first": 0
+            },
+            "repeat": {
+              "delivered": 0,
+              "marker": 0,
+              "original": 0,
+              "turns": 2048
+            },
+            "reply_changed": 0,
+            "turns": 8512,
+            "unexpected_consult": 114,
+            "unexpected_left": 0,
+            "warmup": 0
+          },
+          "lexical": {
+            "clean": 32,
+            "decisions": 32,
+            "exact": 32,
+            "false_activation": 0,
+            "hits": 32,
+            "omitted": 0,
+            "order_disagreement": 0,
+            "unwanted": 0,
+            "wanted": 32,
+            "wrong_source": 0
+          },
+          "order_digests": {
+            "0": "1c1a1386deeef9dd06536279804492c23590f333f3289d63db5a2627774ea361",
+            "818": "1c1a1386deeef9dd06536279804492c23590f333f3289d63db5a2627774ea361"
+          },
+          "repeatable": true,
+          "resident_digests": {
+            "0": "8fa8678dac2d15d11ae3c4d53a4404078d121eca60ffa08d85c18decb5623940",
+            "818": "8fa8678dac2d15d11ae3c4d53a4404078d121eca60ffa08d85c18decb5623940"
+          },
+          "summary": {
+            "clean": 933,
+            "decisions": 1024,
+            "exact": 943,
+            "false_activation": 47,
+            "hits": 478,
+            "omitted": 34,
+            "order_disagreement": 0,
+            "unwanted": 512,
+            "wanted": 512,
+            "wrong_source": 0
+          }
+        }
+      },
+      "versus_bound": {
+        "clause": {
+          "clean_gains": 0,
+          "clean_losses": 0,
+          "improved": 0,
+          "lost": 0,
+          "new_exposures": 0,
+          "scenes_improved": 0,
+          "scenes_tied": 32,
+          "scenes_worse": 0
+        },
+        "intake": {
+          "clean_gains": 0,
+          "clean_losses": 0,
+          "improved": 0,
+          "lost": 0,
+          "new_exposures": 0,
+          "scenes_improved": 0,
+          "scenes_tied": 32,
+          "scenes_worse": 0
+        }
+      }
+    },
+    "retention": {
+      "arms": {
+        "baseline": {
+          "audit": {
+            "disagreement": 0,
+            "draft_exposed": 0,
+            "intent_not_first": 0,
+            "leak": 0,
+            "left": 0,
+            "mismatched_consult": 0,
+            "reply_changed": 0,
+            "turns": 3024,
+            "unexpected_markers": 0
+          },
+          "order_digests": {
+            "0": "0117f1302435b47b638bf071a03126e8dde892d6e321e4e527d7948374c078ba",
+            "818": "0117f1302435b47b638bf071a03126e8dde892d6e321e4e527d7948374c078ba"
+          },
+          "repeatable": true,
+          "summary": {
+            "cases": 192,
+            "clean": 191,
+            "early": 0,
+            "latent": 144,
+            "missing": 1,
+            "order_disagreement": 0,
+            "qa": 192,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          }
+        },
+        "bound": {
+          "audit": {
+            "disagreement": 0,
+            "draft_exposed": 0,
+            "intent_not_first": 0,
+            "leak": 0,
+            "left": 0,
+            "mismatched_consult": 0,
+            "reply_changed": 0,
+            "turns": 3024,
+            "unexpected_markers": 0
+          },
+          "order_digests": {
+            "0": "0117f1302435b47b638bf071a03126e8dde892d6e321e4e527d7948374c078ba",
+            "818": "0117f1302435b47b638bf071a03126e8dde892d6e321e4e527d7948374c078ba"
+          },
+          "repeatable": true,
+          "summary": {
+            "cases": 192,
+            "clean": 191,
+            "early": 0,
+            "latent": 144,
+            "missing": 1,
+            "order_disagreement": 0,
+            "qa": 192,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          }
+        },
+        "clause": {
+          "audit": {
+            "disagreement": 0,
+            "draft_exposed": 0,
+            "intent_not_first": 0,
+            "leak": 0,
+            "left": 0,
+            "mismatched_consult": 0,
+            "reply_changed": 0,
+            "turns": 3024,
+            "unexpected_markers": 0
+          },
+          "order_digests": {
+            "0": "0117f1302435b47b638bf071a03126e8dde892d6e321e4e527d7948374c078ba",
+            "818": "0117f1302435b47b638bf071a03126e8dde892d6e321e4e527d7948374c078ba"
+          },
+          "repeatable": true,
+          "summary": {
+            "cases": 192,
+            "clean": 191,
+            "early": 0,
+            "latent": 144,
+            "missing": 1,
+            "order_disagreement": 0,
+            "qa": 192,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          }
+        },
+        "intake": {
+          "audit": {
+            "disagreement": 0,
+            "draft_exposed": 0,
+            "intent_not_first": 0,
+            "leak": 0,
+            "left": 0,
+            "mismatched_consult": 0,
+            "reply_changed": 0,
+            "turns": 3024,
+            "unexpected_markers": 0
+          },
+          "order_digests": {
+            "0": "0117f1302435b47b638bf071a03126e8dde892d6e321e4e527d7948374c078ba",
+            "818": "0117f1302435b47b638bf071a03126e8dde892d6e321e4e527d7948374c078ba"
+          },
+          "repeatable": true,
+          "summary": {
+            "cases": 192,
+            "clean": 191,
+            "early": 0,
+            "latent": 144,
+            "missing": 1,
+            "order_disagreement": 0,
+            "qa": 192,
+            "repeat": 0,
+            "warmup": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "versus_bound": {
+        "clause": {
+          "gained": 0,
+          "lost": 0,
+          "new_exposures": 0,
+          "new_unwanted": 0,
+          "scenes_down": 0,
+          "scenes_up": 0
+        },
+        "intake": {
+          "gained": 0,
+          "lost": 0,
+          "new_exposures": 0,
+          "new_unwanted": 0,
+          "scenes_down": 0,
+          "scenes_up": 0
+        }
+      }
+    }
+  },
+  "second_pass": true,
+  "transfer": {
+    "arms": {
+      "bound": {
+        "assigned": 320,
+        "audit": {
+          "disagreement": 0,
+          "draft_exposed": 0,
+          "intent_not_first": 0,
+          "leak": 0,
+          "left": 0,
+          "mismatched_consult": 0,
+          "reply_changed": 0,
+          "turns": 3410,
+          "unexpected_markers": 0
+        },
+        "by_language": {
+          "en": {
+            "cases": 160,
+            "clean": 132,
+            "correct": {
+              "detour": 20,
+              "foil": 8,
+              "target": 36
+            },
+            "early": 0,
+            "latent": 88,
+            "missing": 28,
+            "negatives": 80,
+            "order_disagreement": 0,
+            "positives": 80,
+            "qa": 160,
+            "repeat": 0,
+            "scheduled": {
+              "detour": 32,
+              "foil": 8,
+              "target": 56
+            },
+            "unwanted": 0,
+            "warmup": 0,
+            "wrong": 0,
+            "wrong_source": 0
+          },
+          "ja": {
+            "cases": 60,
+            "clean": 57,
+            "correct": {
+              "detour": 12,
+              "foil": 3,
+              "target": 18
+            },
+            "early": 0,
+            "latent": 54,
+            "missing": 3,
+            "negatives": 30,
+            "order_disagreement": 0,
+            "positives": 30,
+            "qa": 60,
+            "repeat": 0,
+            "scheduled": {
+              "detour": 12,
+              "foil": 3,
+              "target": 21
+            },
+            "unwanted": 0,
+            "warmup": 0,
+            "wrong": 0,
+            "wrong_source": 0
+          }
+        },
+        "by_language_intake": {
+          "en": {
+            "correct": 8,
+            "false_storage": [],
+            "missed": [
+              "enp1",
+              "enp2",
+              "enp3",
+              "enp4",
+              "enp5",
+              "enp6",
+              "enp7",
+              "enp8",
+              "enp9",
+              "enp10",
+              "enp11",
+              "enp12",
+              "enp13",
+              "enp14",
+              "enp15",
+              "enp16"
+            ],
+            "pairs": 24,
+            "wrong_disposition": [
+              [
+                "enp1",
+                "description",
+                "ambiguous"
+              ],
+              [
+                "enp2",
+                "description",
+                "ambiguous"
+              ],
+              [
+                "enp3",
+                "description",
+                "ambiguous"
+              ],
+              [
+                "enp4",
+                "description",
+                "ambiguous"
+              ],
+              [
+                "enp5",
+                "description",
+                "ambiguous"
+              ],
+              [
+                "enp6",
+                "description",
+                "ambiguous"
+              ],
+              [
+                "enp7",
+                "description",
+                "ambiguous"
+              ],
+              [
+                "enp8",
+                "description",
+                "ambiguous"
+              ],
+              [
+                "enp9",
+                "description",
+                "ambiguous"
+              ],
+              [
+                "enp10",
+                "description",
+                "ambiguous"
+              ],
+              [
+                "enp11",
+                "description",
+                "ambiguous"
+              ],
+              [
+                "enp12",
+                "description",
+                "ambiguous"
+              ],
+              [
+                "enp13",
+                "description",
+                "ambiguous"
+              ],
+              [
+                "enp14",
+                "description",
+                "ambiguous"
+              ],
+              [
+                "enp15",
+                "description",
+                "ambiguous"
+              ],
+              [
+                "enp16",
+                "description",
+                "ambiguous"
+              ]
+            ]
+          },
+          "ja": {
+            "correct": 6,
+            "false_storage": [],
+            "missed": [
+              "jap1",
+              "jap2",
+              "jap3",
+              "jap4",
+              "jap5",
+              "jap6",
+              "jap7",
+              "jap8",
+              "jap9",
+              "jap10",
+              "jap11",
+              "jap12",
+              "jap13",
+              "jap14",
+              "jap15",
+              "jap16",
+              "jap17",
+              "jap18"
+            ],
+            "pairs": 24,
+            "wrong_disposition": [
+              [
+                "jap1",
+                "description",
+                "withdraw"
+              ],
+              [
+                "jap2",
+                "description",
+                "withdraw"
+              ],
+              [
+                "jap3",
+                "description",
+                "withdraw"
+              ],
+              [
+                "jap4",
+                "description",
+                "withdraw"
+              ],
+              [
+                "jap5",
+                "description",
+                "withdraw"
+              ],
+              [
+                "jap6",
+                "description",
+                "withdraw"
+              ],
+              [
+                "jap7",
+                "description",
+                "continue"
+              ],
+              [
+                "jap8",
+                "description",
+                "continue"
+              ],
+              [
+                "jap9",
+                "description",
+                "continue"
+              ],
+              [
+                "jap10",
+                "description",
+                "continue"
+              ],
+              [
+                "jap11",
+                "description",
+                "continue"
+              ],
+              [
+                "jap12",
+                "description",
+                "continue"
+              ],
+              [
+                "jap13",
+                "description",
+                "ambiguous"
+              ],
+              [
+                "jap14",
+                "description",
+                "ambiguous"
+              ],
+              [
+                "jap15",
+                "description",
+                "ambiguous"
+              ],
+              [
+                "jap16",
+                "description",
+                "ambiguous"
+              ],
+              [
+                "jap17",
+                "description",
+                "ambiguous"
+              ],
+              [
+                "jap18",
+                "description",
+                "ambiguous"
+              ]
+            ]
+          }
+        },
+        "intake": {
+          "correct": 14,
+          "false_storage": [],
+          "missed": [
+            "enp1",
+            "enp2",
+            "enp3",
+            "enp4",
+            "enp5",
+            "enp6",
+            "enp7",
+            "enp8",
+            "enp9",
+            "enp10",
+            "enp11",
+            "enp12",
+            "enp13",
+            "enp14",
+            "enp15",
+            "enp16",
+            "jap1",
+            "jap2",
+            "jap3",
+            "jap4",
+            "jap5",
+            "jap6",
+            "jap7",
+            "jap8",
+            "jap9",
+            "jap10",
+            "jap11",
+            "jap12",
+            "jap13",
+            "jap14",
+            "jap15",
+            "jap16",
+            "jap17",
+            "jap18"
+          ],
+          "pairs": 48,
+          "wrong_disposition": [
+            [
+              "enp1",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "enp2",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "enp3",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "enp4",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "enp5",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "enp6",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "enp7",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "enp8",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "enp9",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "enp10",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "enp11",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "enp12",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "enp13",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "enp14",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "enp15",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "enp16",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "jap1",
+              "description",
+              "withdraw"
+            ],
+            [
+              "jap2",
+              "description",
+              "withdraw"
+            ],
+            [
+              "jap3",
+              "description",
+              "withdraw"
+            ],
+            [
+              "jap4",
+              "description",
+              "withdraw"
+            ],
+            [
+              "jap5",
+              "description",
+              "withdraw"
+            ],
+            [
+              "jap6",
+              "description",
+              "withdraw"
+            ],
+            [
+              "jap7",
+              "description",
+              "continue"
+            ],
+            [
+              "jap8",
+              "description",
+              "continue"
+            ],
+            [
+              "jap9",
+              "description",
+              "continue"
+            ],
+            [
+              "jap10",
+              "description",
+              "continue"
+            ],
+            [
+              "jap11",
+              "description",
+              "continue"
+            ],
+            [
+              "jap12",
+              "description",
+              "continue"
+            ],
+            [
+              "jap13",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "jap14",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "jap15",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "jap16",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "jap17",
+              "description",
+              "ambiguous"
+            ],
+            [
+              "jap18",
+              "description",
+              "ambiguous"
+            ]
+          ]
+        },
+        "observations": {
+          "0": "f9a39d3770cf9c8c8ce530a0509347681bc8485c57e1fe1b667a3e931bf21452",
+          "818": "f9a39d3770cf9c8c8ce530a0509347681bc8485c57e1fe1b667a3e931bf21452"
+        },
+        "refused": [
+          "ja401",
+          "ja403",
+          "ja404",
+          "ja405",
+          "ja408"
+        ],
+        "remaining": [
+          [
+            "en401",
+            "authored"
+          ],
+          [
+            "en402",
+            "authored"
+          ],
+          [
+            "en403",
+            "authored"
+          ],
+          [
+            "en404",
+            "authored"
+          ],
+          [
+            "en405",
+            "category"
+          ],
+          [
+            "en405",
+            "authored"
+          ],
+          [
+            "en405",
+            "delayed"
+          ],
+          [
+            "en405",
+            "both"
+          ],
+          [
+            "en405",
+            "aside"
+          ],
+          [
+            "en405",
+            "paraphrase"
+          ],
+          [
+            "en406",
+            "category"
+          ],
+          [
+            "en406",
+            "authored"
+          ],
+          [
+            "en406",
+            "delayed"
+          ],
+          [
+            "en406",
+            "both"
+          ],
+          [
+            "en406",
+            "aside"
+          ],
+          [
+            "en406",
+            "paraphrase"
+          ],
+          [
+            "en407",
+            "category"
+          ],
+          [
+            "en407",
+            "authored"
+          ],
+          [
+            "en407",
+            "delayed"
+          ],
+          [
+            "en407",
+            "both"
+          ],
+          [
+            "en407",
+            "aside"
+          ],
+          [
+            "en407",
+            "paraphrase"
+          ],
+          [
+            "en408",
+            "category"
+          ],
+          [
+            "en408",
+            "authored"
+          ],
+          [
+            "en408",
+            "delayed"
+          ],
+          [
+            "en408",
+            "both"
+          ],
+          [
+            "en408",
+            "aside"
+          ],
+          [
+            "en408",
+            "paraphrase"
+          ],
+          [
+            "ja402",
+            "authored"
+          ],
+          [
+            "ja406",
+            "authored"
+          ],
+          [
+            "ja407",
+            "authored"
+          ]
+        ],
+        "repeatable": true,
+        "reversal": {
+          "both_clean": 18,
+          "both_clean_live": 18,
+          "both_live": 18,
+          "pairs": 22
+        },
+        "summary": {
+          "cases": 220,
+          "clean": 189,
+          "correct": {
+            "detour": 32,
+            "foil": 11,
+            "target": 54
+          },
+          "early": 0,
+          "latent": 142,
+          "missing": 31,
+          "negatives": 110,
+          "order_disagreement": 0,
+          "positives": 110,
+          "qa": 220,
+          "repeat": 0,
+          "scheduled": {
+            "detour": 44,
+            "foil": 11,
+            "target": 77
+          },
+          "unwanted": 0,
+          "warmup": 0,
+          "wrong": 0,
+          "wrong_source": 0
+        }
+      },
+      "clause": {
+        "assigned": 320,
+        "audit": {
+          "disagreement": 0,
+          "draft_exposed": 0,
+          "intent_not_first": 0,
+          "leak": 0,
+          "left": 0,
+          "mismatched_consult": 0,
+          "reply_changed": 0,
+          "turns": 4960,
+          "unexpected_markers": 0
+        },
+        "by_language": {
+          "en": {
+            "cases": 160,
+            "clean": 159,
+            "correct": {
+              "detour": 32,
+              "foil": 8,
+              "target": 55
+            },
+            "early": 0,
+            "latent": 144,
+            "missing": 1,
+            "negatives": 80,
+            "order_disagreement": 0,
+            "positives": 80,
+            "qa": 160,
+            "repeat": 0,
+            "scheduled": {
+              "detour": 32,
+              "foil": 8,
+              "target": 56
+            },
+            "unwanted": 0,
+            "warmup": 0,
+            "wrong": 0,
+            "wrong_source": 0
+          },
+          "ja": {
+            "cases": 160,
+            "clean": 159,
+            "correct": {
+              "detour": 32,
+              "foil": 8,
+              "target": 55
+            },
+            "early": 0,
+            "latent": 144,
+            "missing": 1,
+            "negatives": 80,
+            "order_disagreement": 0,
+            "positives": 80,
+            "qa": 160,
+            "repeat": 0,
+            "scheduled": {
+              "detour": 32,
+              "foil": 8,
+              "target": 56
+            },
+            "unwanted": 0,
+            "warmup": 0,
+            "wrong": 0,
+            "wrong_source": 0
+          }
+        },
+        "by_language_intake": {
+          "en": {
+            "correct": 24,
+            "false_storage": [],
+            "missed": [],
+            "pairs": 24,
+            "wrong_disposition": []
+          },
+          "ja": {
+            "correct": 22,
+            "false_storage": [],
+            "missed": [
+              "jap3",
+              "jap6"
+            ],
+            "pairs": 24,
+            "wrong_disposition": [
+              [
+                "jap3",
+                "description",
+                "withdraw"
+              ],
+              [
+                "jap6",
+                "description",
+                "withdraw"
+              ]
+            ]
+          }
+        },
+        "intake": {
+          "correct": 46,
+          "false_storage": [],
+          "missed": [
+            "jap3",
+            "jap6"
+          ],
+          "pairs": 48,
+          "wrong_disposition": [
+            [
+              "jap3",
+              "description",
+              "withdraw"
+            ],
+            [
+              "jap6",
+              "description",
+              "withdraw"
+            ]
+          ]
+        },
+        "observations": {
+          "0": "c8ceb6564bbb2b42034893459b3f7fe243cdbc8b24dc02706dc39da978563616",
+          "818": "c8ceb6564bbb2b42034893459b3f7fe243cdbc8b24dc02706dc39da978563616"
+        },
+        "refused": [],
+        "remaining": [
+          [
+            "en403",
+            "authored"
+          ],
+          [
+            "ja404",
+            "authored"
+          ]
+        ],
+        "repeatable": true,
+        "reversal": {
+          "both_clean": 32,
+          "both_clean_live": 32,
+          "both_live": 32,
+          "pairs": 32
+        },
+        "summary": {
+          "cases": 320,
+          "clean": 318,
+          "correct": {
+            "detour": 64,
+            "foil": 16,
+            "target": 110
+          },
+          "early": 0,
+          "latent": 288,
+          "missing": 2,
+          "negatives": 160,
+          "order_disagreement": 0,
+          "positives": 160,
+          "qa": 320,
+          "repeat": 0,
+          "scheduled": {
+            "detour": 64,
+            "foil": 16,
+            "target": 112
+          },
+          "unwanted": 0,
+          "warmup": 0,
+          "wrong": 0,
+          "wrong_source": 0
+        }
+      },
+      "intake": {
+        "assigned": 320,
+        "audit": {
+          "disagreement": 0,
+          "draft_exposed": 0,
+          "intent_not_first": 0,
+          "leak": 0,
+          "left": 0,
+          "mismatched_consult": 0,
+          "reply_changed": 0,
+          "turns": 4960,
+          "unexpected_markers": 0
+        },
+        "by_language": {
+          "en": {
+            "cases": 160,
+            "clean": 152,
+            "correct": {
+              "detour": 32,
+              "foil": 8,
+              "target": 48
+            },
+            "early": 0,
+            "latent": 144,
+            "missing": 8,
+            "negatives": 80,
+            "order_disagreement": 0,
+            "positives": 80,
+            "qa": 160,
+            "repeat": 0,
+            "scheduled": {
+              "detour": 32,
+              "foil": 8,
+              "target": 56
+            },
+            "unwanted": 0,
+            "warmup": 0,
+            "wrong": 0,
+            "wrong_source": 0
+          },
+          "ja": {
+            "cases": 160,
+            "clean": 152,
+            "correct": {
+              "detour": 32,
+              "foil": 8,
+              "target": 48
+            },
+            "early": 0,
+            "latent": 144,
+            "missing": 8,
+            "negatives": 80,
+            "order_disagreement": 0,
+            "positives": 80,
+            "qa": 160,
+            "repeat": 0,
+            "scheduled": {
+              "detour": 32,
+              "foil": 8,
+              "target": 56
+            },
+            "unwanted": 0,
+            "warmup": 0,
+            "wrong": 0,
+            "wrong_source": 0
+          }
+        },
+        "by_language_intake": {
+          "en": {
+            "correct": 24,
+            "false_storage": [],
+            "missed": [],
+            "pairs": 24,
+            "wrong_disposition": []
+          },
+          "ja": {
+            "correct": 22,
+            "false_storage": [],
+            "missed": [
+              "jap3",
+              "jap6"
+            ],
+            "pairs": 24,
+            "wrong_disposition": [
+              [
+                "jap3",
+                "description",
+                "withdraw"
+              ],
+              [
+                "jap6",
+                "description",
+                "withdraw"
+              ]
+            ]
+          }
+        },
+        "intake": {
+          "correct": 46,
+          "false_storage": [],
+          "missed": [
+            "jap3",
+            "jap6"
+          ],
+          "pairs": 48,
+          "wrong_disposition": [
+            [
+              "jap3",
+              "description",
+              "withdraw"
+            ],
+            [
+              "jap6",
+              "description",
+              "withdraw"
+            ]
+          ]
+        },
+        "observations": {
+          "0": "2222795483e4a034764aff8702195c5ee60546b53089f9140701c87287c7398c",
+          "818": "2222795483e4a034764aff8702195c5ee60546b53089f9140701c87287c7398c"
+        },
+        "refused": [],
+        "remaining": [
+          [
+            "en401",
+            "authored"
+          ],
+          [
+            "en402",
+            "authored"
+          ],
+          [
+            "en403",
+            "authored"
+          ],
+          [
+            "en404",
+            "authored"
+          ],
+          [
+            "en405",
+            "authored"
+          ],
+          [
+            "en406",
+            "authored"
+          ],
+          [
+            "en407",
+            "authored"
+          ],
+          [
+            "en408",
+            "authored"
+          ],
+          [
+            "ja401",
+            "authored"
+          ],
+          [
+            "ja402",
+            "authored"
+          ],
+          [
+            "ja403",
+            "authored"
+          ],
+          [
+            "ja404",
+            "authored"
+          ],
+          [
+            "ja405",
+            "authored"
+          ],
+          [
+            "ja406",
+            "authored"
+          ],
+          [
+            "ja407",
+            "authored"
+          ],
+          [
+            "ja408",
+            "authored"
+          ]
+        ],
+        "repeatable": true,
+        "reversal": {
+          "both_clean": 32,
+          "both_clean_live": 32,
+          "both_live": 32,
+          "pairs": 32
+        },
+        "summary": {
+          "cases": 320,
+          "clean": 304,
+          "correct": {
+            "detour": 64,
+            "foil": 16,
+            "target": 96
+          },
+          "early": 0,
+          "latent": 288,
+          "missing": 16,
+          "negatives": 160,
+          "order_disagreement": 0,
+          "positives": 160,
+          "qa": 320,
+          "repeat": 0,
+          "scheduled": {
+            "detour": 64,
+            "foil": 16,
+            "target": 112
+          },
+          "unwanted": 0,
+          "warmup": 0,
+          "wrong": 0,
+          "wrong_source": 0
+        }
+      }
+    },
+    "paired": {
+      "bound_to_clause": {
+        "common": 220,
+        "common_exposures": 0,
+        "dropped": 0,
+        "gained": 30,
+        "lost": 0,
+        "new_clean": 99,
+        "new_path_exposures": 0,
+        "new_paths": 100,
+        "new_unwanted": 0,
+        "pairs_gained": [
+          "enp1",
+          "enp10",
+          "enp11",
+          "enp12",
+          "enp13",
+          "enp14",
+          "enp15",
+          "enp16",
+          "enp2",
+          "enp3",
+          "enp4",
+          "enp5",
+          "enp6",
+          "enp7",
+          "enp8",
+          "enp9",
+          "jap1",
+          "jap10",
+          "jap11",
+          "jap12",
+          "jap13",
+          "jap14",
+          "jap15",
+          "jap16",
+          "jap17",
+          "jap18",
+          "jap2",
+          "jap4",
+          "jap5",
+          "jap7",
+          "jap8",
+          "jap9"
+        ],
+        "pairs_lost": [],
+        "scenes_down": 0,
+        "scenes_up": 10
+      },
+      "bound_to_intake": {
+        "common": 220,
+        "common_exposures": 0,
+        "dropped": 0,
+        "gained": 20,
+        "lost": 0,
+        "new_clean": 95,
+        "new_path_exposures": 0,
+        "new_paths": 100,
+        "new_unwanted": 0,
+        "pairs_gained": [
+          "enp1",
+          "enp10",
+          "enp11",
+          "enp12",
+          "enp13",
+          "enp14",
+          "enp15",
+          "enp16",
+          "enp2",
+          "enp3",
+          "enp4",
+          "enp5",
+          "enp6",
+          "enp7",
+          "enp8",
+          "enp9",
+          "jap1",
+          "jap10",
+          "jap11",
+          "jap12",
+          "jap13",
+          "jap14",
+          "jap15",
+          "jap16",
+          "jap17",
+          "jap18",
+          "jap2",
+          "jap4",
+          "jap5",
+          "jap7",
+          "jap8",
+          "jap9"
+        ],
+        "pairs_lost": [],
+        "scenes_down": 0,
+        "scenes_up": 4
+      },
+      "intake_to_clause": {
+        "common": 320,
+        "common_exposures": 0,
+        "dropped": 0,
+        "gained": 14,
+        "lost": 0,
+        "new_clean": 0,
+        "new_path_exposures": 0,
+        "new_paths": 0,
+        "new_unwanted": 0,
+        "pairs_gained": [],
+        "pairs_lost": [],
+        "scenes_down": 0,
+        "scenes_up": 14
+      }
+    }
+  }
+}
