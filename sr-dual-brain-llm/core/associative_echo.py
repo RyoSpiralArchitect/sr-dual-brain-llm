@@ -8,7 +8,7 @@ import re
 from typing import TYPE_CHECKING
 
 from .hippocampal_lexicon import content_tokens
-from .hippocampal_roles import lexical_boundaries, nominal_plan
+from .hippocampal_roles import action_clause, lexical_boundaries, nominal_plan
 from .intent_echo import RecallIntent, parse_intent
 from .memory_scope import MemoryScopeResolver, normalize_name
 from .prefrontal_cortex import PrefrontalCortex
@@ -215,6 +215,9 @@ def _resolve_collision(single: dict[int, str], sources: dict[int, str], seeds: l
     if (len(single) != 2 or not pending or len(pending.terms) < 2
             or pending.strength + CUE_GAIN < CUE_THRESHOLD):
         return single
+    clause = action_clause(question)
+    if clause != question and _terms(question[len(clause):]):
+        return single
     for i, anchor in single.items():
         seed = seeds[i]
         if (seed.seed_id, seed.source_qid) != pending.identity:
@@ -225,7 +228,7 @@ def _resolve_collision(single: dict[int, str], sources: dict[int, str], seeds: l
                 and (anchor != overlap or content_tokens(focus - {anchor})
                      or PrefrontalCortex.has_nominal_predicate(question, anchor))
                 and _strong(anchor) and _strong(overlap) and _linked(sources[i], pending.terms | {anchor})
-                and PrefrontalCortex.incidental_recall_role(question, sources[i], sources[j], anchor, overlap)):
+                and PrefrontalCortex.incidental_recall_role(clause, sources[i], sources[j], anchor, overlap)):
             return {i: anchor}
     return single
 

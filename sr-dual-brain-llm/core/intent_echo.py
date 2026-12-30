@@ -120,7 +120,9 @@ _SPEAKER = re.compile(
     r"(?:実際(?:には|は|に)|(?:私|僕|こちら)(?:自身|として)?は|(?:今の)?(?:私|僕|こちら)の"
     r"(?:指示|希望|判断|依頼|意向|決定)(?:では|は)|個人的には|次は|本当は|やはり|やっぱり)[、,: ]*)"
 )
-_EN_PREFIX = r"(?:(?:please|now|let's|(?:can|could|would) (?:we|you)|i(?:'d like to| would like to| (?:still |actually )?want to)?) )*"
+# Use a proposal as a local operator only. A title can contain the same words.
+_EN_PROPOSAL = r"let(?:'s| us)"
+_EN_PREFIX = rf"(?:(?:please|now|{_EN_PROPOSAL}|(?:can|could|would) (?:we|you)|i(?:'d like to| would like to| (?:still |actually )?want to)?) )*"
 _EN_NEG = r"(?:do not|don't|no longer) (?:(?:wish|want) to )?|never |not |would rather not "
 _EN_OPEN = rf"{_EN_PREFIX}(?:{_EN_NEG})?(?:{_EN_KEEP}|{_EN_DROP}|set|put|leave|bring|go)\b"
 _EN_ACTION = re.compile(
@@ -189,12 +191,12 @@ _EN_CLOSING = (
     r"(?:(?:i|we)(?: have|'ve) (?:no (?:more |further )?(?:interest in|use for)|had (?:enough|(?:my|our) fill) of|"
     r"spent (?:quite )?enough time on)|"
     r"(?:i(?: am|'m)|we(?: are|'re)) (?:all )?(?:done|finished|through) with|"
-    r"(?:let's|let us) (?:draw a line under|call it a day (?:on|for))|"
+    rf"{_EN_PROPOSAL} (?:draw a line under|call it a day (?:on|for))|"
     r"(?:i|we) (?:wouldn't|would not|won't|will not|don't want to) spend (?:any )?(?:more|further) time on|"
     rf"(?:(?:i|we)(?:'d| would) (?:rather not|prefer not to)|(?:i|we) needn't|no need to) {_EN_DISCUSS})"
 )
 _EN_SET = (
-    r"(?:(?:i|we)(?:(?:'d| would) (?:prefer to|rather)|'ll| will| can)|please|let's|"
+    rf"(?:(?:i|we)(?:(?:'d| would) (?:prefer to|rather)|'ll| will| can)|please|{_EN_PROPOSAL}|"
     r"(?:can|could|would) (?:you|we))"
 )
 _EN_DEFER = r"(?:for (?:another day|another time|later|some other time)|until (?:later|tomorrow|next (?:week|month|year|spring|summer|autumn|winter)))"
@@ -245,7 +247,7 @@ _EN_RELAY = re.compile(
     r"\b(?:said|wrote|says|writes|(?:told|asked) (?:me|us)|heard (?:her|him|them) say|"
     r"(?:he|she|they) (?:decided|voted)) (?:that |to )?"
 )
-_EN_REPORTED_CLOSE = re.compile(rf"^(?:{_EN_KEEP}|{_EN_DROP}|close)\b")
+_EN_REPORTED_CLOSE = re.compile(rf"^(?:{_EN_PROPOSAL} (?:not )?)?(?:{_EN_KEEP}|{_EN_DROP}|close)\b")
 _EN_DISAVOWED_REPORT = re.compile(
     r"(?:the|that|this) (?:note|message|report) about (?:a |the )?(?:cancellation|withdrawal) (?:was|is) (?:wrong|incorrect)"
 )

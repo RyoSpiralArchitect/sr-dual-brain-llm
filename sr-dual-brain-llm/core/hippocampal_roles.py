@@ -100,7 +100,10 @@ _JA_PREDICATE = re.compile(r"(?:す[るれべ]|し[たてなまよ]|され|で�
 _JA_BOUNDARY = re.compile(r"(?:または|あるいは|それとも|および|それから|もしくは|けれど|けど|一方|てから|て次に|ついでに|と@|や@|も@)")
 
 
-_JA_LEAD = re.compile(r"^(?:そもそも|ところで|ちなみに|(?:今[期回季日年月]|先[月日週]|来[月週年]|次回)の)")
+_JA_LEAD = re.compile(
+    rf"^(?:そもそも|ところで|ちなみに|(?:今[期回季日年月]|先[月日週]|来[月週年]|次回)の|"
+    rf"[こそあ]れは(?=(?:この|その|あの)?(?:{_JA_WORD}|@)を))"
+)
 _JA_PARTNER = re.compile(
     rf"(?:この|その|あの)?({_JA_WORD})"
     rf"(?:(?:を|が|で|は|に|から|では|には)|の(?:様子|状況|過程|状態|姿|経過|進み具合|進捗|仕上がり)を|は{_JA_WORD}(?:に|で))"
@@ -191,6 +194,19 @@ def different_partners(past: WordUse, current: WordUse) -> bool:
     a, b = past.partner, current.partner
     return bool(a and b and not (_UNNAMED.fullmatch(a) or _UNNAMED.fullmatch(b))
                 and len(content_tokens([a, b])) == 2)
+
+
+def action_clause(text: str) -> str:
+    """Only a desire to act can be qualified by a short availability check.
+
+    The intent parser preserves a clause break as a dot. The caller must
+    also confirm the question has no content votes of its own.
+    """
+    act, _, tail = text.partition(". ")
+    if (act.endswith(("したいんだ", "したいんです", "したいのです"))
+            and re.fullmatch(r"時間(?:は|が)?(?:ある|あります)(?:か|かな|でしょうか)?", tail)):
+        return act
+    return text
 
 
 def bound_collision(
