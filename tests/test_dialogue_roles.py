@@ -24,3 +24,19 @@ def test_complete_crossed_dialogues(panel):
         assert group["absent_b"][1] != b and group["absent_b"][0] == a
         for _, _, qs, gold in group.values():
             assert not study.gold_steps(qs, gold)[-1]
+
+
+def test_identical_questions_cannot_receive_conflicting_labels_after_correction():
+    for panel in study.DIALOGUE:
+        seen, duplicates = {}, []
+        for sid, probe, a, b, warm, qs, gold in study.schedules(panel):
+            key = a, b, warm, qs
+            if key in seen:
+                duplicates.append((sid, seen[key], probe))
+            seen[key] = probe
+        assert duplicates == ([("ja1201", "first_report_a", "broken")] if panel == "voices" else [])
+    original, corrected = (list(study.schedules(k)) for k in ("voices", "corrected"))
+    (before, after), = [(x, y) for x, y in zip(original, corrected, strict=True) if x != y]
+    assert before[:2] == ("ja1201", "broken")
+    assert (*before[:5], (before[5][0].replace("』", ""),), before[6]) == after
+    assert len(before[5][0]) - len(after[5][0]) == 1

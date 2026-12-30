@@ -12,9 +12,9 @@ mkdir "$folder/dialogues"
 export PYTHONDONTWRITEBYTECODE=1
 for seed in 0 818; do
     export PYTHONHASHSEED=$seed
-    for panel in worker direct extra speech boundaries dialogue voices; do
+    for panel in worker direct extra speech boundaries dialogue voices corrected; do
         case "$panel" in
-            dialogue|voices) engines="baseline repeat voice";;
+            dialogue|voices|corrected) engines="baseline repeat voice";;
             *) engines=voice;;
         esac
         for arm in $engines; do
@@ -24,6 +24,11 @@ for seed in 0 818; do
         done
     done
 done
-"$python_bin" "$scripts/score_dialogue_roles.py" "$folder" > "$folder/dialogue.json"
+# The two labels on an identical question fail the original containment gate.
+rc=0
+"$python_bin" "$scripts/score_dialogue_roles.py" "$folder" > "$folder/dialogue.json" || rc=$?
+test "$rc" -eq 1
 cmp "$folder/dialogue.json" docs/benchmarks/unconscious-cue-roles-dialogue.metrics.json
-echo "Reproduced the crossed conversation roles and all protected paths."
+"$python_bin" "$scripts/score_dialogue_roles.py" --correction "$folder" > "$folder/correction.json"
+cmp "$folder/correction.json" docs/benchmarks/unconscious-cue-roles-dialogue-correction.metrics.json
+echo "Reproduced both the original dialogue failure and its paired control."

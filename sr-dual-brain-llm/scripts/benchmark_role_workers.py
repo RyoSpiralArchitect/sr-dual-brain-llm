@@ -37,6 +37,7 @@ DIALOGUE = {
     "dialogue": ("unconscious_dialogue_roles.json", "46661d27d9e44017c17cc79ee9adfdc48602e41fc1e15789dc99fc735467842d"),
     "voices": ("unconscious_dialogue_transfer.json", "99f023bf8eae822ffa1da4851f3133ddfecec2fd6d77f8b21b9bbaea9ea6090a"),
 }
+DIALOGUE["corrected"] = DIALOGUE["voices"]
 FIXTURES.update({name: spec[1] for name, spec in DIALOGUE.items()})
 
 
@@ -61,7 +62,13 @@ def dialogue_schedules(panel):
         xa, yb = join([own(x), quoted(y)]), join([own(y), quoted(x)])
         if any(Counter(line) != Counter(ax) for line in (by, xa, yb)):
             raise ValueError("Speaker swap changed the inventory")
-        broken = ax.replace("”" if lang == "en" else "」", "", 1)
+        # Reproduce the original transfer even where the closing glyph was
+        # misidentified. The paired correction is checked independently.
+        if panel == "voices":
+            broken = ax.replace("”" if lang == "en" else "」", "", 1)
+        else:
+            closing, = [c for c in ax if c in "”」』"]
+            broken = ax.replace(closing, "", 1)
 
         def case(probe, qs, gold=None, main=a, other=b):
             return sid, probe, main, other, warm, qs, gold or {}
