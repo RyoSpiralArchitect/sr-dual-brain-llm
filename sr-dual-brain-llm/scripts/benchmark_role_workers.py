@@ -158,13 +158,29 @@ async def path(study, es, work, history, main, other, warmup, reverse, compact):
         await session.close()
 
 
+async def collect(study, es, work, rows, panel, jobs=1):
+    """Bound independent sessions, keeping each conversation and deposit order serial."""
+    queue = enumerate(schedules(panel))
+    completed = {}
 
-async def collect(study, es, work, rows, panel):
-    for sid, name, a, b, warm, qs, gold in schedules(panel):
-        orders = []
-        for reverse in (False, True):
-            orders.append(await path(study, es, work, qs, a, b, warm, reverse, panel != "worker"))
-        rows.append(dict(scene=sid, probe=name, orders=orders, gold=gold_steps(qs, gold)))
+    async def run():
+        for i, (sid, name, a, b, warm, qs, gold) in queue:
+            orders = []
+            for reverse in (False, True):
+                with TemporaryDirectory(dir=work) as slot:
+                    orders.append(await path(study, es, Path(slot), qs, a, b, warm, reverse, panel != "worker"))
+            completed[i] = dict(scene=sid, probe=name, orders=orders, gold=gold_steps(qs, gold))
+
+    tasks = [asyncio.create_task(run()) for _ in range(jobs)]
+    try:
+        await asyncio.gather(*tasks)
+    finally:
+        # Keep the process-wide transport guard active through sibling cleanup.
+        for task in tasks:
+            if not task.done():
+                task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
+        rows.extend(completed[i] for i in sorted(completed))
 
 
 def main():
@@ -172,7 +188,11 @@ def main():
     parser.add_argument("panel", choices=PANELS)
     parser.add_argument("--engine-root", type=Path, required=True)
     parser.add_argument("--rows", type=Path, required=True)
+    parser.add_argument("--jobs", type=int, default=1, metavar="1..32",
+                        help="Overlapping independent paths. Turns in one session always run serially.")
     args = parser.parse_args()
+    if not 1 <= args.jobs <= 32:
+        parser.error("--jobs must be between 1 and 32")
     engine = args.engine_root.resolve()
     arm = bench.digest(bench.retention.bench.runtime(engine))
     seed = os.environ.get("PYTHONHASHSEED")
@@ -186,7 +206,8 @@ def main():
     sys.path.insert(0, str(engine / "scripts"))
     from offline_provider_guard import forbid_provider_network
 
-    result = dict(complete=False, runtime=arm, fixture=FIXTURES[args.panel], rows=[])
+    result = dict(complete=False, runtime=arm, fixture=FIXTURES[args.panel], rows=[],
+                  run=dict(panel=args.panel, hash_seed=seed, parallel_paths=args.jobs))
     with args.rows.open("x", encoding="utf-8") as file:
         try:
             with forbid_provider_network() as transport, TemporaryDirectory() as work:
@@ -197,7 +218,7 @@ def main():
                     for k, mod in sys.modules.items() if k.startswith("core.") and getattr(mod, "__file__", None)
                 ):
                     raise ValueError("Mixed workers")
-                asyncio.run(collect(study, es, Path(work), result["rows"], args.panel))
+                asyncio.run(collect(study, es, Path(work), result["rows"], args.panel, args.jobs))
             result.update(complete=True, blocked=transport.blocked_requests)
         finally:
             print(bench.compact(result), file=file)

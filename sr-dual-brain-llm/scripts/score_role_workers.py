@@ -16,8 +16,17 @@ SEEDS = ("0", "818")
 LAYERS = ("planned", "emerged", "delivered")
 
 
-def read(directory, panel, arm, seed):
-    data = json.loads((directory / f"{panel}{arm}{seed}.json").read_bytes())
+def read(directory, panel, arm, seed, *, first_captures=None):
+    name = f"{panel}{arm}{seed}.json"
+    data = json.loads((directory / name).read_bytes())
+    run = data.pop("run")
+    if (run["panel"] != panel or run["hash_seed"] != seed or type(run["parallel_paths"]) is not int
+            or not 1 <= run["parallel_paths"] <= 32):
+        raise ValueError("Worker run does not match its label")
+    if first_captures is not None:
+        raw = (study.bench.compact(data) + "\n").encode()
+        if raw != (first_captures / name).read_bytes():
+            raise ValueError(f"Different serial capture for {name}")
     if (data["complete"] is not True or type(data["blocked"]) is not int or data["blocked"] != 0
             or data["fixture"] != study.FIXTURES[panel] or data["runtime"] != study.ENGINES[arm]):
         raise ValueError("Invalid worker capture")
@@ -133,13 +142,13 @@ def protected(arm, revision):
             and not any(revision[k] for k in ("losses", "dropped", "new_exposures")))
 
 
-def score(directory):
+def score(directory, *, first_captures=None):
     panels = {}
     checks = {}
     for panel, engines in study.PANELS.items():
         obs, summary = {}, {}
         for arm in engines:
-            a, b = [read(directory, panel, arm, seed) for seed in SEEDS]
+            a, b = [read(directory, panel, arm, seed, first_captures=first_captures) for seed in SEEDS]
             summary[arm] = dict(summarize(a, panel), repeatable=a == b, digests=[digest(a), digest(b)])
             obs[arm] = a
         revision = compare(obs["speech"], obs["boundaries"])
@@ -166,6 +175,8 @@ def score(directory):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    result = score(parser.parse_args().directory)
+    parser.add_argument("--first-captures", type=Path, help="Also verify the original serial files byte for byte")
+    args = parser.parse_args()
+    result = score(args.directory, first_captures=args.first_captures)
     print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
     raise SystemExit(0 if result["workers_pass"] else 1)

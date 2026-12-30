@@ -23,7 +23,7 @@ for seed in 0 818; do
         for arm in $engines; do
             echo "Local sessions, $panel, $arm, seed $seed"
             "$python_bin" "$scripts/benchmark_role_workers.py" "$panel" --engine-root "$folder/engines/$arm/$src" \
-                --rows "$folder/workers/$panel$arm$seed.json"
+                --jobs "${ROLE_JOBS:-1}" --rows "$folder/workers/$panel$arm$seed.json"
         done
     done
 done
