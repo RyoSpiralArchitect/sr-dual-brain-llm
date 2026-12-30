@@ -69,6 +69,12 @@ _JA_ACTIVITY = re.compile(
     rf"(?:[一-鿿々]の{_JA_HEAD}|{_JA_PHRASE})(?:は|が){_JA_PHRASE}を"
     rf"(?:控え{_JA_PROGRESSIVE}|進め(?:た|ます|ました|{_JA_PROGRESSIVE}))[。.]?"
 )
+# A description of forgetting is not a request to discard an episode.
+# Require both finite clauses, the second explicitly asking for a reminder.
+_JA_REMINDER = re.compile(
+    rf"(?:例の|あの|前の)?(?P<subject>{_JA_PHRASE}(?:の{_JA_HEAD})?)を忘れ(?:た|ました)[。.]"
+    r"\s*(?:もう一度|改めて|もう一回)教えて(?:ください|くれる|もらえますか)?[。.?]?"
+)
 _JA_SELF_OR_TASK = re.compile(
     r"私|僕|俺|我|自分|当方|弊社|当社|当店|当校|一人称|指示|希望|方針|依頼|意向|判断|決定|"
     r"撤回|中止|中断|終了|無視|継続|再開|保留|検討|話題|議論|別案|本件|今|前回|次回|当面|予定"
@@ -183,7 +189,8 @@ _EN_CLOSING = (
     r"(?:(?:i|we)(?: have|'ve) (?:no (?:more |further )?(?:interest in|use for)|had (?:enough|(?:my|our) fill) of|"
     r"spent (?:quite )?enough time on)|"
     r"(?:i(?: am|'m)|we(?: are|'re)) (?:all )?(?:done|finished|through) with|"
-    r"(?:let's|let us) draw a line under|"
+    r"(?:let's|let us) (?:draw a line under|call it a day (?:on|for))|"
+    r"(?:i|we) (?:wouldn't|would not|won't|will not|don't want to) spend (?:any )?(?:more|further) time on|"
     rf"(?:(?:i|we)(?:'d| would) (?:rather not|prefer not to)|(?:i|we) needn't|no need to) {_EN_DISCUSS})"
 )
 _EN_SET = (
@@ -197,10 +204,10 @@ _EN_SPLIT = re.compile(
 )
 _EN_CLOSING_NAME = re.compile(rf"\b{_EN_CLOSING}(?: the)?$")
 _EN_LATER_START = re.compile(r"\b(?:leave|save|set|put)(?: the)?$")
-_EN_LATER_END = re.compile(rf"^(?:{_EN_DEFER}|aside|on hold)\b")
+_EN_LATER_END = re.compile(rf"^(?:{_EN_DEFER}|aside|on hold|on ice|to one side)\b")
 _EN_FINISH = re.compile(rf"^(?:i think )?{_EN_CLOSING} (?P<object>.+?)(?: (?:for )?(?:today|now|tonight))?$")
 _EN_POSTPONE = re.compile(
-    rf"^(?:{_EN_SET} )?(?:(?:set|put) (?P<aside>.+?) (?:aside|on hold|on ice)(?: for (?:now|today|the foreseeable future))?|"
+    rf"^(?:i think )?(?:{_EN_SET} )?(?:(?:set|put) (?P<aside>.+?) (?:aside|on hold|on ice|to one side)(?: for (?:now|today|the foreseeable future))?|"
     rf"(?:leave|save) (?P<later>.+?) {_EN_DEFER})$"
 )
 # In a declarative, a topic can itself be the grammatical subject of
@@ -230,7 +237,8 @@ _JA_TOPIC_STATE = re.compile(
     r"(?:(?:もう|ここらで|この辺で)(?:いい|十分|結構)(?:かな)?|"
     r"(?:ここで|このあたりで|この辺で)(?:手を引こう|(?:お開き|一区切り)にし(?:よう|ましょう))|"
     r"(?:これくらい|これぐらい)にしてお(?:こう|きます)|(?:いったん|一旦|当面)お休みで|"
-    r"(?:また別の日|別の機会|またの機会)(?:でお願い|に(?:改めましょう|しよう|しましょう))|"
+    r"(?:また別の日|別の機会|またの機会|(?:また)?(?:次の機会|時間(?:の|が)ある(?:とき|時)))"
+    r"(?:でお願い|に(?:改めましょう|しよう|しましょう)?)|(?:当面|しばらく)(?:は)?いいや|"
     r"気が向いた(?:とき|時)にまた)(?:です|だ|します)?(?:よ|ね|よね)?$"
 )
 _EN_RELAY = re.compile(
@@ -241,7 +249,12 @@ _EN_REPORTED_CLOSE = re.compile(rf"^(?:{_EN_KEEP}|{_EN_DROP}|close)\b")
 _EN_DISAVOWED_REPORT = re.compile(
     r"(?:the|that|this) (?:note|message|report) about (?:a |the )?(?:cancellation|withdrawal) (?:was|is) (?:wrong|incorrect)"
 )
-_JA_ATTRIBUTION = re.compile(r"(?:だそう(?:だ|です)?|らしい(?:です)?|とのこと(?:です)?)$")
+_JA_ATTRIBUTION = re.compile(r"(?:(?:だ)?そう(?:だ|です)|だそう|らしい(?:です)?|とのこと(?:です)?)$")
+# A backshifted first-person statement is evidence about a speaker only
+# inside an attributed report. Do not turn a past fact into a current act.
+_EN_BACKSHIFT = re.compile(
+    r"^(?:i was|we were) (?:all )?(?:done|finished|through) with .+$"
+)
 _EN_OTHER_CLOSING = re.compile(
     r"^(?:she|he|they)(?:(?: is| was| were| are|'s|'re) (?:all )?(?:done|finished|through) with|"
     r"(?: has| have| had|'ve|'s) (?:had (?:enough|(?:their|his|her) fill) of|spent enough time on|"
@@ -267,7 +280,7 @@ def _reports_stop(clause: str) -> bool:
     text = clause[relay.end():] if relay else clause
     if _EN_OTHER_CLOSING.match(text) or _EN_DISAVOWED_REPORT.fullmatch(clause):
         return True
-    if relay and (_EN_REPORTED_CLOSE.match(text) or _soft_stop(text)):
+    if relay and (_EN_REPORTED_CLOSE.match(text) or _EN_BACKSHIFT.fullmatch(text) or _soft_stop(text)):
         return True
     attributed = _JA_ATTRIBUTION.search(clause)
     if attributed:
@@ -409,6 +422,8 @@ def parse_intent(question: str) -> RecallIntent:
             factual.add(m.end("product"))
         if any(m.end() not in factual for m in _UNCERTAIN.finditer(text)):
             return RecallIntent("ambiguous")
+    if not quoted and (request := _JA_REMINDER.fullmatch(text)) and not _JA_SELF_OR_TASK.search(text):
+        return RecallIntent("neutral", request["subject"])
     if not quoted and _event_statement(text):
         return RecallIntent("neutral", text.rstrip("。."), source_only=True)
     if not quoted and (

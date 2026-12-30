@@ -8,6 +8,7 @@ import re
 from typing import TYPE_CHECKING
 
 from .hippocampal_lexicon import content_tokens
+from .hippocampal_roles import lexical_boundaries, nominal_plan
 from .intent_echo import RecallIntent, parse_intent
 from .memory_scope import MemoryScopeResolver, normalize_name
 from .prefrontal_cortex import PrefrontalCortex
@@ -49,10 +50,12 @@ _NOUN_PREFIX = re.compile(r"\b(?:the|an?|this|that|these|those|my|our|some|your|
 
 def _words(text: str):
     """Restore a bounded nominal use of a common verb or instruction."""
-    text = _QUESTION_DETAIL.sub(" ", text)
+    text = lexical_boundaries(_QUESTION_DETAIL.sub(" ", text))
     for match in _WORD.finditer(text):
         word = match[0]
         if word in _NOMINAL and _NOUN_PREFIX.search(text, max(0, match.start() - 12), match.start()):
+            yield word
+        elif word == "plan" and nominal_plan(text, match.start(), match.end()):
             yield word
         elif word == "show" and (m := _COMPOUND_PREFIX.search(text, 0, match.start())):
             # At the end of "a puppet show", but not "does the lamp show".

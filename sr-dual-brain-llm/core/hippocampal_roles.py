@@ -123,6 +123,34 @@ def _japanese(text: str) -> WordUse | None:
     return None
 
 
+# A single pass produces disjoint words. Only split a Japanese adverb
+# before a case-marked noun, never arbitrary substrings or bare titles.
+_JA_ADVERB = re.compile(
+    r"(?<![一-鿿々])(?:もう一度(?=[一-鿿々]{2,}(?:を|は|の|が|に|で))|"
+    r"毎(?:週|月|年)(?!末|初)(?=[一-鿿々]{2,}(?:の[一-鿿々]{2,})?(?:に|で(?!す|した|ある)|へ)))"
+)
+_PLAN_MODIFIER = re.compile(
+    rf"\b(?P<article>{_DET}) (?:(?:(?:revised|updated|proposed|new|old|original) )?(?P<noun>[a-z]+) )?$"
+)
+_PLAN_END = re.compile(r"(?:$|[.,?!]| (?:of|for|from|again|in|on|at|is|was|will|can|has)\b)")
+
+
+def lexical_boundaries(text: str) -> str:
+    return _JA_ADVERB.sub(" ", text)
+
+
+def nominal_plan(text: str, start: int, end: int) -> bool:
+    """Distinguish a named plan from a clause where someone plans an action."""
+    m = _PLAN_MODIFIER.search(text, 0, start)
+    if not m:
+        return False
+    if m["noun"] and (m["noun"].endswith("s") or re.search(rf"\b{_AUX} $", text[:m.start()])):
+        return False
+    # In "a ... plan covers", agreement rules out a finite plural verb.
+    return bool(_PLAN_END.match(text, end)
+                or m["article"] in {"a", "an"} and re.match(r" [a-z]+s\b", text[end:]))
+
+
 def word_use(text: str, word: str) -> WordUse | None:
     """Unknown, repeated, coordinated or cross-clause uses supply no override."""
     if len(text) > 160 or not word or len(word) > len(text):

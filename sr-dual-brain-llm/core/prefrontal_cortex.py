@@ -99,12 +99,12 @@ _RECALL_TAIL = re.compile(
     r"for (?:the moment|the time being|today|tonight|the rest of (?:the )?(?:day|week|evening))|"
     r"this (?:morning|afternoon|evening)|until (?:lunch(?:time)?|dinner|noon|tonight)|"
     r"from (?:earlier (?:today|on)|(?:this|yesterday) (?:morning|afternoon|evening)|last (?:night|week)|"
-    r"(?:our |the )?(?:previous|last) (?:call|meeting|conversation)|(?:mon|tues|wednes|thurs|fri|satur|sun)day)|"
+    r"(?:our |the )?(?:previous|last) (?:call|meeting|conversation|chat|session|discussion)|(?:mon|tues|wednes|thurs|fri|satur|sun)day)|"
     r"in (?:play|the running)(?: despite (?:that|the) (?:old|earlier|previous))?)$"
 )
 _RECALL_FRAME = re.compile(
     r"^(?:(?:それでも|とは別に|とはいえ|それなら|その上で|改めて|やっぱり)[、, ]*)?"
-    r"(?:(?:今日|本日|今夜|今朝|今度|今回|今後|明日|当面|来週|来月)(?:から)?(?:は|も|こそ)|"
+    r"(?:(?:今日|本日|今夜|今朝|今度|今回|今後|明日|当面|来週|来月|次の(?:日|週|月|年))(?:から)?(?:は|も|こそ)|"
     r"(?:週|年)が明けたら|"
     r"(?:私|僕|こちら)(?:自身|として)?(?:は|の方では|の意向では))[、, ]*"
 )
