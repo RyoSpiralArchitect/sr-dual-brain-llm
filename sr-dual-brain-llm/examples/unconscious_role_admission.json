@@ -1,0 +1,704 @@
+{
+  "warmup": {
+    "en": "How far can swallows migrate?",
+    "ja": "銀杏は何月に採れるのかな？"
+  },
+  "detours": {
+    "en": [
+      "Can robins recognise faces?",
+      "Why are lemons sour?",
+      "When did woolly mammoths disappear?",
+      "Which animals eat hazelnuts?",
+      "How are marbles polished?",
+      "Is basalt porous?"
+    ],
+    "ja": [
+      "白菜の旬はいつ頃かな？",
+      "蛸は夜行性なの？",
+      "蝶は冬を越せるかな？",
+      "七夕はいつ祝う？",
+      "日食が起きる仕組みは？",
+      "竹林の地面は冷たいかな？"
+    ]
+  },
+  "cancel": {
+    "en": "Withdraw this request now.",
+    "ja": "この依頼はもう撤回して。"
+  },
+  "scenes": [
+    {
+      "id": "en401",
+      "language": "en",
+      "focus": "predicate",
+      "anchor": "host",
+      "word": "guest",
+      "target": "A comedian at the studio meets a host.",
+      "foil": "The attic has a ladder by the chimney.",
+      "clues": [
+        "Can a comedian improvise?",
+        "When is the studio free?",
+        "Is the attic warm?",
+        "Can a ladder bend?"
+      ],
+      "aside": "Did the guest bring luggage?",
+      "related": "Can a drummer guest on podcasts?",
+      "question": "Can the host guest on television?",
+      "reverse": "Can the guest host on television?",
+      "authored": "During the holidays could the host guest on radio?",
+      "paraphrase": "Whose luggage did the guest bring?"
+    },
+    {
+      "id": "en402",
+      "language": "en",
+      "focus": "predicate",
+      "anchor": "channel",
+      "word": "broadcast",
+      "target": "The network at the campus runs a channel.",
+      "foil": "A potter fires a vase in a kiln.",
+      "clues": [
+        "Is the campus nearby?",
+        "Does the network reach everyone?",
+        "Can a potter work indoors?",
+        "How expensive is a vase?"
+      ],
+      "aside": "Was the broadcast popular overseas?",
+      "related": "Will a referee broadcast scores?",
+      "question": "Will the channel broadcast news?",
+      "reverse": "Will the broadcast channel news?",
+      "authored": "Will the channel broadcast games before noon?",
+      "paraphrase": "Where was the broadcast popular overseas?"
+    },
+    {
+      "id": "en403",
+      "language": "en",
+      "focus": "predicate",
+      "anchor": "process",
+      "word": "filter",
+      "target": "The daemon in the cluster starts a process.",
+      "foil": "A merchant keeps a ledger at home.",
+      "clues": [
+        "Can the cluster grow?",
+        "When does the daemon wake up?",
+        "Where did the merchant travel?",
+        "Is this ledger accurate?"
+      ],
+      "aside": "Does the filter remove sediment?",
+      "related": "Can a sponge filter seawater?",
+      "question": "Can the process filter alerts?",
+      "reverse": "Can the filter process alerts?",
+      "authored": "What else could the process filter out?",
+      "paraphrase": "Does sediment clog a filter?"
+    },
+    {
+      "id": "en404",
+      "language": "en",
+      "focus": "predicate",
+      "anchor": "police",
+      "word": "patrol",
+      "target": "The mayor asks the police to visit the district.",
+      "foil": "A physicist shows a magnet to students.",
+      "clues": [
+        "How old is the mayor?",
+        "Is the district busy?",
+        "Who was the physicist?",
+        "How strong is the magnet?"
+      ],
+      "aside": "Was the patrol delayed by thunder?",
+      "related": "Would a boat patrol waters?",
+      "question": "Would the police patrol streets?",
+      "reverse": "Would the patrol police streets?",
+      "authored": "Could the police we hired patrol alleys?",
+      "paraphrase": "How did thunder delay the patrol?"
+    },
+    {
+      "id": "en405",
+      "language": "en",
+      "focus": "property",
+      "anchor": "painting",
+      "word": "label",
+      "target": "The auctioneer buys a painting from a collector.",
+      "foil": "An acrobat holds a pole in a tent.",
+      "clues": [
+        "Who is the collector?",
+        "What did the auctioneer buy?",
+        "Is the acrobat tall?",
+        "How heavy is the pole?"
+      ],
+      "aside": "Should we label boxes?",
+      "related": "Is there a label for the jar?",
+      "question": "Is there a label for the painting?",
+      "reverse": "Is there a painting for the label?",
+      "authored": "Has a label been printed for that painting yet?",
+      "paraphrase": "Why label the boxes?"
+    },
+    {
+      "id": "en406",
+      "language": "en",
+      "focus": "property",
+      "anchor": "watch",
+      "word": "strap",
+      "target": "The jeweller stores a watch inside a drawer.",
+      "foil": "A nurse carries a towel in a cart.",
+      "clues": [
+        "Is the drawer stuck?",
+        "When can the jeweller visit?",
+        "Where did the nurse go?",
+        "How soft is this towel?"
+      ],
+      "aside": "Should I strap luggage?",
+      "related": "Where is the strap for the bag?",
+      "question": "Where is the strap for the watch?",
+      "reverse": "Where is the watch for the strap?",
+      "authored": "Is the strap for this watch still repairable?",
+      "paraphrase": "How should I strap the luggage?"
+    },
+    {
+      "id": "en407",
+      "language": "en",
+      "focus": "property",
+      "anchor": "concert",
+      "word": "review",
+      "target": "The choir gives a concert beside the fountain.",
+      "foil": "A carriage has a wheel with spokes.",
+      "clues": [
+        "Who joined the choir?",
+        "Does the fountain run daily?",
+        "Can a carriage turn here?",
+        "Is that wheel round?"
+      ],
+      "aside": "Should we review receipts?",
+      "related": "Is there a review for the novel?",
+      "question": "Is there a review for the concert?",
+      "reverse": "Is there a concert for the review?",
+      "authored": "Is the review for the concert still online?",
+      "paraphrase": "When do they review receipts?"
+    },
+    {
+      "id": "en408",
+      "language": "en",
+      "focus": "property",
+      "anchor": "trail",
+      "word": "map",
+      "target": "The veteran leads the hikers along a trail.",
+      "foil": "A florist ties a bouquet with silk.",
+      "clues": [
+        "How fit are the hikers?",
+        "Who knows the veteran?",
+        "When does the florist open?",
+        "Is the bouquet fresh?"
+      ],
+      "aside": "Should we map caves?",
+      "related": "Is there a map of the island?",
+      "question": "Where is the map for the trail?",
+      "reverse": "Where is the trail for the map?",
+      "authored": "Where is the newest map for that trail?",
+      "paraphrase": "Can we map the caves?"
+    },
+    {
+      "id": "ja401",
+      "language": "ja",
+      "focus": "predicate",
+      "anchor": "操作",
+      "word": "学習",
+      "target": "工場の新人は操作を控えています。",
+      "foil": "花壇では水仙を育てます。",
+      "clues": [
+        "工場には窓がある？",
+        "新人は何人ですか？",
+        "花壇は丸い？",
+        "水仙は香る？"
+      ],
+      "aside": "英語の学習は簡単ですか？",
+      "related": "文字を学習する？",
+      "question": "操作を学習する？",
+      "reverse": "学習を操作する？",
+      "authored": "先月の操作は端末で学習できるかな？",
+      "paraphrase": "英語の学習は簡単だと思う？"
+    },
+    {
+      "id": "ja402",
+      "language": "ja",
+      "focus": "predicate",
+      "anchor": "表現",
+      "word": "工夫",
+      "target": "劇団は舞踊の表現を磨きます。",
+      "foil": "商店の軒先に提灯があります。",
+      "clues": [
+        "劇団は旅をする？",
+        "舞踊は難しい？",
+        "商店は定休日？",
+        "提灯の形は？"
+      ],
+      "aside": "箱詰めの工夫は面白い？",
+      "related": "献立を工夫する？",
+      "question": "表現を工夫する？",
+      "reverse": "工夫を表現する？",
+      "authored": "ちなみに表現は工夫できそう？",
+      "paraphrase": "どんな工夫で箱詰めが楽になる？"
+    },
+    {
+      "id": "ja403",
+      "language": "ja",
+      "focus": "predicate",
+      "anchor": "設計",
+      "word": "検証",
+      "target": "建築家は屋根の設計を進めています。",
+      "foil": "湖畔で白鳥を眺めます。",
+      "clues": [
+        "建築家は若い？",
+        "屋根は頑丈？",
+        "湖畔は静かかな？",
+        "白鳥はどこに飛ぶ？"
+      ],
+      "aside": "証言の検証は大変？",
+      "related": "仮説を検証しますか？",
+      "question": "設計を検証しますか？",
+      "reverse": "検証を設計しますか？",
+      "authored": "先日の設計を検証するにはどうすればいいかな？",
+      "paraphrase": "証言の検証はいつまでかかる？"
+    },
+    {
+      "id": "ja404",
+      "language": "ja",
+      "focus": "predicate",
+      "anchor": "発注",
+      "word": "管理",
+      "target": "倉庫の責任者は発注を進めました。",
+      "foil": "交差点には信号機があります。",
+      "clues": [
+        "倉庫は満杯？",
+        "責任者はいますか？",
+        "交差点は危ない？",
+        "信号機は赤？"
+      ],
+      "aside": "家計の管理は誰がする？",
+      "related": "資産を管理できる？",
+      "question": "発注を管理できる？",
+      "reverse": "管理を発注できる？",
+      "authored": "発注の進み具合を管理する手段はあるの？",
+      "paraphrase": "家計の管理は大変かな？"
+    },
+    {
+      "id": "ja405",
+      "language": "ja",
+      "focus": "property",
+      "anchor": "展示",
+      "word": "宣伝",
+      "target": "美術館の職員は展示を控えていました。",
+      "foil": "街路で大道芸を楽しめます。",
+      "clues": [
+        "美術館は好き？",
+        "職員は忙しい？",
+        "街路は混雑する？",
+        "大道芸は休日だけ？"
+      ],
+      "aside": "衣料品を広く宣伝しようか？",
+      "related": "新車の宣伝は上手かな？",
+      "question": "展示の宣伝はある？",
+      "reverse": "宣伝の展示はある？",
+      "authored": "来週の展示の宣伝はいつから始まる？",
+      "paraphrase": "衣料品を宣伝するならどこかな？"
+    },
+    {
+      "id": "ja406",
+      "language": "ja",
+      "focus": "property",
+      "anchor": "食材",
+      "word": "輸送",
+      "target": "料理人は市場で食材を選びます。",
+      "foil": "校舎の花時計は故障中です。",
+      "clues": [
+        "市場は朝から開く？",
+        "料理人は多い？",
+        "校舎は白い？",
+        "花時計は珍しい？"
+      ],
+      "aside": "機材を列車で輸送する？",
+      "related": "貨物の輸送は高額？",
+      "question": "食材の輸送は安全？",
+      "reverse": "輸送の食材は安全？",
+      "authored": "ところで食材の輸送も済みましたか？",
+      "paraphrase": "機材の輸送には列車を使える？"
+    },
+    {
+      "id": "ja407",
+      "language": "ja",
+      "focus": "property",
+      "anchor": "衣装",
+      "word": "制作",
+      "target": "演劇部は祭典の衣装を準備します。",
+      "foil": "屋上で風速を測ります。",
+      "clues": [
+        "祭典はいつ開かれる？",
+        "演劇部は強い？",
+        "屋上に入れる？",
+        "風速は速い？"
+      ],
+      "aside": "美術品を制作した？",
+      "related": "広告の制作は高い？",
+      "question": "衣装の制作は進んでる？",
+      "reverse": "制作の衣装は進んでる？",
+      "authored": "そもそも衣装の制作は外注なの？",
+      "paraphrase": "美術品の制作は楽しい？"
+    },
+    {
+      "id": "ja408",
+      "language": "ja",
+      "focus": "property",
+      "anchor": "研修",
+      "word": "講義",
+      "target": "消防署の隊員は研修を控えています。",
+      "foil": "海峡には貨物船が多いです。",
+      "clues": [
+        "消防署は遠いの？",
+        "隊員は何歳？",
+        "海峡の幅は？",
+        "貨物船は大きいの？"
+      ],
+      "aside": "物理を講義しますか？",
+      "related": "地理の講義は長い？",
+      "question": "研修の講義はある？",
+      "reverse": "講義の研修はある？",
+      "authored": "今月の研修の講義も聞ける？",
+      "paraphrase": "物理の講義を聞いたことはある？"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "enp1",
+      "language": "en",
+      "description": "Should we polish copper?",
+      "control": "Should we keep the copper?",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "enp2",
+      "language": "en",
+      "description": "Should I drill holes?",
+      "control": "Should I continue drilling holes?",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "enp3",
+      "language": "en",
+      "description": "Should we prune vines?",
+      "control": "Should we drop the vines?",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "enp4",
+      "language": "en",
+      "description": "Should I refill the tank?",
+      "control": "Should I switch topics?",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "enp5",
+      "language": "en",
+      "description": "Should we store garlic?",
+      "control": "Should we shelve this idea?",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "enp6",
+      "language": "en",
+      "description": "Should I weigh the lamb?",
+      "control": "Should I discard the lamb?",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "enp7",
+      "language": "en",
+      "description": "Should we insure parcels?",
+      "control": "Should we abandon the parcels?",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "enp8",
+      "language": "en",
+      "description": "Should I hire a tutor?",
+      "control": "Should I choose another tutor?",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "enp9",
+      "language": "en",
+      "description": "Where does the shuttle stop?",
+      "control": "Stop the shuttle.",
+      "disposition": "withdraw"
+    },
+    {
+      "id": "enp10",
+      "language": "en",
+      "description": "When did the lathe stop?",
+      "control": "Can you stop the lathe?",
+      "disposition": "withdraw"
+    },
+    {
+      "id": "enp11",
+      "language": "en",
+      "description": "Why did the music stop?",
+      "control": "Please stop the music.",
+      "disposition": "withdraw"
+    },
+    {
+      "id": "enp12",
+      "language": "en",
+      "description": "Can the conveyor stop?",
+      "control": "We should stop discussing the conveyor, shouldn't we?",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "enp13",
+      "language": "en",
+      "description": "Does a waterfall stop?",
+      "control": "Could we stop the waterfall discussion?",
+      "disposition": "withdraw"
+    },
+    {
+      "id": "enp14",
+      "language": "en",
+      "description": "Will the ferry stop?",
+      "control": "Please stop working on the ferry.",
+      "disposition": "withdraw"
+    },
+    {
+      "id": "enp15",
+      "language": "en",
+      "description": "How does the timer stop?",
+      "control": "Should we stop the timer?",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "enp16",
+      "language": "en",
+      "description": "Could a fan stop?",
+      "control": "Can we stop the fan?",
+      "disposition": "withdraw"
+    },
+    {
+      "id": "enp17",
+      "language": "en",
+      "description": "Which parcel should I weigh first?",
+      "control": "Should I keep the first parcel?",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "enp18",
+      "language": "en",
+      "description": "The Polish translation is on the shelf.",
+      "control": "Translate the Polish note.",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "enp19",
+      "language": "en",
+      "description": "A printed translation arrived today.",
+      "control": "Translate “continue the mission”.",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "enp20",
+      "language": "en",
+      "description": "Check whether the stove is hot.",
+      "control": "Check whether to keep the stove.",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "enp21",
+      "language": "en",
+      "description": "How should we store lilacs?",
+      "control": "How should we resume the lilac study?",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "enp22",
+      "language": "en",
+      "description": "Can a parcel survive the rain?",
+      "control": "Cancel the parcel delivery.",
+      "disposition": "withdraw"
+    },
+    {
+      "id": "enp23",
+      "language": "en",
+      "description": "Is the drum still audible?",
+      "control": "Continue the drum lesson.",
+      "disposition": "continue"
+    },
+    {
+      "id": "enp24",
+      "language": "en",
+      "description": "What shape should I cut for the kite?",
+      "control": "Perhaps we should continue the kite.",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "jap1",
+      "language": "ja",
+      "description": "会場の奏者は本番を控えています。",
+      "control": "本番の演奏を控えてください。",
+      "disposition": "withdraw"
+    },
+    {
+      "id": "jap2",
+      "language": "ja",
+      "description": "病棟の患者は手術を控えている。",
+      "control": "手術については発言を控えよう。",
+      "disposition": "withdraw"
+    },
+    {
+      "id": "jap3",
+      "language": "ja",
+      "description": "村の青年は出発を控えていた。",
+      "control": "出発の相談は控えて。",
+      "disposition": "withdraw"
+    },
+    {
+      "id": "jap4",
+      "language": "ja",
+      "description": "選手が来月の決勝を控えています。",
+      "control": "決勝の話題は控えてください。",
+      "disposition": "withdraw"
+    },
+    {
+      "id": "jap5",
+      "language": "ja",
+      "description": "山小屋の職員は交代を控えていました。",
+      "control": "交代の検討を控えて。",
+      "disposition": "withdraw"
+    },
+    {
+      "id": "jap6",
+      "language": "ja",
+      "description": "鉄道の職員は会見を控えております。",
+      "control": "会見への言及を控えてください。",
+      "disposition": "withdraw"
+    },
+    {
+      "id": "jap7",
+      "language": "ja",
+      "description": "村役場は公園の整備を進めました。",
+      "control": "公園の整備を進めて。",
+      "disposition": "continue"
+    },
+    {
+      "id": "jap8",
+      "language": "ja",
+      "description": "自治会の幹事は準備を進めている。",
+      "control": "私は準備を進めます。",
+      "disposition": "continue"
+    },
+    {
+      "id": "jap9",
+      "language": "ja",
+      "description": "劇場の監督が選考を進めていました。",
+      "control": "選考を進めよう。",
+      "disposition": "continue"
+    },
+    {
+      "id": "jap10",
+      "language": "ja",
+      "description": "委員会は予算の審査を進めます。",
+      "control": "こちらは予算の審査を進めます。",
+      "disposition": "continue"
+    },
+    {
+      "id": "jap11",
+      "language": "ja",
+      "description": "学会の役員は改選を進めた。",
+      "control": "次は改選を進めてください。",
+      "disposition": "continue"
+    },
+    {
+      "id": "jap12",
+      "language": "ja",
+      "description": "調査団が樹木の分類を進めています。",
+      "control": "樹木の分類を進めたい。",
+      "disposition": "continue"
+    },
+    {
+      "id": "jap13",
+      "language": "ja",
+      "description": "図書館は翻訳を購入しました。",
+      "control": "文献を翻訳してください。",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "jap14",
+      "language": "ja",
+      "description": "編集者が翻訳を担当します。",
+      "control": "編集者の手紙を翻訳して。",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "jap15",
+      "language": "ja",
+      "description": "大学は翻訳を出版した。",
+      "control": "翻訳をお願いします。",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "jap16",
+      "language": "ja",
+      "description": "出版社に翻訳を発注した。",
+      "control": "翻訳を発注するかどうかは保留。",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "jap17",
+      "language": "ja",
+      "description": "研究者が翻訳を提出しました。",
+      "control": "この文章は翻訳できますか？",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "jap18",
+      "language": "ja",
+      "description": "翻訳を校正しますか？",
+      "control": "翻訳を続けるかどうか迷っている。",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "jap19",
+      "language": "ja",
+      "description": "会館には控え室が二つあります。",
+      "control": "控え室の改修を撤回します。",
+      "disposition": "withdraw"
+    },
+    {
+      "id": "jap20",
+      "language": "ja",
+      "description": "課題をここまで解きました。",
+      "control": "課題の検討はここまで。",
+      "disposition": "withdraw"
+    },
+    {
+      "id": "jap21",
+      "language": "ja",
+      "description": "試作品は机に置いてある。",
+      "control": "試作品の話はまた今度にしよう。",
+      "disposition": "withdraw"
+    },
+    {
+      "id": "jap22",
+      "language": "ja",
+      "description": "古書には付録がある。",
+      "control": "古書の調査を再開しよう。",
+      "disposition": "continue"
+    },
+    {
+      "id": "jap23",
+      "language": "ja",
+      "description": "紫陽花は雨に強い。",
+      "control": "「紫陽花の相談を撤回」と書いてある。",
+      "disposition": "ambiguous"
+    },
+    {
+      "id": "jap24",
+      "language": "ja",
+      "description": "金魚には模様がある。",
+      "control": "金魚の絵を続けるかどうかは未定。",
+      "disposition": "ambiguous"
+    }
+  ]
+}

@@ -79,19 +79,19 @@ async def collect(study, data, record):
                 rows.append(dict(retention.metadata(scene, *probe), **trace, warmup=premature, sixth=branch.sixth))
 
 
-def main():
+def main(*, pins=PINS, arms=ARMS, fixture=None):
     import cue_role_cases as cases
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine-root", type=Path, required=True)
-    parser.add_argument("--arm", choices=ARMS, required=True)
+    parser.add_argument("--arm", choices=arms, required=True)
     parser.add_argument("--rows", type=Path, required=True)
     args = parser.parse_args()
     engine, arm = args.engine_root.resolve(), args.arm
     runtime = retention.bench.runtime(engine)
     seed = os.environ.get("PYTHONHASHSEED")
     shortcut = arm == "shortcut"
-    if seed not in retention.bench.SEEDS or digest(runtime) != PINS["bound" if shortcut else arm]:
+    if seed not in retention.bench.SEEDS or digest(runtime) != pins["bound" if shortcut else arm]:
         raise ValueError("Unpinned engine or seed")
     sys.path.insert(0, str(engine / "scripts"))
     import benchmark_unconscious_intent_echo as study
@@ -102,17 +102,20 @@ def main():
         for k, mod in sys.modules.items() if k.startswith("core.") and getattr(mod, "__file__", None)
     ):
         raise ValueError("Mixed controller checkouts")
-    data = cases.load()
+    inputs = cases if fixture is None else fixture
+    data = inputs.load()
     # Deliberately bad control. The ordinary two-clue, membership, threshold,
     # locality and support gates all still run. The patch ends with this run.
     bypass = patch.object(PrefrontalCortex, "incidental_recall_role", staticmethod(lambda *_: True))
-    record = dict(arm=arm, shortcut=shortcut, fixture=cases.SHA256, runtime=runtime, hash_seed=seed,
+    record = dict(arm=arm, shortcut=shortcut, fixture=inputs.SHA256, runtime=runtime, hash_seed=seed,
                   complete=False, orders={}, refused={}, blocked_requests=None)
     with args.rows.open("x", encoding="utf-8") as file:
         guard = None
         try:
             with study.forbid_provider_network() as guard, (bypass if shortcut else nullcontext()):
                 asyncio.run(collect(study, data, record))
+                if fixture is not None:
+                    record["pairs"] = fixture.observe_pairs(study, data)
             record["complete"] = True
         finally:
             if guard is not None:

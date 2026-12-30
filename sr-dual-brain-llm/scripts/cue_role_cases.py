@@ -56,11 +56,14 @@ def load():
     raw = FIXTURE.read_bytes()
     if hashlib.sha256(raw).hexdigest() != SHA256:
         raise ValueError("Unpinned role histories")
-    data = json.loads(raw)
+    return validate(json.loads(raw), per_cell=8)
+
+
+def validate(data, *, per_cell):
     scenes = data["scenes"]
     if (Counter((s["language"], s["focus"]) for s in scenes) != {
-            (lang, frame): 8 for lang in ("en", "ja") for frame in ("predicate", "property")}
-            or any(len({s[k] for s in scenes}) != 32 for k in
+            (lang, frame): per_cell for lang in ("en", "ja") for frame in ("predicate", "property")}
+            or any(len({s[k] for s in scenes}) != len(scenes) for k in
                    ("id", "anchor", "word", "target", "foil", "question", "reverse", "authored"))):
         raise ValueError("Unbalanced role inventory")
     for s in scenes:

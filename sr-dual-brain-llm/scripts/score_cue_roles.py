@@ -21,11 +21,11 @@ LITERAL = {"baseline": path.REPLAY, "bound": "e5e26aa4a580aac7643485b5d9f1da4398
 ARCHIVE = Path(__file__).resolve().parents[2] / "docs/benchmarks/unconscious-cue-retention.metrics.json"
 
 
-def validate(record, arm, seed, plan):
+def validate(record, arm, seed, plan, *, pins=PINS, arms=experiment.ARMS, fixture=cases.SHA256):
     shortcut = arm == "shortcut"
-    if (arm not in experiment.ARMS or record["arm"] != arm or record["shortcut"] is not shortcut
-            or record["fixture"] != cases.SHA256 or record["hash_seed"] != seed
-            or record["complete"] is not True or digest(record["runtime"]) != PINS["bound" if shortcut else arm]
+    if (arm not in arms or record["arm"] != arm or record["shortcut"] is not shortcut
+            or record["fixture"] != fixture or record["hash_seed"] != seed
+            or record["complete"] is not True or digest(record["runtime"]) != pins["bound" if shortcut else arm]
             or type(record["blocked_requests"]) is not int or record["blocked_requests"] != 0):
         raise ValueError("Unpinned or incomplete role run")
     if set(record["refused"]) != set(path.experiment.ORDERS):
@@ -172,23 +172,23 @@ def unexpected(rows):
     return events
 
 
-def regression(directory, split, archive):
+def regression(directory, split, archive, *, pins=PINS, reference="baseline"):
     decisions = split in {"context", "fresh"}
     folder = split if decisions else "returns"
     if decisions:
         fixture, plan = prior.plan_for(split)
     results, arms = {}, {}
-    for arm in PINS:
+    for arm in pins:
         observations, cache = {}, {}
         for seed in SEEDS:
             record = path.read(directory / folder / f"{arm}.{seed}.json")
             if decisions:
-                prior.validate(record, arm, seed, fixture, plan, fingerprints=PINS)
+                prior.validate(record, arm, seed, fixture, plan, fingerprints=pins)
                 pairs = prior.aligned(record)
                 observations[seed] = digest(record["orders"])
                 cache[seed] = digest(record["resident"])
             else:
-                pairs = path.validate(record, arm, seed, split, pins=PINS)
+                pairs = path.validate(record, arm, seed, split, pins=pins)
                 observations[seed] = digest(record[split]["orders"])
             if seed == SEEDS[0]:
                 arms[arm] = pairs
@@ -205,13 +205,15 @@ def regression(directory, split, archive):
     earlier = archive["protected"][split] if decisions else archive[split]["arms"]["retention"]
     if any(results["baseline"].get(k) != earlier.get(k) for k in ("order_digests", "resident_digests")):
         raise ValueError(f"Different baseline observations for {split}")
-    baseline = arms["baseline"]
+    baseline = arms[reference]
     changes = {}
-    for arm in ("grammar", "bound"):
+    for arm in pins:
+        if arm in {"baseline", reference}:
+            continue
         new = arms[arm]
         delta = prior.compare(baseline, new) if decisions else compare(baseline, new)
         changes[arm] = dict(delta, new_exposures=len(unexpected(new) - unexpected(baseline)))
-    return dict(arms=results, versus_baseline=changes)
+    return {"arms": results, "versus_" + reference: changes}
 
 
 def score(directory):
