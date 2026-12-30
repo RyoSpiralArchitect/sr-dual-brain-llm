@@ -11,11 +11,17 @@ if [ "${1:-}" = --forms ]; then
     shift
     mode=forms
     arm=forms
+elif [ "${1:-}" = --repeat ]; then
+    shift
+    mode=repeat
+    arm=repeat
 fi
 folder=${1:?Pass the prior study directory}
 if [ "$mode" = repair ]; then
     cmp "$folder/speech.json" docs/benchmarks/unconscious-cue-roles-speech.metrics.json
     mkdir "$folder/boundaries"
+elif [ "$mode" = repeat ]; then
+    cmp "$folder/forms.json" docs/benchmarks/unconscious-cue-roles-forms.metrics.json
 else
     cmp "$folder/boundaries.json" docs/benchmarks/unconscious-cue-roles-boundaries.metrics.json
 fi
@@ -30,6 +36,8 @@ extract() {
 }
 if [ "$mode" = repair ]; then
     extract boundaries d3128b0eae8d9af2f971f4e1dd2092ef3a668487
+elif [ "$mode" = repeat ]; then
+    extract repeat b4dd09512dbf43e20aaf93b402c59a38097c4d42
 else
     extract forms 5faed3b3d801de8964b9e67f2e84b6234e4f7b4f
 fi
@@ -73,6 +81,8 @@ if [ "$mode" = repair ]; then
     rc=0
     "$python_bin" "$scripts/score_speech_roles.py" --repair "$folder" > "$folder/boundaries.json" || rc=$?
     test "$rc" -eq 1
+elif [ "$mode" = repeat ]; then
+    "$python_bin" "$scripts/score_role_forms.py" --repeat "$folder" > "$folder/repeat.json"
 else
     "$python_bin" "$scripts/score_role_forms.py" "$folder" > "$folder/forms.json"
 fi
