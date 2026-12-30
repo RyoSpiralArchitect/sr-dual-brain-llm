@@ -58,18 +58,18 @@ def compare(before, after):
                 **first.compare(left, right))
 
 
-def study(directory, split):
+def study(directory, split, *, pins=PINS, edges=(("bound", "intake"), ("intake", "clause"), ("bound", "clause"))):
     transfer = split == "transfer"
     fixture = experiment if transfer else cases
     data = fixture.load()
     plan = [experiment.bench.retention.metadata(s, *probe)
             for s in data["scenes"] for probe in cases.probes(s, data)]
     arms, pairs, correct = {}, {}, {}
-    for arm in PINS:
+    for arm in pins:
         observations = {}
         for seed in first.SEEDS:
             record = grade.read(directory / split / f"{arm}.{seed}.json")
-            rows = first.validate(record, arm, seed, plan, pins=PINS, arms=PINS, fixture=fixture.SHA256)
+            rows = first.validate(record, arm, seed, plan, pins=pins, arms=pins, fixture=fixture.SHA256)
             observations[seed] = digest([record["orders"], record["refused"], record.get("pairs")])
             if seed == first.SEEDS[0]:
                 primary = record
@@ -91,19 +91,19 @@ def study(directory, split):
                 by_lang[language], _ = admissions(*zip(*matched))
             arms[arm].update(intake=summary, by_language_intake=by_lang)
     changes = {}
-    for a, b in (("bound", "intake"), ("intake", "clause"), ("bound", "clause")):
+    for a, b in edges:
         changes[a + "_to_" + b] = delta = compare(pairs[a], pairs[b])
         if transfer:
             delta.update(pairs_gained=sorted(correct[b] - correct[a]), pairs_lost=sorted(correct[a] - correct[b]))
     return dict(arms=arms, paired=changes)
 
 
-def regressions(directory):
+def regressions(directory, *, engines=PINS, literal=LITERAL, compare_to="bound"):
     reference = grade.read(first.ARCHIVE)
-    pins = {"baseline": first.PINS["baseline"], **PINS}
-    old = {split: first.regression(directory, split, reference, pins=pins, reference="bound")
+    pins = {"baseline": first.PINS["baseline"], **engines}
+    old = {split: first.regression(directory, split, reference, pins=pins, reference=compare_to)
            for split in ("context", "fresh", "exploratory", "retention")}
-    raw = first.prior.order.prior.saved_results(directory / "saved", fingerprints=LITERAL)
+    raw = first.prior.order.prior.saved_results(directory / "saved", fingerprints=literal)
     saved = {k: dict(first=r["first"]["delivered"], quoted=len(r["recovered"]),
                      repeatable=r["repeatable"], rows_digest=r["rows_digest"]) for k, r in raw.items()}
     return old, saved
