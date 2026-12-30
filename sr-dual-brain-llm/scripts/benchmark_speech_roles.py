@@ -19,9 +19,18 @@ SHA256 = "2e8fa5619fc878593bd6a958a3f20c7f9f106e3b52dcf425f5b888a631595de2"
 FIXTURE = direct.FIXTURE.with_name("unconscious_speech_roles.json")
 
 
-def load():
-    raw = FIXTURE.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != SHA256:
+BOUNDARIES = {"speech": PINS["speech"], "boundaries": "d6004b8382955e74b6beb4ee130df30e86193c3c6c57084a30b06429782d369e"}
+INVENTORIES = {
+    "speech": (FIXTURE, SHA256),
+    "boundaries": (FIXTURE.with_name("unconscious_role_boundaries.json"),
+                   "42e0ee4aaca61cfdae7fc7f4190b2c83b6db7f70a348b85954f4d6e945daac84"),
+}
+
+
+def load(panel="speech"):
+    path, checksum = INVENTORIES[panel]
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != checksum:
         raise ValueError("Unpinned speaker inventory")
     data = json.loads(raw)
     scenes = data["scenes"]
@@ -64,9 +73,12 @@ def cases(s, data):
 
 if __name__ == "__main__":
     task = sys.argv.pop(1)
-    if task == "speech":
-        bench.main(fingerprints=PINS, inventory=(SHA256, load(), cases), expected=256)
+    pins = PINS
+    if task == "repair":
+        task, pins = sys.argv.pop(1), BOUNDARIES
+    if task in INVENTORIES:
+        bench.main(fingerprints=pins, inventory=(INVENTORIES[task][1], load(task), cases), expected=256)
     elif task == "direction":
-        direct.word.main(task, PINS, schedule=direct.schedules, inventory=(direct.SHA256, direct.load()))
+        direct.word.main(task, pins, schedule=direct.schedules, inventory=(direct.SHA256, direct.load()))
     else:
-        direct.word.dispatch(task, PINS)
+        direct.word.dispatch(task, pins)

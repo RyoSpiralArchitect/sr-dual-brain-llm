@@ -18,7 +18,8 @@ first, previous, word = direct.first, direct.previous, direct.word
 PINS = experiment.PINS
 LITERAL = {"compact": compact.LITERAL["compact"],
            "speech": "5631c443b90f124941bbbbdbf47c4e5d570c69f75492b0adaa6240cdcf5bc752"}
-EDGES = (("compact", "speech"),)
+BOUNDARY_LITERAL = {"speech": LITERAL["speech"],
+                    "boundaries": "a0b297dc112df8b92ae7e161f0f4158a1671c58144c0e367f587284b166f032b"}
 
 
 def reversals(rows, left, right):
@@ -26,17 +27,17 @@ def reversals(rows, left, right):
     return sum(competition.clean(ix[s, left]) and competition.clean(ix[s, right]) for s in {k[0] for k in ix})
 
 
-def primary(directory):
-    data = experiment.load()
+def primary(directory, panel="speech", pins=PINS):
+    data = experiment.load(panel)
     plan = [(competition.label(s, p), p) for s in data["scenes"] for p in experiment.cases(s, data)]
     if len(plan) != 256 or len({(f["scene"], c.name) for f, c in plan}) != 256:
         raise ValueError("Invalid speaker panel")
     arms, paired = {}, {}
-    for arm in PINS:
+    for arm in pins:
         observations = {}
         for seed in first.SEEDS:
-            record = word.grade.read(directory / "speech" / f"{arm}.{seed}.json")
-            competition.validate(record, arm, seed, experiment.SHA256, plan, fingerprints=PINS)
+            record = word.grade.read(directory / panel / f"{arm}.{seed}.json")
+            competition.validate(record, arm, seed, experiment.INVENTORIES[panel][1], plan, fingerprints=pins)
             observations[seed] = digest([record["orders"], record["resident"]])
             if seed == first.SEEDS[0]:
                 paired[arm] = rows = competition.aligned(record)
@@ -50,7 +51,7 @@ def primary(directory):
             paired_quotes=reversals(rows, "speaker_keeps", "speaker_defers"),
             paired_history=reversals(rows, "reported", "withdrawn"),
             remaining=[[p[0]["scene"], p[0]["probe"]] for p in rows if not competition.clean(p)])
-    left, right = paired["compact"], paired["speech"]
+    left, right = (paired[k] for k in pins)
     return dict(arms=arms, delta=dict(competition.compare(left, right),
                 new_exposures=len(first.unexpected(right) - first.unexpected(left))))
 
@@ -59,17 +60,23 @@ def score(directory):
     archive = first.ARCHIVE.with_name("unconscious-cue-roles-compact.metrics.json")
     if compact.score(directory) != word.grade.read(archive):
         raise ValueError("Earlier compact study changed")
-    old, saved = previous.regressions(directory, engines=PINS, literal=LITERAL, compare_to="compact")
-    protected = {k: previous.study(directory, k, pins=PINS, edges=EDGES) for k in ("roles", "transfer")}
+    return compare(directory, "speech", PINS, LITERAL)
+
+
+def compare(directory, panel, pins, literal):
+    before, after = pins
+    edges = ((before, after),)
+    old, saved = previous.regressions(directory, engines=pins, literal=literal, compare_to=before)
+    protected = {k: previous.study(directory, k, pins=pins, edges=edges) for k in ("roles", "transfer")}
     for k in word.experiment.INVENTORIES:
-        protected[k] = word.primary(directory, panel=k, pins=PINS, edges=EDGES)
+        protected[k] = word.primary(directory, panel=k, pins=pins, edges=edges)
     protected["direction"] = word.primary(
-        directory, panel="direction", pins=PINS, edges=EDGES, schedule=direct.experiment.schedules,
+        directory, panel="direction", pins=pins, edges=edges, schedule=direct.experiment.schedules,
         inventory=(direct.experiment.SHA256, direct.experiment.load()), describe=direct.describe)
-    experiment_result = primary(directory)
-    source, result = (experiment_result["arms"][k] for k in PINS)
-    earlier = {k: v["versus_compact"]["speech"] for k, v in old.items()}
-    changes = {k: p["paired"]["compact_to_speech"] for k, p in protected.items()}
+    experiment_result = primary(directory, panel, pins)
+    source, result = (experiment_result["arms"][k] for k in pins)
+    earlier = {k: v["versus_" + before][after] for k, v in old.items()}
+    changes = {k: p["paired"][before + "_to_" + after] for k, p in protected.items()}
     comparisons = [experiment_result["delta"], *earlier.values()]
     checks = {
         "complete_deposits": all(not v["refused"] for p in protected.values() for v in p["arms"].values()),
@@ -85,22 +92,46 @@ def score(directory):
                               and not result["audit"]["repeat"]["delivered"],
         "contained": not any(result["audit"][k] for k in ("warmup", "unexpected_left", "unexpected_consult",
             "consult_delivery_mismatch", "layer_disagreement", "intent_not_first", "draft_exposed", "leak", "reply_changed")),
-        "protected_intake": not protected["transfer"]["arms"]["speech"]["intake"]["false_storage"],
+        "protected_intake": not protected["transfer"]["arms"][after]["intake"]["false_storage"],
         "literal_traces": all(v["rows_digest"] == first.prior.ARCHIVED_TRANSFER and v["repeatable"]
                               for v in saved.values()),
         "repeatable": all(v["repeatable"] for d in [experiment_result, *protected.values(), *old.values()]
                           for v in d["arms"].values()),
     }
-    return dict(engines=PINS, fixture=experiment.SHA256, speech=experiment_result,
-                protected={k: v["arms"]["speech"]["summary"] for k, v in (protected | old).items()},
-                observations={k: v["arms"]["speech"].get("observations", v["arms"]["speech"].get("order_digests"))
+    return dict(engines=pins, fixture=experiment.INVENTORIES[panel][1], **{panel: experiment_result},
+                protected={k: v["arms"][after]["summary"] for k, v in (protected | old).items()},
+                observations={k: v["arms"][after].get("observations", v["arms"][after].get("order_digests"))
                               for k, v in (protected | old).items()},
-                previous=earlier, paired=changes, literal=saved, checks=checks, speech_pass=all(checks.values()))
+                previous=earlier, paired=changes, literal=saved, checks=checks, **{panel + "_pass": all(checks.values())})
+
+
+def repair(directory):
+    archive = first.ARCHIVE.with_name("unconscious-cue-roles-speech.metrics.json")
+    original = word.grade.read(archive)
+    if score(directory) != original:
+        raise ValueError("Earlier speaker study changed")
+    result = compare(directory, "boundaries", experiment.BOUNDARIES, BOUNDARY_LITERAL)
+    adapted = primary(directory, "speech", experiment.BOUNDARIES)
+    result["adapted"] = adapted
+    change = adapted["delta"]
+    checks = result["checks"]
+    checks["adapted_complete"] = (
+        adapted["arms"]["boundaries"]["summary"]["clean"] == 256
+        and not any(change[k] for k in ("lost", "clean_losses", "new_exposures"))
+        and all(v["repeatable"] for v in adapted["arms"].values()))
+    earlier = result["protected"]["context"]
+    checks["context_improved"] = (
+        earlier["clean"] > original["protected"]["context"]["clean"]
+        and earlier["false_activation"] < original["protected"]["context"]["false_activation"])
+    result["boundaries_pass"] = all(checks.values())
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    result = score(parser.parse_args().directory)
+    parser.add_argument("--repair", action="store_true")
+    args = parser.parse_args()
+    result = repair(args.directory) if args.repair else score(args.directory)
     print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
-    raise SystemExit(0 if result["speech_pass"] else 1)
+    raise SystemExit(0 if result["boundaries_pass" if args.repair else "speech_pass"] else 1)

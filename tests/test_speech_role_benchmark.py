@@ -2,13 +2,22 @@
 from collections import Counter
 import re
 
+import pytest
+
 from core.associative_echo import _terms
 from core.memory_scope import normalize_name
 from scripts import benchmark_speech_roles as speech
 
 
-def test_speaker_role_pairs_change_only_the_source_of_the_decision():
-    data = speech.load()
+def test_speaker_split_subjects_are_separate():
+    def names(panel):
+        return {s[k] for s in speech.load(panel)["scenes"] for k in ("x", "y")}
+    assert not names("speech") & names("boundaries")
+
+
+@pytest.mark.parametrize("panel", speech.INVENTORIES)
+def test_speaker_role_pairs_change_only_the_source_of_the_decision(panel):
+    data = speech.load(panel)
     for scene in data["scenes"]:
         cases = {p.name: p for p in speech.cases(scene, data)}
         assert len(cases) == len({(p.history, p.question) for p in cases.values()}) == 16

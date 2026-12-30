@@ -128,6 +128,11 @@ def summarize(rows, panel):
     return summary
 
 
+def protected(arm, revision):
+    return (not any(arm["counts"][k] for k in ("audit_failures", "disagreements", "repeat"))
+            and not any(revision[k] for k in ("losses", "dropped", "new_exposures")))
+
+
 def score(directory):
     panels = {}
     checks = {}
@@ -137,10 +142,10 @@ def score(directory):
             a, b = [read(directory, panel, arm, seed) for seed in SEEDS]
             summary[arm] = dict(summarize(a, panel), repeatable=a == b, digests=[digest(a), digest(b)])
             obs[arm] = a
-        revision = compare(obs["compact"], obs["speech"])
-        panels[panel] = dict(summary=summary, compact_to_speech=revision)
+        revision = compare(obs["speech"], obs["boundaries"])
+        panels[panel] = dict(summary=summary, speech_to_boundaries=revision)
         checks[panel + "_seeds"] = all(v["repeatable"] for v in summary.values())
-        if panel != "speech":
+        if "direction" in obs:
             delta = compare(obs["direction"], obs["compact"])
             panels[panel]["direction_to_compact"] = delta
             totals = summary["compact"]["counts"]
@@ -148,10 +153,11 @@ def score(directory):
                 not any(totals[k] for k in ("audit_failures", "disagreements", "repeat"))
                 and (delta["gains"] > 0 or panel == "extra")
                 and not any(delta[k] for k in ("losses", "dropped", "new_exposures", "changed_plans")))
-        final = summary["speech"]["counts"]
-        checks[panel + "_speaker"] = (
-            not any(final[k] for k in ("audit_failures", "disagreements", "repeat"))
-            and not any(revision[k] for k in ("losses", "dropped", "new_exposures")))
+        if "compact" in obs:
+            change = compare(obs["compact"], obs["speech"])
+            panels[panel]["compact_to_speech"] = change
+            checks[panel + "_speaker"] = protected(summary["speech"], change)
+        checks[panel + "_boundaries"] = protected(summary["boundaries"], revision)
     return dict(panels=panels, checks=checks, workers_pass=all(checks.values()))
 
 
