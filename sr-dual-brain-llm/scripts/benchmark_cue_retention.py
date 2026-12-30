@@ -100,14 +100,14 @@ async def collect(study, split, data, result):
                 rows.append(dict(metadata(scene, name, questions, wanted), **trace, warmup=premature))
 
 
-def main():
+def main(*, pins=PINS):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine-root", type=Path, required=True)
     parser.add_argument("--rows", type=Path, required=True)
     args = parser.parse_args()
     engine = args.engine_root.resolve()
     files, seed = bench.runtime(engine), os.environ.get("PYTHONHASHSEED")
-    if seed not in bench.SEEDS or digest(files) not in PINS.values():
+    if seed not in bench.SEEDS or digest(files) not in pins.values():
         raise ValueError("Unpinned engine or seed")
     sys.path.insert(0, str(engine / "scripts"))
     import benchmark_unconscious_intent_echo as study

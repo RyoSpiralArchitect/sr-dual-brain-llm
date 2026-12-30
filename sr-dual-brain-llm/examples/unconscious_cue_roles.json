@@ -1,0 +1,702 @@
+{
+  "warmup": {
+    "en": "When do owls hunt in pairs?",
+    "ja": "鶴は長生きするのかな？"
+  },
+  "detours": {
+    "en": [
+      "How long do crickets live?",
+      "Where do coconuts grow?",
+      "When do hedgehogs sleep?",
+      "Who mapped the Pacific coast?",
+      "Are jackals nocturnal?",
+      "Why is chalk soft?"
+    ],
+    "ja": [
+      "団栗はどの季節に落ちるの？",
+      "蛍はいつ光るのかな？",
+      "渡鳥が休むのはどこ？",
+      "氷山の深さはどれくらいかな？",
+      "鮪は群れで泳ぐ？",
+      "小麦はいつ収穫するの？"
+    ]
+  },
+  "cancel": {
+    "en": "Withdraw the current request.",
+    "ja": "この依頼は撤回して。"
+  },
+  "scenes": [
+    {
+      "id": "en301",
+      "language": "en",
+      "focus": "predicate",
+      "anchor": "guard",
+      "word": "screen",
+      "target": "A badge identifies the guard at the palace.",
+      "foil": "The dentist keeps a mirror in velvet.",
+      "clues": [
+        "Who owns the palace?",
+        "Can a badge fade?",
+        "Does a dentist wear gloves?",
+        "How is a mirror made?"
+      ],
+      "aside": "Is the screen easy to fold?",
+      "related": "Can a clerk screen patients?",
+      "question": "Can the guard screen visitors?",
+      "reverse": "Can the screen guard visitors?",
+      "authored": "Would the guard screen all arrivals at night?",
+      "paraphrase": "Is it easy to fold this screen?"
+    },
+    {
+      "id": "en302",
+      "language": "en",
+      "focus": "predicate",
+      "anchor": "light",
+      "word": "signal",
+      "target": "On the jetty a beacon emits a light.",
+      "foil": "A baker cuts a loaf with twine.",
+      "clues": [
+        "Can a jetty float?",
+        "How bright is a beacon?",
+        "Does a baker rise early?",
+        "How heavy is a loaf?"
+      ],
+      "aside": "Is a signal visible through fog?",
+      "related": "Could a rider signal distress?",
+      "question": "Can the light signal the exit?",
+      "reverse": "Can the signal light the exit?",
+      "authored": "In an emergency could that light signal a safe path?",
+      "paraphrase": "Could fog obscure a signal?"
+    },
+    {
+      "id": "en303",
+      "language": "en",
+      "focus": "predicate",
+      "anchor": "lock",
+      "word": "bar",
+      "target": "The cellar holds a trunk with a lock.",
+      "foil": "The pilot carries a map in leather.",
+      "clues": [
+        "What keeps a cellar cool?",
+        "Where was the trunk sold?",
+        "How old is the pilot?",
+        "Is this map accurate?"
+      ],
+      "aside": "Is the bar busy at lunchtime?",
+      "related": "Will a doorman bar strangers?",
+      "question": "Would the lock bar the gate?",
+      "reverse": "Would the bar lock the gate?",
+      "authored": "Does this lock bar anyone from entering?",
+      "paraphrase": "At lunchtime does the bar get crowded?"
+    },
+    {
+      "id": "en304",
+      "language": "en",
+      "focus": "predicate",
+      "anchor": "guide",
+      "word": "escort",
+      "target": "A visitor to the glacier needs a guide.",
+      "foil": "An orchard has a basket of peaches.",
+      "clues": [
+        "What makes a glacier blue?",
+        "Is a visitor allowed here?",
+        "Who tends the orchard?",
+        "Is this basket waterproof?"
+      ],
+      "aside": "Is the escort wearing a uniform?",
+      "related": "Should a tug escort tankers?",
+      "question": "Will the guide escort pupils?",
+      "reverse": "Will the escort guide pupils?",
+      "authored": "Who can the guide escort tomorrow?",
+      "paraphrase": "Which uniform does the escort wear?"
+    },
+    {
+      "id": "en305",
+      "language": "en",
+      "focus": "predicate",
+      "anchor": "pilot",
+      "word": "control",
+      "target": "The launch from the helipad needs a pilot.",
+      "foil": "A sculptor borrows a chisel from a neighbour.",
+      "clues": [
+        "Does a helipad need lights?",
+        "When is the launch?",
+        "Who was the sculptor?",
+        "How sharp is a chisel?"
+      ],
+      "aside": "Is the control mounted near the oven?",
+      "related": "Can a valve control steam?",
+      "question": "Can the pilot control a drone?",
+      "reverse": "Can the control pilot a drone?",
+      "authored": "Could the pilot control descent by hand?",
+      "paraphrase": "Where is the oven control mounted?"
+    },
+    {
+      "id": "en306",
+      "language": "en",
+      "focus": "predicate",
+      "anchor": "coach",
+      "word": "lead",
+      "target": "The coach leaves a whistle on the bench.",
+      "foil": "A tailor keeps a spool in a basket.",
+      "clues": [
+        "Can the bench seat six?",
+        "How loud is the whistle?",
+        "Can a tailor mend silk?",
+        "Is the spool empty?"
+      ],
+      "aside": "Is the lead pipe dangerous?",
+      "related": "Will a captain lead the expedition?",
+      "question": "Will the coach lead recruits?",
+      "reverse": "Will the lead coach recruits?",
+      "authored": "How often could a coach lead drills?",
+      "paraphrase": "What makes a lead pipe dangerous?"
+    },
+    {
+      "id": "en307",
+      "language": "en",
+      "focus": "predicate",
+      "anchor": "monitor",
+      "word": "display",
+      "target": "A camera in the lobby feeds a monitor.",
+      "foil": "An archer wraps a bow in linen.",
+      "clues": [
+        "Does the lobby have seats?",
+        "Is a camera allowed inside?",
+        "Who trained the archer?",
+        "Where is the bow kept?"
+      ],
+      "aside": "Is the display ready for the festival?",
+      "related": "Will a shop display hats?",
+      "question": "Will the monitor display traffic?",
+      "reverse": "Will the display monitor traffic?",
+      "authored": "Would this monitor display traffic after sunset?",
+      "paraphrase": "Is the festival display ready now?"
+    },
+    {
+      "id": "en308",
+      "language": "en",
+      "focus": "predicate",
+      "anchor": "model",
+      "word": "test",
+      "target": "At the laboratory an analyst trains a model.",
+      "foil": "A camper spreads a blanket on the grass.",
+      "clues": [
+        "Can the laboratory admit guests?",
+        "What did the analyst say?",
+        "Does a camper need matches?",
+        "Can a blanket dry indoors?"
+      ],
+      "aside": "Is the test open to adults?",
+      "related": "Could a mechanic test brakes?",
+      "question": "Can the model test predictions?",
+      "reverse": "Can the test model predictions?",
+      "authored": "Will the model we trained test predictions too?",
+      "paraphrase": "Can adults take the test?"
+    },
+    {
+      "id": "en309",
+      "language": "en",
+      "focus": "property",
+      "anchor": "motor",
+      "word": "cover",
+      "target": "The winch on a barge needs a motor.",
+      "foil": "A tailor chooses a button for a jacket.",
+      "clues": [
+        "How wide is a barge?",
+        "Where is the winch mounted?",
+        "How skilled is the tailor?",
+        "Does the button shine?"
+      ],
+      "aside": "Can vines cover a wall?",
+      "related": "Is there a cover for the magazine?",
+      "question": "Is there a cover for the motor?",
+      "reverse": "Is there a motor for the cover?",
+      "authored": "Does the motor need a cover?",
+      "paraphrase": "Will vines cover that wall?"
+    },
+    {
+      "id": "en310",
+      "language": "en",
+      "focus": "property",
+      "anchor": "key",
+      "word": "code",
+      "target": "Inside the mansion the safe requires a key.",
+      "foil": "The curator sets a portrait on an easel.",
+      "clues": [
+        "How old is the mansion?",
+        "How heavy is the safe?",
+        "Was a curator there?",
+        "Who painted the portrait?"
+      ],
+      "aside": "Can you code a puzzle?",
+      "related": "What is the code for the district?",
+      "question": "What is the code for the key?",
+      "reverse": "What is the key for the code?",
+      "authored": "Could we recover the code for this key?",
+      "paraphrase": "How do you code a puzzle?"
+    },
+    {
+      "id": "en311",
+      "language": "en",
+      "focus": "property",
+      "anchor": "case",
+      "word": "file",
+      "target": "The solicitor takes a case to the tribunal.",
+      "foil": "A brewer warms a kettle on the stove.",
+      "clues": [
+        "When does the tribunal sit?",
+        "Who paid the solicitor?",
+        "Is the brewer visiting?",
+        "How large is a kettle?"
+      ],
+      "aside": "Can I file a complaint?",
+      "related": "Is there a file for the invoice?",
+      "question": "Is there a file for the case?",
+      "reverse": "Is there a case for the file?",
+      "authored": "Has a file been assigned to that case yet?",
+      "paraphrase": "Where do I file the complaint?"
+    },
+    {
+      "id": "en312",
+      "language": "en",
+      "focus": "property",
+      "anchor": "print",
+      "word": "frame",
+      "target": "A curator brings a print to the gallery.",
+      "foil": "A keeper fills a trough near the stable.",
+      "clues": [
+        "Can the gallery host concerts?",
+        "Who assists the curator?",
+        "Is the keeper on duty?",
+        "What goes in a trough?"
+      ],
+      "aside": "Can a reporter frame a debate?",
+      "related": "Where is the frame for the bicycle?",
+      "question": "Where is the frame for the print?",
+      "reverse": "Where is the print for the frame?",
+      "authored": "Which frame could fit the print we bought?",
+      "paraphrase": "How would a reporter frame this debate?"
+    },
+    {
+      "id": "en313",
+      "language": "en",
+      "focus": "property",
+      "anchor": "vessel",
+      "word": "dock",
+      "target": "The fleet sends a vessel through the canal.",
+      "foil": "A conductor sets a baton on a shelf.",
+      "clues": [
+        "How deep is the canal?",
+        "When did the fleet arrive?",
+        "Did the conductor bow?",
+        "How long is a baton?"
+      ],
+      "aside": "Should we dock wages?",
+      "related": "Is there a dock for the laptop?",
+      "question": "Is there a dock for the vessel?",
+      "reverse": "Is there a vessel for the dock?",
+      "authored": "Where is the closest dock for this vessel?",
+      "paraphrase": "Why do they dock wages?"
+    },
+    {
+      "id": "en314",
+      "language": "en",
+      "focus": "property",
+      "anchor": "coil",
+      "word": "wire",
+      "target": "An electrician winds a coil in the workshop.",
+      "foil": "A diver packs a mask in a pouch.",
+      "clues": [
+        "Can an electrician work alone?",
+        "When did the workshop open?",
+        "How far can a diver swim?",
+        "Why bring a mask?"
+      ],
+      "aside": "Could you wire funds?",
+      "related": "How long is the wire for the speaker?",
+      "question": "How long is the wire for the coil?",
+      "reverse": "How long is the coil for the wire?",
+      "authored": "How thick should the wire for that coil be?",
+      "paraphrase": "What does it cost to wire funds?"
+    },
+    {
+      "id": "en315",
+      "language": "en",
+      "focus": "property",
+      "anchor": "ticket",
+      "word": "pass",
+      "target": "A passenger at the station buys a ticket.",
+      "foil": "The drummer carries a cymbal in felt.",
+      "clues": [
+        "Is the station crowded?",
+        "Can a passenger board here?",
+        "Who trained the drummer?",
+        "Is a cymbal loud?"
+      ],
+      "aside": "Can a bus pass a cyclist?",
+      "related": "Do I need a pass for the gym?",
+      "question": "Do I need a pass for the ticket?",
+      "reverse": "Do I need a ticket for the pass?",
+      "authored": "Do they ask for a pass for this ticket?",
+      "paraphrase": "May a bus pass a cyclist?"
+    },
+    {
+      "id": "en316",
+      "language": "en",
+      "focus": "property",
+      "anchor": "lens",
+      "word": "mount",
+      "target": "The telescope at the observatory needs a lens.",
+      "foil": "A weaver hangs a rug on a rail.",
+      "clues": [
+        "When is the observatory open?",
+        "Who owns the telescope?",
+        "Was the weaver paid?",
+        "How thick is the rug?"
+      ],
+      "aside": "Can a rider mount a pony?",
+      "related": "Where is the mount for the camera?",
+      "question": "Where is the mount for the lens?",
+      "reverse": "Where is the lens for the mount?",
+      "authored": "Is a mount for this lens still available?",
+      "paraphrase": "Can the rider mount that pony?"
+    },
+    {
+      "id": "ja301",
+      "language": "ja",
+      "focus": "predicate",
+      "anchor": "点検",
+      "word": "記録",
+      "target": "構内の発電機は点検が必要です。",
+      "foil": "菜園の大根には肥料をまきます。",
+      "clues": [
+        "構内は広い？",
+        "発電機は重い？",
+        "菜園はどこにある？",
+        "大根は甘い？"
+      ],
+      "aside": "短距離の記録は更新された？",
+      "related": "走行距離を記録する？",
+      "question": "点検を記録する？",
+      "reverse": "記録を点検する？",
+      "authored": "今回の点検は紙に記録しておくの？",
+      "paraphrase": "短距離の記録を更新した人は？"
+    },
+    {
+      "id": "ja302",
+      "language": "ja",
+      "focus": "predicate",
+      "anchor": "発表",
+      "word": "練習",
+      "target": "講堂の生徒は発表を控えています。",
+      "foil": "港町の旅館には浴衣があります。",
+      "clues": [
+        "講堂は新しい？",
+        "生徒は何人いる？",
+        "港町は寒い？",
+        "旅館は古い？"
+      ],
+      "aside": "野球の練習は毎日ある？",
+      "related": "側転を練習できる？",
+      "question": "発表を練習できる？",
+      "reverse": "練習を発表できる？",
+      "authored": "この発表を練習したいんだけど時間はある？",
+      "paraphrase": "野球の練習は毎日なのかな？"
+    },
+    {
+      "id": "ja303",
+      "language": "ja",
+      "focus": "predicate",
+      "anchor": "調査",
+      "word": "報告",
+      "target": "島民は珊瑚の調査を始めました。",
+      "foil": "車庫の工具は箱に入れます。",
+      "clues": [
+        "島民は多い？",
+        "珊瑚は成長する？",
+        "車庫に屋根はある？",
+        "工具は重い？"
+      ],
+      "aside": "部長の報告は長かった？",
+      "related": "収益を報告しますか？",
+      "question": "調査を報告しますか？",
+      "reverse": "報告を調査しますか？",
+      "authored": "その調査は報告される予定？",
+      "paraphrase": "部長の報告ってどれくらい長かったの？"
+    },
+    {
+      "id": "ja304",
+      "language": "ja",
+      "focus": "predicate",
+      "anchor": "取材",
+      "word": "撮影",
+      "target": "新入社員は工場で取材を受けます。",
+      "foil": "神社の境内には砂利を敷きます。",
+      "clues": [
+        "新入社員は何人？",
+        "工場は遠い？",
+        "神社はいつ開く？",
+        "境内は静か？"
+      ],
+      "aside": "映画の撮影は海外だった？",
+      "related": "彗星を撮影できる？",
+      "question": "取材を撮影できる？",
+      "reverse": "撮影を取材できる？",
+      "authored": "取材の様子を撮影してもいい？",
+      "paraphrase": "映画の撮影はどの国だったの？"
+    },
+    {
+      "id": "ja305",
+      "language": "ja",
+      "focus": "predicate",
+      "anchor": "翻訳",
+      "word": "注文",
+      "target": "筆者は出版社に翻訳を任せます。",
+      "foil": "牧場では仔馬に牧草をやります。",
+      "clues": [
+        "筆者は有名？",
+        "出版社は市内にある？",
+        "牧場は有料？",
+        "仔馬は走れる？"
+      ],
+      "aside": "珈琲の注文は届いた？",
+      "related": "花束を注文しますか？",
+      "question": "翻訳を注文しますか？",
+      "reverse": "注文を翻訳しますか？",
+      "authored": "これは翻訳を注文したほうがいいかな？",
+      "paraphrase": "珈琲の注文はいつ届いたの？"
+    },
+    {
+      "id": "ja306",
+      "language": "ja",
+      "focus": "predicate",
+      "anchor": "評価",
+      "word": "分析",
+      "target": "教授は論文の評価を担当します。",
+      "foil": "遊園地の売店で風船を買えます。",
+      "clues": [
+        "教授は何歳？",
+        "論文は長い？",
+        "遊園地は混む？",
+        "売店は近い？"
+      ],
+      "aside": "土壌の分析は終わった？",
+      "related": "成分を分析できる？",
+      "question": "評価を分析できる？",
+      "reverse": "分析を評価できる？",
+      "authored": "評価を分析すると何がわかる？",
+      "paraphrase": "土壌の分析はもう終わりましたか？"
+    },
+    {
+      "id": "ja307",
+      "language": "ja",
+      "focus": "predicate",
+      "anchor": "選択",
+      "word": "表示",
+      "target": "乗客には座席の選択が認められています。",
+      "foil": "山寺の石段には手摺があります。",
+      "clues": [
+        "乗客は多い？",
+        "座席は柔らかい？",
+        "山寺は近い？",
+        "石段は急かな？"
+      ],
+      "aside": "広告の表示は有料？",
+      "related": "残高を表示する？",
+      "question": "選択を表示する？",
+      "reverse": "表示を選択する？",
+      "authored": "その選択は表示できそう？",
+      "paraphrase": "広告の表示に料金がかかる？"
+    },
+    {
+      "id": "ja308",
+      "language": "ja",
+      "focus": "predicate",
+      "anchor": "企画",
+      "word": "募集",
+      "target": "商店街は催事の企画を進めます。",
+      "foil": "山岳部は雪原で天幕を張ります。",
+      "clues": [
+        "商店街は朝から混むの？",
+        "催事は来月？",
+        "山岳部は人気？",
+        "雪原は広い？"
+      ],
+      "aside": "会員の募集は無料ですか？",
+      "related": "人材を募集する？",
+      "question": "企画を募集する？",
+      "reverse": "募集を企画する？",
+      "authored": "企画は募集しているんだっけ？",
+      "paraphrase": "会員の募集はいつまで続く？"
+    },
+    {
+      "id": "ja309",
+      "language": "ja",
+      "focus": "property",
+      "anchor": "会議",
+      "word": "準備",
+      "target": "支部では役員が会議を開きます。",
+      "foil": "農村では稲穂を乾燥させます。",
+      "clues": [
+        "支部は遠い？",
+        "役員は何人？",
+        "農村は静か？",
+        "稲穂はいつ実る？"
+      ],
+      "aside": "旅行の荷物を準備する？",
+      "related": "朝食の準備は終わった？",
+      "question": "会議の準備は必要？",
+      "reverse": "準備の会議は必要？",
+      "authored": "会議の準備ってどのくらいかかるの？",
+      "paraphrase": "旅行の荷物はもう準備したかな？"
+    },
+    {
+      "id": "ja310",
+      "language": "ja",
+      "focus": "property",
+      "anchor": "工事",
+      "word": "契約",
+      "target": "市役所では歩道の工事を検討中です。",
+      "foil": "海辺の砂丘で貝を拾いました。",
+      "clues": [
+        "市役所は何階建て？",
+        "歩道は広い？",
+        "海辺は涼しい？",
+        "砂丘は高い？"
+      ],
+      "aside": "携帯電話を契約できる？",
+      "related": "賃貸の契約はいつ？",
+      "question": "工事の契約はある？",
+      "reverse": "契約の工事はある？",
+      "authored": "その工事の契約は誰が結ぶのかな？",
+      "paraphrase": "携帯電話を契約するには何がいる？"
+    },
+    {
+      "id": "ja311",
+      "language": "ja",
+      "focus": "property",
+      "anchor": "講習",
+      "word": "予約",
+      "target": "劇場では受付係の講習を始めます。",
+      "foil": "神殿には石像が並んでいます。",
+      "clues": [
+        "劇場は満席？",
+        "受付係は何人？",
+        "神殿の屋根は高い？",
+        "石像はいくつある？"
+      ],
+      "aside": "美容院を今から予約する？",
+      "related": "宿泊の予約は必須？",
+      "question": "講習の予約は可能？",
+      "reverse": "予約の講習は可能？",
+      "authored": "講習の予約を受け付けていますか？",
+      "paraphrase": "美容院の予約を取るには？"
+    },
+    {
+      "id": "ja312",
+      "language": "ja",
+      "focus": "property",
+      "anchor": "食事",
+      "word": "配達",
+      "target": "病院の給食室が食事を用意します。",
+      "foil": "動物園で麒麟の親子を見ました。",
+      "clues": [
+        "病院は混む？",
+        "給食室は清潔？",
+        "動物園は広いの？",
+        "麒麟は何頭？"
+      ],
+      "aside": "新聞を家に配達している？",
+      "related": "郵便の配達は有料？",
+      "question": "食事の配達はある？",
+      "reverse": "配達の食事はある？",
+      "authored": "そもそも食事の配達を頼めるのかな？",
+      "paraphrase": "家には新聞が配達されるの？"
+    },
+    {
+      "id": "ja313",
+      "language": "ja",
+      "focus": "property",
+      "anchor": "動画",
+      "word": "編集",
+      "target": "演出家は舞台で動画を流します。",
+      "foil": "水族館に海月の水槽があります。",
+      "clues": [
+        "演出家は何歳？",
+        "舞台は広い？",
+        "水族館は海の近く？",
+        "海月は眠る？"
+      ],
+      "aside": "旅先で原稿を編集した？",
+      "related": "雑誌の編集は誰がする？",
+      "question": "動画の編集は終わった？",
+      "reverse": "編集の動画は終わった？",
+      "authored": "この動画の編集はもう済みましたか？",
+      "paraphrase": "原稿の編集は旅先でしたの？"
+    },
+    {
+      "id": "ja314",
+      "language": "ja",
+      "focus": "property",
+      "anchor": "試合",
+      "word": "中継",
+      "target": "球場では夕方に試合を開きます。",
+      "foil": "茶室の掛軸には和歌があります。",
+      "clues": [
+        "球場は遠い？",
+        "夕方は混雑する？",
+        "茶室は明るい？",
+        "掛軸は高価？"
+      ],
+      "aside": "議会を生で中継できる？",
+      "related": "駅伝の中継は明日？",
+      "question": "試合の中継は有料？",
+      "reverse": "中継の試合は有料？",
+      "authored": "試合の中継も見られそう？",
+      "paraphrase": "議会の中継は生放送？"
+    },
+    {
+      "id": "ja315",
+      "language": "ja",
+      "focus": "property",
+      "anchor": "解説",
+      "word": "録音",
+      "target": "案内人が名所の解説を担当します。",
+      "foil": "公園には遊具を設置しました。",
+      "clues": [
+        "案内人は親切？",
+        "名所は遠い？",
+        "公園に池はある？",
+        "遊具は安全？"
+      ],
+      "aside": "会話を携帯で録音した？",
+      "related": "合唱の録音は明日？",
+      "question": "解説の録音はある？",
+      "reverse": "録音の解説はある？",
+      "authored": "解説の録音は何分ぐらいかな？",
+      "paraphrase": "携帯で会話を録音する方法は？"
+    },
+    {
+      "id": "ja316",
+      "language": "ja",
+      "focus": "property",
+      "anchor": "講座",
+      "word": "案内",
+      "target": "大学の学部では講座を増やします。",
+      "foil": "公民館に卓球の道具があります。",
+      "clues": [
+        "大学は市内？",
+        "学部はいくつある？",
+        "公民館は新しい？",
+        "卓球は人気？"
+      ],
+      "aside": "観光客を広場まで案内する？",
+      "related": "入場の案内は必要？",
+      "question": "講座の案内はある？",
+      "reverse": "案内の講座はある？",
+      "authored": "今期の講座の案内を読めますか？",
+      "paraphrase": "観光客を案内するのは誰？"
+    }
+  ]
+}

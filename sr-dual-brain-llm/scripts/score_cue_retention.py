@@ -50,15 +50,21 @@ def protected(directory):
     return reports
 
 
-def validate(record, arm, seed, split):
+def validate(record, arm, seed, split, *, pins=experiment.PINS):
     fixture, data = experiment.load(split)
     capture = record[split]
-    if (record["complete"] is not True or digest(record["runtime"]) != experiment.PINS[arm]
+    if (record["complete"] is not True or digest(record["runtime"]) != pins[arm]
             or record["hash_seed"] != seed or capture["fixture"] != fixture
             or type(record["blocked_requests"]) is not int or record["blocked_requests"] != 0
             or set(capture["orders"]) != set(experiment.ORDERS)):
         raise ValueError(f"Incomplete or unpinned {arm} run")
     plan = [experiment.metadata(s, *probe) for s in data["scenes"] for probe in experiment.probes(s, data, split)]
+    return validate_orders(capture, plan)
+
+
+def validate_orders(capture, plan):
+    if set(capture["orders"]) != set(experiment.ORDERS):
+        raise ValueError("Missing or unexpected order")
     for rows in capture["orders"].values():
         for row, fields in zip(rows, plan, strict=True):
             if (any(row[k] != v for k, v in fields.items()) or type(row["warmup"]) is not int
