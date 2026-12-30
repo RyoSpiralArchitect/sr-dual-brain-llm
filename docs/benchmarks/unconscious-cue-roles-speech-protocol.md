@@ -38,3 +38,16 @@ decision or clean path, no new exposure or intake bypass and identical
 literal results. Report each outcome separately, including remaining
 false activations. Additional ordinary worker measurements are distinct
 from the scripted acceptance check.
+
+## Additional development controls before freezing this arm
+
+The six remaining history misses on the earlier competition were
+confined to three settings. One asked about a bus stop and two used
+a single character for an object at a familiar location. The earlier
+retention diagnostic also had one missed switch for the word “show”.
+Include the locative/imperative and noun/instruction distinctions in
+this same revision, with separate unit controls. A different object
+may age an existing association, never raise its strength. Do not treat
+a one-character stem as a new lexical vote. Check the original
+retention and competition outcomes without moving their acceptance
+criteria. No independent effect size for these changes is claimed.
