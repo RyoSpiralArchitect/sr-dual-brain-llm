@@ -143,7 +143,9 @@ def score(directory):
             summary[arm] = dict(summarize(a, panel), repeatable=a == b, digests=[digest(a), digest(b)])
             obs[arm] = a
         revision = compare(obs["speech"], obs["boundaries"])
-        panels[panel] = dict(summary=summary, speech_to_boundaries=revision)
+        forms = compare(obs["boundaries"], obs["forms"])
+        panels[panel] = dict(summary=summary, speech_to_boundaries=revision, boundaries_to_forms=forms)
+        checks[panel + "_forms"] = protected(summary["forms"], forms)
         checks[panel + "_seeds"] = all(v["repeatable"] for v in summary.values())
         if "direction" in obs:
             delta = compare(obs["direction"], obs["compact"])

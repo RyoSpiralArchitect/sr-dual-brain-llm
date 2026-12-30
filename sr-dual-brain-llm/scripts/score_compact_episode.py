@@ -17,10 +17,10 @@ LITERAL = {"direction": previous.LITERAL["direction"],
 PANELS = ("context", "fresh", "returns", "roles", "transfer", "same_word", "new_words", "direction")
 
 
-def fingerprint(folder, arm, seed):
+def fingerprint(folder, arm, seed, *, pins=PINS):
     data = previous.word.grade.read(folder / f"{arm}.{seed}.json")
     runtime = data.pop("runtime")
-    if (digest(runtime) != PINS[arm] or data["hash_seed"] != seed or data["complete"] is not True
+    if (digest(runtime) != pins[arm] or data["hash_seed"] != seed or data["complete"] is not True
             or type(data["blocked_requests"]) is not int or data["blocked_requests"] != 0
             or data.pop("arm", arm) != arm):
         raise ValueError(f"Unverified replay for {folder.name}")
