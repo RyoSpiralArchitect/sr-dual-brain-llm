@@ -1093,6 +1093,7 @@ class UnconsciousField:
         self._cue_event = "idle"
         self._cue_peak = 0
         self._echo_partial = False
+        self._compact_return = False
         self._consumed_cues: tuple[SharedCues, ...] = ()
         self.semantic_index = semantic_index
         self.recall_scope_resolver = None
@@ -1172,7 +1173,7 @@ class UnconsciousField:
             if not seed.incubated or not seed.salient:
                 # The identity was unambiguous but cannot be exposed or sent
                 # for support preparation on this turn.
-                return dataclasses.replace(plan, selected=None)
+                return dataclasses.replace(plan, selected=None, compact_question=False)
         return plan
 
     def _intent_candidates(self, question: str) -> List[HarvestCandidate]:
@@ -1182,6 +1183,9 @@ class UnconsciousField:
         # Retrieval remains exclusive on incidental overlap. Only a
         # genuine partial cue must be barred from becoming its own seed.
         self._echo_partial = plan.related and not plan.incidental_overlap
+        # A failed support check must not turn a bound follow-up into a
+        # substitute record that could answer its own repetition.
+        self._compact_return = plan.compact_question and plan.selected is not None
         self._cue_peak = current.strength if current else plan.peak
         if intent.disposition == "withdraw":
             self._cue_event = "withdrawn"
@@ -1434,7 +1438,7 @@ class UnconsciousField:
             # on a later cue. Keep the existing identity and its incubation.
             repeated = admission.source_only and any(
                 normalize_name(item.question).strip(" .。") == admission.content for item in self._seed_cache)
-            if (self._last_emergent or (self._echo_partial and self._weak_cue is not None)
+            if (self._last_emergent or self._compact_return or (self._echo_partial and self._weak_cue is not None)
                     or admission.disposition != "neutral" or repeated):
                 # A control utterance, partial cue or recalled answer must not
                 # turn into another source that could confirm itself.

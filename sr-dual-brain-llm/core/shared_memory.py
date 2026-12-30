@@ -186,6 +186,7 @@ class EchoRestriction:
     exclusive: bool
     source: MemoryTrace | None
     control: bool = False
+    compact_question: bool = False
 
     def allows(self, trace: MemoryTrace) -> bool:
         if self.exclusive:
@@ -242,7 +243,8 @@ class SharedMemory:
                 and not (self.conversation_context and trace.qid in self._pending_supersedes)
                 and trace.evidence_status != "superseded" and (trace.valid_until is None or trace.valid_until > now))
 
-    def restrict_echo(self, *, exclusive: bool, selected: tuple[str, str] | None, control: bool = False) -> None:
+    def restrict_echo(self, *, exclusive: bool, selected: tuple[str, str] | None, control: bool = False,
+                      compact_question: bool = False) -> None:
         """Pin the exact resident object before any semantic/support preparation."""
         source = None
         if selected:
@@ -251,7 +253,8 @@ class SharedMemory:
             if (len(matches) == 1 and (matches[0].seed_id, matches[0].qid) == selected
                     and self._available(matches[0], time.time()) and not matches[0].recalled_answer):
                 source = matches[0]
-        self.echo_restriction = EchoRestriction(exclusive, source, control)
+        compact = bool(compact_question and exclusive and source is not None and not control)
+        self.echo_restriction = EchoRestriction(exclusive, source, control, compact)
 
     def _retrievable(self, trace: MemoryTrace, now: float) -> bool:
         return ((self.echo_restriction is None or self.echo_restriction.allows(trace))

@@ -1887,6 +1887,7 @@ class DualBrainController:
         is_trivial_chat = bool(
             self.prefrontal_cortex is not None
             and self.prefrontal_cortex.is_trivial_chat_turn(question)
+            and not self._compact_episode(supported=True)
         )
         focus_metric = 0.0
         if self.prefrontal_cortex is not None and focus is not None:
@@ -3160,6 +3161,7 @@ class DualBrainController:
             self.prefrontal_cortex is not None
             and not explicit_leading
             and self.prefrontal_cortex.is_trivial_chat_turn(question)
+            and not self._compact_episode(supported=True)
             and not system2_active
         ):
             decision.action = 0
@@ -3379,6 +3381,17 @@ class DualBrainController:
             director_append_question=director_append_question,
         )
 
+    def _compact_episode(self, *, supported: bool) -> bool:
+        """Use a bound question for length triage only. Never grant support."""
+        restriction = getattr(self.memory, "echo_restriction", None)
+        if not (getattr(self.unconscious_field, "intent_echo", False)
+                and getattr(restriction, "compact_question", False) and restriction.source is not None):
+            return False
+        if not supported:
+            return True
+        source = restriction.source
+        return (source.seed_id, source.qid) in (self.unconscious_field.recall_evidence_allowlist or ())
+
     def _allow_recalled_evidence(self, question: str, relay, control) -> bool:
         restriction = getattr(self.memory, "echo_restriction", None)
         if restriction and restriction.exclusive and restriction.source is None:
@@ -3391,7 +3404,7 @@ class DualBrainController:
             return False
         if long_term == "keep":
             return True
-        return bool((self.prefrontal_cortex is None or (
+        return bool((self.prefrontal_cortex is None or self._compact_episode(supported=False) or (
                         not self.prefrontal_cortex.is_trivial_chat_turn(question)
                         and self.prefrontal_cortex.should_include_long_term_memory(question)))
                     and (relay is None or relay.keep_long_term_memory))
@@ -5738,7 +5751,8 @@ class DualBrainController:
             if not (intent.disposition == "neutral" and self.memory.replay_resolution(question).requested):
                 plan = self.unconscious_field.plan_intent(question, intent)
                 control = intent.disposition != "neutral" or intent.source_only
-                self.memory.restrict_echo(exclusive=control or plan.related, control=control, selected=plan.selected)
+                self.memory.restrict_echo(exclusive=control or plan.related, control=control,
+                                          selected=plan.selected, compact_question=plan.compact_question)
         prepare_retrieval = getattr(self.memory, "prepare_retrieval", None)
         if (callable(prepare_retrieval) and (getattr(self.memory, "semantic_index", None) is not None
                                            or getattr(self.memory, "answerability_gate", None) is not None)

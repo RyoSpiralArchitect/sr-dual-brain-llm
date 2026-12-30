@@ -245,6 +245,7 @@ class IntentPlan:
     # Incidental overlap can restrict this turn's retrieval without
     # treating the new question as part of the pending association.
     incidental_overlap: bool = False
+    compact_question: bool = False
 
     @property
     def related(self) -> bool:
@@ -412,5 +413,11 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
             if any(identity in c.peers and codes.issubset(c.terms)
                    and not (identity in c.opposed and agreement.get(winner)) for c in consumed):
                 return withhold("intent_shared_with_consumed")
+    # Let the executive distinguish a short question about a well-bound
+    # episode from low-information chat. Similarity alone is insufficient.
+    grounded = bool(exact or agreement.get(winner) or route == "question_accumulated")
+    compact = (grounded and intent.disposition == "neutral" and not intent.excluded
+               and sum(map(_strong, focus if exact else common)) >= 2
+               and PrefrontalCortex.compact_recall_question(question, content))
     reasons[winner] = None
-    return IntentPlan(identity, route, tuple(reasons), peak=peak)
+    return IntentPlan(identity, route, tuple(reasons), peak=peak, compact_question=compact)

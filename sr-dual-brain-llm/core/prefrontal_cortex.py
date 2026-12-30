@@ -858,6 +858,20 @@ class PrefrontalCortex:
                     and different_partners(past, current))
 
     @staticmethod
+    def compact_recall_question(question: str, content: str) -> bool:
+        """A short clause, not a greeting, bare clue, quotation or URL.
+
+        This shape is useful only after independent evidence binds a single
+        episode. It cannot itself select a source or contribute another vote.
+        """
+        if not question.strip().endswith(("?", "？")) or not 4 <= len(content) <= 16:
+            return False
+        return bool(
+            re.fullmatch(r"[ぁ-ん一-鿿々ァ-ヺー]*[一-鿿々ァ-ヺー]{2,}(?:は|を|が|の|に|で)[ぁ-ん一-鿿々ァ-ヺー]+", content)
+            or re.fullmatch(r"(?:is|are|can|did|does|who|why|how|what|when|where) [a-z]+(?: [a-z]+)*", content)
+        )
+
+    @staticmethod
     def should_include_working_memory(question: str) -> bool:
         """Return True when short-term context is likely needed.
 
