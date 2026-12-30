@@ -27,7 +27,9 @@ from collections import deque
 from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
-from .hippocampal_roles import bound_collision, different_partners, names_noun, opposed_uses, word_use
+from .hippocampal_roles import (
+    bound_collision, different_partners, named_adjective, names_noun, opposed_uses, word_use,
+)
 from .memory_clarification import MissingEvidenceCondition, record_choice_clarifications
 from .memory_evidence import request_memory_context
 
@@ -814,6 +816,7 @@ class PrefrontalCortex:
 
     # A role can invalidate a pending episode's own vote as well as a rival's.
     conflicts_with_episode = staticmethod(opposed_uses)
+    has_nominal_predicate = staticmethod(named_adjective)
 
     @staticmethod
     def incidental_recall_role(question: str, source: str, rival: str, anchor: str, overlap: str) -> bool:

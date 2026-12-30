@@ -64,12 +64,13 @@ _FACTUAL = re.compile(
 # the speaker. A qualified noun is required on at least one side.
 _JA_HEAD = r"[一-鿿々ァ-ヺー]{2,12}"
 _JA_PHRASE = rf"{_JA_HEAD}(?:の{_JA_HEAD})?"
+_JA_PROGRESSIVE = r"て(?:い(?:る|た|ます|ました)|おりま(?:す|した))"
 _JA_ACTIVITY = re.compile(
-    rf"{_JA_PHRASE}(?:は|が){_JA_PHRASE}を"
-    r"(?:控えてい(?:る|た|ます|ました)|進め(?:た|ます|ました|てい(?:る|た|ます|ました)))[。.]?"
+    rf"(?:[一-鿿々]の{_JA_HEAD}|{_JA_PHRASE})(?:は|が){_JA_PHRASE}を"
+    rf"(?:控え{_JA_PROGRESSIVE}|進め(?:た|ます|ました|{_JA_PROGRESSIVE}))[。.]?"
 )
 _JA_SELF_OR_TASK = re.compile(
-    r"私|僕|自分|我々|当方|弊社|当社|当店|当校|一人称|指示|希望|方針|依頼|意向|判断|決定|"
+    r"私|僕|俺|我|自分|当方|弊社|当社|当店|当校|一人称|指示|希望|方針|依頼|意向|判断|決定|"
     r"撤回|中止|中断|終了|無視|継続|再開|保留|検討|話題|議論|別案|本件|今|前回|次回|当面|予定"
 )
 # A translation can be a work product governed by a second, finite

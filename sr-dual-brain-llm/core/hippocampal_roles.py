@@ -26,11 +26,13 @@ _COORD = re.compile(r"\b(?:or|and|nor|but|then|while|whereas|versus|vs|either|bo
 _DET = r"(?:an?|the|this|that|my|our|your|its|these|those)"
 _AUX = r"(?:can|could|will|would|should|may|might|do|does|did)"
 _BE = r"(?:is|are|was|were)"
-_PREAMBLE = r"(?:(?:when|where|why|who|what|which way|how(?: [a-z]+)?) )?"
+_PREAMBLE = r"(?:(?:when|where|why|(?:who|what)(?: else)?|which way|how(?: [a-z]+)?) )?"
 _N = r"[a-z]+(?:-[a-z]+)?"
 _NP = rf"(?:{_DET} )?({_N})"
 _START = rf"{_PREAMBLE}{_AUX} "
 _PERSON = r"(?:i|we|you|he|she|it|they)"
+_UNNAMED = re.compile(r"(?:any|some|no|every)(?:one|body|thing)|others?|each|either|neither|none|one")
+_PARTICIPLE = r"[a-z]{3,}(?:ing|ed)"
 # Strip a bounded adjunct only if the marked word is outside it. A second
 # occurrence, even inside a qualifier, is checked on the original text.
 _LEAD = re.compile(rf"^(?:in|on|at|during) (?:{_DET} )?{_N} (?={_AUX} )")
@@ -43,11 +45,18 @@ def _english(text: str) -> WordUse | None:
         return WordUse("attribute", m[1])
     if m := re.fullmatch(rf"{_START}{_DET} ({_N}) {_PERSON} [a-z]+ed @(?: .+)?", text):
         return WordUse("predicate", m[1])
+    # A bare object in "can a supplier ship furniture" is not a second
+    # predicate. Allow a longer subject only with a marked modifier.
+    adjunct = rf"(?: (?:in|on|to|at|from|by) {_NP})?"
+    if m := re.fullmatch(rf"{_START}{_DET} {_PARTICIPLE} ({_N}) @{adjunct}", text):
+        return WordUse("predicate", m[1])
+    if re.fullmatch(rf"{_START}{_DET} {_PARTICIPLE} @ {_N}{adjunct}", text):
+        return WordUse("subject")
     if m := re.fullmatch(_START + _NP + r" @(?: .+)?", text):
+        if _UNNAMED.fullmatch(m[1]):
+            return WordUse("action")
         if not re.fullmatch(rf"{_PERSON}|{_DET}", m[1]):
             return WordUse("predicate", m[1])
-    if m := re.fullmatch(rf"{_START}{_DET} {_N} ({_N}) @(?: (?:in|on|to|at|from|by) {_NP})?", text):
-        return WordUse("predicate", m[1])
     if m := re.fullmatch(rf"(?:{_START}{_PERSON}|who {_AUX}) @ (?:up )?{_NP}", text):
         return WordUse("action", m[1])
     if re.fullmatch(rf"(?:{_START}{_PERSON}|who {_AUX}) @(?: .+)?", text):
@@ -94,7 +103,7 @@ _JA_BOUNDARY = re.compile(r"(?:または|あるいは|それとも|および|そ
 _JA_LEAD = re.compile(r"^(?:そもそも|ところで|ちなみに|(?:今[期回季日年月]|先[月日週]|来[月週年]|次回)の)")
 _JA_PARTNER = re.compile(
     rf"(?:この|その|あの)?({_JA_WORD})"
-    rf"(?:(?:を|が|で|は|に|から|では|には)|の(?:様子|状況|過程|状態|姿|経過)を|は{_JA_WORD}(?:に|で))"
+    rf"(?:(?:を|が|で|は|に|から|では|には)|の(?:様子|状況|過程|状態|姿|経過|進み具合|進捗|仕上がり)を|は{_JA_WORD}(?:に|で))"
 )
 
 
@@ -135,10 +144,17 @@ def word_use(text: str, word: str) -> WordUse | None:
     return analyse(marked)
 
 
+def named_adjective(question: str, word: str) -> bool:
+    """A complete predicate can add context even if its stem is just one kanji."""
+    return bool(re.fullmatch(_JA_WORD, word) and re.fullmatch(
+        rf"(?:この|その|あの)?{word}(?:は|が)[一-鿿々]し?(?:い|かった)(?:です)?(?:ね|か|かな)?", question))
+
+
 def different_partners(past: WordUse, current: WordUse) -> bool:
     """Compare two explicit content nouns. Unspecified partners never differ."""
     a, b = past.partner, current.partner
-    return bool(a and b and len(content_tokens([a, b])) == 2)
+    return bool(a and b and not (_UNNAMED.fullmatch(a) or _UNNAMED.fullmatch(b))
+                and len(content_tokens([a, b])) == 2)
 
 
 def bound_collision(
@@ -166,7 +182,7 @@ def opposed_uses(question: str, source: str, word: str) -> bool:
         return False
     verb, noun = (current, stored) if current.predicative else (stored, current)
     return bool(verb.slot in {"predicate", "action"} and noun.slot not in {"modifier", "dependent"}
-                and verb.partner and content_tokens([verb.partner]))
+                and verb.partner and not _UNNAMED.fullmatch(verb.partner) and content_tokens([verb.partner]))
 
 
 def names_noun(question: str, source: str, word: str) -> bool:

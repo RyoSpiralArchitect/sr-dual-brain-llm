@@ -9,6 +9,7 @@ from test_intent_echo import sources
 
 @pytest.mark.parametrize("line", [
     "講堂の生徒は発表を控えています。", "商店街は催事の企画を進めます。", "研究所の職員が準備を進めていた。",
+    "村の青年は出発を控えていた。", "鉄道の職員は会見を控えております。", "庭の職人は工事を進めておりました。",
 ])
 def test_event_descriptions_can_be_sources_but_cannot_direct_recall(line):
     intent = parse_intent(line)
@@ -35,6 +36,9 @@ async def test_an_actor_report_does_not_consume_or_reinforce_a_previous_qa():
 @pytest.mark.parametrize("line,expected", [
     ("講堂の生徒は発表を控えてください。", "withdraw"),
     ("私は催事の企画を進めます。", "continue"),
+    ("私の職員は準備を進めております。", "continue"),
+    ("俺の同僚は会見を控えております。", "withdraw"),
+    ("鉄道の職員は会見を控えていただけますか？", "withdraw"),
     ("次回は企画の検討を控えている。", "withdraw"),
     ("商店街は催事の企画を進めよう。", "continue"),
     ("私たちの会は催事の企画を進めます。", "continue"),

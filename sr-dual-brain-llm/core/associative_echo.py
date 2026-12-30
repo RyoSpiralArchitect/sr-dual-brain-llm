@@ -195,7 +195,8 @@ def _resolve_collision(single: dict[int, str], sources: dict[int, str], seeds: l
         j = next(index for index in single if index != i)
         overlap = single[j]
         if (anchor not in pending.terms and seed.incubated and seed.salient
-                and (anchor != overlap or content_tokens(focus - {anchor}))
+                and (anchor != overlap or content_tokens(focus - {anchor})
+                     or PrefrontalCortex.has_nominal_predicate(question, anchor))
                 and _strong(anchor) and _strong(overlap) and _linked(sources[i], pending.terms | {anchor})
                 and PrefrontalCortex.incidental_recall_role(question, sources[i], sources[j], anchor, overlap)):
             return {i: anchor}
