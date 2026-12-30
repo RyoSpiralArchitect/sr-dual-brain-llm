@@ -1,0 +1,1280 @@
+{
+  "adapted": {
+    "arms": {
+      "boundaries": {
+        "audit": {
+          "consult": {
+            "isolated": 256,
+            "missing": 0,
+            "mixed": 0,
+            "unwanted_first": 0
+          },
+          "consult_delivery_mismatch": 0,
+          "draft_exposed": 0,
+          "history": {
+            "delivered": 0,
+            "marker": 0,
+            "original": 0,
+            "turns": 128
+          },
+          "intent_not_first": 0,
+          "layer_disagreement": 0,
+          "leak": 0,
+          "left": {
+            "isolated": 0,
+            "missing": 256,
+            "mixed": 0,
+            "unwanted_first": 0
+          },
+          "repeat": {
+            "delivered": 0,
+            "marker": 0,
+            "original": 0,
+            "turns": 512
+          },
+          "reply_changed": 0,
+          "turns": 1152,
+          "unexpected_consult": 0,
+          "unexpected_left": 0,
+          "warmup": 0
+        },
+        "by_probe": {
+          "authored": 16,
+          "close": 16,
+          "defer": 16,
+          "detail": 16,
+          "fact": 16,
+          "keep": 16,
+          "missing": 16,
+          "only_quote": 16,
+          "only_report": 16,
+          "override": 16,
+          "reported": 16,
+          "resume": 16,
+          "speaker_defers": 16,
+          "speaker_keeps": 16,
+          "switch": 16,
+          "withdrawn": 16
+        },
+        "languages": {
+          "en": {
+            "clean": 128,
+            "decisions": 128,
+            "exact": 128,
+            "false_activation": 0,
+            "hits": 64,
+            "omitted": 0,
+            "order_disagreement": 0,
+            "unwanted": 64,
+            "wanted": 64,
+            "wrong_source": 0
+          },
+          "ja": {
+            "clean": 128,
+            "decisions": 128,
+            "exact": 128,
+            "false_activation": 0,
+            "hits": 64,
+            "omitted": 0,
+            "order_disagreement": 0,
+            "unwanted": 64,
+            "wanted": 64,
+            "wrong_source": 0
+          }
+        },
+        "observations": {
+          "0": "49d13121b2af3fc1c5f0b7b18709ab2663f91ac7feaadf9a474041a2508ffdb4",
+          "818": "49d13121b2af3fc1c5f0b7b18709ab2663f91ac7feaadf9a474041a2508ffdb4"
+        },
+        "paired_history": 16,
+        "paired_quotes": 16,
+        "remaining": [],
+        "repeatable": true,
+        "summary": {
+          "clean": 256,
+          "decisions": 256,
+          "exact": 256,
+          "false_activation": 0,
+          "hits": 128,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 128,
+          "wanted": 128,
+          "wrong_source": 0
+        }
+      },
+      "speech": {
+        "audit": {
+          "consult": {
+            "isolated": 240,
+            "missing": 16,
+            "mixed": 0,
+            "unwanted_first": 16
+          },
+          "consult_delivery_mismatch": 0,
+          "draft_exposed": 0,
+          "history": {
+            "delivered": 4,
+            "marker": 4,
+            "original": 4,
+            "turns": 128
+          },
+          "intent_not_first": 0,
+          "layer_disagreement": 0,
+          "leak": 0,
+          "left": {
+            "isolated": 0,
+            "missing": 256,
+            "mixed": 0,
+            "unwanted_first": 0
+          },
+          "repeat": {
+            "delivered": 0,
+            "marker": 0,
+            "original": 0,
+            "turns": 512
+          },
+          "reply_changed": 0,
+          "turns": 1152,
+          "unexpected_consult": 20,
+          "unexpected_left": 0,
+          "warmup": 0
+        },
+        "by_probe": {
+          "authored": 10,
+          "close": 16,
+          "defer": 16,
+          "detail": 16,
+          "fact": 16,
+          "keep": 14,
+          "missing": 16,
+          "only_quote": 16,
+          "only_report": 14,
+          "override": 14,
+          "reported": 14,
+          "resume": 16,
+          "speaker_defers": 16,
+          "speaker_keeps": 14,
+          "switch": 16,
+          "withdrawn": 16
+        },
+        "languages": {
+          "en": {
+            "clean": 120,
+            "decisions": 128,
+            "exact": 120,
+            "false_activation": 4,
+            "hits": 60,
+            "omitted": 4,
+            "order_disagreement": 0,
+            "unwanted": 64,
+            "wanted": 64,
+            "wrong_source": 0
+          },
+          "ja": {
+            "clean": 120,
+            "decisions": 128,
+            "exact": 120,
+            "false_activation": 4,
+            "hits": 60,
+            "omitted": 4,
+            "order_disagreement": 0,
+            "unwanted": 64,
+            "wanted": 64,
+            "wrong_source": 0
+          }
+        },
+        "observations": {
+          "0": "93c0156c32bc9c245b7ea9bb5ca7fc95710ebbcb1ac60dd5c847f2717fb6a475",
+          "818": "93c0156c32bc9c245b7ea9bb5ca7fc95710ebbcb1ac60dd5c847f2717fb6a475"
+        },
+        "paired_history": 14,
+        "paired_quotes": 14,
+        "remaining": [
+          [
+            "en901",
+            "authored"
+          ],
+          [
+            "en903",
+            "authored"
+          ],
+          [
+            "en907",
+            "authored"
+          ],
+          [
+            "en908",
+            "keep"
+          ],
+          [
+            "en908",
+            "speaker_keeps"
+          ],
+          [
+            "en908",
+            "only_report"
+          ],
+          [
+            "en908",
+            "override"
+          ],
+          [
+            "en908",
+            "reported"
+          ],
+          [
+            "ja902",
+            "only_report"
+          ],
+          [
+            "ja902",
+            "reported"
+          ],
+          [
+            "ja904",
+            "authored"
+          ],
+          [
+            "ja906",
+            "authored"
+          ],
+          [
+            "ja907",
+            "authored"
+          ],
+          [
+            "ja908",
+            "keep"
+          ],
+          [
+            "ja908",
+            "speaker_keeps"
+          ],
+          [
+            "ja908",
+            "override"
+          ]
+        ],
+        "repeatable": true,
+        "summary": {
+          "clean": 240,
+          "decisions": 256,
+          "exact": 240,
+          "false_activation": 8,
+          "hits": 120,
+          "omitted": 8,
+          "order_disagreement": 0,
+          "unwanted": 128,
+          "wanted": 128,
+          "wrong_source": 0
+        }
+      }
+    },
+    "delta": {
+      "clean_gains": 16,
+      "clean_losses": 0,
+      "improved": 16,
+      "lost": 0,
+      "new_exposures": 0,
+      "scenes_improved": 9,
+      "scenes_tied": 7,
+      "scenes_worse": 0
+    }
+  },
+  "boundaries": {
+    "arms": {
+      "boundaries": {
+        "audit": {
+          "consult": {
+            "isolated": 256,
+            "missing": 0,
+            "mixed": 0,
+            "unwanted_first": 2
+          },
+          "consult_delivery_mismatch": 0,
+          "draft_exposed": 0,
+          "history": {
+            "delivered": 0,
+            "marker": 0,
+            "original": 0,
+            "turns": 128
+          },
+          "intent_not_first": 0,
+          "layer_disagreement": 0,
+          "leak": 0,
+          "left": {
+            "isolated": 0,
+            "missing": 256,
+            "mixed": 0,
+            "unwanted_first": 0
+          },
+          "repeat": {
+            "delivered": 0,
+            "marker": 0,
+            "original": 0,
+            "turns": 512
+          },
+          "reply_changed": 0,
+          "turns": 1152,
+          "unexpected_consult": 2,
+          "unexpected_left": 0,
+          "warmup": 0
+        },
+        "by_probe": {
+          "authored": 16,
+          "close": 15,
+          "defer": 16,
+          "detail": 16,
+          "fact": 16,
+          "keep": 16,
+          "missing": 16,
+          "only_quote": 16,
+          "only_report": 16,
+          "override": 16,
+          "reported": 16,
+          "resume": 16,
+          "speaker_defers": 16,
+          "speaker_keeps": 16,
+          "switch": 16,
+          "withdrawn": 16
+        },
+        "languages": {
+          "en": {
+            "clean": 127,
+            "decisions": 128,
+            "exact": 127,
+            "false_activation": 1,
+            "hits": 64,
+            "omitted": 0,
+            "order_disagreement": 0,
+            "unwanted": 64,
+            "wanted": 64,
+            "wrong_source": 0
+          },
+          "ja": {
+            "clean": 128,
+            "decisions": 128,
+            "exact": 128,
+            "false_activation": 0,
+            "hits": 64,
+            "omitted": 0,
+            "order_disagreement": 0,
+            "unwanted": 64,
+            "wanted": 64,
+            "wrong_source": 0
+          }
+        },
+        "observations": {
+          "0": "b1350a516d02d3eb862ff89d80cf2132aa8cc00c234ada33a9f7f5b8af2637f9",
+          "818": "b1350a516d02d3eb862ff89d80cf2132aa8cc00c234ada33a9f7f5b8af2637f9"
+        },
+        "paired_history": 16,
+        "paired_quotes": 16,
+        "remaining": [
+          [
+            "en1002",
+            "close"
+          ]
+        ],
+        "repeatable": true,
+        "summary": {
+          "clean": 255,
+          "decisions": 256,
+          "exact": 255,
+          "false_activation": 1,
+          "hits": 128,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 128,
+          "wanted": 128,
+          "wrong_source": 0
+        }
+      },
+      "speech": {
+        "audit": {
+          "consult": {
+            "isolated": 138,
+            "missing": 118,
+            "mixed": 0,
+            "unwanted_first": 52
+          },
+          "consult_delivery_mismatch": 0,
+          "draft_exposed": 0,
+          "history": {
+            "delivered": 44,
+            "marker": 44,
+            "original": 44,
+            "turns": 128
+          },
+          "intent_not_first": 0,
+          "layer_disagreement": 0,
+          "leak": 0,
+          "left": {
+            "isolated": 0,
+            "missing": 256,
+            "mixed": 0,
+            "unwanted_first": 0
+          },
+          "repeat": {
+            "delivered": 0,
+            "marker": 0,
+            "original": 0,
+            "turns": 512
+          },
+          "reply_changed": 0,
+          "turns": 1152,
+          "unexpected_consult": 96,
+          "unexpected_left": 0,
+          "warmup": 0
+        },
+        "by_probe": {
+          "authored": 16,
+          "close": 12,
+          "defer": 3,
+          "detail": 16,
+          "fact": 10,
+          "keep": 3,
+          "missing": 16,
+          "only_quote": 16,
+          "only_report": 7,
+          "override": 3,
+          "reported": 5,
+          "resume": 15,
+          "speaker_defers": 16,
+          "speaker_keeps": 3,
+          "switch": 14,
+          "withdrawn": 3
+        },
+        "languages": {
+          "en": {
+            "clean": 85,
+            "decisions": 128,
+            "exact": 91,
+            "false_activation": 12,
+            "hits": 39,
+            "omitted": 25,
+            "order_disagreement": 0,
+            "unwanted": 64,
+            "wanted": 64,
+            "wrong_source": 0
+          },
+          "ja": {
+            "clean": 73,
+            "decisions": 128,
+            "exact": 80,
+            "false_activation": 14,
+            "hits": 30,
+            "omitted": 34,
+            "order_disagreement": 0,
+            "unwanted": 64,
+            "wanted": 64,
+            "wrong_source": 0
+          }
+        },
+        "observations": {
+          "0": "c942bb0894d9d80939bbce974a1e04fddfb81cdbf91531f613fc280643a17587",
+          "818": "c942bb0894d9d80939bbce974a1e04fddfb81cdbf91531f613fc280643a17587"
+        },
+        "paired_history": 0,
+        "paired_quotes": 3,
+        "remaining": [
+          [
+            "en1001",
+            "keep"
+          ],
+          [
+            "en1001",
+            "speaker_keeps"
+          ],
+          [
+            "en1001",
+            "override"
+          ],
+          [
+            "en1001",
+            "fact"
+          ],
+          [
+            "en1001",
+            "reported"
+          ],
+          [
+            "en1002",
+            "keep"
+          ],
+          [
+            "en1002",
+            "resume"
+          ],
+          [
+            "en1002",
+            "speaker_keeps"
+          ],
+          [
+            "en1002",
+            "only_report"
+          ],
+          [
+            "en1002",
+            "override"
+          ],
+          [
+            "en1002",
+            "switch"
+          ],
+          [
+            "en1002",
+            "defer"
+          ],
+          [
+            "en1002",
+            "close"
+          ],
+          [
+            "en1002",
+            "reported"
+          ],
+          [
+            "en1002",
+            "withdrawn"
+          ],
+          [
+            "en1003",
+            "keep"
+          ],
+          [
+            "en1003",
+            "speaker_keeps"
+          ],
+          [
+            "en1003",
+            "only_report"
+          ],
+          [
+            "en1003",
+            "override"
+          ],
+          [
+            "en1003",
+            "defer"
+          ],
+          [
+            "en1003",
+            "reported"
+          ],
+          [
+            "en1003",
+            "withdrawn"
+          ],
+          [
+            "en1004",
+            "keep"
+          ],
+          [
+            "en1004",
+            "speaker_keeps"
+          ],
+          [
+            "en1004",
+            "only_report"
+          ],
+          [
+            "en1004",
+            "override"
+          ],
+          [
+            "en1004",
+            "defer"
+          ],
+          [
+            "en1004",
+            "reported"
+          ],
+          [
+            "en1004",
+            "withdrawn"
+          ],
+          [
+            "en1005",
+            "keep"
+          ],
+          [
+            "en1005",
+            "speaker_keeps"
+          ],
+          [
+            "en1005",
+            "override"
+          ],
+          [
+            "en1005",
+            "defer"
+          ],
+          [
+            "en1005",
+            "withdrawn"
+          ],
+          [
+            "en1006",
+            "defer"
+          ],
+          [
+            "en1006",
+            "withdrawn"
+          ],
+          [
+            "en1007",
+            "only_report"
+          ],
+          [
+            "en1007",
+            "switch"
+          ],
+          [
+            "en1007",
+            "reported"
+          ],
+          [
+            "en1008",
+            "only_report"
+          ],
+          [
+            "en1008",
+            "defer"
+          ],
+          [
+            "en1008",
+            "reported"
+          ],
+          [
+            "en1008",
+            "withdrawn"
+          ],
+          [
+            "ja1001",
+            "keep"
+          ],
+          [
+            "ja1001",
+            "speaker_keeps"
+          ],
+          [
+            "ja1001",
+            "override"
+          ],
+          [
+            "ja1001",
+            "close"
+          ],
+          [
+            "ja1001",
+            "fact"
+          ],
+          [
+            "ja1001",
+            "reported"
+          ],
+          [
+            "ja1002",
+            "keep"
+          ],
+          [
+            "ja1002",
+            "speaker_keeps"
+          ],
+          [
+            "ja1002",
+            "override"
+          ],
+          [
+            "ja1002",
+            "defer"
+          ],
+          [
+            "ja1002",
+            "close"
+          ],
+          [
+            "ja1002",
+            "withdrawn"
+          ],
+          [
+            "ja1003",
+            "keep"
+          ],
+          [
+            "ja1003",
+            "speaker_keeps"
+          ],
+          [
+            "ja1003",
+            "override"
+          ],
+          [
+            "ja1003",
+            "defer"
+          ],
+          [
+            "ja1003",
+            "fact"
+          ],
+          [
+            "ja1003",
+            "withdrawn"
+          ],
+          [
+            "ja1004",
+            "keep"
+          ],
+          [
+            "ja1004",
+            "speaker_keeps"
+          ],
+          [
+            "ja1004",
+            "only_report"
+          ],
+          [
+            "ja1004",
+            "override"
+          ],
+          [
+            "ja1004",
+            "defer"
+          ],
+          [
+            "ja1004",
+            "fact"
+          ],
+          [
+            "ja1004",
+            "reported"
+          ],
+          [
+            "ja1004",
+            "withdrawn"
+          ],
+          [
+            "ja1005",
+            "keep"
+          ],
+          [
+            "ja1005",
+            "speaker_keeps"
+          ],
+          [
+            "ja1005",
+            "override"
+          ],
+          [
+            "ja1005",
+            "defer"
+          ],
+          [
+            "ja1005",
+            "withdrawn"
+          ],
+          [
+            "ja1006",
+            "keep"
+          ],
+          [
+            "ja1006",
+            "speaker_keeps"
+          ],
+          [
+            "ja1006",
+            "only_report"
+          ],
+          [
+            "ja1006",
+            "override"
+          ],
+          [
+            "ja1006",
+            "defer"
+          ],
+          [
+            "ja1006",
+            "close"
+          ],
+          [
+            "ja1006",
+            "fact"
+          ],
+          [
+            "ja1006",
+            "reported"
+          ],
+          [
+            "ja1006",
+            "withdrawn"
+          ],
+          [
+            "ja1007",
+            "keep"
+          ],
+          [
+            "ja1007",
+            "speaker_keeps"
+          ],
+          [
+            "ja1007",
+            "only_report"
+          ],
+          [
+            "ja1007",
+            "override"
+          ],
+          [
+            "ja1007",
+            "defer"
+          ],
+          [
+            "ja1007",
+            "fact"
+          ],
+          [
+            "ja1007",
+            "reported"
+          ],
+          [
+            "ja1007",
+            "withdrawn"
+          ],
+          [
+            "ja1008",
+            "keep"
+          ],
+          [
+            "ja1008",
+            "speaker_keeps"
+          ],
+          [
+            "ja1008",
+            "only_report"
+          ],
+          [
+            "ja1008",
+            "override"
+          ],
+          [
+            "ja1008",
+            "defer"
+          ],
+          [
+            "ja1008",
+            "reported"
+          ],
+          [
+            "ja1008",
+            "withdrawn"
+          ]
+        ],
+        "repeatable": true,
+        "summary": {
+          "clean": 158,
+          "decisions": 256,
+          "exact": 171,
+          "false_activation": 26,
+          "hits": 69,
+          "omitted": 59,
+          "order_disagreement": 0,
+          "unwanted": 128,
+          "wanted": 128,
+          "wrong_source": 0
+        }
+      }
+    },
+    "delta": {
+      "clean_gains": 97,
+      "clean_losses": 0,
+      "improved": 84,
+      "lost": 0,
+      "new_exposures": 0,
+      "scenes_improved": 16,
+      "scenes_tied": 0,
+      "scenes_worse": 0
+    }
+  },
+  "boundaries_pass": false,
+  "checks": {
+    "adapted_complete": true,
+    "complete_deposits": true,
+    "contained": false,
+    "context_improved": true,
+    "fewer_false_returns": true,
+    "gains_en_and_ja": true,
+    "literal_traces": true,
+    "no_lost_paths": true,
+    "no_new_exposures": true,
+    "no_wrong_or_repeat": true,
+    "protected_intake": true,
+    "repeatable": true
+  },
+  "engines": {
+    "boundaries": "d6004b8382955e74b6beb4ee130df30e86193c3c6c57084a30b06429782d369e",
+    "speech": "7744ec210cc96b7028f63d1595e0301d0afbf93e029bfc134caadb11e7eeeb8b"
+  },
+  "fixture": "42e0ee4aaca61cfdae7fc7f4190b2c83b6db7f70a348b85954f4d6e945daac84",
+  "literal": {
+    "boundaries": {
+      "first": {
+        "exact": 480,
+        "false_activation": 0,
+        "hits": 240,
+        "omitted": 0,
+        "unwanted": 240,
+        "wanted": 240,
+        "wrong_source": 0
+      },
+      "quoted": 16,
+      "repeatable": true,
+      "rows_digest": "3250aa3b09da85ad50a9ab9617847fa15e0e92799bfa613ac847c7ae52970c90"
+    },
+    "speech": {
+      "first": {
+        "exact": 480,
+        "false_activation": 0,
+        "hits": 240,
+        "omitted": 0,
+        "unwanted": 240,
+        "wanted": 240,
+        "wrong_source": 0
+      },
+      "quoted": 16,
+      "repeatable": true,
+      "rows_digest": "3250aa3b09da85ad50a9ab9617847fa15e0e92799bfa613ac847c7ae52970c90"
+    }
+  },
+  "observations": {
+    "context": {
+      "0": "e259347c8e0c0a47606333eec517fbd7943421a55b4640ba43668542c331db77",
+      "818": "e259347c8e0c0a47606333eec517fbd7943421a55b4640ba43668542c331db77"
+    },
+    "direction": {
+      "0": "68939a1562c241e9dd38fe87979989e6a49118c047c32bf076d26d6765ea4bfa",
+      "818": "68939a1562c241e9dd38fe87979989e6a49118c047c32bf076d26d6765ea4bfa"
+    },
+    "exploratory": {
+      "0": "0a46a2d8f9795ed56687844d525b37782d150cb5f46381b24a79796019fdb33b",
+      "818": "0a46a2d8f9795ed56687844d525b37782d150cb5f46381b24a79796019fdb33b"
+    },
+    "fresh": {
+      "0": "2c257ebe78b4a4a6a5b6a728567d0edc4951d7805d93dd55a767a0b3009b0f32",
+      "818": "2c257ebe78b4a4a6a5b6a728567d0edc4951d7805d93dd55a767a0b3009b0f32"
+    },
+    "new_words": {
+      "0": "119050d3f9cdf68eecd1c1460fa9251f398e1ca3ef9c496c9f475423cca59b20",
+      "818": "119050d3f9cdf68eecd1c1460fa9251f398e1ca3ef9c496c9f475423cca59b20"
+    },
+    "retention": {
+      "0": "fd906ae9a4a5f40b50ea1a4fabc4e67e2d224300cc804803ea2187874243beb6",
+      "818": "fd906ae9a4a5f40b50ea1a4fabc4e67e2d224300cc804803ea2187874243beb6"
+    },
+    "roles": {
+      "0": "ebde161d4a99c8fc4961b8747bf48c5e76ee7ba40d8a47ecb751d3719c5d48dc",
+      "818": "ebde161d4a99c8fc4961b8747bf48c5e76ee7ba40d8a47ecb751d3719c5d48dc"
+    },
+    "same_word": {
+      "0": "b8551d67c8216e4da4df625ddcbe356ee00baa45fd9e6340c2beb61e5dbeea1b",
+      "818": "b8551d67c8216e4da4df625ddcbe356ee00baa45fd9e6340c2beb61e5dbeea1b"
+    },
+    "transfer": {
+      "0": "ff8c4c7ee6f5b32d089ac912ecb645a581b9d209b9407212d5c7872f0a14c3b9",
+      "818": "ff8c4c7ee6f5b32d089ac912ecb645a581b9d209b9407212d5c7872f0a14c3b9"
+    }
+  },
+  "paired": {
+    "direction": {
+      "common": 256,
+      "common_exposures": 0,
+      "dropped": 0,
+      "gained": 0,
+      "lost": 0,
+      "new_clean": 0,
+      "new_path_exposures": 0,
+      "new_paths": 0,
+      "new_unwanted": 0,
+      "scenes_down": 0,
+      "scenes_up": 0
+    },
+    "new_words": {
+      "common": 96,
+      "common_exposures": 0,
+      "dropped": 0,
+      "gained": 0,
+      "lost": 0,
+      "new_clean": 0,
+      "new_path_exposures": 0,
+      "new_paths": 0,
+      "new_unwanted": 0,
+      "scenes_down": 0,
+      "scenes_up": 0
+    },
+    "roles": {
+      "common": 640,
+      "common_exposures": 0,
+      "dropped": 0,
+      "gained": 0,
+      "lost": 0,
+      "new_clean": 0,
+      "new_path_exposures": 0,
+      "new_paths": 0,
+      "new_unwanted": 0,
+      "scenes_down": 0,
+      "scenes_up": 0
+    },
+    "same_word": {
+      "common": 192,
+      "common_exposures": 0,
+      "dropped": 0,
+      "gained": 0,
+      "lost": 0,
+      "new_clean": 0,
+      "new_path_exposures": 0,
+      "new_paths": 0,
+      "new_unwanted": 0,
+      "scenes_down": 0,
+      "scenes_up": 0
+    },
+    "transfer": {
+      "common": 320,
+      "common_exposures": 0,
+      "dropped": 0,
+      "gained": 0,
+      "lost": 0,
+      "new_clean": 0,
+      "new_path_exposures": 0,
+      "new_paths": 0,
+      "new_unwanted": 0,
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "scenes_down": 0,
+      "scenes_up": 0
+    }
+  },
+  "previous": {
+    "context": {
+      "clean_gains": 9,
+      "clean_losses": 0,
+      "improved": 9,
+      "lost": 0,
+      "new_exposures": 0,
+      "scenes_improved": 4,
+      "scenes_tied": 28,
+      "scenes_worse": 0
+    },
+    "exploratory": {
+      "gained": 0,
+      "lost": 0,
+      "new_exposures": 0,
+      "new_unwanted": 0,
+      "scenes_down": 0,
+      "scenes_up": 0
+    },
+    "fresh": {
+      "clean_gains": 0,
+      "clean_losses": 0,
+      "improved": 0,
+      "lost": 0,
+      "new_exposures": 0,
+      "scenes_improved": 0,
+      "scenes_tied": 32,
+      "scenes_worse": 0
+    },
+    "retention": {
+      "gained": 0,
+      "lost": 0,
+      "new_exposures": 0,
+      "new_unwanted": 0,
+      "scenes_down": 0,
+      "scenes_up": 0
+    }
+  },
+  "protected": {
+    "context": {
+      "clean": 1024,
+      "decisions": 1024,
+      "exact": 1024,
+      "false_activation": 0,
+      "hits": 512,
+      "omitted": 0,
+      "order_disagreement": 0,
+      "unwanted": 512,
+      "wanted": 512,
+      "wrong_source": 0
+    },
+    "direction": {
+      "cases": 256,
+      "clean": 256,
+      "correct": {
+        "foil": 112,
+        "target": 112
+      },
+      "early": 0,
+      "latent": 256,
+      "missing": 0,
+      "negatives": 64,
+      "order_disagreement": 0,
+      "positives": 192,
+      "qa": 256,
+      "repeat": 0,
+      "scheduled": {
+        "foil": 112,
+        "target": 112
+      },
+      "two_clean": 192,
+      "two_owners": 192,
+      "unwanted": 0,
+      "warmup": 0,
+      "wrong": 0,
+      "wrong_source": 0
+    },
+    "exploratory": {
+      "cases": 96,
+      "clean": 96,
+      "early": 0,
+      "latent": 96,
+      "missing": 0,
+      "order_disagreement": 0,
+      "qa": 96,
+      "repeat": 0,
+      "warmup": 0,
+      "wrong": 0
+    },
+    "fresh": {
+      "clean": 1024,
+      "decisions": 1024,
+      "exact": 1024,
+      "false_activation": 0,
+      "hits": 512,
+      "omitted": 0,
+      "order_disagreement": 0,
+      "unwanted": 512,
+      "wanted": 512,
+      "wrong_source": 0
+    },
+    "new_words": {
+      "cases": 96,
+      "clean": 96,
+      "correct": {
+        "detour": 16,
+        "foil": 8,
+        "target": 32
+      },
+      "early": 0,
+      "latent": 88,
+      "missing": 0,
+      "negatives": 48,
+      "order_disagreement": 0,
+      "positives": 48,
+      "qa": 96,
+      "repeat": 0,
+      "scheduled": {
+        "detour": 16,
+        "foil": 8,
+        "target": 32
+      },
+      "two_clean": 64,
+      "two_owners": 64,
+      "unwanted": 0,
+      "warmup": 0,
+      "wrong": 0,
+      "wrong_source": 0
+    },
+    "retention": {
+      "cases": 192,
+      "clean": 192,
+      "early": 0,
+      "latent": 144,
+      "missing": 0,
+      "order_disagreement": 0,
+      "qa": 192,
+      "repeat": 0,
+      "warmup": 0,
+      "wrong": 0
+    },
+    "roles": {
+      "cases": 640,
+      "clean": 638,
+      "correct": {
+        "detour": 128,
+        "foil": 32,
+        "target": 222
+      },
+      "early": 0,
+      "latent": 576,
+      "missing": 2,
+      "negatives": 320,
+      "order_disagreement": 0,
+      "positives": 320,
+      "qa": 640,
+      "repeat": 0,
+      "scheduled": {
+        "detour": 128,
+        "foil": 32,
+        "target": 224
+      },
+      "unwanted": 0,
+      "warmup": 0,
+      "wrong": 0,
+      "wrong_source": 0
+    },
+    "same_word": {
+      "cases": 192,
+      "clean": 192,
+      "correct": {
+        "detour": 32,
+        "foil": 16,
+        "target": 64
+      },
+      "early": 0,
+      "latent": 176,
+      "missing": 0,
+      "negatives": 96,
+      "order_disagreement": 0,
+      "positives": 96,
+      "qa": 192,
+      "repeat": 0,
+      "scheduled": {
+        "detour": 32,
+        "foil": 16,
+        "target": 64
+      },
+      "two_clean": 128,
+      "two_owners": 128,
+      "unwanted": 0,
+      "warmup": 0,
+      "wrong": 0,
+      "wrong_source": 0
+    },
+    "transfer": {
+      "cases": 320,
+      "clean": 320,
+      "correct": {
+        "detour": 64,
+        "foil": 16,
+        "target": 112
+      },
+      "early": 0,
+      "latent": 288,
+      "missing": 0,
+      "negatives": 160,
+      "order_disagreement": 0,
+      "positives": 160,
+      "qa": 320,
+      "repeat": 0,
+      "scheduled": {
+        "detour": 64,
+        "foil": 16,
+        "target": 112
+      },
+      "unwanted": 0,
+      "warmup": 0,
+      "wrong": 0,
+      "wrong_source": 0
+    }
+  }
+}
