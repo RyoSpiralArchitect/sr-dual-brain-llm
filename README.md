@@ -254,9 +254,14 @@ A [crossed comparison](docs/benchmarks/unconscious-cue-competition.md)
 recovered 31 of those 40 errors and improved a separate set from 728 to
 928/1,024 with zero lost successes. Separating storage from current
 competition preserved the ability to return to a digression. In 24 more
-scenes, 191/192 complete paths passed. There are still 49 omissions,
-47 false activations and ten early deliveries on the broader challenge.
-These offline tests score QA delivery to the consult.
+scenes, 191/192 complete paths passed. The broader challenge initially
+had 49 omissions, 47 false activations and ten early deliveries.
+The [conversation role study](docs/benchmarks/unconscious-cue-roles.md)
+recovered those cases and tests who asked about which event when the
+words are identical. In additional local worker conversations, clean
+paths rose from 80 to 116 of 128 after correcting one contradictory
+control. Twelve misses remain. These offline tests score delivery of
+saved evidence to the consult. The feature remains off by default.
 To turn any benchmark JSON report into a Markdown brief with summary metrics,
 count breakdowns, tag coverage, and per-case detail rows:
 `python3 sr-dual-brain-llm/scripts/summarize_benchmark_report.py path/to/report.json --output path/to/report.md --top 8`.

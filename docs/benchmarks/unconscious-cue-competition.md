@@ -13,6 +13,10 @@ release check failed. The benchmark measures delivery of an exact QA to a
 forced consult. Workers give scripted replies. It measures neither language
 model accuracy nor the rate of unintended disclosure in natural use.
 
+The [subsequent role study](unconscious-cue-roles.md) revisits these
+cases as development data. It separately measures direct event
+reversals, the owner of the question, and unforced worker delivery.
+
 ## Which modules contributed?
 
 The [first protocol](unconscious-cue-competition-protocol.md) was committed
