@@ -2,6 +2,11 @@
 # A checkout with the PR history and the project dependencies is sufficient.
 set -eu
 umask 077
+if [ "$#" -gt 1 ] || { [ "$#" -eq 1 ] && [ "$1" != --scripted ] && [ "$1" != --all ]; }; then
+    echo "Usage: sh $0 [--scripted|--all]" >&2
+    exit 2
+fi
+extent=${1:-primary}
 python_bin=${PYTHON:-python3}
 src=sr-dual-brain-llm
 scripts=$src/scripts
@@ -93,3 +98,14 @@ rc=0
 test "$rc" -eq 1
 cmp "$folder/roles.json" docs/benchmarks/unconscious-cue-roles.metrics.json
 echo "Reproduced role histories and earlier comparisons."
+if [ "$extent" != primary ]; then
+    for step in role_admission same_word role_repair episode_direction compact_episode speech_roles role_boundaries; do
+        sh "$scripts/reproduce_$step.sh" "$folder"
+    done
+    sh "$scripts/reproduce_role_boundaries.sh" --forms "$folder"
+    sh "$scripts/reproduce_role_boundaries.sh" --repeat "$folder"
+fi
+if [ "$extent" = --all ]; then
+    sh "$scripts/reproduce_role_workers.sh" "$folder"
+    sh "$scripts/reproduce_dialogue_roles.sh" "$folder"
+fi
