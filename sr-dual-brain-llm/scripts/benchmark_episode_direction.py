@@ -13,6 +13,8 @@ import benchmark_same_word as word
 
 PINS = {"repair": word.REPAIR_PINS["repair"],
         "direction": "1bf6a7334c71c28996016574a70d379d507a4fab91d12db831f99adc374b2c1d"}
+COMPACT = {"direction": PINS["direction"],
+           "compact": "926390226e943d18479452e25e9a9e4bcb87a5bd23ab8d7462db10b8acba2128"}
 SHA256 = "feeafff2bbc64f9c5df4379182659e82aaff9d30d16acd2cf97e7221c89262f2"
 FIXTURE = word.FIXTURE.with_name("unconscious_episode_direction.json")
 
@@ -58,7 +60,11 @@ def schedules(s, data):
 
 if __name__ == "__main__":
     task = sys.argv.pop(1)
+    pins = PINS
+    if task == "compact":
+        pins = COMPACT
+        task = sys.argv.pop(1)
     if task == "direction":
-        word.main(task, PINS, schedule=schedules, inventory=(SHA256, load()))
+        word.main(task, pins, schedule=schedules, inventory=(SHA256, load()))
     else:
-        word.dispatch(task, PINS)
+        word.dispatch(task, pins)
