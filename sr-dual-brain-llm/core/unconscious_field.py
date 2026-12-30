@@ -1439,7 +1439,7 @@ class UnconsciousField:
             repeated = admission.source_only and any(
                 normalize_name(item.question).strip(" .。") == admission.content for item in self._seed_cache)
             if (self._last_emergent or self._compact_return or (self._echo_partial and self._weak_cue is not None)
-                    or admission.disposition != "neutral" or repeated):
+                    or admission.disposition != "neutral" or admission.question_only or repeated):
                 # A control utterance, partial cue or recalled answer must not
                 # turn into another source that could confirm itself.
                 should_cache = False

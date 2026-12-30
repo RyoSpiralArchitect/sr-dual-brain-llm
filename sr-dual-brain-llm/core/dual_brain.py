@@ -5748,9 +5748,10 @@ class DualBrainController:
         if intent is not None:
             # Explicit, bounded whole-record quotation has a separate source
             # binding and approval policy. It never falls back to seed recall.
-            if not (intent.disposition == "neutral" and self.memory.replay_resolution(question).requested):
+            if not (intent.disposition == "neutral" and not intent.question_only
+                    and self.memory.replay_resolution(question).requested):
                 plan = self.unconscious_field.plan_intent(question, intent)
-                control = intent.disposition != "neutral" or intent.source_only
+                control = intent.disposition != "neutral" or intent.source_only or intent.question_only
                 self.memory.restrict_echo(exclusive=control or plan.related, control=control,
                                           selected=plan.selected, compact_question=plan.compact_question)
         prepare_retrieval = getattr(self.memory, "prepare_retrieval", None)

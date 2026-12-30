@@ -319,7 +319,7 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
             reasons[i] = "echo_source_unbound"
             continue
         old = parse_intent(seed.question)
-        if old.blocked:
+        if old.blocked or old.question_only:
             reasons[i] = "intent_source_withheld"
             continue
         source_text = strip_scope(old.content)
@@ -328,7 +328,9 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
         sources[i] = source_text
         if any(terms and terms <= source_terms for terms in excluded):
             reasons[i] = "intent_withdrawn_target"
-        if not intent.named and content == source_text:
+        # A question beside a report must prove its direction even when
+        # the remaining words exactly match after removing scope labels.
+        if not intent.named and not intent.question_only and content == source_text:
             exact.append(i)
         elif (focus <= source_terms if intent.named else len(overlap) >= 2):
             matches[i] = overlap
@@ -336,6 +338,11 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
             single[i] = next(iter(overlap))
             if reasons[i] == "intent_unrelated":
                 reasons[i] = "intent_single_cue"
+
+    # A report and an independent question are never a source of weak
+    # votes. Only a complete, explicitly aligned relation can be selected.
+    if intent.question_only and not matches:
+        return withhold("intent_role_conflict")
 
     # A partial mention of each of two different topics cannot resolve
     # a hybrid just because one word was tokenized into more fragments.
@@ -352,10 +359,10 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
     elif matches:
         if intent.disposition == "neutral" and not intent.excluded:
             agreement = PrefrontalCortex.episode_agreement(content, {i: sources[i] for i in matches})
-            if False in agreement.values():
+            if intent.question_only or False in agreement.values():
                 # Do not let eliminating a contradiction promote a fragment,
                 # an unparsed record, or one of several equivalent matches.
-                aligned = [i for i in matches if agreement[i]]
+                aligned = [i for i in matches if agreement.get(i)]
                 if single or None in agreement.values() or len(aligned) != 1:
                     return withhold("intent_role_conflict")
                 for i in matches:
@@ -414,7 +421,8 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
             local = any(len(a & b) >= 2 for a in _windows(content) for b in windows)
             # Dispersed terms are never a same-turn pair. A unique strong
             # term can still prime a later cue, or join an earlier local one.
-            if not local and intent.disposition == "neutral" and not single and len(matches) == 1:
+            if (not local and intent.disposition == "neutral" and not intent.question_only
+                    and not single and len(matches) == 1):
                 weak = _advance(pending, sources[winner], identity, scope, common)
                 if weak and weak.strength >= CUE_THRESHOLD:
                     common, peak = weak.terms, weak.strength
