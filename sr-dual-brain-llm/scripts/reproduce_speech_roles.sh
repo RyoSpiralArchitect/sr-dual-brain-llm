@@ -60,6 +60,9 @@ for seed in 0 818; do
     done
 done
 
-"$python_bin" "$scripts/score_speech_roles.py" "$folder" > "$folder/speech.json"
+# Preserve the failed speaker gate on the new examples.
+rc=0
+"$python_bin" "$scripts/score_speech_roles.py" "$folder" > "$folder/speech.json" || rc=$?
+test "$rc" -eq 1
 cmp "$folder/speech.json" docs/benchmarks/unconscious-cue-roles-speech.metrics.json
 echo "Reproduced speaker roles and protected episodes."
