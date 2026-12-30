@@ -90,7 +90,12 @@ def owners(branch, question):
                 shared=len(set().union(*(overlap for _, overlap in matches))))
 
 
-async def collect(study, data, capture):
+def schedules(s, data):
+    for name, peer, questions, gold in probes(s, data):
+        yield name, s["target"], peer, questions, gold
+
+
+async def collect(study, data, capture, schedule):
     class Observed(study.Branch):
         async def ask(self, text):
             if self.turn == 5:
@@ -103,19 +108,20 @@ async def collect(study, data, capture):
         refused = capture["refused"][order] = []
         for s in data["scenes"]:
             deposits = {}
-            for name, peer, questions, gold in probes(s, data):
-                if peer not in deposits:
+            for name, target, peer, questions, gold in schedule(s, data):
+                pair = target, peer
+                if pair not in deposits:
                     try:
-                        deposits[peer] = setup("intent", dict(target=s["target"], foil=peer), False,
+                        deposits[pair] = setup("intent", dict(target=target, foil=peer), False,
                                                [data["warmup"][s["language"]]], native=True)
                     except ValueError as exc:
                         if str(exc) != "Source deposit failed":
                             raise
-                        deposits[peer] = None
-                if deposits[peer] is None:
+                        deposits[pair] = None
+                if deposits[pair] is None:
                     refused.append([s["id"], name])
                     continue
-                field, traces, premature = deposits[peer]
+                field, traces, premature = deposits[pair]
                 before = field.memory_state()
                 branch = Observed(field.fork(), traces)
                 trace = await bench.retention.observe_return(branch, questions)
@@ -125,7 +131,7 @@ async def collect(study, data, capture):
                                  **trace, warmup=premature, sixth=branch.sixth))
 
 
-def main(panel, pins):
+def main(panel, pins, *, schedule=schedules, inventory=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine-root", type=Path, required=True)
     parser.add_argument("--rows", type=Path, required=True)
@@ -143,23 +149,19 @@ def main(panel, pins):
         for k, mod in sys.modules.items() if k.startswith("core.") and getattr(mod, "__file__", None)
     ):
         raise ValueError("Mixed controller checkouts")
-    record = dict(runtime=runtime, hash_seed=seed, fixture=INVENTORIES[panel][1], complete=False, orders={},
+    checksum, data = inventory or (INVENTORIES[panel][1], load(panel))
+    record = dict(runtime=runtime, hash_seed=seed, fixture=checksum, complete=False, orders={},
                   refused={}, blocked_requests=None)
     with args.rows.open("x", encoding="utf-8") as file:
         try:
             with study.forbid_provider_network() as guard:
-                asyncio.run(collect(study, load(panel), record))
+                asyncio.run(collect(study, data, record, schedule))
             record.update(complete=True, blocked_requests=guard.blocked_requests)
         finally:
             print(compact(record), file=file)
 
 
-if __name__ == "__main__":
-    task = sys.argv.pop(1)
-    pins = PINS
-    if task == "repair":
-        task = sys.argv.pop(1)
-        pins = REPAIR_PINS
+def dispatch(task, pins):
     if task == "recheck":
         bench.retention.bench.main(fingerprints=pins)
     elif task == "returns":
@@ -168,7 +170,15 @@ if __name__ == "__main__":
         bench.main(pins=pins, arms=tuple(pins), fixture=previous if task == "transfer" else None)
     elif task == "word":
         main("same_word", pins)
-    elif task == "new_words" and pins is REPAIR_PINS:
+    elif task == "new_words" and pins is not PINS:
         main(task, pins)
     else:
         raise SystemExit("Expected recheck, returns, roles, transfer, word or repair new_words")
+
+
+if __name__ == "__main__":
+    task = sys.argv.pop(1)
+    if task == "repair":
+        dispatch(sys.argv.pop(1), REPAIR_PINS)
+    else:
+        dispatch(task, PINS)

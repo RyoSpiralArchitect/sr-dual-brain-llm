@@ -53,11 +53,11 @@ def summarize(rows):
     return dict(first.summarize(rows), two_owners=len(live), two_clean=sum(map(grade.clean, live)))
 
 
-def primary(directory, *, panel="same_word", pins=PINS, edges=EDGES):
-    data = experiment.load(panel)
-    checksum = experiment.INVENTORIES[panel][1]
+def primary(directory, *, panel="same_word", pins=PINS, edges=EDGES, schedule=experiment.schedules,
+            inventory=None, describe=summarize):
+    checksum, data = inventory or (experiment.INVENTORIES[panel][1], experiment.load(panel))
     plan = [experiment.bench.retention.metadata(s, name, questions, gold)
-            for s in data["scenes"] for name, _, questions, gold in experiment.probes(s, data)]
+            for s in data["scenes"] for name, _, _, questions, gold in schedule(s, data)]
     arms, reports = {}, {}
     for arm in pins:
         observations = {}
@@ -72,12 +72,12 @@ def primary(directory, *, panel="same_word", pins=PINS, edges=EDGES):
         by_probe = {}
         for name in sorted({p["probe"] for p in plan}):
             group = [p for p in rows if p[0]["probe"] == name]
-            stats = summarize(group)
+            stats = describe(group)
             by_probe[name] = {k: stats[k] for k in
                               ("cases", "clean", "early", "wrong", "missing", "two_owners", "two_clean")}
         reports[arm] = dict(
-            refused=refused, assigned=len(plan), summary=summarize(rows), audit=first.audit(rows),
-            by_language={l: summarize([p for p in rows if p[0]["language"] == l]) for l in ("en", "ja")},
+            refused=refused, assigned=len(plan), summary=describe(rows), audit=first.audit(rows),
+            by_language={l: describe([p for p in rows if p[0]["language"] == l]) for l in ("en", "ja")},
             by_probe=by_probe, observations=observations, repeatable=len(set(observations.values())) == 1,
             remaining=[[p[0]["scene"], p[0]["probe"]] for p in rows if not grade.clean(p)])
     return dict(arms=reports, paired={a + "_to_" + b: previous.compare(arms[a], arms[b]) for a, b in edges})
