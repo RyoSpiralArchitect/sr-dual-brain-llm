@@ -74,10 +74,11 @@ async def run(study, data, builder, record):
         await collect(observed, data, block, setup=setup_order(study, order), case_builder=builder)
 
 
-def main(*, fingerprints=ENGINES):
+def main(*, fingerprints=ENGINES, inventory=None, expected=1024):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine-root", type=Path, required=True)
-    parser.add_argument("--split", choices=("context", "fresh"), required=True)
+    if inventory is None:
+        parser.add_argument("--split", choices=("context", "fresh"), required=True)
     parser.add_argument("--rows", type=Path, required=True)
     args = parser.parse_args()
     engine = args.engine_root.resolve()
@@ -85,7 +86,7 @@ def main(*, fingerprints=ENGINES):
     seed = os.environ.get("PYTHONHASHSEED")
     if seed not in SEEDS or digest(files) not in fingerprints.values():
         raise ValueError("Unpinned engine or hash seed")
-    fixture, data, builder = stimuli(args.split)
+    fixture, data, builder = inventory or stimuli(args.split)
     sys.path.insert(0, str(engine / "scripts"))
     import benchmark_unconscious_intent_echo as study
     if study.ROOT != engine or any(
@@ -100,7 +101,7 @@ def main(*, fingerprints=ENGINES):
         try:
             with study.forbid_provider_network() as guard:
                 asyncio.run(run(study, data, builder, record))
-            record["complete"] = all(not v["failures"] and len(v["rows"]) == 1024
+            record["complete"] = all(not v["failures"] and len(v["rows"]) == expected
                                      for v in record["orders"].values())
         finally:
             if guard is not None:
