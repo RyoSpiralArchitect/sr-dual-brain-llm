@@ -26,17 +26,23 @@ _COORD = re.compile(r"\b(?:or|and|nor|but|then|while|whereas|versus|vs|either|bo
 _DET = r"(?:an?|the|this|that|my|our|your|its|these|those)"
 _AUX = r"(?:can|could|will|would|should|may|might|do|does|did)"
 _BE = r"(?:is|are|was|were)"
-_PREAMBLE = r"(?:(?:when|where|why|which way|how(?: [a-z]+)?) )?"
+_PREAMBLE = r"(?:(?:when|where|why|who|what|which way|how(?: [a-z]+)?) )?"
 _N = r"[a-z]+(?:-[a-z]+)?"
 _NP = rf"(?:{_DET} )?({_N})"
 _START = rf"{_PREAMBLE}{_AUX} "
 _PERSON = r"(?:i|we|you|he|she|it|they)"
+# Strip a bounded adjunct only if the marked word is outside it. A second
+# occurrence, even inside a qualifier, is checked on the original text.
+_LEAD = re.compile(rf"^(?:in|on|at|during) (?:{_DET} )?{_N} (?={_AUX} )")
+_TIME = re.compile(r" (?:after|before) (?:dawn|sunrise|sunset|dusk|noon|midnight|lunch|dinner)$")
 
 
 def _english(text: str) -> WordUse | None:
     # Which noun performs the action? An unbound pronoun gives no referent.
     if m := re.fullmatch(rf"{_START}{_DET} ({_N}) be @", text):
         return WordUse("attribute", m[1])
+    if m := re.fullmatch(rf"{_START}{_DET} ({_N}) {_PERSON} [a-z]+ed @(?: .+)?", text):
+        return WordUse("predicate", m[1])
     if m := re.fullmatch(_START + _NP + r" @(?: .+)?", text):
         if not re.fullmatch(rf"{_PERSON}|{_DET}", m[1]):
             return WordUse("predicate", m[1])
@@ -55,8 +61,12 @@ def _english(text: str) -> WordUse | None:
         return WordUse("object", m[1])
     if m := re.fullmatch(rf"{_START}{_DET} ({_N}) {_N} {_DET} {_N} of @", text):
         return WordUse("dependent", m[1])
+    if m := re.fullmatch(rf"(?:has|have) {_DET} @ been [a-z]+ed (?:to|for) {_NP}(?: yet)?", text):
+        return WordUse("subject", m[1])
+    if m := re.fullmatch(rf"(?:which|what) @ {_AUX} {_N} {_DET} ({_N})(?: {_PERSON} {_N})?", text):
+        return WordUse("subject", m[1])
     # "a cost for the item", "the width of a table"
-    if m := re.fullmatch(rf"(?:.+ )?{_DET} @ (?:for|of) {_NP}", text):
+    if m := re.fullmatch(rf"(?:.+ )?{_DET} (?:[a-z]+est )?@ (?:for|of) {_NP}(?: be| still {_N})?", text):
         return WordUse("property", m[1])
     if m := re.fullmatch(rf"(?:what|which) @ {_AUX} {_PERSON} give {_DET} ({_N})(?: {_N})?", text):
         return WordUse("property", m[1])
@@ -81,19 +91,26 @@ _JA_PREDICATE = re.compile(r"(?:す[るれべ]|し[たてなまよ]|され|で�
 _JA_BOUNDARY = re.compile(r"(?:または|あるいは|それとも|および|それから|もしくは|けれど|けど|一方|てから|て次に|ついでに|と@|や@|も@)")
 
 
+_JA_LEAD = re.compile(r"^(?:そもそも|ところで|ちなみに|(?:今[期回季日年月]|先[月日週]|来[月週年]|次回)の)")
+_JA_PARTNER = re.compile(
+    rf"(?:この|その|あの)?({_JA_WORD})"
+    rf"(?:(?:を|が|で|は|に|から|では|には)|の(?:様子|状況|過程|状態|姿|経過)を|は{_JA_WORD}(?:に|で))"
+)
+
+
 def _japanese(text: str) -> WordUse | None:
+    text = _JA_LEAD.sub("", text, count=1)
     if _JA_BOUNDARY.search(text):
         return None
     left, _, right = text.partition("@")
     if _JA_PREDICATE.match(right):
-        m = re.fullmatch(rf"(?:この|その|あの)?({_JA_WORD})(?:を|が|で|は|に|から|では|には)", left)
+        m = _JA_PARTNER.fullmatch(left)
         return WordUse("predicate", m[1] if m else None)
-    if right.startswith(("と", "や", "も")):
-        return None
-    if not right or right.startswith(("は", "が", "の", "に", "を", "で", "から", "って")):
+    if not right or right.startswith(("は", "が", "の", "に", "を", "で", "から", "って", "も")):
         if m := re.fullmatch(rf"(?:この|その|あの)?({_JA_WORD})の", left):
             return WordUse("property", m[1])
-        return WordUse("noun")
+        if not right.startswith("も"):
+            return WordUse("noun")
     return None
 
 
@@ -101,7 +118,7 @@ def word_use(text: str, word: str) -> WordUse | None:
     """Unknown, repeated, coordinated or cross-clause uses supply no override."""
     if len(text) > 160 or not word or len(word) > len(text):
         return None
-    if _EN.fullmatch(text) and word.isascii() and not _COORD.search(text):
+    if _EN.fullmatch(text) and word.isascii():
         tokens, analyse = _N, _english
     elif _JA.fullmatch(text) and re.fullmatch(_JA_WORD, word):
         tokens, analyse = _JA_WORD, _japanese
@@ -110,7 +127,12 @@ def word_use(text: str, word: str) -> WordUse | None:
     hits = [m for m in re.finditer(tokens, text) if m[0] == word]
     if len(hits) != 1:
         return None
-    return analyse(text[:hits[0].start()] + "@" + text[hits[0].end():])
+    marked = text[:hits[0].start()] + "@" + text[hits[0].end():]
+    if analyse is _english:
+        marked = _LEAD.sub("", _TIME.sub("", marked), count=1)
+        if _COORD.search(marked):
+            return None
+    return analyse(marked)
 
 
 def different_partners(past: WordUse, current: WordUse) -> bool:

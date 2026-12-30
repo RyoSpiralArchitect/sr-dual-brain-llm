@@ -158,3 +158,31 @@ async def test_repeated_frame_changes_neither_the_object_nor_the_storage_policy(
             if expected == ["new"]:
                 assert branch.consult.payloads[0]["memory_evidence"][0]["source_qid"] == "turn-5"
     assert guard.blocked_requests == 0
+
+
+@pytest.mark.parametrize("query,word,partner", [
+    ("in an emergency could that light signal a safe path", "signal", "light"),
+    ("will the model we trained test predictions too", "test", "model"),
+    ("who can the guide escort tomorrow", "escort", "guide"),
+    ("would this monitor display traffic after sunset", "display", "monitor"),
+    ("has a file been assigned to that case yet", "file", "case"),
+    ("where is the closest dock for this vessel", "dock", "vessel"),
+    ("今回の点検は紙に記録しておくの", "記録", "点検"),
+    ("取材の様子を撮影してもいい", "撮影", "取材"),
+    ("今期の講座の案内を読めますか", "案内", "講座"),
+])
+def test_local_relations_survive_bounded_modifiers(query, word, partner):
+    assert word_use(query, word).partner == partner
+
+
+@pytest.mark.parametrize("query,word", [
+    ("would the monitor display traffic after an accident", "display"),
+    ("will the monitor display the display after sunset", "display"),
+    ("will the monitor display traffic or play movies", "display"),
+    ("will the monitor display traffic. will it rain", "display"),
+    ("試合も中継も楽しめる", "中継"),
+    ("今日の点検を記録するけど明日は休み", "記録"),
+    ("今期の講座の案内はある。案内を見たい", "案内"),
+])
+def test_an_adjunct_cannot_hide_a_second_topic_or_an_extra_occurrence(query, word):
+    assert word_use(query, word) is None
