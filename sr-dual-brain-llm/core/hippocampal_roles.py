@@ -157,3 +157,13 @@ def bound_collision(
     if not noun or noun.predicative or " with " in query:
         return None
     return past, current
+
+
+def opposed_uses(question: str, source: str, word: str) -> bool:
+    """A named participant must ground the action on the verbal side."""
+    current, stored = word_use(question, word), word_use(source, word)
+    if not current or not stored or current.predicative == stored.predicative:
+        return False
+    verb, noun = (current, stored) if current.predicative else (stored, current)
+    return bool(verb.slot in {"predicate", "action"} and noun.slot not in {"modifier", "dependent"}
+                and verb.partner and content_tokens([verb.partner]))
