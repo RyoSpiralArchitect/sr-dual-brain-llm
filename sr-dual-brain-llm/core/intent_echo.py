@@ -84,6 +84,10 @@ _EN_TRANSITIVE = re.compile(r"(?P<modal>should (?:we|i)) [a-z]{3,} (?:an? |the )
 _EN_STOP_EVENT = re.compile(
     r"(?:(?:why|when|where|how) )?(?:can|could|does|did|will|would) (?:an?|the) ([a-z]{3,}) stop\?"
 )
+_EN_STOP_LOCATION = re.compile(
+    r"(?:is there|where is|how far is) (?:a|the|our|this|that) [a-z-]+ stop"
+    r"(?: (?:at|in|on|near|by) (?:the |a |our )?[a-z-]+)?[?]"
+)
 _EN_DECISION = re.compile(
     r"\b(?:this|that|them|something|anything|nothing|both|either|another|other|our|your|"
     r"choices?|topics?|projects?|versions?|requests?|proposals?|tasks?|plans?|ideas?|options?|"
@@ -141,7 +145,7 @@ _JA_PAST = r"(?:し|っ|れ|い|られ|され|してい|てい|られてい|さ�
 _JA_ACTION = re.compile(
     r"^(?P<target>.*?)(?:について|の方)?(?:には?|へ|は|を|だけ|も)?"
     r"(?:話を)?(?:、|,)?(?:そのまま)?"
-    r"(?:(?P<keep>継続|続行|再開|続け|引き続き|続き|戻|維持|採用|進め|残し|残す|有効)|"
+    r"(?:(?P<keep>継続|続行|再開|続け|引き続き|(?<!手)続き|戻|維持|採用|進め|残し|残す|有効)|"
     r"(?P<drop>撤回|中止|中断|終了|破棄|削除|取り?消|取り?下げ|取り?やめ|キャンセル|"
     r"却下|無視|忘れ(?!物)|やめ|止め|捨て|廃止|白紙に戻|見送|見合わ|打ち切|おしまいに|終わりに|"
     r"ここまで(?=$|に(?:し|する)|で(?:す|結構|終)|と(?:し|する))|後回し|休止|触れ(?:ない|ず|ません)|扱わ(?:ない|ず)|控え(?:て|る|よう)|"
@@ -174,16 +178,19 @@ _JA_OTHER = re.compile(r"(?:別|別の|ほかの|他の|もう一つの|もう�
 # A refusal may state a preference, postpone work, or close discussion.
 # Require a local predicate and a governed subject. A bare time expression,
 # an occurrence of "enough", or a reference to a later date is not a veto.
+_EN_DISCUSS = r"(?:discuss|pursue|revisit|work on|talk about|return to)"
 _EN_CLOSING = (
-    r"(?:(?:i|we)(?: have|'ve) (?:no (?:more |further )?interest in|had enough of)|"
-    r"(?:i(?: am|'m)|we(?: are|'re)) (?:done|finished|through) with|"
-    r"(?:i|we)(?:'d| would) (?:rather not|prefer not to) (?:discuss|pursue|revisit|work on))"
+    r"(?:(?:i|we)(?: have|'ve) (?:no (?:more |further )?(?:interest in|use for)|had (?:enough|(?:my|our) fill) of|"
+    r"spent (?:quite )?enough time on)|"
+    r"(?:i(?: am|'m)|we(?: are|'re)) (?:all )?(?:done|finished|through) with|"
+    r"(?:let's|let us) draw a line under|"
+    rf"(?:(?:i|we)(?:'d| would) (?:rather not|prefer not to)|(?:i|we) needn't|no need to) {_EN_DISCUSS})"
 )
 _EN_SET = (
-    r"(?:(?:i|we)(?:(?:'d| would) (?:prefer to|rather)|'ll| will)|please|let's|"
+    r"(?:(?:i|we)(?:(?:'d| would) (?:prefer to|rather)|'ll| will| can)|please|let's|"
     r"(?:can|could|would) (?:you|we))"
 )
-_EN_DEFER = r"(?:for (?:another day|another time|later|some other time)|until (?:later|tomorrow|next week))"
+_EN_DEFER = r"(?:for (?:another day|another time|later|some other time)|until (?:later|tomorrow|next (?:week|month|year|spring|summer|autumn|winter)))"
 _EN_SPLIT = re.compile(
     rf"(?:,\s*|\s+(?:and|but|then|while|instead)\s+)(?=(?:{_EN_OPEN}|{_EN_CLOSING}\b|"
     rf"(?:{_EN_SET} )?(?:leave|save|set|put)\b))"
@@ -191,36 +198,64 @@ _EN_SPLIT = re.compile(
 _EN_CLOSING_NAME = re.compile(rf"\b{_EN_CLOSING}(?: the)?$")
 _EN_LATER_START = re.compile(r"\b(?:leave|save|set|put)(?: the)?$")
 _EN_LATER_END = re.compile(rf"^(?:{_EN_DEFER}|aside|on hold)\b")
-_EN_FINISH = re.compile(rf"^{_EN_CLOSING} (?P<object>.+?)(?: for (?:today|now|tonight))?$")
+_EN_FINISH = re.compile(rf"^(?:i think )?{_EN_CLOSING} (?P<object>.+?)(?: (?:for )?(?:today|now|tonight))?$")
 _EN_POSTPONE = re.compile(
-    rf"^(?:{_EN_SET} )?(?:(?:set|put) (?P<aside>.+?) (?:aside|on hold)(?: for (?:now|today))?|"
+    rf"^(?:{_EN_SET} )?(?:(?:set|put) (?P<aside>.+?) (?:aside|on hold|on ice)(?: for (?:now|today|the foreseeable future))?|"
     rf"(?:leave|save) (?P<later>.+?) {_EN_DEFER})$"
+)
+# In a declarative, a topic can itself be the grammatical subject of
+# deferral. Inverted questions and physical actions remain separate.
+_EN_TOPIC_STATE = re.compile(
+    r"^(?:i think )?(?P<object>(?:the|this|that|our|my) [a-z][a-z' -]{1,95}?) "
+    r"(?:(?:can|could|should) (?:come off (?:our|the) agenda|take a back seat|wait(?: a (?:little|while|bit))?)|"
+    r"(?:is|are) off the table|(?:has|have) had (?:quite )?enough of (?:our|my) attention)(?: now| for now)?$"
+)
+_EN_PREFERENCE = re.compile(
+    rf"^(?:(?:i|we)(?:'d| would) rather we left (?P<later>.+?) {_EN_DEFER}|"
+    r"(?:i|we)(?:'d| would) like (?P<aside>.+?) left alone(?: for (?:the day|now|today))?)$"
 )
 _JA_END_DISCUSSION = (
     r"(?:について|に関して|の(?:話|件|議論|検討|相談))?(?:には|を|は|も)"
     r"(?:(?:今日|今|今回|当面|しばらく)(?:は|のところは)?|これ以上|もう|ひとまず|いったん)?"
     r"(?:(?:の)?(?:話|議題|候補|検討|予定)(?:の対象)?から外(?:して(?:ください)?|そう|します|す)|"
     r"(?:この(?:へん|辺)で|そろそろ)?(?:切り上げ|終わりにし)(?:よう|て(?:ください)?|ます|ましょう)|"
-    r"(?:取り上げ|話さ|触れ|扱わ|掘り下げ|言及し|検討し|進め|続け)"
+    r"(?:取り上げ|話さ|触れ|扱わ|掘り下げ|言及し|検討し|進め|続け|やら|し)"
     r"(?:なくて(?:も)?(?:いい|良い|結構)|ずに(?:おこう|しましょう|しておいて))|"
-    r"(?:また(?:今度|後日)|後日|次回)(?:に(?:して|しよう|しましょう|回そう|回して)|で(?:いい|結構))?)"
+    r"(?:また(?:今度|後日)|後日|次回|明日以降)(?:に(?:して|しよう|しましょう|回そう|回して)|で(?:いい|結構))?)"
     r"(?:です|だ|よ|ね|よね|ください)?$"
 )
 _JA_CLOSING = re.compile(r"^(?P<object>.+?)" + _JA_END_DISCUSSION)
-_EN_RELAY = re.compile(r"\b(?:said|wrote|says|writes|(?:told|asked) (?:me|us)) (?:that |to )?")
+_JA_TOPIC_STATE = re.compile(
+    r"^(?P<object>.+?)(?:について|に関して|の(?:話|件|議論|相談))?(?:は|を|も)"
+    r"(?:(?:もう|ここらで|この辺で)(?:いい|十分|結構)(?:かな)?|"
+    r"(?:ここで|このあたりで|この辺で)(?:手を引こう|(?:お開き|一区切り)にし(?:よう|ましょう))|"
+    r"(?:これくらい|これぐらい)にしてお(?:こう|きます)|(?:いったん|一旦|当面)お休みで|"
+    r"(?:また別の日|別の機会|またの機会)(?:でお願い|に(?:改めましょう|しよう|しましょう))|"
+    r"気が向いた(?:とき|時)にまた)(?:です|だ|します)?(?:よ|ね|よね)?$"
+)
+_EN_RELAY = re.compile(
+    r"\b(?:said|wrote|says|writes|(?:told|asked) (?:me|us)|heard (?:her|him|them) say|"
+    r"(?:he|she|they) (?:decided|voted)) (?:that |to )?"
+)
+_EN_REPORTED_CLOSE = re.compile(rf"^(?:{_EN_KEEP}|{_EN_DROP}|close)\b")
+_EN_DISAVOWED_REPORT = re.compile(
+    r"(?:the|that|this) (?:note|message|report) about (?:a |the )?(?:cancellation|withdrawal) (?:was|is) (?:wrong|incorrect)"
+)
+_JA_ATTRIBUTION = re.compile(r"(?:だそう(?:だ|です)?|らしい(?:です)?|とのこと(?:です)?)$")
 _EN_OTHER_CLOSING = re.compile(
-    r"^(?:she|he|they)(?:(?: is| was| were| are|'s|'re) (?:done|finished|through) with|"
-    r"(?: has| have| had|'ve|'s) (?:had enough of|no (?:more |further )?interest in))\b"
+    r"^(?:she|he|they)(?:(?: is| was| were| are|'s|'re) (?:all )?(?:done|finished|through) with|"
+    r"(?: has| have| had|'ve|'s) (?:had (?:enough|(?:their|his|her) fill) of|spent enough time on|"
+    r"no (?:more |further )?(?:interest in|use for)))\b"
 )
 _JA_RELAY = re.compile(r"^(?:彼女|彼|先方|相手|他の人)の(?:意向|希望|判断|決定)(?:では|で|によれば)")
 
 
 def _soft_stop(clause: str) -> str | None:
-    if match := _EN_FINISH.fullmatch(clause):
+    if match := _EN_FINISH.fullmatch(clause) or _EN_TOPIC_STATE.fullmatch(clause):
         return match["object"].strip(" ,")
-    if match := _EN_POSTPONE.fullmatch(clause):
+    if match := _EN_POSTPONE.fullmatch(clause) or _EN_PREFERENCE.fullmatch(clause):
         return match["aside"] or match["later"]
-    if match := _JA_CLOSING.fullmatch(clause):
+    if match := _JA_CLOSING.fullmatch(clause) or _JA_TOPIC_STATE.fullmatch(clause):
         return match["object"].strip(" 、,")
     return None
 
@@ -230,9 +265,17 @@ def _reports_stop(clause: str) -> bool:
     # supplies a positive decision or a target to the surrounding speaker.
     relay = _EN_RELAY.search(clause)
     text = clause[relay.end():] if relay else clause
-    if _EN_OTHER_CLOSING.match(text) or (relay and _soft_stop(text)):
+    if _EN_OTHER_CLOSING.match(text) or _EN_DISAVOWED_REPORT.fullmatch(clause):
         return True
-    if _JA_RELAY.match(clause) and _soft_stop(clause):
+    if relay and (_EN_REPORTED_CLOSE.match(text) or _soft_stop(text)):
+        return True
+    attributed = _JA_ATTRIBUTION.search(clause)
+    if attributed:
+        stated = clause[:attributed.start()]
+        if _soft_stop(stated) or _JA_ACTION.fullmatch(stated):
+            return True
+    if (_JA_RELAY.match(clause) and _soft_stop(clause)) or re.search(
+            r"(?:と|って)は(?:言って|決めて|頼んで)(?:いない|ない|いません)$", clause):
         return True
     report = _JA_REPORTED.search(clause)
     return bool(report and (_JA_ACTION.fullmatch(clause) or _soft_stop(clause[:report.start()])))
@@ -368,7 +411,10 @@ def parse_intent(question: str) -> RecallIntent:
             return RecallIntent("ambiguous")
     if not quoted and _event_statement(text):
         return RecallIntent("neutral", text.rstrip("。."), source_only=True)
-    if not quoted and _EN_STOP_EVENT.fullmatch(text) and not _EN_DECISION.search(text):
+    if not quoted and (
+        (_EN_STOP_EVENT.fullmatch(text) and not _EN_DECISION.search(text))
+        or (_EN_STOP_LOCATION.fullmatch(text) and not _EN_DECISION.search(text.removeprefix("is there ")))
+    ):
         return RecallIntent("neutral", text[:-1])
     roles = {}
     labels = {}

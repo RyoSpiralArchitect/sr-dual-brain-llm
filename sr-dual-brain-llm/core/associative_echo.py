@@ -41,17 +41,24 @@ _QUESTION_DETAIL = re.compile(
     r"\bhow (?:big|small|long|far|tall|wide|deep|high|fast|slow|heavy|large|old|thick)\b|"
     r"\b(?:what|which) (?:sort|kind|way|type|size|colour|part|direction)s?\b"
 )
-_NOMINAL = frozenset({"felt", "saw", "look", "notice", "feel"})
+_NOMINAL = frozenset({"felt", "saw", "look", "notice", "feel", "show"})
+_COMPOUND_PREFIX = re.compile(r"\b(?:the|an?|this|that|my|our|your) [a-z]+ $")
+_AUX_BEFORE = re.compile(r"\b(?:can|could|will|would|should|may|might|do|does|did) $")
 _NOUN_PREFIX = re.compile(r"\b(?:the|an?|this|that|these|those|my|our|some|your|of|with|from|into)\s+$")
 
 
 def _words(text: str):
-    """Distinguish a noun after a determiner from common perception verbs."""
+    """Restore a bounded nominal use of a common verb or instruction."""
     text = _QUESTION_DETAIL.sub(" ", text)
     for match in _WORD.finditer(text):
         word = match[0]
         if word in _NOMINAL and _NOUN_PREFIX.search(text, max(0, match.start() - 12), match.start()):
             yield word
+        elif word == "show" and (m := _COMPOUND_PREFIX.search(text, 0, match.start())):
+            # At the end of "a puppet show", but not "does the lamp show".
+            if (not _AUX_BEFORE.search(text, 0, m.start())
+                    and re.match(r"(?:$|[.,?!]| (?:at|in|on|is|was)\b)", text[match.end():])):
+                yield word
         elif word not in _STOP and not word.isdigit():
             yield word
 
@@ -172,7 +179,7 @@ def _linked(source: str, words: frozenset[str]) -> bool:
 
 
 def _competing_clues(single: dict[int, str], sources: dict[int, str],
-                     focus: frozenset[str], pending: WeakCue | None) -> dict[int, str]:
+                     focus: frozenset[str], pending: WeakCue | None, question: str = "") -> dict[int, str]:
     """An incidental overlap can cost a turn without voting for any memory."""
     if not pending or not single:
         return single
@@ -182,7 +189,8 @@ def _competing_clues(single: dict[int, str], sources: dict[int, str],
     anchors |= {word for i, word in single.items() if word not in anchors and _specific(sources[i], word)}
     competing = {i: word for i, word in single.items() if word in anchors}
     if (len(competing) >= 2 and len(anchors) == 1 and len(pending.terms) >= 2
-            and content_tokens(focus.difference(single.values()))):
+            and (content_tokens(focus.difference(single.values()))
+                 or PrefrontalCortex.incidental_setting(question, next(iter(anchors))))):
         # The only overlap is common to several records in a question
         # about something else. Neither promote nor consume a candidate.
         # A bare shared word or distinct rival anchors still break the chain.
@@ -365,7 +373,7 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
         candidates = single
         if not matches and not intent.excluded:
             candidates = _resolve_collision(single, sources, seeds, content, focus, pending)
-        competitors = _competing_clues(candidates, sources, focus, pending)
+        competitors = _competing_clues(candidates, sources, focus, pending, content)
         if not competitors:
             weak = pending.faded() if pending else None
             # Only a discarded overlap with independent material qualifies.

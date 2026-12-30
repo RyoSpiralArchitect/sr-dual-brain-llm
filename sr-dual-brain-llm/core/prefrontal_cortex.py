@@ -28,7 +28,8 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from .hippocampal_roles import (
-    bound_collision, different_partners, named_adjective, names_noun, opposed_uses, relation, word_use,
+    bound_collision, different_partners, named_adjective, names_noun, opposed_uses, relation,
+    setting_with_object, word_use,
 )
 from .memory_clarification import MissingEvidenceCondition, record_choice_clarifications
 from .memory_evidence import request_memory_context
@@ -93,18 +94,24 @@ _EN_STOPWORDS = {
 # speaker's request, not the identity of the memory. Never apply them to
 # stored narrative, unconstrained questions or a literal name in quotes.
 _RECALL_TAIL = re.compile(
-    r" (?:after all|for (?:a|one|another) (?:minute|moment|second|while|bit)|"
-    r"for (?:the moment|the time being|today|tonight)|"
-    r"from (?:earlier (?:today|on)|this (?:morning|afternoon|evening)|last (?:night|week))|"
+    r" (?:after all|as (?:we )?(?:agreed|discussed)|"
+    r"for (?:a|one|another) (?:minute|moment|second|while|bit|little (?:while|longer)|few (?:minutes|moments|seconds))|"
+    r"for (?:the moment|the time being|today|tonight|the rest of (?:the )?(?:day|week|evening))|"
+    r"this (?:morning|afternoon|evening)|until (?:lunch(?:time)?|dinner|noon|tonight)|"
+    r"from (?:earlier (?:today|on)|(?:this|yesterday) (?:morning|afternoon|evening)|last (?:night|week)|"
+    r"(?:our |the )?(?:previous|last) (?:call|meeting|conversation)|(?:mon|tues|wednes|thurs|fri|satur|sun)day)|"
     r"in (?:play|the running)(?: despite (?:that|the) (?:old|earlier|previous))?)$"
 )
 _RECALL_FRAME = re.compile(
     r"^(?:(?:それでも|とは別に|とはいえ|それなら|その上で|改めて|やっぱり)[、, ]*)?"
-    r"(?:(?:今日|本日|今夜|今朝|今度|今回|今後|明日)(?:は|も|こそ)|"
+    r"(?:(?:今日|本日|今夜|今朝|今度|今回|今後|明日|当面|来週|来月)(?:から)?(?:は|も|こそ)|"
+    r"(?:週|年)が明けたら|"
     r"(?:私|僕|こちら)(?:自身|として)?(?:は|の方では|の意向では))[、, ]*"
 )
 RECALL_OWNER_JA = r"(?:私|僕|こちら)(?:自身)?の(?:判断|意向|希望|決定)(?:で|として)"
-_RECALL_QUALIFIER = re.compile(r"(?:について|に関して)?(?:は|を|には)" + RECALL_OWNER_JA + r"$")
+_RECALL_QUALIFIER = re.compile(
+    rf"(?:について|に関して)?(?:は|を|には)(?:{RECALL_OWNER_JA}|今後|今夜|今朝|今回|来週|来月)$"
+)
 
 
 def _tokenise(text: str) -> List[str]:
@@ -825,6 +832,7 @@ class PrefrontalCortex:
     # A role can invalidate a pending episode's own vote as well as a rival's.
     conflicts_with_episode = staticmethod(opposed_uses)
     has_nominal_predicate = staticmethod(named_adjective)
+    incidental_setting = staticmethod(setting_with_object)
 
     @staticmethod
     def incidental_recall_role(question: str, source: str, rival: str, anchor: str, overlap: str) -> bool:

@@ -144,6 +144,14 @@ def word_use(text: str, word: str) -> WordUse | None:
     return analyse(marked)
 
 
+def setting_with_object(question: str, anchor: str) -> bool:
+    """A locative can introduce a distinct short noun with its own case."""
+    if len(anchor) < 2 or not _JA.fullmatch(question) or _JA_BOUNDARY.search(question):
+        return False
+    return bool(question.count(anchor) == 1 and re.fullmatch(
+        rf"(?:この|その|あの)?{re.escape(anchor)}(?:の|で|では|には)[一-鿿々](?:は|が|に|を).{{2,}}", question))
+
+
 def named_adjective(question: str, word: str) -> bool:
     """A complete predicate can add context even if its stem is just one kanji."""
     return bool(re.fullmatch(_JA_WORD, word) and re.fullmatch(
