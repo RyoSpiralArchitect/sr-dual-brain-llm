@@ -56,6 +56,7 @@ from typing import Any, Deque, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from .associative_echo import CUE_THRESHOLD, IntentPlan, SharedCues, WeakCue, screen_intent, shared_cues
 from .intent_echo import RecallIntent, parse_intent
+from .memory_scope import normalize_name
 from .selective_echo import HarvestCandidate, admit_echo
 from .schema import (
     ArchetypeActivation,
@@ -1427,11 +1428,17 @@ class UnconsciousField:
                 or right_source == "right_model_fallback"
             ) and intensity >= 0.1
 
-        if self.intent_echo and (self._last_emergent or (self._echo_partial and self._weak_cue is not None)
-                                 or parse_intent(question).disposition != "neutral"):
-            # A control utterance, partial cue or recalled answer must not
-            # turn into another source that could confirm itself.
-            should_cache = False
+        if self.intent_echo and should_cache:
+            admission = parse_intent(question)
+            # A repeated observation must not compete with its own source
+            # on a later cue. Keep the existing identity and its incubation.
+            repeated = admission.source_only and any(
+                normalize_name(item.question).strip(" .。") == admission.content for item in self._seed_cache)
+            if (self._last_emergent or (self._echo_partial and self._weak_cue is not None)
+                    or admission.disposition != "neutral" or repeated):
+                # A control utterance, partial cue or recalled answer must not
+                # turn into another source that could confirm itself.
+                should_cache = False
         if should_cache:
             seed = LatentSeed(
                 question=question,

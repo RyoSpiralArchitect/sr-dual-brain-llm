@@ -248,6 +248,11 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
         if pending and pending.scope is None and getattr(intent, "reported_only", False):
             return replace(plan, pending=pending.faded())
         return plan
+    if intent.source_only:
+        # Describing an event is eligible for storage, never an instruction
+        # to retrieve a QA or add a vote to the active association.
+        aged = pending.faded() if pending and pending.scope is None else None
+        return replace(withhold("intent_event_description"), pending=aged, incidental_overlap=True)
     query = resolver.query(question) if resolver else None
     if query and (query.ambiguous or len(query.scopes) > 1 or resolver.mentions_unknown_project(question)):
         return withhold("intent_ambiguous_scope")

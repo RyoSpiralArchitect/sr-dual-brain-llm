@@ -17,6 +17,7 @@ class RecallIntent:
     current: str | None = None
     alternative: str | None = None
     reported_only: bool = False
+    source_only: bool = False
 
     @property
     def blocked(self) -> bool:
@@ -59,6 +60,40 @@ _FACTUAL = re.compile(
     r"\b(?:how|what|which|when|who|where|why)(?: [\w-]+){0,4} should (?:we|i)\b|"
     r"\b(?:the|an?|this|that|our|my) (?:[\w-]+ ){0,3}translation\b(?! of\b)"
 )
+# Admit single, finite descriptions without interpreting the actor as
+# the speaker. A qualified noun is required on at least one side.
+_JA_HEAD = r"[一-鿿々ァ-ヺー]{2,12}"
+_JA_PHRASE = rf"{_JA_HEAD}(?:の{_JA_HEAD})?"
+_JA_ACTIVITY = re.compile(
+    rf"{_JA_PHRASE}(?:は|が){_JA_PHRASE}を"
+    r"(?:控えてい(?:る|た|ます|ました)|進め(?:た|ます|ました|てい(?:る|た|ます|ました)))[。.]?"
+)
+_JA_SELF_OR_TASK = re.compile(
+    r"私|僕|自分|我々|当方|弊社|当社|当店|当校|一人称|指示|希望|方針|依頼|意向|判断|決定|"
+    r"撤回|中止|中断|終了|無視|継続|再開|保留|検討|話題|議論|別案|本件|今|前回|次回|当面|予定"
+)
+# A translation can be a work product governed by a second, finite
+# predicate. A request to perform the translation is still protected.
+_JA_PRODUCT = re.compile(
+    rf"(?:(?:これ|それ|{_JA_PHRASE})(?:は|が))?(?:{_JA_PHRASE}(?:に|で))?"
+    r"(?P<product>翻訳)を(?:任せ(?:る|た|ます|ました)|(?:注文|発注|購入|納品|出版|校正|管理|提出|担当|販売)"
+    r"(?:する|した|します|しました|したほうがいい))(?:か|かな)?[。.?]?"
+)
+_EN_TRANSITIVE = re.compile(r"(?P<modal>should (?:we|i)) [a-z]{3,} (?:an? |the )?[a-z]{3,}\?")
+_EN_STOP_EVENT = re.compile(
+    r"(?:(?:why|when|where|how) )?(?:can|could|does|did|will|would) (?:an?|the) ([a-z]{3,}) stop\?"
+)
+_EN_DECISION = re.compile(
+    r"\b(?:this|that|them|something|anything|nothing|both|either|another|other|our|your|"
+    r"choices?|topics?|projects?|versions?|requests?|proposals?|tasks?|plans?|ideas?|options?|"
+    r"now|here|there|later|back|again|talk|discuss|change|switch|stay|choose|decide|wait|proceed)\b"
+)
+
+
+def _event_statement(text: str) -> bool:
+    return bool("の" in text and _JA_ACTIVITY.fullmatch(text) and not _JA_SELF_OR_TASK.search(text))
+
+
 _EN_WAIT = re.compile(r"^(?P<object>.+?) (?:can|will have to|should) wait(?: for\b.*| until\b.*)?$")
 _EN_OBJECT = re.compile(rf"\b(?:{_EN_KEEP}|{_EN_DROP})(?: the)?$")
 _JA_OBJECT = re.compile(r"^(?:の(?:話|件|案|依頼))?(?:について|に関して)?(?:には?|を|は|へ|だけ)(?:、|,)?"
@@ -324,8 +359,16 @@ def parse_intent(question: str) -> RecallIntent:
         if quoted or _EN_CONTROL.search(text):
             return RecallIntent("ambiguous")
         factual = {m.end() for m in _FACTUAL.finditer(text)}
+        if (m := _EN_TRANSITIVE.fullmatch(text)) and not _EN_DECISION.search(text):
+            factual.add(m.end("modal"))
+        if (m := _JA_PRODUCT.fullmatch(text)) and not _JA_SELF_OR_TASK.search(text):
+            factual.add(m.end("product"))
         if any(m.end() not in factual for m in _UNCERTAIN.finditer(text)):
             return RecallIntent("ambiguous")
+    if not quoted and _event_statement(text):
+        return RecallIntent("neutral", text.rstrip("。."), source_only=True)
+    if not quoted and _EN_STOP_EVENT.fullmatch(text) and not _EN_DECISION.search(text):
+        return RecallIntent("neutral", text[:-1])
     roles = {}
     labels = {}
     named = {}
@@ -333,7 +376,8 @@ def parse_intent(question: str) -> RecallIntent:
     for clause in _clauses(text):
         # Indirect speech cannot select a source. An explicit first-person
         # request ("I want to ...", "I say ...") is still an instruction.
-        if ((_EN_REPORTED.search(clause) and not (_EN_ACTION.fullmatch(clause) or _SPEAKER.match(clause)))
+        if (_event_statement(clause)
+                or (_EN_REPORTED.search(clause) and not (_EN_ACTION.fullmatch(clause) or _SPEAKER.match(clause)))
                 or _reports_stop(clause)):
             quoted = True
             continue

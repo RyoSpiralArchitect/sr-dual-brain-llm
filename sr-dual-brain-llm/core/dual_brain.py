@@ -5737,7 +5737,7 @@ class DualBrainController:
             # binding and approval policy. It never falls back to seed recall.
             if not (intent.disposition == "neutral" and self.memory.replay_resolution(question).requested):
                 plan = self.unconscious_field.plan_intent(question, intent)
-                control = intent.disposition != "neutral"
+                control = intent.disposition != "neutral" or intent.source_only
                 self.memory.restrict_echo(exclusive=control or plan.related, control=control, selected=plan.selected)
         prepare_retrieval = getattr(self.memory, "prepare_retrieval", None)
         if (callable(prepare_retrieval) and (getattr(self.memory, "semantic_index", None) is not None
