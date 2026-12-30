@@ -52,8 +52,12 @@ def test_the_follow_up_never_supplies_a_vote_or_hides_a_second_subject(anchor, a
         branch = field.fork()
         plan = branch.plan_intent(text)
         assert plan.selected == (intended.seed_id, intended.qid) and plan.peak == 9
-        assert ask(branch, text)[0] and not ask(branch, text)[0]
+        assert ask(branch, text)[0]
+        repeated, state = ask(branch, text)
+        assert not repeated and state["level"] == 0
+        assert not ask(branch, "海外は遠い？")[0]
         assert branch.plan_intent(case[3]).selected == (rival.seed_id, rival.qid)
+        assert ask(branch, case[3])[0] and not ask(branch, case[3])[0]
     for text in (f"これは{action}を{anchor}する？", f"それは{anchor}と{action}の話？",
                  f"{anchor}を{action}したいんだけど海外の時間はある？",
                  f"{anchor}を{action}したいんだけど別の手段はある？",
