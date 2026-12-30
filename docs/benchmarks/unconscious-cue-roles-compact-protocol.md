@@ -30,10 +30,13 @@ Compare Direction and the contextual check in separate ordinary local
 worker sessions. Keep the existing 160 transfer paths and a separate
 short version of all 256 direct paths (the same two native deposits
 and warm-up, no five intervening gaps). Use both deposit orders and
-two Python hash seeds 0 and 818. Require identical plans, strictly
+two Python hash seeds 0 and 818. Require identical plans on identical prior deliveries, strictly
 more clean deliveries in both panels, no lost clean path, no new
 off-schedule exposure, no draft or answer marker leak and no change
-of the selected identity. Preserve per-layer observations including
+of the selected identity under that comparison. After a successful release
+only one arm may have spent its seed. A changed repeat plan then counts
+as a state divergence. Still score all deliveries including repeats.
+Preserve per-layer observations including
 any disagreement. Compare the number of actual consults. Even a clean
 worker trace implies no claim about generated answer quality.
 
