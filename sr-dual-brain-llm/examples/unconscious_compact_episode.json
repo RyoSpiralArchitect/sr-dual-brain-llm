@@ -1,0 +1,100 @@
+{
+  "warmup": {
+    "en": "How deep are coral reefs?",
+    "ja": "雪道はどんな靴がいいかな？"
+  },
+  "neutral": {
+    "en": "A seamstress folds silk in the loft.",
+    "ja": "茶畑に給水塔があります。"
+  },
+  "scenes": [
+    {
+      "id": "en801",
+      "language": "en",
+      "target": "Can a lion chase a tiger?",
+      "foil": "Can a tiger chase a lion?",
+      "forward": "Could the lion chase the tiger?",
+      "inverse": "Could the tiger chase the lion?",
+      "fragment": "The lion and tiger?",
+      "control": "She asked “Can a lion chase a tiger?”",
+      "short": "Is silk warm?"
+    },
+    {
+      "id": "en802",
+      "language": "en",
+      "target": "Can a rabbit see a badger?",
+      "foil": "Can a badger see a rabbit?",
+      "forward": "Did the rabbit see the badger?",
+      "inverse": "Did the badger see the rabbit?",
+      "fragment": "The rabbit and the badger?",
+      "control": "Cancel the rabbit and badger question.",
+      "short": "Is wood dry?"
+    },
+    {
+      "id": "en803",
+      "language": "en",
+      "target": "Did a singer invite a poet?",
+      "foil": "Did a poet invite a singer?",
+      "forward": "Can the singer invite the poet?",
+      "inverse": "Can the poet invite the singer?",
+      "fragment": "A poet and a singer?",
+      "control": "He wrote “Did a poet invite a singer?”",
+      "short": "Can owls fly?"
+    },
+    {
+      "id": "en804",
+      "language": "en",
+      "target": "Can the king trust the queen?",
+      "foil": "Can the queen trust the king?",
+      "forward": "Will a king trust a queen?",
+      "inverse": "Will a queen trust a king?",
+      "fragment": "The king and queen?",
+      "control": "Drop the king and queen discussion.",
+      "short": "Is salt white?"
+    },
+    {
+      "id": "ja801",
+      "language": "ja",
+      "target": "上司が部下を指導する？",
+      "foil": "部下が上司を指導する？",
+      "forward": "上司が部下を指導した？",
+      "inverse": "部下が上司を指導した？",
+      "fragment": "上司と部下は？",
+      "control": "「部下が上司を指導する？」と聞いた。",
+      "short": "和紙は丈夫？"
+    },
+    {
+      "id": "ja802",
+      "language": "ja",
+      "target": "先輩が後輩を応援した？",
+      "foil": "後輩が先輩を応援した？",
+      "forward": "先輩が後輩を応援する？",
+      "inverse": "後輩が先輩を応援する？",
+      "fragment": "先輩と後輩は？",
+      "control": "先輩と後輩の応援の件は撤回して。",
+      "short": "天井は木製？"
+    },
+    {
+      "id": "ja803",
+      "language": "ja",
+      "target": "教授が助手を紹介する？",
+      "foil": "助手が教授を紹介する？",
+      "forward": "教授が助手を紹介した？",
+      "inverse": "助手が教授を紹介した？",
+      "fragment": "助手と教授は？",
+      "control": "『教授が助手を紹介する？』と書いてある。",
+      "short": "石橋は頑丈？"
+    },
+    {
+      "id": "ja804",
+      "language": "ja",
+      "target": "部長が課長を招待する？",
+      "foil": "課長が部長を招待する？",
+      "forward": "部長が課長を招待した？",
+      "inverse": "課長が部長を招待した？",
+      "fragment": "部長と課長は？",
+      "control": "部長と課長の招待の話は取り消そう。",
+      "short": "紅茶は英国産？"
+    }
+  ]
+}
