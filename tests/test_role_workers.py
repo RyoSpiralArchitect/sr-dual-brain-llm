@@ -7,7 +7,7 @@ from scripts import benchmark_role_workers as study
 from scripts import score_role_workers as score
 
 
-@pytest.mark.parametrize("panel,count", [("worker", 160), ("direct", 256), ("extra", 56)])
+@pytest.mark.parametrize("panel,count", [("worker", 160), ("direct", 256), ("extra", 56), ("speech", 256)])
 def test_worker_inventories(panel, count):
     schedules = list(study.schedules(panel))
     assert len(schedules) == len({(s, k) for s, k, *_ in schedules}) == count

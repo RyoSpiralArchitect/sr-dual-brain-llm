@@ -1,22 +1,23 @@
 #!/bin/sh
-# Use a complete run of reproduce_compact_episode.sh. This longer check
+# Use a complete run of reproduce_speech_roles.sh. This longer check
 # runs the actual local session workers. It has no provider dependencies.
 set -eu
 umask 077
 python_bin=${PYTHON:-python3}
 src=sr-dual-brain-llm
 scripts=$src/scripts
-folder=${1:?Pass the completed compact episode study directory}
-cmp "$folder/compact.json" docs/benchmarks/unconscious-cue-roles-compact.metrics.json
+folder=${1:?Pass the completed speaker study directory}
+cmp "$folder/speech.json" docs/benchmarks/unconscious-cue-roles-speech.metrics.json
 mkdir "$folder/workers"
 export PYTHONDONTWRITEBYTECODE=1
 for seed in 0 818; do
     export PYTHONHASHSEED=$seed
-    for panel in worker direct extra; do
+    for panel in worker direct extra speech; do
         case "$panel" in
-            worker) engines="baseline clause owner repair direction compact";;
-            direct) engines="repair direction compact";;
-            extra) engines="direction compact";;
+            worker) engines="baseline clause owner repair direction compact speech";;
+            direct) engines="repair direction compact speech";;
+            extra) engines="direction compact speech";;
+            speech) engines="compact speech";;
         esac
         for arm in $engines; do
             echo "Local sessions, $panel, $arm, seed $seed"

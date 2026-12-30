@@ -16,14 +16,17 @@ from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import benchmark_episode_direction as direct
 import benchmark_role_admission as experiment
+import benchmark_speech_roles as speech
 
 bench = experiment.bench
 PROBES = ("category", "referent", "authored", "reversed", "reversed_referent",
           "both", "both_referent", "aside", "withdraw", "switch")
-ENGINES = {"baseline": bench.PINS["baseline"], **direct.word.REPAIR_PINS, **direct.COMPACT}
+ENGINES = {"baseline": bench.PINS["baseline"], **direct.word.REPAIR_PINS, **direct.COMPACT,
+           "speech": "7744ec210cc96b7028f63d1595e0301d0afbf93e029bfc134caadb11e7eeeb8b"}
 SHA256 = "f97ea7166eb76e1e7e9d1f2dbbbe170ba8bb07d529673f2ba0ff8b83cb623ef6"
-FIXTURES = {"worker": experiment.SHA256, "direct": direct.SHA256, "extra": SHA256}
-PANELS = {"worker": tuple(ENGINES), "direct": ("repair", "direction", "compact"), "extra": ("direction", "compact")}
+FIXTURES = {"worker": experiment.SHA256, "direct": direct.SHA256, "extra": SHA256, "speech": speech.SHA256}
+PANELS = {"worker": tuple(ENGINES), "direct": ("repair", "direction", "compact", "speech"),
+          "extra": ("direction", "compact", "speech"), "speech": ("compact", "speech")}
 
 
 def extra():
@@ -51,6 +54,13 @@ def schedules(panel):
                 # Isolate direct competition from any effects of the five
                 # unrelated gaps. Keep the warm-up and immediate repeat.
                 yield s["id"], name, a, b, data["warmup"][s["language"]], qs[5:], {i-5: v for i, v in gold.items()}
+    elif panel == "speech":
+        data = speech.load()
+        for s in data["scenes"]:
+            for case in speech.cases(s, data):
+                qs = (*case.history, case.question)
+                gold = {len(qs): case.expected} if case.expected else {}
+                yield s["id"], case.name, s["target"], s["foil"], data["warmup"][s["language"]], qs, gold
     elif panel == "extra":
         data = extra()
         for s in data["scenes"]:
