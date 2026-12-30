@@ -32,8 +32,10 @@ PANELS = {"worker": tuple(ENGINES), "direct": ("repair", "direction", "compact",
           "speech": ("compact", *REVISIONS), "boundaries": REVISIONS}
 
 
+ENGINES.update(speech.VOICE)
 DIALOGUE = {
     "dialogue": ("unconscious_dialogue_roles.json", "46661d27d9e44017c17cc79ee9adfdc48602e41fc1e15789dc99fc735467842d"),
+    "voices": ("unconscious_dialogue_transfer.json", "99f023bf8eae822ffa1da4851f3133ddfecec2fd6d77f8b21b9bbaea9ea6090a"),
 }
 FIXTURES.update({name: spec[1] for name, spec in DIALOGUE.items()})
 
@@ -235,7 +237,8 @@ async def collect(study, es, work, rows, panel, jobs=1):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    panels = {**PANELS, **dict.fromkeys(DIALOGUE, ("baseline", "repeat"))}
+    panels = {name: (*arms, "voice") for name, arms in PANELS.items()}
+    panels.update(dict.fromkeys(DIALOGUE, ("baseline", "repeat", "voice")))
     parser.add_argument("panel", choices=panels)
     parser.add_argument("--engine-root", type=Path, required=True)
     parser.add_argument("--rows", type=Path, required=True)

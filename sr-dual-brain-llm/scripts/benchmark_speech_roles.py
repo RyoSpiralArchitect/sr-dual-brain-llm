@@ -22,6 +22,7 @@ FIXTURE = direct.FIXTURE.with_name("unconscious_speech_roles.json")
 BOUNDARIES = {"speech": PINS["speech"], "boundaries": "d6004b8382955e74b6beb4ee130df30e86193c3c6c57084a30b06429782d369e"}
 FORMS = {"boundaries": BOUNDARIES["boundaries"], "forms": "0437ed5ebc5911a5da67a04b76f172411a213b049f8fab5495da738d26fd1951"}
 REPEAT = {"forms": FORMS["forms"], "repeat": "56e12c83f8c2c19fe885057a1af786d1f5fd77110e0958366c640c6292249c98"}
+VOICE = {"repeat": REPEAT["repeat"], "voice": "6ad230ef1e0c75a65c517bf7cfdf4251cbcc4f6549767069e1ff1b4dea301504"}
 INVENTORIES = {
     "speech": (FIXTURE, SHA256),
     "boundaries": (FIXTURE.with_name("unconscious_role_boundaries.json"),
@@ -82,6 +83,8 @@ if __name__ == "__main__":
         task, pins = sys.argv.pop(1), FORMS
     elif task == "repeat":
         task, pins = sys.argv.pop(1), REPEAT
+    elif task == "voice":
+        task, pins = sys.argv.pop(1), VOICE
     if task in INVENTORIES:
         bench.main(fingerprints=pins, inventory=(INVENTORIES[task][1], load(task), cases), expected=256)
     elif task == "direction":

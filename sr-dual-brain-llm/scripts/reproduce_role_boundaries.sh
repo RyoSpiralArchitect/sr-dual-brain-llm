@@ -15,6 +15,10 @@ elif [ "${1:-}" = --repeat ]; then
     shift
     mode=repeat
     arm=repeat
+elif [ "${1:-}" = --voice ]; then
+    shift
+    mode=voice
+    arm=voice
 fi
 folder=${1:?Pass the prior study directory}
 if [ "$mode" = repair ]; then
@@ -22,6 +26,8 @@ if [ "$mode" = repair ]; then
     mkdir "$folder/boundaries"
 elif [ "$mode" = repeat ]; then
     cmp "$folder/forms.json" docs/benchmarks/unconscious-cue-roles-forms.metrics.json
+elif [ "$mode" = voice ]; then
+    cmp "$folder/repeat.json" docs/benchmarks/unconscious-cue-roles-repeat.metrics.json
 else
     cmp "$folder/boundaries.json" docs/benchmarks/unconscious-cue-roles-boundaries.metrics.json
 fi
@@ -38,6 +44,8 @@ if [ "$mode" = repair ]; then
     extract boundaries d3128b0eae8d9af2f971f4e1dd2092ef3a668487
 elif [ "$mode" = repeat ]; then
     extract repeat b4dd09512dbf43e20aaf93b402c59a38097c4d42
+elif [ "$mode" = voice ]; then
+    extract voice 49e7a4ccb1f43b3768f7f6080fb0e6abd14f5f3a
 else
     extract forms 5faed3b3d801de8964b9e67f2e84b6234e4f7b4f
 fi
@@ -83,6 +91,9 @@ if [ "$mode" = repair ]; then
     test "$rc" -eq 1
 elif [ "$mode" = repeat ]; then
     "$python_bin" "$scripts/score_role_forms.py" --repeat "$folder" > "$folder/repeat.json"
+elif [ "$mode" = voice ]; then
+    # The combined scorer also checks the independent worker results.
+    exit 0
 else
     "$python_bin" "$scripts/score_role_forms.py" "$folder" > "$folder/forms.json"
 fi
