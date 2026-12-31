@@ -17,6 +17,12 @@ LAYERS = ("planned", "emerged", "delivered")
 
 
 def read(directory, panel, arm, seed, *, first_captures=None):
+    return read_capture(directory, panel, arm, seed, study.ENGINES[arm], study.FIXTURES[panel],
+                        study.schedules(panel), first_captures=first_captures)
+
+
+def read_capture(directory, panel, arm, seed, runtime, fixture, inventory, *, first_captures=None):
+    """Validate labels, transport and turns against an independently pinned inventory."""
     name = f"{panel}{arm}{seed}.json"
     data = json.loads((directory / name).read_bytes())
     run = data.pop("run")
@@ -33,9 +39,9 @@ def read(directory, panel, arm, seed, *, first_captures=None):
         if (study.bench.compact(expected) + "\n").encode() != original:
             raise ValueError(f"Different serial capture for {name}")
     if (data["complete"] is not True or type(data["blocked"]) is not int or data["blocked"] != 0
-            or data["fixture"] != study.FIXTURES[panel] or data["runtime"] != study.ENGINES[arm]):
+            or data["fixture"] != fixture or data["runtime"] != runtime):
         raise ValueError("Invalid worker capture")
-    for row, (s, name, _, _, _, questions, gold) in zip(data["rows"], study.schedules(panel), strict=True):
+    for row, (s, name, _, _, _, questions, gold) in zip(data["rows"], inventory, strict=True):
         if (row["scene"], row["probe"], row["gold"]) != (s, name, study.gold_steps(questions, gold)):
             raise ValueError("Mismatched worker schedule")
         a, b = row["orders"]

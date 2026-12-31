@@ -217,9 +217,9 @@ async def path(study, es, work, history, main, other, warmup, reverse, compact):
         await session.close()
 
 
-async def collect(study, es, work, rows, panel, jobs=1):
+async def collect(study, es, work, rows, panel, jobs=1, *, inventory=None):
     """Bound independent sessions, keeping each conversation and deposit order serial."""
-    queue = enumerate(schedules(panel))
+    queue = enumerate(schedules(panel) if inventory is None else inventory)
     completed = {}
 
     async def run():
@@ -252,12 +252,17 @@ def main():
     parser.add_argument("--jobs", type=int, default=1, metavar="1..32",
                         help="Overlapping independent paths. Turns in one session always run serially.")
     args = parser.parse_args()
+    run_worker(args, {ENGINES[k] for k in panels[args.panel]}, FIXTURES[args.panel])
+
+
+def run_worker(args, fingerprints, fixture, *, inventory=None):
+    """Run a pinned inventory with the same worker, approvals and transport guard."""
     if not 1 <= args.jobs <= 32:
         parser.error("--jobs must be between 1 and 32")
     engine = args.engine_root.resolve()
     arm = bench.digest(bench.retention.bench.runtime(engine))
     seed = os.environ.get("PYTHONHASHSEED")
-    if seed not in bench.retention.bench.SEEDS or arm not in {ENGINES[k] for k in panels[args.panel]}:
+    if seed not in bench.retention.bench.SEEDS or arm not in fingerprints:
         raise ValueError("Unexpected engine or seed")
     for name in list(os.environ):
         if name.startswith(("DUALBRAIN_", "OPENAI_", "ANTHROPIC_", "MISTRAL_", "LLM_", "LUNA_",
@@ -267,7 +272,7 @@ def main():
     sys.path.insert(0, str(engine / "scripts"))
     from offline_provider_guard import forbid_provider_network
 
-    result = dict(complete=False, runtime=arm, fixture=FIXTURES[args.panel], rows=[],
+    result = dict(complete=False, runtime=arm, fixture=fixture, rows=[],
                   run=dict(panel=args.panel, hash_seed=seed, parallel_paths=args.jobs))
     with args.rows.open("x", encoding="utf-8") as file:
         try:
@@ -279,7 +284,8 @@ def main():
                     for k, mod in sys.modules.items() if k.startswith("core.") and getattr(mod, "__file__", None)
                 ):
                     raise ValueError("Mixed workers")
-                asyncio.run(collect(study, es, Path(work), result["rows"], args.panel, args.jobs))
+                asyncio.run(collect(study, es, Path(work), result["rows"], args.panel, args.jobs,
+                                    inventory=inventory))
             result.update(complete=True, blocked=transport.blocked_requests)
         finally:
             print(bench.compact(result), file=file)
