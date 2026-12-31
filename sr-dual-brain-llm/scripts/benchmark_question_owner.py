@@ -36,10 +36,10 @@ def swap():
                         yield sid+"_"+kind, f"{family}_{owner}_{side}", a, b, common["warmup"]["ja"], qs, gold
 
 
-def single(panel="transfer"):
+def single(panel="transfer", *, rows=None):
     """Keep just the source matching the outside question plus an unrelated QA."""
     common = worker.direct.load()
-    for sid, probe, a, b, warm, qs, gold in scheduled(panel):
+    for sid, probe, a, b, warm, qs, gold in (scheduled(panel) if rows is None else rows):
         if probe.split("_")[0] not in cases.FAMILIES:
             continue
         neutral = common["neutral"][sid[:2]]
@@ -80,10 +80,10 @@ def fixture(panel):
     return EXTRA[panel] if panel in EXTRA else flow.fixture(panel)
 
 
-def main():
+def main(*, panels=(*EXTRA, *RECHECK), engines=ENGINES, schedule=scheduled, pin=fixture):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("panel", choices=(*EXTRA, *RECHECK))
-    parser.add_argument("arm", choices=ENGINES)
+    parser.add_argument("panel", choices=panels)
+    parser.add_argument("arm", choices=engines)
     parser.add_argument("--engine-root", type=Path, required=True)
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument("--archive", type=Path)
@@ -92,9 +92,9 @@ def main():
     seed = os.environ.get("PYTHONHASHSEED")
     if args.archive is not None and args.panel != "corrected":
         parser.error("Use --archive with corrected only")
-    rows = flow.scheduled(args.panel, args.archive) if args.archive else scheduled(args.panel)
+    rows = flow.scheduled(args.panel, args.archive) if args.archive else schedule(args.panel)
     args.rows = args.directory / f"{args.panel}{args.arm}{seed}.json"
-    worker.run_worker(args, {ENGINES[args.arm]}, fixture(args.panel), inventory=rows)
+    worker.run_worker(args, {engines[args.arm]}, pin(args.panel), inventory=rows)
 
 
 if __name__ == "__main__":
