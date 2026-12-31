@@ -136,3 +136,44 @@ def test_genuine_requests_spend_a_stale_guest_veto_even_without_a_question_mark(
         link = result.next_question
         assert link and link.repeat is not None
     assert not parse_intent(second, previous=link).blocked
+
+
+@pytest.mark.parametrize("record,guest,question,reference,social", [
+    (EVENT, OTHER, X, "Back to the earlier question.", "Thanks!"),
+    (EVENT, OTHER, X, "One more question from earlier.", "Just a moment."),
+    (J, "先方の質問です。", Z, "さっきの問いに戻ると。", "ありがとう！"),
+    (J, "姉の質問です。", Z, "前回の質問です。", "おはよう！"),
+])
+@pytest.mark.parametrize("gap", [1, 4, 13])
+def test_separate_pauses_cannot_erase_a_guest_repeat(record, guest, question, reference, social, gap):
+    for delay in ([social] * gap, [reference] * gap, [social, reference, social]):
+        f, (t,) = sources(record)
+        f._seed_cache[0].intensity = 0.6
+        for line in [guest, question, *delay, question, question]:
+            assert not observe(f, line).emergent_ideas
+        assert any(seed.seed_id == t.seed_id for seed in f._seed_cache)
+        assert f._question_link.repeat is not None and not f._question_link.permits_reference
+        changed = f.fork()
+        assert not observe(changed, "Are comets bright?").emergent_ideas
+        assert observe(changed, question).emergent_ideas[0].seed_id == t.seed_id
+        own = OWN if record.isascii() else "私の質問です。"
+        assert observe(f, own + " " + question).emergent_ideas[0].seed_id == t.seed_id
+
+
+@pytest.mark.parametrize("record,guest,question,tail", [
+    (EVENT, OTHER, X, ". Thanks!"),
+    (EVENT, OTHER, X, "! Good morning."),
+    (J, "先方の質問です。", Z, "。ありがとう！"),
+    (J, "先方の質問です。", Z, "！おはよう。"),
+])
+@pytest.mark.parametrize("inline", [False, True])
+def test_polite_closing_cannot_erase_the_request(record, guest, question, tail, inline):
+    f, (t,) = sources(record)
+    f._seed_cache[0].intensity = 0.6
+    request = question[:-1] + tail
+    intro = [guest + " " + request] if inline else [guest, request]
+    for line in [*intro, question, question]:
+        assert not observe(f, line).emergent_ideas
+        assert any(seed.seed_id == t.seed_id for seed in f._seed_cache)
+    own = OWN if record.isascii() else "私の質問です。"
+    assert observe(f, own + " " + question).emergent_ideas[0].seed_id == t.seed_id

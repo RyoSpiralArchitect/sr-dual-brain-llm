@@ -248,7 +248,9 @@ class QuestionLink:
 
     def paused(self, *, social: bool = False) -> QuestionLink | None:
         if self.repeat is not None:
-            return None
+            # A pause is neither a different request nor a change of speaker.
+            # Keep only the negative key. It cannot grant a new handoff.
+            return self
         if self.gap >= MAX_PAUSE_TURNS:
             if self.stage != "direct":
                 # The trace only governs explicit references. Expiring

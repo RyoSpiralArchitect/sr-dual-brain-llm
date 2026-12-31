@@ -764,3 +764,51 @@ def test_selective_fallback_cannot_restore_an_expired_copy_from_the_old_context(
     # itself has already been stripped by a previous stage.
     assert refresh(m, A, old, request=packet) == ""
     assert refresh(m, A, old, request=dict(packet)) == ""
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("size", [2048, 2049])
+async def test_selective_complete_packet_limit_cannot_spend_or_displace_context(size):
+    f, row = prepared(question=A)
+    source = replace(row, answer="G" * size)
+    m = SharedMemory(conversation_context=True)
+    m.store(source)
+    m.store(MemoryTrace(A, "Unrelated ordinary context.", qid="plain"))
+    c = session(f, m)
+    left, request = await ask(c, A)
+    assert "Unrelated ordinary context." in left and "Unrelated ordinary context." in request["context"]
+    allowed = size == 2048
+    assert (source.answer in left) == allowed
+    assert bool(request.get("memory_evidence")) == allowed
+    assert bool(request.get("unconscious_seed_ids")) == allowed
+    assert (source.answer in request["context"]) == allowed
+    assert any(s.seed_id == row.seed_id for s in f._seed_cache) != allowed
+    assert m.selective_echo_sources is None
+    if not allowed:
+        m.past_qas[0] = replace(source, answer="Now fits.")
+        _, next_request = await ask(c, A)
+        assert next_request["memory_evidence"][0]["answer"] == "Now fits."
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("kind", ["seed", "qid", "unseeded"])
+@pytest.mark.parametrize("reverse", [False, True])
+async def test_selective_ambiguous_identity_never_enters_a_draft(kind, reverse):
+    f, row = prepared(question=A)
+    other = replace(row, qid="other" if kind == "seed" else row.qid,
+                    seed_id={"seed": row.seed_id, "qid": "other", "unseeded": None}[kind],
+                    answer="Conflicting provenance.")
+    m = SharedMemory(conversation_context=True)
+    for record in ([other, row] if reverse else [row, other]):
+        m.store(record)
+    m.store(MemoryTrace(A, "Unrelated ordinary context.", qid="plain"))
+    c = session(f, m)
+    left, request = await ask(c, A)
+    for text in [left, request["context"]]:
+        assert row.answer not in text and other.answer not in text
+        assert "Unrelated ordinary context." in text
+    assert not request.get("memory_evidence") and not request.get("unconscious_seed_ids")
+    assert any(s.seed_id == row.seed_id for s in f._seed_cache)
+    m.past_qas.remove(other)
+    _, retry = await ask(c, A)
+    assert retry["memory_evidence"][0]["answer"] == row.answer

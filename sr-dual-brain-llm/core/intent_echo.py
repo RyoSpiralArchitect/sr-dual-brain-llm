@@ -447,7 +447,7 @@ def _guest_request_body(text: str) -> str:
     """A complete social aside around a question need not be repeated verbatim."""
     text = _after_greeting(text)
     start = max(0, len(text) - 97)
-    for boundary in re.finditer(r"\?", text[start:]):
+    for boundary in re.finditer(r"[。.!?]", text[start:]):
         end = start + boundary.end()
         if PrefrontalCortex.is_social_pause(text[end:].strip()):
             return text[:end]
@@ -501,7 +501,7 @@ def _parse_visible(masked: str, quoted: bool, protected: tuple[str, ...],
     if not text:
         return RecallIntent("ambiguous")
     if not quoted:
-        if previous is not None and previous.repeat is None and PrefrontalCortex.is_social_pause(text):
+        if previous is not None and PrefrontalCortex.is_social_pause(text):
             return RecallIntent("ambiguous", reported_only=True, next_question=previous.paused(social=True))
         # A reference to the pending question is not a named continue
         # directive. Require the event itself to pass ordinary intent checks.

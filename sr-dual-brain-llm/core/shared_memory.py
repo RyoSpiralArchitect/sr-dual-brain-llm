@@ -25,7 +25,7 @@ import time
 from collections import Counter, OrderedDict
 from dataclasses import dataclass, field, replace
 from functools import wraps
-from typing import Any, Dict, Iterable, List, Sequence, Tuple
+from typing import Any, Callable, Dict, Iterable, List, Sequence, Tuple
 
 from .memory_evidence import EVIDENCE_STATUSES, bounded_evidence
 from .memory_scope import MemoryScopeResolver, ScopeCue, normalize_name
@@ -264,9 +264,31 @@ class SharedMemory:
         compact = bool(compact_question and exclusive and source is not None and not control)
         self.echo_restriction = EchoRestriction(exclusive, source, control, compact)
 
-    def _retrievable(self, trace: MemoryTrace, now: float) -> bool:
-        return ((self.echo_restriction is None or self.echo_restriction.allows(trace))
-                and self._available(trace, now))
+    def _retrieval_filter(self, now: float) -> Callable[[MemoryTrace], bool]:
+        """Check packet eligibility before ranking. Rebuild on every read, including retries."""
+        selective = self.selective_echo_sources is not None
+        if selective:
+            # Count once per scan, including ineligible rows. A duplicate
+            # cannot establish provenance, even if it lost the ranking.
+            seeds = Counter(t.seed_id for t in self.past_qas if t.seed_id)
+            qids = Counter(t.qid for t in self.past_qas if t.qid)
+            conflicts = {t.qid for t in self.past_qas if t.seed_id and qids[t.qid] > 1}
+
+        def allows(trace: MemoryTrace) -> bool:
+            if self.echo_restriction is not None and not self.echo_restriction.allows(trace):
+                return False
+            if not self._available(trace, now):
+                return False
+            if selective:
+                if trace.qid in conflicts:
+                    return False
+                if trace.seed_id:
+                    # A hint alone must not displace unrelated context or spend a seed.
+                    return seeds[trace.seed_id] == 1 and bool(bounded_evidence(
+                        [self._seed_evidence(trace)], complete=self.conversation_context))
+            return True
+
+        return allows
 
     def allows_working_copy(self, question: str, copy) -> bool:
         """Only an ordinary, complete and still identical QA may supply recent context."""
@@ -281,7 +303,8 @@ class SharedMemory:
         if len(matches) != 1:
             return False
         source = matches[0]
-        return (not source.retrieval_scope and self._retrievable(source, time.time())
+        return (not source.retrieval_scope and self.echo_restriction.allows(source)
+                and self._available(source, time.time())
                 and (source.question, source.answer) == (copy.question, copy.answer))
 
     def begin_turn(self, question, qid, metadata=None):
@@ -665,8 +688,8 @@ class SharedMemory:
         self.scope_resolver()
         result = {"status": "disabled"}
         if self.semantic_index is not None:
-            now = time.time()
-            candidates = [t.question for t in reversed(self.past_qas[-256:]) if self._retrievable(t, now)]
+            allows = self._retrieval_filter(time.time())
+            candidates = [t.question for t in reversed(self.past_qas[-256:]) if allows(t)]
             questions = self.semantic_index.embedding_questions([question, *seed_questions, *candidates])
             prepared = await self.semantic_index.prepare(questions)
             query_cached = self._scope_resolver.query(question).content in self.semantic_index.vectors
@@ -688,13 +711,20 @@ class SharedMemory:
                 "recorded_at": trace.timestamp, "valid_until": trace.valid_until,
                 "retrieval_scope": trace.retrieval_scope}
 
+    @classmethod
+    def _seed_evidence(cls, trace: MemoryTrace) -> dict:
+        entry = cls._answerability_source(trace)
+        entry["source_qid"] = entry.pop("qid")
+        return entry
+
     def answerability_candidates(self, question):
         question = self.retrieval_question(question)
         if self._unresolved_caller_reference(question) or self._unbound_record_replay(question):
             return []
         replay = self.replay_resolution(question)
         if replay.intent is not None:
-            return [t for t in self.past_qas if self._retrievable(t, time.time())
+            allows = self._retrieval_filter(time.time())
+            return [t for t in self.past_qas if allows(t)
                     and t.qid == replay.intent.source_qid and t.retrieval_scope == replay.intent.scope
                     and replay.intent.matches(question, self._answerability_source(t))]
         limit = self.answerability_gate.candidate_limit if self.answerability_gate is not None else 3
@@ -703,9 +733,9 @@ class SharedMemory:
             # A low relative score is not evidence against a separate requested fact.
             # Widen only within declared compatible scopes, and let the checker decide.
             candidates = []
-            now = time.time()
+            allows = self._retrieval_filter(time.time())
             for position, trace in enumerate(self.past_qas):
-                if (not self._retrievable(trace, now) or not resolver.allows_trace(query, trace)
+                if (not allows(trace) or not resolver.allows_trace(query, trace)
                         or not self.answerability_gate.eligible(self._answerability_source(trace))):
                     continue
                 content = resolver.source(trace.question, trace.retrieval_scope).content
@@ -727,11 +757,11 @@ class SharedMemory:
         active_question = question if question is not None else self._turn_question
         if active_question is not None and self._unbound_record_replay(active_question):
             return entries
-        now = time.time()
         # A seed's hash trigger is not sufficient to establish scoped QA relevance.
         eligible = ({id(trace) for trace in self.retrieve_related_traces(question, len(self.past_qas))}
                     if question is not None else None)
         cue = self._retrieval_scope_cue(self.retrieval_question(question))[1] if question is not None else None
+        allows = self._retrieval_filter(time.time())
         for seed_id in dict.fromkeys(seed_ids):
             matches = [trace for trace in self.past_qas if trace.seed_id == seed_id]
             if len(matches) != 1:
@@ -744,16 +774,10 @@ class SharedMemory:
                                          or self.answerability_gate is not None or trace.retrieval_scope
                                          or cue.scopes or cue.ambiguous) and id(trace) not in eligible:
                 continue
-            if (not self._retrievable(trace, now) or not trace.qid
+            if (not allows(trace) or not trace.qid
                     or sum(item.qid == trace.qid for item in self.past_qas) != 1):
                 continue
-            entries.append({"seed_id": trace.seed_id, "source_qid": trace.qid,
-                            "question": _sanitize_memory_text(trace.question),
-                            "answer": _sanitize_memory_text(trace.answer),
-                            "status": trace.evidence_status, "recorded_at": trace.timestamp,
-                            "retrieval_scope": trace.retrieval_scope,
-                            "truncated": (_sanitize_memory_text(trace.question) != trace.question
-                                          or _sanitize_memory_text(trace.answer) != trace.answer)})
+            entries.append(self._seed_evidence(trace))
         return bounded_evidence(entries, complete=self.conversation_context)
 
     # ------------------------------------------------------------------
@@ -934,10 +958,10 @@ class SharedMemory:
         total = len(self.past_qas)
 
         scored = []
-        now = time.time()
+        allows = self._retrieval_filter(time.time())
         has_semantic_scores = False
         for idx, trace in enumerate(self.past_qas):
-            if not self._retrievable(trace, now) or not resolver.allows_trace(query, trace):
+            if not allows(trace) or not resolver.allows_trace(query, trace):
                 continue
             recency_weight = (idx + 1) / total
             score = self._score_trace(trace, q_tokens, q_tags, recency_weight,
