@@ -1,0 +1,104 @@
+"""Frozen owner pairs with prefix-matched, non-repeating social detours."""
+from __future__ import annotations
+
+from collections import Counter
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dialogue_flow_cases as prior
+
+DATA = prior.DATA.with_name("unconscious_question_detours.json")
+SOURCE = "5d9461cd082a92f4f0497262dc51d57ca461db87b3a12bccd6b7017082dd3cdf"
+TRIAL = (0, 1, 4, 5, 12, 13, 24, 25)
+FRESH = (0, 1, 2, 4, 8, 12, 16, 24, 25, 32)
+RESTATED = (24, 25, 32)
+FIT = ("trial", "breaks")
+TEST = ("distance", "sparse", "restated", "boundaries")
+PAIRED = ("trial", "distance", "sparse")
+LENGTHS = dict(trial=TRIAL, distance=FRESH, sparse=FRESH, restated=RESTATED)
+PINS = {
+    "trial": "6ff58d73a0fa3bb802072cfa887a7bc6c3b22d6eb26d70d26b13f93656e9e1cd",
+    "breaks": "88e1a235e1222ffed20c2ed33b52ceb04466e63576ba4bc903eadae5797f454f",
+    "distance": "ce5db6440cc552a26642b4730f568b95789457600e0f415f679abe70694fc087",
+    "sparse": "bd1d9adc21e4815602438c4c4c6db26a52d977688657911128e700e305bfddec",
+    "restated": "ba3a852092d77b2fac99eb1df221fe97b79573f6afb5706a07b57e552984340b",
+    "boundaries": "8b2ef989a2862efef3963b942208290de71a30126148da8e402f21fdc5288a68",
+}
+
+
+def _histories(panel):
+    data = prior.read_pinned(DATA, SOURCE)
+    framing = prior.read_pinned(prior.DATA, prior.SHA256)["framing"]
+    common = prior.worker.direct.load()
+    stage = "fit" if panel in FIT else "fresh"
+    rows = list(prior.expand(data[stage], framing, 17 if panel in FIT else 18))
+    turns = {(s, p): qs for s, p, a, b, warm, qs, gold in rows}
+    for s, p, a, b, warm, _, _ in rows:
+        if p != "bare_self_a":
+            continue
+        lang, i = s[:2], int(s[-2:]) - 1
+        deck = data["aside"][stage][lang]
+        offset = 7 * i % len(deck)
+        aside = tuple(deck[offset:] + deck[:offset])
+        if len(set(aside)) != len(aside) or len(aside) < max(TRIAL if panel in FIT else FRESH):
+            raise ValueError("Repeated or truncated detour")
+        neutral = common["neutral"][lang]
+        own, guest = (turns[s, f"bare_{who}_a"][0] for who in ("self", "other"))
+        for side, expected in (("a", "target"), ("b", "foil")):
+            if panel in FIT and side != ("a" if i % 2 == 0 else "b"):
+                continue
+            x, y = a, b
+            if panel == "sparse" or (panel == "trial" and i >= 2):
+                if side == "a":
+                    y = neutral
+                else:
+                    x = neutral
+            bare = turns[s, "bare_self_" + side][1]
+            bridge = turns[s, "split_self_" + side][1]
+            resume = data["resumption"][lang][i % 4] + bare
+
+            def case(probe, history, answer=False):
+                return s, probe + "_" + side, x, y, warm, history, {len(history): expected} if answer else {}
+
+            if panel not in LENGTHS:
+                for k, stop in enumerate(data["stop"][lang]):
+                    yield case(f"break{k}", (own, *aside[:2], stop, aside[2], bridge))
+                # Both the new lead and a genuine new topic override a prior owner.
+                yield case("takeover", (guest, *aside[:2], own, aside[2], bridge), True)
+                yield case("forward", (own, *aside[:2], guest, aside[2], bare))
+                yield case("orphan", (*aside[:2], bridge))
+                yield case("unbound", (*aside[:2], resume))
+                yield case("new", (guest, *aside[:2], framing[lang]["gap"], bare), True)
+                yield case("quoted", (own, *aside[:2], framing[lang]["reports"][i % 4].format(guest), bridge))
+                continue
+
+            for gap in LENGTHS[panel]:
+                if panel == "restated":
+                    yield case(f"{gap}_again_self", (guest, *aside[:gap], own, bare), True)
+                    yield case(f"{gap}_again_other", (own, *aside[:gap], guest, bare))
+                    continue
+                for kind, q in (("bare", bare), ("bridge", bridge), ("resume", resume)):
+                    yield case(f"{gap}_{kind}_self", (own, *aside[:gap], q), True)
+                    yield case(f"{gap}_{kind}_other", (guest, *aside[:gap], q))
+
+
+def pairs(rows):
+    for mine, guest in zip(rows[::2], rows[1::2], strict=True):
+        if (mine[0] != guest[0] or mine[1].replace("_self_", "_other_") != guest[1]
+                or mine[2:5] != guest[2:5] or mine[5][0] == guest[5][0]
+                or mine[5][1:] != guest[5][1:] or guest[6]
+                or mine[6] != {len(mine[5]): "target" if mine[1].endswith("_a") else "foil"}):
+            raise ValueError("Unmatched owner pair")
+        yield mine, guest
+
+
+def scheduled(panel):
+    rows = list(_histories(panel))
+    if (len({r[2:6] for r in rows}) != len(rows)
+            or Counter(r[0][:2] for r in rows) != {"ja": len(rows)//2, "en": len(rows)//2}
+            or prior.worker.bench.digest(rows) != PINS[panel]):
+        raise ValueError(f"Different or incomplete detour inventory for {panel}")
+    if panel in PAIRED:
+        list(pairs(rows))
+    return rows
