@@ -19,6 +19,7 @@ study = score.study
 ROOT = Path(__file__).resolve().parents[2]
 ADJACENT = "375c7a29950438b82c1162aaf08347fb6f8ae2ed"
 PENDING = "dc667346559f40c6bf9dd7a6004d5434f7fb7657"
+MIXED = "d808235ea407c1da0756265a3c696265e449e645"
 RECEIPT = ROOT / "docs/benchmarks/unconscious-question-detours.metrics.json"
 
 
@@ -26,7 +27,7 @@ def export(directory, arm):
     """Only one constant differs between candidates. Always check every runtime file."""
     base = directory / arm
     base.mkdir()
-    revision = ADJACENT if arm == score.BASE else PENDING
+    revision = {score.BASE: ADJACENT, "mixed": MIXED}.get(arm, PENDING)
     with tempfile.TemporaryFile() as tmp:
         subprocess.run(["git", "archive", revision, "sr-dual-brain-llm"], cwd=ROOT, stdout=tmp, check=True)
         tmp.seek(0)
@@ -62,6 +63,10 @@ def tasks(phase, selected=None):
         panels = [("distance", ("cut",))]
     elif phase == "history":
         panels = ((panel, (selected,)) for panel in study.REFERENCE)
+    elif phase == "smalltalk":
+        panels = ((panel, (selected, "mixed")) for panel in score.cases.EXTRA)
+    elif phase == "stability":
+        panels = ((panel, ("mixed",)) for panel in (*score.cases.TEST, *score.cases.FIT, *study.REFERENCE))
     else:
         raise ValueError(phase)
     return [(panel, arm, seed) for panel, arms in panels for seed in score.grade.SEEDS for arm in arms]
@@ -88,7 +93,12 @@ def receipt(reports):
                    "guest_triggered", "extra", "owner_at_return", "expired", "source_weak", "source_absent"]
         output["columns"] = ["panel", "arm", "gap", *columns, "clean_pairs"]
         output["observations"] = []
-        for panel, group in reports["fresh"]["panels"].items():
+        panels = {k: v.copy() for k, v in reports["fresh"]["panels"].items()}
+        if "control" in reports:
+            panels["distance"]["cut"] = reports["control"]["control"]
+        if "smalltalk" in reports:
+            panels.update(reports["smalltalk"]["panels"])
+        for panel, group in panels.items():
             for arm, result in group.items():
                 for label, item in (("all", result), *result.get("by_gap", {}).items()):
                     pairs = item["pairs"]
@@ -126,7 +136,8 @@ def main():
         engines = {arm: export(root, arm) for arm in study.ENGINES}
     reports = {}
     choice = None
-    for phase in (("development", "fresh", "control", "history") if args.all else ("development",)):
+    phases = ("development", "fresh", "control", "history", "smalltalk", "stability")
+    for phase in (phases if args.all else phases[:1]):
         if not args.rescore:
             collect(rows, engines, args.jobs, args.processes, tasks(phase, choice))
         if phase == "development":
@@ -137,8 +148,8 @@ def main():
         reports[phase] = result
         (root / f"{phase}.json").write_bytes(score.render(result))
         print(phase, "passed", result["passed"], "selected", choice, flush=True)
-        if choice is None:
-            raise ValueError("No eligible policy. Fresh evaluation withheld.")
+        if choice != study.CUT_FROM:
+            raise ValueError("Development did not recover the selected horizon. Fresh evaluation withheld.")
     verify(reports)
     print("Verified complete scores against the receipt.")
 

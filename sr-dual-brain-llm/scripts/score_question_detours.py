@@ -128,23 +128,26 @@ def compare(rows, old, panel, limit):
         before, after = map(summarize, groups)
         update = grade.compare(*groups)
         languages[lang] = dict(before=before, after=after, changes=update)
-        checks[lang + "_gain"] = after["pairs"]["clean"] > before["pairs"]["clean"]
+        if panel not in cases.EXTRA:
+            checks[lang + "_gain"] = after["pairs"]["clean"] > before["pairs"]["clean"]
         checks[lang + "_retention"] = not update["losses"]
-    zero = report["by_gap"]["0"]["counts"]
-    checks["immediate"] = zero["clean"] == zero["assigned"]
+    if "0" in report["by_gap"]:
+        zero = report["by_gap"]["0"]["counts"]
+        checks["immediate"] = zero["clean"] == zero["assigned"]
     return report
 
 
-def analyze(directory, panels, arms):
+def analyze(directory, panels, arms, *, baseline=BASE):
     result = {}
     for panel in panels:
-        old, hashes = read(directory, panel, BASE)
+        old, hashes = read(directory, panel, baseline)
         previous = describe(old, panel)
         previous["hashes"] = hashes
-        result[panel] = group = {BASE: previous}
+        result[panel] = group = {baseline: previous}
         for arm in arms:
             rows, fingerprints = read(directory, panel, arm)
-            current = compare(rows, old, panel, LIMITS[arm])
+            horizon = baseline if arm == "mixed" else arm
+            current = compare(rows, old, panel, LIMITS[horizon])
             current["hashes"] = fingerprints
             current["checks"]["replicated"] = len(set(hashes)) == len(set(fingerprints)) == 1
             current["passed"] = all(current["checks"].values())
@@ -204,6 +207,25 @@ def history(directory, arm):
         panels[panel] = dict(assigned=len(schedule), hashes=hashes, reference=expected,
                              matched=all(h == expected for h in hashes))
     return dict(panels=panels, selection=arm, passed=all(v["matched"] for v in panels.values()))
+
+
+def smalltalk(directory, arm):
+    if arm != study.CUT_FROM:
+        raise ValueError("The supplemental reader requires the frozen horizon")
+    panels = analyze(directory, cases.EXTRA, ["mixed"], baseline=arm)
+    return dict(panels=panels, selection=arm, passed=all(group["mixed"]["passed"] for group in panels.values()))
+
+
+def stability(directory, arm):
+    """Compare complete records, including withheld and missed turns, on every primary panel."""
+    earlier = history(directory, "mixed")
+    results = {}
+    for panel in (*cases.FIT, *cases.TEST):
+        baseline, extended = (read(directory, panel, label)[1] for label in (arm, "mixed"))
+        results[panel] = dict(assigned=len(cases.scheduled(panel)), reference=baseline, hashes=extended,
+                              matched=len(set(baseline + extended)) == 1)
+    return dict(panels=results, history=earlier, selection=arm,
+                passed=earlier["passed"] and all(v["matched"] for v in results.values()))
 
 
 def render(data):

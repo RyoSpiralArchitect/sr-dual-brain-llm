@@ -13,6 +13,7 @@ import question_detour_cases as cases
 worker = cases.prior.worker
 CUT_FROM = "twelve"
 ENGINES = {
+    "mixed": "4a47869fb06596a7135d7bbb7f6695285ef095108112da713ccc6837e038500c",
     "cut": "3d5f6a663be5e6b823cc61c753f78c7810928bc210834018b3e93f7ed9338947",
     "adjacent": "a0623d87a29e431e26500c62ede0abfbb152a95b8a2d96cc42b3f7970fefa098",
     "four": "61799217291297dd4c3b4253987880400033400abda57636d1f7d86c01ec6a36",
