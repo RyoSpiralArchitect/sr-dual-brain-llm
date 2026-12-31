@@ -12,6 +12,7 @@ import dialogue_flow_cases as cases
 
 worker = cases.worker
 ENGINES = {
+    "local": "ac9ff9b9768a2678ba4ef169040a4006fb3161a404ff143ad50460d85af58038",
     "voice": worker.ENGINES["voice"],
     "noun": "798f026c9169b64b44eec69d9a24c9c3a25831f75ef301eb8be8bb21e43ad187",
 }

@@ -4,9 +4,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 import re
 
-from .hippocampal_roles import relation
 from .memory_scope import normalize_name
 from .prefrontal_cortex import PrefrontalCortex, RECALL_OWNER_JA
+from .question_ownership import question_frame
 
 
 @dataclass(frozen=True)
@@ -357,42 +357,6 @@ def _action(clause: str, *, labels: tuple[str, ...] = ()) -> tuple[str, str] | N
     return ("continue" if keep else "withdraw"), target
 
 
-# The quotation scanner leaves one placeholder per outer report. A whole
-# first-person question may precede or follow a complete attribution. A
-# colon, punctuation or a reporting verb alone cannot license the question.
-_EN_REPORT_FRAME = re.compile(
-    r"(?:she|he|they|(?:the|that) (?:note|message|record|letter|log|report)) "
-    r"(?:asks?|asked|says?|said|reads?|wrote|writes?|states?|stated)[:,]?\s*\0[.]?"
-)
-_EN_OWN_QUESTION = re.compile(
-    r"(?:(?:my|our) (?:own )?question(?: (?:is|now is))?|"
-    r"(?:i|we)(?: want to| would like to|'d like to) (?:ask|know))[:,.]\s*([a-z -]{1,160})\?"
-)
-_JA_REPORT_FRAME = re.compile(
-    r"(?:(?:彼女|彼|先方|相手)(?:は|が)|(?:記録|メモ|議事録|手紙|資料)(?:には?|は))"
-    r"\s*\0\s*と(?:ある|あります|書いてある|書いてあります|書いた|聞いた|尋ねた|言った|質問した)[。.]"
-)
-_JA_OWN_QUESTION = re.compile(
-    r"(?:私|僕|わたし|こちら)(?:の質問(?:です|は)|が(?:聞きたい|知りたい|尋ねたい)のは)"
-    r"[。:、,]\s*([ぁ-ん一-鿿々ァ-ヺー]{1,64})\?"
-)
-
-
-def _own_question(masked: str) -> str | None:
-    if masked.count("\0") != 1:
-        return None
-    masked = re.sub(r"\s+", " ", masked)
-    for report, ask in ((_EN_REPORT_FRAME, _EN_OWN_QUESTION), (_JA_REPORT_FRAME, _JA_OWN_QUESTION)):
-        frame = report.search(masked)
-        if not frame or (frame.start() and frame.end() != len(masked)):
-            continue
-        outside = (masked[:frame.start()] or masked[frame.end():]).strip()
-        match = ask.fullmatch(outside)
-        if match and relation(match[1]) is not None:
-            return match[1]
-    return None
-
-
 def _outside_quotes(text: str) -> tuple[str, bool, tuple[str, ...]] | None:
     """Preserve governed labels. Reports form a boundary, even with punctuation inside.
 
@@ -530,9 +494,13 @@ def parse_intent(question: str) -> RecallIntent:
     content = ". ".join(body)
     if current == "withdraw" or not current and (dropped or alternative == "continue"):
         return RecallIntent("withdraw", current=current, alternative=alternative, excluded=dropped)
+    if not roles and not named and not protected:
+        frame = question_frame(masked)
+        if frame is not None:
+            if frame.owner == "self" and frame.event is not None:
+                return RecallIntent("neutral", frame.event, question_only=True)
+            return RecallIntent("ambiguous", reported_only=True)
     if quoted and not roles and not named:
-        if not protected and (own := _own_question(masked.strip())):
-            return RecallIntent("neutral", own, question_only=True)
         return RecallIntent("ambiguous", reported_only=True)
     if not content:
         return RecallIntent("ambiguous", current=current, alternative=alternative)
