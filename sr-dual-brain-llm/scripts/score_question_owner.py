@@ -26,9 +26,9 @@ def historical(folder, arm, *, engines=study.ENGINES, literal_pins=LITERAL):
     """Check all scripted returns and rescore both copies of the 480 literal paths."""
     prior = study.cases.read_pinned(ORIGINAL, "f8dd3f23ae9d487b07c191a93af9295e5eb440cd75ab985439c719a153c5a39e")
     result = {}
-    for panel, engines in prior["scripted"].items():
+    for panel, baseline in prior["scripted"].items():
         hashes = [scripted.fingerprint(folder / panel, arm, seed, pins=engines) for seed in grade.SEEDS]
-        result[panel] = dict(observed=hashes, previous=engines["voice"], match=hashes == engines["voice"])
+        result[panel] = dict(observed=hashes, previous=baseline["voice"], match=hashes == baseline["voice"])
     literal = saved.saved_results(folder / "saved", fingerprints={arm: literal_pins[arm]})[arm]
     result["literal"] = dict(observed=literal["rows_digest"], previous=prior["literal"],
                              match=literal["repeatable"] and literal["rows_digest"] == prior["literal"])

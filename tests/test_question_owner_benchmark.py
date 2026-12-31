@@ -71,3 +71,18 @@ def test_lost_paths_and_refusals_do_not_net_against_new_successes():
 def test_bad_parallelism_fails_before_load_or_write(jobs):
     with pytest.raises(ValueError, match="jobs"):
         run.worker.run_worker(SimpleNamespace(jobs=jobs), set(), "")
+
+
+def test_historical_engine_pin_is_separate_from_the_reference_observations(tmp_path, monkeypatch):
+    observed = {}
+
+    def fingerprint(folder, arm, seed, *, pins):
+        observed[folder.name, seed] = pins[arm]
+        return "changed"
+
+    monkeypatch.setattr(score.scripted, "fingerprint", fingerprint)
+    monkeypatch.setattr(score.saved, "saved_results", lambda *a, **k: {
+        "owner": dict(rows_digest="changed", repeatable=True)})
+    result = score.historical(tmp_path, "owner")
+    assert len(observed) == 20 and set(observed.values()) == {run.ENGINES["owner"]}
+    assert len(result) == 11 and not any(x["match"] for x in result.values())
