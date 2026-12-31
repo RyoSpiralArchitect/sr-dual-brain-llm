@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ADJACENT = "375c7a29950438b82c1162aaf08347fb6f8ae2ed"
 PENDING = "dc667346559f40c6bf9dd7a6004d5434f7fb7657"
 MIXED = "d808235ea407c1da0756265a3c696265e449e645"
+CLOSING = "7ef17037ded83de0785ba6a1a15dda818c9ac042"
 RECEIPT = ROOT / "docs/benchmarks/unconscious-question-detours.metrics.json"
 
 
@@ -27,7 +28,7 @@ def export(directory, arm):
     """Only one constant differs between candidates. Always check every runtime file."""
     base = directory / arm
     base.mkdir()
-    revision = {score.BASE: ADJACENT, "mixed": MIXED}.get(arm, PENDING)
+    revision = {score.BASE: ADJACENT, "mixed": MIXED, "closing": CLOSING}.get(arm, PENDING)
     with tempfile.TemporaryFile() as tmp:
         subprocess.run(["git", "archive", revision, "sr-dual-brain-llm"], cwd=ROOT, stdout=tmp, check=True)
         tmp.seek(0)
@@ -65,8 +66,12 @@ def tasks(phase, selected=None):
         panels = ((panel, (selected,)) for panel in study.REFERENCE)
     elif phase == "smalltalk":
         panels = ((panel, (selected, "mixed")) for panel in score.cases.EXTRA)
-    elif phase == "stability":
-        panels = ((panel, ("mixed",)) for panel in (*score.cases.TEST, *score.cases.FIT, *study.REFERENCE))
+    elif phase == "repair":
+        panels = [(panel, ("closing",)) for panel in (*score.cases.EXTRA, *score.cases.FOLLOW_UP)]
+        panels.append(("further", ("mixed",)))
+    elif phase in ("stability", "confirmation"):
+        revision = "mixed" if phase == "stability" else "closing"
+        panels = ((panel, (revision,)) for panel in (*score.cases.TEST, *score.cases.FIT, *study.REFERENCE))
     else:
         raise ValueError(phase)
     return [(panel, arm, seed) for panel, arms in panels for seed in score.grade.SEEDS for arm in arms]
@@ -98,6 +103,10 @@ def receipt(reports):
             panels["distance"]["cut"] = reports["control"]["control"]
         if "smalltalk" in reports:
             panels.update(reports["smalltalk"]["panels"])
+        if "repair" in reports:
+            for name, group in reports["repair"]["panels"].items():
+                panels.setdefault(name, {}).update(group)
+            panels["reminder"] = {"closing": reports["repair"]["reminder"]}
         for panel, group in panels.items():
             for arm, result in group.items():
                 for label, item in (("all", result), *result.get("by_gap", {}).items()):
@@ -136,7 +145,7 @@ def main():
         engines = {arm: export(root, arm) for arm in study.ENGINES}
     reports = {}
     choice = None
-    phases = ("development", "fresh", "control", "history", "smalltalk", "stability")
+    phases = ("development", "fresh", "control", "history", "smalltalk", "stability", "repair", "confirmation")
     for phase in (phases if args.all else phases[:1]):
         if not args.rescore:
             collect(rows, engines, args.jobs, args.processes, tasks(phase, choice))

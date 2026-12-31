@@ -128,9 +128,11 @@ def compare(rows, old, panel, limit):
         before, after = map(summarize, groups)
         update = grade.compare(*groups)
         languages[lang] = dict(before=before, after=after, changes=update)
-        if panel not in cases.EXTRA:
+        if panel in (*cases.FIT, *cases.TEST):
             checks[lang + "_gain"] = after["pairs"]["clean"] > before["pairs"]["clean"]
         checks[lang + "_retention"] = not update["losses"]
+        if panel == "further":
+            checks[lang + "_exact"] = after["pairs"]["clean"] == after["pairs"]["assigned"]
     if "0" in report["by_gap"]:
         zero = report["by_gap"]["0"]["counts"]
         checks["immediate"] = zero["clean"] == zero["assigned"]
@@ -146,7 +148,7 @@ def analyze(directory, panels, arms, *, baseline=BASE):
         result[panel] = group = {baseline: previous}
         for arm in arms:
             rows, fingerprints = read(directory, panel, arm)
-            horizon = baseline if arm == "mixed" else arm
+            horizon = study.CUT_FROM if arm in ("mixed", "closing") else arm
             current = compare(rows, old, panel, LIMITS[horizon])
             current["hashes"] = fingerprints
             current["checks"]["replicated"] = len(set(hashes)) == len(set(fingerprints)) == 1
@@ -216,16 +218,42 @@ def smalltalk(directory, arm):
     return dict(panels=panels, selection=arm, passed=all(group["mixed"]["passed"] for group in panels.values()))
 
 
-def stability(directory, arm):
+def repair(directory, arm):
+    """Keep the original small-talk failure separate from the new scene and cue checks."""
+    panels = analyze(directory, (*cases.EXTRA, "further"), ["closing"], baseline="mixed")
+    current, hashes = read(directory, "reminder", "closing")
+    spontaneous, earlier = read(directory, "ambient", "closing")
+    matched = [r for r in spontaneous if gap(r) in cases.LENGTHS["reminder"]]
+    if [(r["scene"], r["probe"], r["gold"]) for r in matched] != [
+            (r["scene"], r["probe"], r["gold"]) for r in current]:
+        raise ValueError("The speaker reminder changed the question schedule")
+    cue = compare(current, matched, "reminder", LIMITS[arm])
+    cue["hashes"] = hashes
+    cue["checks"]["replicated"] = len(set(hashes)) == len(set(earlier)) == 1
+    cue["checks"]["exact"] = cue["counts"]["clean"] == len(current)
+    cue["passed"] = all(cue["checks"].values())
+    return dict(panels=panels, selection=arm, reminder=cue, spontaneous=summarize(matched),
+                passed=cue["passed"] and all(group["closing"]["passed"] for group in panels.values()))
+
+
+def _stable(directory, arm, reader):
     """Compare complete records, including withheld and missed turns, on every primary panel."""
-    earlier = history(directory, "mixed")
+    earlier = history(directory, reader)
     results = {}
     for panel in (*cases.FIT, *cases.TEST):
-        baseline, extended = (read(directory, panel, label)[1] for label in (arm, "mixed"))
+        baseline, extended = (read(directory, panel, label)[1] for label in (arm, reader))
         results[panel] = dict(assigned=len(cases.scheduled(panel)), reference=baseline, hashes=extended,
                               matched=len(set(baseline + extended)) == 1)
-    return dict(panels=results, history=earlier, selection=arm,
+    return dict(panels=results, history=earlier, selection=arm, reader=reader,
                 passed=earlier["passed"] and all(v["matched"] for v in results.values()))
+
+
+def stability(directory, arm):
+    return _stable(directory, arm, "mixed")
+
+
+def confirmation(directory, arm):
+    return _stable(directory, arm, "closing")
 
 
 def render(data):
