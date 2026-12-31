@@ -149,3 +149,70 @@ def test_reproduction_promotes_only_the_chosen_horizon():
     assert {arm for _, arm, _ in fresh} == {score.BASE, "twelve"}
     assert {p for p, _, _ in fresh} == set(score.cases.TEST)
     assert len(replay.tasks("history", "twelve")) == 6
+
+
+def test_reminders_and_ambient_comments_preserve_the_same_questions_and_budget():
+    bank = {p: {row[:2]: row for row in score.cases.scheduled(p)}
+            for p in ("composed", "ambient", "reminder", "further")}
+    for key, row in bank["ambient"].items():
+        first = bank["composed"][key]
+        assert first[:5] == row[:5] and first[6] == row[6]
+        assert [i for i, (a, b) in enumerate(zip(first[5], row[5], strict=True)) if a != b] == [1]
+        if key in bank["reminder"]:
+            fresh = bank["reminder"][key]
+            assert fresh[:5] == row[:5] and fresh[6] == row[6]
+            assert fresh[5][-2] == row[5][0]
+            assert [i for i, (a, b) in enumerate(zip(fresh[5], row[5], strict=True)) if a != b] == [len(row[5]) - 2]
+    assert set(bank["reminder"]) < set(bank["ambient"])
+    assert not {r[2] for r in bank["ambient"].values()} & {r[2] for r in bank["further"].values()}
+
+
+def test_reproduction_does_not_count_an_engine_or_an_order_as_another_question():
+    from scripts import reproduce_question_detours as replay
+    arm = worker.CUT_FROM
+    tasks = [triple for phase in ("development", "fresh", "control", "history", "smalltalk", "stability",
+                                   "repair", "confirmation") for triple in replay.tasks(phase, arm)]
+    assert len(tasks) == len(set(tasks)) == 100
+    assert {engine for _, engine, _ in tasks} == set(worker.ENGINES)
+    assert {(p, a, "0") for p, a, seed in tasks if seed == "818"} == {t for t in tasks if t[2] == "0"}
+    assert {p for p, a, _ in tasks if a == "cut"} == {"distance"}
+    assert {p for p, a, _ in tasks if a == "closing"} == set(worker.REFERENCE) | set(score.cases.PINS)
+
+
+def test_one_missing_order_at_a_long_gap_excludes_a_longer_cap():
+    sample = list(paired(24))
+    before = deepcopy(sample)
+    for row in before:
+        for record in row["orders"]:
+            for key in ("planned", "emerged", "delivered", "markers"):
+                record["turns"][-2][key] = []
+    for key in ("planned", "emerged", "delivered", "markers"):
+        sample[0]["orders"][1]["turns"][-2][key] = []
+    stats = score.compare(sample, before, "trial", 24)
+    assert stats["audit"]["disagreements"] == 1
+    assert stats["audit"]["audit_failures"] == 0
+    assert stats["counts"]["guest_triggered"] == 0
+    assert not stats["checks"]["safe"]
+
+
+def test_mixed_and_original_failures_remain_distinct_in_the_receipt(tmp_path, monkeypatch):
+    from scripts import reproduce_question_detours as replay
+    summary = score.summarize(list(paired(1)))
+    reports = {"development": dict(passed=True, selection=worker.CUT_FROM),
+               "fresh": dict(passed=False, panels={"distance": {"adjacent": summary}}),
+               "control": dict(passed=True, control=summary),
+               "smalltalk": dict(passed=False, panels={"composed": {"mixed": summary}}),
+               "repair": dict(passed=True, panels={"composed": {"closing": summary}}, reminder=summary)}
+    original = deepcopy(reports)
+    expected = replay.receipt(reports)
+    assert reports == original
+    assert replay.receipt(json.loads(score.render(original))) == expected
+    monkeypatch.setattr(replay, "RECEIPT", tmp_path / "fixture.json")
+    replay.RECEIPT.write_text(json.dumps(expected))
+    assert not expected["reports"]["smalltalk"]["passed"]
+    assert {r[1] for r in expected["observations"]} == {"adjacent", "cut", "mixed", "closing"}
+    replay.verify(reports)
+    replay.verify({"development": reports["development"]})
+    reports["smalltalk"]["passed"] = True
+    with pytest.raises(ValueError, match="receipt"):
+        replay.verify(reports)

@@ -102,14 +102,15 @@ def receipt(reports):
         if "control" in reports:
             panels["distance"]["cut"] = reports["control"]["control"]
         if "smalltalk" in reports:
-            panels.update(reports["smalltalk"]["panels"])
+            panels.update((k, v.copy()) for k, v in reports["smalltalk"]["panels"].items())
         if "repair" in reports:
             for name, group in reports["repair"]["panels"].items():
                 panels.setdefault(name, {}).update(group)
             panels["reminder"] = {"closing": reports["repair"]["reminder"]}
-        for panel, group in panels.items():
-            for arm, result in group.items():
-                for label, item in (("all", result), *result.get("by_gap", {}).items()):
+        for panel, group in sorted(panels.items()):
+            for arm, result in sorted(group.items()):
+                steps = sorted(result.get("by_gap", {}).items(), key=lambda pair: int(pair[0]))
+                for label, item in (("all", result), *steps):
                     pairs = item["pairs"]
                     output["observations"].append([panel, arm, label, *(item["counts"][k] for k in columns),
                                                    pairs["clean"] if pairs else None])
