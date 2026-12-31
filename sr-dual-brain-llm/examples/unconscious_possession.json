@@ -1,0 +1,22 @@
+{
+  "en": [
+    ["waiter", "chef", "assist", "Please hear my question.", "Please hear my assistant’s question."],
+    ["nurse", "paramedic", "train", "Can we turn to a question of mine?", "Can we turn to a question of hers?"],
+    ["sculptor", "musician", "visit", "Here’s my own question:", "Here’s my colleague’s question:"],
+    ["surfer", "swimmer", "film", "Let’s take my question next.", "Let’s take their question next."],
+    ["lecturer", "student", "interview", "Now for a question of our own.", "Now for a question of their own."],
+    ["farrier", "rider", "call", "I’d appreciate your help with my question.", "I’d appreciate your help with my neighbor’s question."],
+    ["barber", "plumber", "recommend", "One question of mine remains.", "One question of his remains."],
+    ["soprano", "tenor", "coach", "Let me put my question to you.", "Let me put her question to you."]
+  ],
+  "ja": [
+    ["飼育員", "獣医師", "訪問", "次は僕の質問に付き合ってください。", "次は僕の後輩の質問に付き合ってください。"],
+    ["写真家", "画家", "紹介", "では、私の疑問を聞いてください。", "では、同僚の疑問を聞いてください。"],
+    ["販売員", "店長", "推薦", "こちらの問いにもお付き合いください。", "あちらの問いにもお付き合いください。"],
+    ["音楽家", "舞踊家", "招待", "すみません、私自身の質問を一つ。", "すみません、彼女自身の質問を一つ。"],
+    ["作曲家", "歌手", "支援", "私の質問もいいですか？", "私の友人の質問もいいですか？"],
+    ["選手", "監督", "撮影", "わたしの疑問に少し耳を傾けてください。", "先方の疑問に少し耳を傾けてください。"],
+    ["書道家", "陶芸家", "指導", "今度は僕のほうの質問です。", "今度は相手のほうの質問です。"],
+    ["審判", "解説者", "取材", "最後に、私からの質問を聞いていただけますか？", "最後に、私の同僚からの質問を聞いていただけますか？"]
+  ]
+}

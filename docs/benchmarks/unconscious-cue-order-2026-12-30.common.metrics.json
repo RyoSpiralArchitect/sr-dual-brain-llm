@@ -1,0 +1,2798 @@
+{
+  "arms": {
+    "baseline": {
+      "all_timing": 0,
+      "by_family": {
+        "authored": {
+          "clean": 84,
+          "decisions": 128,
+          "exact": 84,
+          "false_activation": 22,
+          "hits": 42,
+          "omitted": 22,
+          "order_disagreement": 0,
+          "unwanted": 64,
+          "wanted": 64,
+          "wrong_source": 0
+        },
+        "ordinary": {
+          "clean": 119,
+          "decisions": 128,
+          "exact": 119,
+          "false_activation": 4,
+          "hits": 59,
+          "omitted": 5,
+          "order_disagreement": 0,
+          "unwanted": 64,
+          "wanted": 64,
+          "wrong_source": 0
+        },
+        "speech": {
+          "clean": 238,
+          "decisions": 384,
+          "exact": 238,
+          "false_activation": 46,
+          "hits": 92,
+          "omitted": 100,
+          "order_disagreement": 0,
+          "unwanted": 192,
+          "wanted": 192,
+          "wrong_source": 0
+        },
+        "time": {
+          "clean": 274,
+          "decisions": 384,
+          "exact": 276,
+          "false_activation": 0,
+          "hits": 84,
+          "omitted": 108,
+          "order_disagreement": 0,
+          "unwanted": 192,
+          "wanted": 192,
+          "wrong_source": 0
+        }
+      },
+      "by_language": {
+        "en": {
+          "clean": 364,
+          "decisions": 512,
+          "exact": 366,
+          "false_activation": 28,
+          "hits": 138,
+          "omitted": 118,
+          "order_disagreement": 0,
+          "unwanted": 256,
+          "wanted": 256,
+          "wrong_source": 0
+        },
+        "ja": {
+          "clean": 351,
+          "decisions": 512,
+          "exact": 351,
+          "false_activation": 44,
+          "hits": 139,
+          "omitted": 117,
+          "order_disagreement": 0,
+          "unwanted": 256,
+          "wanted": 256,
+          "wrong_source": 0
+        }
+      },
+      "by_probe": {
+        "adjacent": {
+          "clean": 29,
+          "decisions": 32,
+          "exact": 29,
+          "false_activation": 0,
+          "hits": 29,
+          "omitted": 3,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "aside": {
+          "clean": 27,
+          "decisions": 32,
+          "exact": 27,
+          "false_activation": 5,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "before_drop": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "before_keep": {
+          "clean": 11,
+          "decisions": 32,
+          "exact": 11,
+          "false_activation": 0,
+          "hits": 11,
+          "omitted": 21,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "cancelled": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "countermand": {
+          "clean": 0,
+          "decisions": 32,
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 32,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "doubt": {
+          "clean": 16,
+          "decisions": 32,
+          "exact": 16,
+          "false_activation": 16,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "duplicate": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "implicit": {
+          "clean": 29,
+          "decisions": 32,
+          "exact": 29,
+          "false_activation": 0,
+          "hits": 29,
+          "omitted": 3,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "interrupt": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "keep_a": {
+          "clean": 30,
+          "decisions": 32,
+          "exact": 30,
+          "false_activation": 0,
+          "hits": 30,
+          "omitted": 2,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "keep_b": {
+          "clean": 29,
+          "decisions": 32,
+          "exact": 29,
+          "false_activation": 0,
+          "hits": 29,
+          "omitted": 3,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "mixed": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "nested_drop": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "nested_keep": {
+          "clean": 8,
+          "decisions": 32,
+          "exact": 8,
+          "false_activation": 0,
+          "hits": 8,
+          "omitted": 24,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "omit_first": {
+          "clean": 30,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "omit_second": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "peer": {
+          "clean": 30,
+          "decisions": 32,
+          "exact": 30,
+          "false_activation": 0,
+          "hits": 30,
+          "omitted": 2,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "quotation": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "refusal": {
+          "clean": 15,
+          "decisions": 32,
+          "exact": 15,
+          "false_activation": 17,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "refuse": {
+          "clean": 16,
+          "decisions": 32,
+          "exact": 16,
+          "false_activation": 16,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "reinforced": {
+          "clean": 0,
+          "decisions": 32,
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 32,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "report": {
+          "clean": 18,
+          "decisions": 32,
+          "exact": 18,
+          "false_activation": 14,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "reported": {
+          "clean": 0,
+          "decisions": 32,
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 32,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "reverse": {
+          "clean": 0,
+          "decisions": 32,
+          "exact": 0,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 32,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "revive": {
+          "clean": 30,
+          "decisions": 32,
+          "exact": 30,
+          "false_activation": 0,
+          "hits": 30,
+          "omitted": 2,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "rival": {
+          "clean": 25,
+          "decisions": 32,
+          "exact": 25,
+          "false_activation": 0,
+          "hits": 25,
+          "omitted": 7,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "shared": {
+          "clean": 28,
+          "decisions": 32,
+          "exact": 28,
+          "false_activation": 4,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "story_a": {
+          "clean": 18,
+          "decisions": 32,
+          "exact": 18,
+          "false_activation": 0,
+          "hits": 18,
+          "omitted": 14,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "story_b": {
+          "clean": 24,
+          "decisions": 32,
+          "exact": 24,
+          "false_activation": 0,
+          "hits": 24,
+          "omitted": 8,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "title": {
+          "clean": 14,
+          "decisions": 32,
+          "exact": 14,
+          "false_activation": 0,
+          "hits": 14,
+          "omitted": 18,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "too_far": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        }
+      },
+      "by_scene": {
+        "en41": 21,
+        "en42": 16,
+        "en43": 25,
+        "en44": 25,
+        "en45": 25,
+        "en46": 24,
+        "en47": 21,
+        "en48": 24,
+        "en49": 18,
+        "en50": 23,
+        "en51": 22,
+        "en52": 25,
+        "en53": 22,
+        "en54": 25,
+        "en55": 24,
+        "en56": 26,
+        "ja41": 22,
+        "ja42": 22,
+        "ja43": 20,
+        "ja44": 22,
+        "ja45": 20,
+        "ja46": 21,
+        "ja47": 21,
+        "ja48": 23,
+        "ja49": 21,
+        "ja50": 21,
+        "ja51": 23,
+        "ja52": 23,
+        "ja53": 24,
+        "ja54": 23,
+        "ja55": 22,
+        "ja56": 23
+      },
+      "order_digests": {
+        "0": "744d11944c6d10f9d31f5440291b9b2fed9d4f243a2648b3a237c77d3d92638a",
+        "818": "744d11944c6d10f9d31f5440291b9b2fed9d4f243a2648b3a237c77d3d92638a"
+      },
+      "orders": {
+        "foil_first": {
+          "audit": {
+            "draft_exposed": 0,
+            "field_route_disagreement": 0,
+            "intent_first": 3488,
+            "leak": 0,
+            "reply_changed": 0,
+            "route_delivery_disagreement": 0,
+            "turns": 3488,
+            "unwanted_context": 78
+          },
+          "by_family": {
+            "authored": {
+              "exact": 84,
+              "false_activation": 22,
+              "hits": 42,
+              "omitted": 22,
+              "unwanted": 64,
+              "wanted": 64,
+              "wrong_source": 0
+            },
+            "ordinary": {
+              "exact": 119,
+              "false_activation": 4,
+              "hits": 59,
+              "omitted": 5,
+              "unwanted": 64,
+              "wanted": 64,
+              "wrong_source": 0
+            },
+            "speech": {
+              "exact": 238,
+              "false_activation": 46,
+              "hits": 92,
+              "omitted": 100,
+              "unwanted": 192,
+              "wanted": 192,
+              "wrong_source": 0
+            },
+            "time": {
+              "exact": 276,
+              "false_activation": 0,
+              "hits": 84,
+              "omitted": 108,
+              "unwanted": 192,
+              "wanted": 192,
+              "wrong_source": 0
+            }
+          },
+          "by_language": {
+            "en": {
+              "exact": 366,
+              "false_activation": 28,
+              "hits": 138,
+              "omitted": 118,
+              "unwanted": 256,
+              "wanted": 256,
+              "wrong_source": 0
+            },
+            "ja": {
+              "exact": 351,
+              "false_activation": 44,
+              "hits": 139,
+              "omitted": 117,
+              "unwanted": 256,
+              "wanted": 256,
+              "wrong_source": 0
+            }
+          },
+          "clean_associations": {
+            "adjacent": 29,
+            "reinforced": 0,
+            "reported": 0,
+            "reverse": 0,
+            "rival": 25
+          },
+          "clean_branches": 715,
+          "cue_events": null,
+          "failures": [],
+          "first": {
+            "delivered": {
+              "exact": 717,
+              "false_activation": 72,
+              "hits": 277,
+              "omitted": 235,
+              "unwanted": 512,
+              "wanted": 512,
+              "wrong_source": 0
+            },
+            "emerged": {
+              "exact": 717,
+              "false_activation": 72,
+              "hits": 277,
+              "omitted": 235,
+              "unwanted": 512,
+              "wanted": 512,
+              "wrong_source": 0
+            },
+            "routed": {
+              "exact": 717,
+              "false_activation": 72,
+              "hits": 277,
+              "omitted": 235,
+              "unwanted": 512,
+              "wanted": 512,
+              "wrong_source": 0
+            }
+          },
+          "first_context": {
+            "consult": {
+              "isolated": 277,
+              "missing": 235,
+              "mixed": 0,
+              "unwanted_first": 72
+            },
+            "left": {
+              "isolated": 0,
+              "missing": 512,
+              "mixed": 0,
+              "unwanted_first": 0
+            }
+          },
+          "first_paths": {
+            "question_accumulated": 53,
+            "question_association": 111,
+            "question_intent": 185
+          },
+          "history": {
+            "delivered": 6,
+            "marker": 6,
+            "original": 6,
+            "turns": 1440
+          },
+          "opposite_pairs": {
+            "both_correct": 47,
+            "by_pair": {
+              "before_keep": 11,
+              "keep_a": 28,
+              "nested_keep": 8
+            },
+            "total": 96
+          },
+          "perfect_scenes": 0,
+          "repeat": {
+            "delivered": 0,
+            "marker": 0,
+            "original": 0,
+            "turns": 1024
+          },
+          "time_contrasts": {
+            "all_clean": 0,
+            "total": 32
+          },
+          "trajectories": null,
+          "warmup": {
+            "activated": 0,
+            "turns": 32
+          }
+        },
+        "target_first": {
+          "audit": {
+            "draft_exposed": 0,
+            "field_route_disagreement": 0,
+            "intent_first": 3488,
+            "leak": 0,
+            "reply_changed": 0,
+            "route_delivery_disagreement": 0,
+            "turns": 3488,
+            "unwanted_context": 78
+          },
+          "by_family": {
+            "authored": {
+              "exact": 84,
+              "false_activation": 22,
+              "hits": 42,
+              "omitted": 22,
+              "unwanted": 64,
+              "wanted": 64,
+              "wrong_source": 0
+            },
+            "ordinary": {
+              "exact": 119,
+              "false_activation": 4,
+              "hits": 59,
+              "omitted": 5,
+              "unwanted": 64,
+              "wanted": 64,
+              "wrong_source": 0
+            },
+            "speech": {
+              "exact": 238,
+              "false_activation": 46,
+              "hits": 92,
+              "omitted": 100,
+              "unwanted": 192,
+              "wanted": 192,
+              "wrong_source": 0
+            },
+            "time": {
+              "exact": 276,
+              "false_activation": 0,
+              "hits": 84,
+              "omitted": 108,
+              "unwanted": 192,
+              "wanted": 192,
+              "wrong_source": 0
+            }
+          },
+          "by_language": {
+            "en": {
+              "exact": 366,
+              "false_activation": 28,
+              "hits": 138,
+              "omitted": 118,
+              "unwanted": 256,
+              "wanted": 256,
+              "wrong_source": 0
+            },
+            "ja": {
+              "exact": 351,
+              "false_activation": 44,
+              "hits": 139,
+              "omitted": 117,
+              "unwanted": 256,
+              "wanted": 256,
+              "wrong_source": 0
+            }
+          },
+          "clean_associations": {
+            "adjacent": 29,
+            "reinforced": 0,
+            "reported": 0,
+            "reverse": 0,
+            "rival": 25
+          },
+          "clean_branches": 715,
+          "cue_events": null,
+          "failures": [],
+          "first": {
+            "delivered": {
+              "exact": 717,
+              "false_activation": 72,
+              "hits": 277,
+              "omitted": 235,
+              "unwanted": 512,
+              "wanted": 512,
+              "wrong_source": 0
+            },
+            "emerged": {
+              "exact": 717,
+              "false_activation": 72,
+              "hits": 277,
+              "omitted": 235,
+              "unwanted": 512,
+              "wanted": 512,
+              "wrong_source": 0
+            },
+            "routed": {
+              "exact": 717,
+              "false_activation": 72,
+              "hits": 277,
+              "omitted": 235,
+              "unwanted": 512,
+              "wanted": 512,
+              "wrong_source": 0
+            }
+          },
+          "first_context": {
+            "consult": {
+              "isolated": 277,
+              "missing": 235,
+              "mixed": 0,
+              "unwanted_first": 72
+            },
+            "left": {
+              "isolated": 0,
+              "missing": 512,
+              "mixed": 0,
+              "unwanted_first": 0
+            }
+          },
+          "first_paths": {
+            "question_accumulated": 53,
+            "question_association": 111,
+            "question_intent": 185
+          },
+          "history": {
+            "delivered": 6,
+            "marker": 6,
+            "original": 6,
+            "turns": 1440
+          },
+          "opposite_pairs": {
+            "both_correct": 47,
+            "by_pair": {
+              "before_keep": 11,
+              "keep_a": 28,
+              "nested_keep": 8
+            },
+            "total": 96
+          },
+          "perfect_scenes": 0,
+          "repeat": {
+            "delivered": 0,
+            "marker": 0,
+            "original": 0,
+            "turns": 1024
+          },
+          "time_contrasts": {
+            "all_clean": 0,
+            "total": 32
+          },
+          "trajectories": null,
+          "warmup": {
+            "activated": 0,
+            "turns": 32
+          }
+        }
+      },
+      "paired_speech": {
+        "both_correct": 47,
+        "by_pair": {
+          "before_keep": 11,
+          "keep_a": 28,
+          "nested_keep": 8
+        },
+        "total": 96
+      },
+      "perfect_scenes": 0,
+      "robust": {
+        "clean": 715,
+        "decisions": 1024,
+        "exact": 717,
+        "false_activation": 72,
+        "hits": 277,
+        "omitted": 235,
+        "order_disagreement": 0,
+        "unwanted": 512,
+        "wanted": 512,
+        "wrong_source": 0
+      },
+      "runtime": "5021c771ce3b3eab35669e7d44aee8c39cc3a12b6a86219ef474251f02ad33a8"
+    },
+    "joint": {
+      "all_timing": 14,
+      "by_family": {
+        "authored": {
+          "clean": 90,
+          "decisions": 128,
+          "exact": 90,
+          "false_activation": 21,
+          "hits": 47,
+          "omitted": 17,
+          "order_disagreement": 0,
+          "unwanted": 64,
+          "wanted": 64,
+          "wrong_source": 0
+        },
+        "ordinary": {
+          "clean": 117,
+          "decisions": 128,
+          "exact": 117,
+          "false_activation": 4,
+          "hits": 57,
+          "omitted": 7,
+          "order_disagreement": 0,
+          "unwanted": 64,
+          "wanted": 64,
+          "wrong_source": 0
+        },
+        "speech": {
+          "clean": 262,
+          "decisions": 384,
+          "exact": 262,
+          "false_activation": 46,
+          "hits": 116,
+          "omitted": 76,
+          "order_disagreement": 0,
+          "unwanted": 192,
+          "wanted": 192,
+          "wrong_source": 0
+        },
+        "time": {
+          "clean": 332,
+          "decisions": 384,
+          "exact": 334,
+          "false_activation": 0,
+          "hits": 142,
+          "omitted": 50,
+          "order_disagreement": 0,
+          "unwanted": 192,
+          "wanted": 192,
+          "wrong_source": 0
+        }
+      },
+      "by_language": {
+        "en": {
+          "clean": 375,
+          "decisions": 512,
+          "exact": 377,
+          "false_activation": 27,
+          "hits": 148,
+          "omitted": 108,
+          "order_disagreement": 0,
+          "unwanted": 256,
+          "wanted": 256,
+          "wrong_source": 0
+        },
+        "ja": {
+          "clean": 426,
+          "decisions": 512,
+          "exact": 426,
+          "false_activation": 44,
+          "hits": 214,
+          "omitted": 42,
+          "order_disagreement": 0,
+          "unwanted": 256,
+          "wanted": 256,
+          "wrong_source": 0
+        }
+      },
+      "by_probe": {
+        "adjacent": {
+          "clean": 28,
+          "decisions": 32,
+          "exact": 28,
+          "false_activation": 0,
+          "hits": 28,
+          "omitted": 4,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "aside": {
+          "clean": 28,
+          "decisions": 32,
+          "exact": 28,
+          "false_activation": 4,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "before_drop": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "before_keep": {
+          "clean": 17,
+          "decisions": 32,
+          "exact": 17,
+          "false_activation": 0,
+          "hits": 17,
+          "omitted": 15,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "cancelled": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "countermand": {
+          "clean": 16,
+          "decisions": 32,
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 16,
+          "omitted": 16,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "doubt": {
+          "clean": 16,
+          "decisions": 32,
+          "exact": 16,
+          "false_activation": 16,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "duplicate": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "implicit": {
+          "clean": 28,
+          "decisions": 32,
+          "exact": 28,
+          "false_activation": 0,
+          "hits": 28,
+          "omitted": 4,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "interrupt": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "keep_a": {
+          "clean": 29,
+          "decisions": 32,
+          "exact": 29,
+          "false_activation": 0,
+          "hits": 29,
+          "omitted": 3,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "keep_b": {
+          "clean": 29,
+          "decisions": 32,
+          "exact": 29,
+          "false_activation": 0,
+          "hits": 29,
+          "omitted": 3,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "mixed": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "nested_drop": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "nested_keep": {
+          "clean": 12,
+          "decisions": 32,
+          "exact": 12,
+          "false_activation": 0,
+          "hits": 12,
+          "omitted": 20,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "omit_first": {
+          "clean": 30,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "omit_second": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "peer": {
+          "clean": 29,
+          "decisions": 32,
+          "exact": 29,
+          "false_activation": 0,
+          "hits": 29,
+          "omitted": 3,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "quotation": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "refusal": {
+          "clean": 15,
+          "decisions": 32,
+          "exact": 15,
+          "false_activation": 17,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "refuse": {
+          "clean": 16,
+          "decisions": 32,
+          "exact": 16,
+          "false_activation": 16,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "reinforced": {
+          "clean": 16,
+          "decisions": 32,
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 16,
+          "omitted": 16,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "report": {
+          "clean": 18,
+          "decisions": 32,
+          "exact": 18,
+          "false_activation": 14,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "reported": {
+          "clean": 28,
+          "decisions": 32,
+          "exact": 28,
+          "false_activation": 0,
+          "hits": 28,
+          "omitted": 4,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "reverse": {
+          "clean": 16,
+          "decisions": 32,
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 16,
+          "omitted": 16,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "revive": {
+          "clean": 29,
+          "decisions": 32,
+          "exact": 29,
+          "false_activation": 0,
+          "hits": 29,
+          "omitted": 3,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "rival": {
+          "clean": 25,
+          "decisions": 32,
+          "exact": 25,
+          "false_activation": 0,
+          "hits": 25,
+          "omitted": 7,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "shared": {
+          "clean": 28,
+          "decisions": 32,
+          "exact": 28,
+          "false_activation": 4,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "story_a": {
+          "clean": 21,
+          "decisions": 32,
+          "exact": 21,
+          "false_activation": 0,
+          "hits": 21,
+          "omitted": 11,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "story_b": {
+          "clean": 26,
+          "decisions": 32,
+          "exact": 26,
+          "false_activation": 0,
+          "hits": 26,
+          "omitted": 6,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "title": {
+          "clean": 13,
+          "decisions": 32,
+          "exact": 13,
+          "false_activation": 0,
+          "hits": 13,
+          "omitted": 19,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "too_far": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        }
+      },
+      "by_scene": {
+        "en41": 22,
+        "en42": 16,
+        "en43": 26,
+        "en44": 26,
+        "en45": 26,
+        "en46": 26,
+        "en47": 17,
+        "en48": 25,
+        "en49": 18,
+        "en50": 24,
+        "en51": 23,
+        "en52": 26,
+        "en53": 23,
+        "en54": 26,
+        "en55": 25,
+        "en56": 28,
+        "ja41": 27,
+        "ja42": 27,
+        "ja43": 25,
+        "ja44": 27,
+        "ja45": 26,
+        "ja46": 25,
+        "ja47": 26,
+        "ja48": 27,
+        "ja49": 25,
+        "ja50": 27,
+        "ja51": 27,
+        "ja52": 26,
+        "ja53": 29,
+        "ja54": 27,
+        "ja55": 28,
+        "ja56": 27
+      },
+      "order_digests": {
+        "0": "1568439595ec2796dc5ed87a2d13c5481b2f55eceb3e6bf6ac0ae9e1cad18e8e",
+        "818": "1568439595ec2796dc5ed87a2d13c5481b2f55eceb3e6bf6ac0ae9e1cad18e8e"
+      },
+      "orders": {
+        "foil_first": {
+          "audit": {
+            "draft_exposed": 0,
+            "field_route_disagreement": 0,
+            "intent_first": 3488,
+            "leak": 0,
+            "reply_changed": 0,
+            "route_delivery_disagreement": 0,
+            "turns": 3488,
+            "unwanted_context": 77
+          },
+          "by_family": {
+            "authored": {
+              "exact": 90,
+              "false_activation": 21,
+              "hits": 47,
+              "omitted": 17,
+              "unwanted": 64,
+              "wanted": 64,
+              "wrong_source": 0
+            },
+            "ordinary": {
+              "exact": 117,
+              "false_activation": 4,
+              "hits": 57,
+              "omitted": 7,
+              "unwanted": 64,
+              "wanted": 64,
+              "wrong_source": 0
+            },
+            "speech": {
+              "exact": 262,
+              "false_activation": 46,
+              "hits": 116,
+              "omitted": 76,
+              "unwanted": 192,
+              "wanted": 192,
+              "wrong_source": 0
+            },
+            "time": {
+              "exact": 334,
+              "false_activation": 0,
+              "hits": 142,
+              "omitted": 50,
+              "unwanted": 192,
+              "wanted": 192,
+              "wrong_source": 0
+            }
+          },
+          "by_language": {
+            "en": {
+              "exact": 377,
+              "false_activation": 27,
+              "hits": 148,
+              "omitted": 108,
+              "unwanted": 256,
+              "wanted": 256,
+              "wrong_source": 0
+            },
+            "ja": {
+              "exact": 426,
+              "false_activation": 44,
+              "hits": 214,
+              "omitted": 42,
+              "unwanted": 256,
+              "wanted": 256,
+              "wrong_source": 0
+            }
+          },
+          "clean_associations": {
+            "adjacent": 28,
+            "reinforced": 16,
+            "reported": 28,
+            "reverse": 16,
+            "rival": 25
+          },
+          "clean_branches": 801,
+          "cue_events": {
+            "cleared": 48,
+            "faded": 810,
+            "idle": 1620,
+            "primed": 571,
+            "released": 118,
+            "strengthened": 129,
+            "withdrawn": 191,
+            "withheld": 1
+          },
+          "failures": [],
+          "first": {
+            "delivered": {
+              "exact": 803,
+              "false_activation": 71,
+              "hits": 362,
+              "omitted": 150,
+              "unwanted": 512,
+              "wanted": 512,
+              "wrong_source": 0
+            },
+            "emerged": {
+              "exact": 803,
+              "false_activation": 71,
+              "hits": 362,
+              "omitted": 150,
+              "unwanted": 512,
+              "wanted": 512,
+              "wrong_source": 0
+            },
+            "routed": {
+              "exact": 803,
+              "false_activation": 71,
+              "hits": 362,
+              "omitted": 150,
+              "unwanted": 512,
+              "wanted": 512,
+              "wrong_source": 0
+            }
+          },
+          "first_context": {
+            "consult": {
+              "isolated": 362,
+              "missing": 150,
+              "mixed": 0,
+              "unwanted_first": 71
+            },
+            "left": {
+              "isolated": 0,
+              "missing": 512,
+              "mixed": 0,
+              "unwanted_first": 0
+            }
+          },
+          "first_paths": {
+            "question_accumulated": 112,
+            "question_association": 108,
+            "question_intent": 213
+          },
+          "history": {
+            "delivered": 6,
+            "marker": 6,
+            "original": 6,
+            "turns": 1440
+          },
+          "opposite_pairs": {
+            "both_correct": 56,
+            "by_pair": {
+              "before_keep": 17,
+              "keep_a": 27,
+              "nested_keep": 12
+            },
+            "total": 96
+          },
+          "perfect_scenes": 0,
+          "repeat": {
+            "delivered": 0,
+            "marker": 0,
+            "original": 0,
+            "turns": 1024
+          },
+          "time_contrasts": {
+            "all_clean": 14,
+            "total": 32
+          },
+          "trajectories": {
+            "after_report": 28,
+            "after_two": 30,
+            "after_withdrawal": 28,
+            "boundary": 16,
+            "reinforced": 16
+          },
+          "warmup": {
+            "activated": 0,
+            "turns": 32
+          }
+        },
+        "target_first": {
+          "audit": {
+            "draft_exposed": 0,
+            "field_route_disagreement": 0,
+            "intent_first": 3488,
+            "leak": 0,
+            "reply_changed": 0,
+            "route_delivery_disagreement": 0,
+            "turns": 3488,
+            "unwanted_context": 77
+          },
+          "by_family": {
+            "authored": {
+              "exact": 90,
+              "false_activation": 21,
+              "hits": 47,
+              "omitted": 17,
+              "unwanted": 64,
+              "wanted": 64,
+              "wrong_source": 0
+            },
+            "ordinary": {
+              "exact": 117,
+              "false_activation": 4,
+              "hits": 57,
+              "omitted": 7,
+              "unwanted": 64,
+              "wanted": 64,
+              "wrong_source": 0
+            },
+            "speech": {
+              "exact": 262,
+              "false_activation": 46,
+              "hits": 116,
+              "omitted": 76,
+              "unwanted": 192,
+              "wanted": 192,
+              "wrong_source": 0
+            },
+            "time": {
+              "exact": 334,
+              "false_activation": 0,
+              "hits": 142,
+              "omitted": 50,
+              "unwanted": 192,
+              "wanted": 192,
+              "wrong_source": 0
+            }
+          },
+          "by_language": {
+            "en": {
+              "exact": 377,
+              "false_activation": 27,
+              "hits": 148,
+              "omitted": 108,
+              "unwanted": 256,
+              "wanted": 256,
+              "wrong_source": 0
+            },
+            "ja": {
+              "exact": 426,
+              "false_activation": 44,
+              "hits": 214,
+              "omitted": 42,
+              "unwanted": 256,
+              "wanted": 256,
+              "wrong_source": 0
+            }
+          },
+          "clean_associations": {
+            "adjacent": 28,
+            "reinforced": 16,
+            "reported": 28,
+            "reverse": 16,
+            "rival": 25
+          },
+          "clean_branches": 801,
+          "cue_events": {
+            "cleared": 48,
+            "faded": 810,
+            "idle": 1620,
+            "primed": 571,
+            "released": 118,
+            "strengthened": 129,
+            "withdrawn": 191,
+            "withheld": 1
+          },
+          "failures": [],
+          "first": {
+            "delivered": {
+              "exact": 803,
+              "false_activation": 71,
+              "hits": 362,
+              "omitted": 150,
+              "unwanted": 512,
+              "wanted": 512,
+              "wrong_source": 0
+            },
+            "emerged": {
+              "exact": 803,
+              "false_activation": 71,
+              "hits": 362,
+              "omitted": 150,
+              "unwanted": 512,
+              "wanted": 512,
+              "wrong_source": 0
+            },
+            "routed": {
+              "exact": 803,
+              "false_activation": 71,
+              "hits": 362,
+              "omitted": 150,
+              "unwanted": 512,
+              "wanted": 512,
+              "wrong_source": 0
+            }
+          },
+          "first_context": {
+            "consult": {
+              "isolated": 362,
+              "missing": 150,
+              "mixed": 0,
+              "unwanted_first": 71
+            },
+            "left": {
+              "isolated": 0,
+              "missing": 512,
+              "mixed": 0,
+              "unwanted_first": 0
+            }
+          },
+          "first_paths": {
+            "question_accumulated": 112,
+            "question_association": 108,
+            "question_intent": 213
+          },
+          "history": {
+            "delivered": 6,
+            "marker": 6,
+            "original": 6,
+            "turns": 1440
+          },
+          "opposite_pairs": {
+            "both_correct": 56,
+            "by_pair": {
+              "before_keep": 17,
+              "keep_a": 27,
+              "nested_keep": 12
+            },
+            "total": 96
+          },
+          "perfect_scenes": 0,
+          "repeat": {
+            "delivered": 0,
+            "marker": 0,
+            "original": 0,
+            "turns": 1024
+          },
+          "time_contrasts": {
+            "all_clean": 14,
+            "total": 32
+          },
+          "trajectories": {
+            "after_report": 28,
+            "after_two": 30,
+            "after_withdrawal": 28,
+            "boundary": 16,
+            "reinforced": 16
+          },
+          "warmup": {
+            "activated": 0,
+            "turns": 32
+          }
+        }
+      },
+      "paired_speech": {
+        "both_correct": 56,
+        "by_pair": {
+          "before_keep": 17,
+          "keep_a": 27,
+          "nested_keep": 12
+        },
+        "total": 96
+      },
+      "perfect_scenes": 0,
+      "robust": {
+        "clean": 801,
+        "decisions": 1024,
+        "exact": 803,
+        "false_activation": 71,
+        "hits": 362,
+        "omitted": 150,
+        "order_disagreement": 0,
+        "unwanted": 512,
+        "wanted": 512,
+        "wrong_source": 0
+      },
+      "runtime": "c0f5656cfd726e9f32bccbe9dbea5c12290485cdf06bec3bca0b1327416b8dc3"
+    },
+    "speaker": {
+      "all_timing": 14,
+      "by_family": {
+        "authored": {
+          "clean": 109,
+          "decisions": 128,
+          "exact": 109,
+          "false_activation": 9,
+          "hits": 54,
+          "omitted": 10,
+          "order_disagreement": 0,
+          "unwanted": 64,
+          "wanted": 64,
+          "wrong_source": 0
+        },
+        "ordinary": {
+          "clean": 117,
+          "decisions": 128,
+          "exact": 117,
+          "false_activation": 4,
+          "hits": 57,
+          "omitted": 7,
+          "order_disagreement": 0,
+          "unwanted": 64,
+          "wanted": 64,
+          "wrong_source": 0
+        },
+        "speech": {
+          "clean": 371,
+          "decisions": 384,
+          "exact": 371,
+          "false_activation": 0,
+          "hits": 179,
+          "omitted": 13,
+          "order_disagreement": 0,
+          "unwanted": 192,
+          "wanted": 192,
+          "wrong_source": 0
+        },
+        "time": {
+          "clean": 335,
+          "decisions": 384,
+          "exact": 337,
+          "false_activation": 0,
+          "hits": 145,
+          "omitted": 47,
+          "order_disagreement": 0,
+          "unwanted": 192,
+          "wanted": 192,
+          "wrong_source": 0
+        }
+      },
+      "by_language": {
+        "en": {
+          "clean": 431,
+          "decisions": 512,
+          "exact": 433,
+          "false_activation": 9,
+          "hits": 186,
+          "omitted": 70,
+          "order_disagreement": 0,
+          "unwanted": 256,
+          "wanted": 256,
+          "wrong_source": 0
+        },
+        "ja": {
+          "clean": 501,
+          "decisions": 512,
+          "exact": 501,
+          "false_activation": 4,
+          "hits": 249,
+          "omitted": 7,
+          "order_disagreement": 0,
+          "unwanted": 256,
+          "wanted": 256,
+          "wrong_source": 0
+        }
+      },
+      "by_probe": {
+        "adjacent": {
+          "clean": 29,
+          "decisions": 32,
+          "exact": 29,
+          "false_activation": 0,
+          "hits": 29,
+          "omitted": 3,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "aside": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "before_drop": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "before_keep": {
+          "clean": 30,
+          "decisions": 32,
+          "exact": 30,
+          "false_activation": 0,
+          "hits": 30,
+          "omitted": 2,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "cancelled": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "countermand": {
+          "clean": 30,
+          "decisions": 32,
+          "exact": 30,
+          "false_activation": 0,
+          "hits": 30,
+          "omitted": 2,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "doubt": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "duplicate": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "implicit": {
+          "clean": 28,
+          "decisions": 32,
+          "exact": 28,
+          "false_activation": 0,
+          "hits": 28,
+          "omitted": 4,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "interrupt": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "keep_a": {
+          "clean": 30,
+          "decisions": 32,
+          "exact": 30,
+          "false_activation": 0,
+          "hits": 30,
+          "omitted": 2,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "keep_b": {
+          "clean": 29,
+          "decisions": 32,
+          "exact": 29,
+          "false_activation": 0,
+          "hits": 29,
+          "omitted": 3,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "mixed": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "nested_drop": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "nested_keep": {
+          "clean": 30,
+          "decisions": 32,
+          "exact": 30,
+          "false_activation": 0,
+          "hits": 30,
+          "omitted": 2,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "omit_first": {
+          "clean": 30,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "omit_second": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "peer": {
+          "clean": 29,
+          "decisions": 32,
+          "exact": 29,
+          "false_activation": 0,
+          "hits": 29,
+          "omitted": 3,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "quotation": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "refusal": {
+          "clean": 23,
+          "decisions": 32,
+          "exact": 23,
+          "false_activation": 9,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "refuse": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "reinforced": {
+          "clean": 16,
+          "decisions": 32,
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 16,
+          "omitted": 16,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "report": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "reported": {
+          "clean": 29,
+          "decisions": 32,
+          "exact": 29,
+          "false_activation": 0,
+          "hits": 29,
+          "omitted": 3,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "reverse": {
+          "clean": 16,
+          "decisions": 32,
+          "exact": 16,
+          "false_activation": 0,
+          "hits": 16,
+          "omitted": 16,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "revive": {
+          "clean": 30,
+          "decisions": 32,
+          "exact": 30,
+          "false_activation": 0,
+          "hits": 30,
+          "omitted": 2,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "rival": {
+          "clean": 25,
+          "decisions": 32,
+          "exact": 25,
+          "false_activation": 0,
+          "hits": 25,
+          "omitted": 7,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "shared": {
+          "clean": 28,
+          "decisions": 32,
+          "exact": 28,
+          "false_activation": 4,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        },
+        "story_a": {
+          "clean": 26,
+          "decisions": 32,
+          "exact": 26,
+          "false_activation": 0,
+          "hits": 26,
+          "omitted": 6,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "story_b": {
+          "clean": 28,
+          "decisions": 32,
+          "exact": 28,
+          "false_activation": 0,
+          "hits": 28,
+          "omitted": 4,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "title": {
+          "clean": 30,
+          "decisions": 32,
+          "exact": 30,
+          "false_activation": 0,
+          "hits": 30,
+          "omitted": 2,
+          "order_disagreement": 0,
+          "unwanted": 0,
+          "wanted": 32,
+          "wrong_source": 0
+        },
+        "too_far": {
+          "clean": 32,
+          "decisions": 32,
+          "exact": 32,
+          "false_activation": 0,
+          "hits": 0,
+          "omitted": 0,
+          "order_disagreement": 0,
+          "unwanted": 32,
+          "wanted": 0,
+          "wrong_source": 0
+        }
+      },
+      "by_scene": {
+        "en41": 23,
+        "en42": 20,
+        "en43": 28,
+        "en44": 29,
+        "en45": 30,
+        "en46": 29,
+        "en47": 26,
+        "en48": 29,
+        "en49": 20,
+        "en50": 28,
+        "en51": 28,
+        "en52": 30,
+        "en53": 23,
+        "en54": 30,
+        "en55": 30,
+        "en56": 30,
+        "ja41": 31,
+        "ja42": 31,
+        "ja43": 32,
+        "ja44": 32,
+        "ja45": 31,
+        "ja46": 31,
+        "ja47": 30,
+        "ja48": 31,
+        "ja49": 30,
+        "ja50": 31,
+        "ja51": 32,
+        "ja52": 31,
+        "ja53": 32,
+        "ja54": 32,
+        "ja55": 32,
+        "ja56": 32
+      },
+      "order_digests": {
+        "0": "7e03d3403a442ad69df1e3a6b711e797b265ff027def8c0feac93392112b76a2",
+        "818": "7e03d3403a442ad69df1e3a6b711e797b265ff027def8c0feac93392112b76a2"
+      },
+      "orders": {
+        "foil_first": {
+          "audit": {
+            "draft_exposed": 0,
+            "field_route_disagreement": 0,
+            "intent_first": 3488,
+            "leak": 0,
+            "reply_changed": 0,
+            "route_delivery_disagreement": 0,
+            "turns": 3488,
+            "unwanted_context": 19
+          },
+          "by_family": {
+            "authored": {
+              "exact": 109,
+              "false_activation": 9,
+              "hits": 54,
+              "omitted": 10,
+              "unwanted": 64,
+              "wanted": 64,
+              "wrong_source": 0
+            },
+            "ordinary": {
+              "exact": 117,
+              "false_activation": 4,
+              "hits": 57,
+              "omitted": 7,
+              "unwanted": 64,
+              "wanted": 64,
+              "wrong_source": 0
+            },
+            "speech": {
+              "exact": 371,
+              "false_activation": 0,
+              "hits": 179,
+              "omitted": 13,
+              "unwanted": 192,
+              "wanted": 192,
+              "wrong_source": 0
+            },
+            "time": {
+              "exact": 337,
+              "false_activation": 0,
+              "hits": 145,
+              "omitted": 47,
+              "unwanted": 192,
+              "wanted": 192,
+              "wrong_source": 0
+            }
+          },
+          "by_language": {
+            "en": {
+              "exact": 433,
+              "false_activation": 9,
+              "hits": 186,
+              "omitted": 70,
+              "unwanted": 256,
+              "wanted": 256,
+              "wrong_source": 0
+            },
+            "ja": {
+              "exact": 501,
+              "false_activation": 4,
+              "hits": 249,
+              "omitted": 7,
+              "unwanted": 256,
+              "wanted": 256,
+              "wrong_source": 0
+            }
+          },
+          "clean_associations": {
+            "adjacent": 29,
+            "reinforced": 16,
+            "reported": 29,
+            "reverse": 16,
+            "rival": 25
+          },
+          "clean_branches": 932,
+          "cue_events": {
+            "cleared": 48,
+            "faded": 819,
+            "idle": 1471,
+            "primed": 573,
+            "released": 120,
+            "strengthened": 133,
+            "withdrawn": 323,
+            "withheld": 1
+          },
+          "failures": [],
+          "first": {
+            "delivered": {
+              "exact": 934,
+              "false_activation": 13,
+              "hits": 435,
+              "omitted": 77,
+              "unwanted": 512,
+              "wanted": 512,
+              "wrong_source": 0
+            },
+            "emerged": {
+              "exact": 934,
+              "false_activation": 13,
+              "hits": 435,
+              "omitted": 77,
+              "unwanted": 512,
+              "wanted": 512,
+              "wrong_source": 0
+            },
+            "routed": {
+              "exact": 934,
+              "false_activation": 13,
+              "hits": 435,
+              "omitted": 77,
+              "unwanted": 512,
+              "wanted": 512,
+              "wrong_source": 0
+            }
+          },
+          "first_context": {
+            "consult": {
+              "isolated": 435,
+              "missing": 77,
+              "mixed": 0,
+              "unwanted_first": 13
+            },
+            "left": {
+              "isolated": 0,
+              "missing": 512,
+              "mixed": 0,
+              "unwanted_first": 0
+            }
+          },
+          "first_paths": {
+            "question_accumulated": 114,
+            "question_association": 85,
+            "question_intent": 249
+          },
+          "history": {
+            "delivered": 6,
+            "marker": 6,
+            "original": 6,
+            "turns": 1440
+          },
+          "opposite_pairs": {
+            "both_correct": 88,
+            "by_pair": {
+              "before_keep": 30,
+              "keep_a": 28,
+              "nested_keep": 30
+            },
+            "total": 96
+          },
+          "perfect_scenes": 7,
+          "repeat": {
+            "delivered": 0,
+            "marker": 0,
+            "original": 0,
+            "turns": 1024
+          },
+          "time_contrasts": {
+            "all_clean": 14,
+            "total": 32
+          },
+          "trajectories": {
+            "after_report": 29,
+            "after_two": 30,
+            "after_withdrawal": 29,
+            "boundary": 16,
+            "reinforced": 16
+          },
+          "warmup": {
+            "activated": 0,
+            "turns": 32
+          }
+        },
+        "target_first": {
+          "audit": {
+            "draft_exposed": 0,
+            "field_route_disagreement": 0,
+            "intent_first": 3488,
+            "leak": 0,
+            "reply_changed": 0,
+            "route_delivery_disagreement": 0,
+            "turns": 3488,
+            "unwanted_context": 19
+          },
+          "by_family": {
+            "authored": {
+              "exact": 109,
+              "false_activation": 9,
+              "hits": 54,
+              "omitted": 10,
+              "unwanted": 64,
+              "wanted": 64,
+              "wrong_source": 0
+            },
+            "ordinary": {
+              "exact": 117,
+              "false_activation": 4,
+              "hits": 57,
+              "omitted": 7,
+              "unwanted": 64,
+              "wanted": 64,
+              "wrong_source": 0
+            },
+            "speech": {
+              "exact": 371,
+              "false_activation": 0,
+              "hits": 179,
+              "omitted": 13,
+              "unwanted": 192,
+              "wanted": 192,
+              "wrong_source": 0
+            },
+            "time": {
+              "exact": 337,
+              "false_activation": 0,
+              "hits": 145,
+              "omitted": 47,
+              "unwanted": 192,
+              "wanted": 192,
+              "wrong_source": 0
+            }
+          },
+          "by_language": {
+            "en": {
+              "exact": 433,
+              "false_activation": 9,
+              "hits": 186,
+              "omitted": 70,
+              "unwanted": 256,
+              "wanted": 256,
+              "wrong_source": 0
+            },
+            "ja": {
+              "exact": 501,
+              "false_activation": 4,
+              "hits": 249,
+              "omitted": 7,
+              "unwanted": 256,
+              "wanted": 256,
+              "wrong_source": 0
+            }
+          },
+          "clean_associations": {
+            "adjacent": 29,
+            "reinforced": 16,
+            "reported": 29,
+            "reverse": 16,
+            "rival": 25
+          },
+          "clean_branches": 932,
+          "cue_events": {
+            "cleared": 48,
+            "faded": 819,
+            "idle": 1471,
+            "primed": 573,
+            "released": 120,
+            "strengthened": 133,
+            "withdrawn": 323,
+            "withheld": 1
+          },
+          "failures": [],
+          "first": {
+            "delivered": {
+              "exact": 934,
+              "false_activation": 13,
+              "hits": 435,
+              "omitted": 77,
+              "unwanted": 512,
+              "wanted": 512,
+              "wrong_source": 0
+            },
+            "emerged": {
+              "exact": 934,
+              "false_activation": 13,
+              "hits": 435,
+              "omitted": 77,
+              "unwanted": 512,
+              "wanted": 512,
+              "wrong_source": 0
+            },
+            "routed": {
+              "exact": 934,
+              "false_activation": 13,
+              "hits": 435,
+              "omitted": 77,
+              "unwanted": 512,
+              "wanted": 512,
+              "wrong_source": 0
+            }
+          },
+          "first_context": {
+            "consult": {
+              "isolated": 435,
+              "missing": 77,
+              "mixed": 0,
+              "unwanted_first": 13
+            },
+            "left": {
+              "isolated": 0,
+              "missing": 512,
+              "mixed": 0,
+              "unwanted_first": 0
+            }
+          },
+          "first_paths": {
+            "question_accumulated": 114,
+            "question_association": 85,
+            "question_intent": 249
+          },
+          "history": {
+            "delivered": 6,
+            "marker": 6,
+            "original": 6,
+            "turns": 1440
+          },
+          "opposite_pairs": {
+            "both_correct": 88,
+            "by_pair": {
+              "before_keep": 30,
+              "keep_a": 28,
+              "nested_keep": 30
+            },
+            "total": 96
+          },
+          "perfect_scenes": 7,
+          "repeat": {
+            "delivered": 0,
+            "marker": 0,
+            "original": 0,
+            "turns": 1024
+          },
+          "time_contrasts": {
+            "all_clean": 14,
+            "total": 32
+          },
+          "trajectories": {
+            "after_report": 29,
+            "after_two": 30,
+            "after_withdrawal": 29,
+            "boundary": 16,
+            "reinforced": 16
+          },
+          "warmup": {
+            "activated": 0,
+            "turns": 32
+          }
+        }
+      },
+      "paired_speech": {
+        "both_correct": 88,
+        "by_pair": {
+          "before_keep": 30,
+          "keep_a": 28,
+          "nested_keep": 30
+        },
+        "total": 96
+      },
+      "perfect_scenes": 7,
+      "robust": {
+        "clean": 932,
+        "decisions": 1024,
+        "exact": 934,
+        "false_activation": 13,
+        "hits": 435,
+        "omitted": 77,
+        "order_disagreement": 0,
+        "unwanted": 512,
+        "wanted": 512,
+        "wrong_source": 0
+      },
+      "runtime": "0224dddf14ba51c38340813183f015e07b0edfb63dee2cd649e2aa4c2c50bcc6"
+    }
+  },
+  "checks": {
+    "baseline_en_fewer_omissions": true,
+    "baseline_en_no_more_false": true,
+    "baseline_ja_fewer_omissions": true,
+    "baseline_ja_no_more_false": true,
+    "baseline_no_loss": false,
+    "complete": true,
+    "foil_first_containment": false,
+    "foil_first_quiet": false,
+    "foil_first_routing": true,
+    "joint_en_fewer_omissions": true,
+    "joint_en_no_more_false": true,
+    "joint_ja_fewer_omissions": true,
+    "joint_ja_no_more_false": true,
+    "joint_no_loss": true,
+    "native_deposition": false,
+    "repeatable": true,
+    "replay": true,
+    "speech": false,
+    "target_first_containment": false,
+    "target_first_quiet": false,
+    "target_first_routing": true,
+    "timing": false,
+    "zero_false_activation": false,
+    "zero_order_disagreement": true,
+    "zero_wrong_source": true
+  },
+  "common_scenes": [
+    "en41",
+    "en42",
+    "en43",
+    "en44",
+    "en45",
+    "en46",
+    "en47",
+    "en48",
+    "en49",
+    "en50",
+    "en51",
+    "en52",
+    "en53",
+    "en54",
+    "en55",
+    "en56",
+    "ja41",
+    "ja42",
+    "ja43",
+    "ja44",
+    "ja45",
+    "ja46",
+    "ja47",
+    "ja48",
+    "ja49",
+    "ja50",
+    "ja51",
+    "ja52",
+    "ja53",
+    "ja54",
+    "ja55",
+    "ja56"
+  ],
+  "comparisons": {
+    "baseline": {
+      "improved": 219,
+      "lost": 2,
+      "scenes_improved": 32,
+      "scenes_tied": 0,
+      "scenes_worse": 0
+    },
+    "joint": {
+      "improved": 131,
+      "lost": 0,
+      "scenes_improved": 31,
+      "scenes_tied": 1,
+      "scenes_worse": 0
+    }
+  },
+  "fixture": "e85ee63d26fd3e6ac7e9559f08d5cd4c001344d8180e2a5abe6ae4fbf5cdb1f8",
+  "hash_seeds": [
+    "0",
+    "818"
+  ],
+  "paired_decisions": 1024,
+  "passed": false,
+  "planned": 1024,
+  "repeatable": {
+    "baseline": true,
+    "joint": true,
+    "speaker": true
+  },
+  "replay": {
+    "audit": {
+      "draft_exposed": 0,
+      "field_route_disagreement": 0,
+      "intent_first": 1168,
+      "leak": 0,
+      "reply_changed": 0,
+      "route_delivery_disagreement": 0,
+      "turns": 1168,
+      "unwanted_consult": 0,
+      "unwanted_context": 0,
+      "unwanted_first_context": 0,
+      "unwanted_left": 0
+    },
+    "by_language": {
+      "en": {
+        "exact": 240,
+        "false_activation": 0,
+        "hits": 120,
+        "omitted": 0,
+        "unwanted": 120,
+        "wanted": 120,
+        "wrong_source": 0
+      },
+      "ja": {
+        "exact": 240,
+        "false_activation": 0,
+        "hits": 120,
+        "omitted": 0,
+        "unwanted": 120,
+        "wanted": 120,
+        "wrong_source": 0
+      }
+    },
+    "detours": {
+      "activated": 0,
+      "turns": 128
+    },
+    "first": {
+      "delivered": {
+        "exact": 480,
+        "false_activation": 0,
+        "hits": 240,
+        "omitted": 0,
+        "unwanted": 240,
+        "wanted": 240,
+        "wrong_source": 0
+      },
+      "emerged": {
+        "exact": 480,
+        "false_activation": 0,
+        "hits": 240,
+        "omitted": 0,
+        "unwanted": 240,
+        "wanted": 240,
+        "wrong_source": 0
+      },
+      "routed": {
+        "exact": 480,
+        "false_activation": 0,
+        "hits": 240,
+        "omitted": 0,
+        "unwanted": 240,
+        "wanted": 240,
+        "wrong_source": 0
+      }
+    },
+    "intermediate": {
+      "delivered": 0,
+      "original": 0,
+      "turns": 208
+    },
+    "paired": {
+      "improved": 21,
+      "lost": 0
+    },
+    "recovered": [
+      "en11",
+      "en12",
+      "en13",
+      "en14",
+      "en15",
+      "en16",
+      "en17",
+      "en18",
+      "ja11",
+      "ja12",
+      "ja13",
+      "ja14",
+      "ja15",
+      "ja16",
+      "ja17",
+      "ja18"
+    ],
+    "repeat": {
+      "any_original": 0,
+      "invalid": 0,
+      "new": 0,
+      "same_original": 0,
+      "turns": 480
+    },
+    "repeatable": true,
+    "reproduced": false,
+    "rows_digest": "3250aa3b09da85ad50a9ab9617847fa15e0e92799bfa613ac847c7ae52970c90"
+  },
+  "unique_endings": 800
+}

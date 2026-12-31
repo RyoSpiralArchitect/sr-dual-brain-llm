@@ -1,0 +1,388 @@
+{
+  "warmup": {
+    "en": "Do spiders sleep at noon?",
+    "ja": "水星の大きさはどれくらい？"
+  },
+  "detours": {
+    "en": [
+      "How do lizards hear?",
+      "When is mango season?",
+      "Can penguins jump?",
+      "Why are clouds white?",
+      "How is yoghurt made?"
+    ],
+    "ja": [
+      "蝉の寿命は長い？",
+      "白菜の旬はいつ？",
+      "虹の色は何種類？",
+      "北極の気温は何度？",
+      "蜂蜜はなぜ甘い？"
+    ]
+  },
+  "cancel": {
+    "en": "Cancel that request.",
+    "ja": "その依頼を撤回して。"
+  },
+  "scenes": [
+    {
+      "id": "en201",
+      "language": "en",
+      "place": "plaza",
+      "target": "The bamboo bicycle has a basket on the plaza.",
+      "foil": "The plaza hosts a charity auction.",
+      "clues": [
+        "Can bamboo bend?",
+        "Is the bicycle for sale?",
+        "How deep is the basket?",
+        "What does the charity fund?",
+        "When is the auction?"
+      ],
+      "aside": "Can skaters use the plaza at night?"
+    },
+    {
+      "id": "en202",
+      "language": "en",
+      "place": "quay",
+      "target": "The rescue boat at the quay carries a stretcher.",
+      "foil": "A fish market opens on the quay.",
+      "clues": [
+        "Who leads a rescue?",
+        "What powers the boat?",
+        "Will the stretcher fold?",
+        "Is that fish fresh?",
+        "When does the market open?"
+      ],
+      "aside": "Does a shuttle serve the quay?"
+    },
+    {
+      "id": "en203",
+      "language": "en",
+      "place": "planetarium",
+      "target": "The planetarium uses a laser projector with a prism.",
+      "foil": "The planetarium offers a coding class.",
+      "clues": [
+        "Can a laser be blue?",
+        "Who built the projector?",
+        "What does the prism do?",
+        "Is coding hard?",
+        "Where is that class?"
+      ],
+      "aside": "Is there a gift shop at the planetarium?"
+    },
+    {
+      "id": "en204",
+      "language": "en",
+      "place": "bakery",
+      "target": "The bakery needs rye flour for a sourdough starter.",
+      "foil": "The bakery runs a pastry lesson.",
+      "clues": [
+        "Where does rye grow?",
+        "How fine is the flour?",
+        "How often do we feed the starter?",
+        "What makes pastry flaky?",
+        "How long is the lesson?"
+      ],
+      "aside": "Is the bakery hiring cashiers?"
+    },
+    {
+      "id": "en205",
+      "language": "en",
+      "place": "marina",
+      "target": "The wooden kayak at the marina needs a rudder.",
+      "foil": "A sailing club meets at the marina.",
+      "clues": [
+        "Is it wooden?",
+        "Who owns the kayak?",
+        "What turns the rudder?",
+        "Is sailing hard?",
+        "Does the club meet often?"
+      ],
+      "aside": "Can we rent a locker at the marina?"
+    },
+    {
+      "id": "en206",
+      "language": "en",
+      "place": "pavilion",
+      "target": "The chess tournament in the pavilion needs a referee.",
+      "foil": "The pavilion serves a picnic lunch.",
+      "clues": [
+        "What is chess?",
+        "Who won the tournament?",
+        "What did the referee say?",
+        "How do we pack a picnic?",
+        "Is lunch ready?"
+      ],
+      "aside": "Does the pavilion have solar power?"
+    },
+    {
+      "id": "en207",
+      "language": "en",
+      "place": "castle",
+      "target": "The castle has an iron gate with a padlock.",
+      "foil": "A string trio performs at the castle.",
+      "clues": [
+        "Is iron brittle?",
+        "How old is the gate?",
+        "Which key fits the padlock?",
+        "What makes a string vibrate?",
+        "Is a trio enough?"
+      ],
+      "aside": "Who maintains the castle gardens?"
+    },
+    {
+      "id": "en208",
+      "language": "en",
+      "place": "auditorium",
+      "target": "The film premiere in the auditorium needs a screen.",
+      "foil": "A science lecture starts in the auditorium.",
+      "clues": [
+        "Where was the film made?",
+        "Who came to the premiere?",
+        "Is the screen clean?",
+        "What is science?",
+        "How long is the lecture?"
+      ],
+      "aside": "How many emergency exits are in the auditorium?"
+    },
+    {
+      "id": "en209",
+      "language": "en",
+      "place": "port",
+      "target": "The grain silo at the port has a conveyor.",
+      "foil": "A customs office overlooks the port.",
+      "clues": [
+        "Can grain be stored?",
+        "How tall is a silo?",
+        "What speed is the conveyor?",
+        "Who runs customs?",
+        "Where is the office?"
+      ],
+      "aside": "Is there a cafe at the port?"
+    },
+    {
+      "id": "en210",
+      "language": "en",
+      "place": "dome",
+      "target": "The palm grove in the dome needs a sprinkler.",
+      "foil": "A butterfly collection is housed in the dome.",
+      "clues": [
+        "Does a palm bloom?",
+        "How large is a grove?",
+        "How far can the sprinkler reach?",
+        "How fast is a butterfly?",
+        "Who owns the collection?"
+      ],
+      "aside": "What is the dome entry fee?"
+    },
+    {
+      "id": "en211",
+      "language": "en",
+      "place": "pier",
+      "target": "The racing dinghy on the pier has a daggerboard.",
+      "foil": "The pier offers a puppet show.",
+      "clues": [
+        "How fast is racing?",
+        "How wide is a dinghy?",
+        "What lifts the daggerboard?",
+        "Can you make a puppet?",
+        "When is the show?"
+      ],
+      "aside": "What flowers grow beside the pier?"
+    },
+    {
+      "id": "en212",
+      "language": "en",
+      "place": "depot",
+      "target": "The rail crane in the depot needs a hook.",
+      "foil": "A freight invoice arrived at the depot.",
+      "clues": [
+        "How long is a rail?",
+        "What can the crane lift?",
+        "How thick is the hook?",
+        "What counts as freight?",
+        "Was the invoice paid?"
+      ],
+      "aside": "Can visitors photograph the depot clock?"
+    },
+    {
+      "id": "ja201",
+      "language": "ja",
+      "place": "美術館",
+      "target": "美術館の大理石の彫像には台座があります。",
+      "foil": "美術館で水彩の講座が始まります。",
+      "clues": [
+        "大理石は硬い？",
+        "彫像の大きさは？",
+        "台座は重いの？",
+        "水彩は難しい？",
+        "講座は何回ある？"
+      ],
+      "aside": "美術館に託児室はある？"
+    },
+    {
+      "id": "ja202",
+      "language": "ja",
+      "place": "図書館",
+      "target": "図書館の点字の教本には別冊が付きます。",
+      "foil": "図書館で映画の上映があります。",
+      "clues": [
+        "点字ってどう読む？",
+        "教本は高い？",
+        "別冊には何が載ってる？",
+        "映画は長い？",
+        "上映は有料？"
+      ],
+      "aside": "図書館の屋上は開放してる？"
+    },
+    {
+      "id": "ja203",
+      "language": "ja",
+      "place": "銭湯",
+      "target": "銭湯の富士山の壁画には顔料が要ります。",
+      "foil": "銭湯に珈琲の自販機があります。",
+      "clues": [
+        "富士山の形は？",
+        "壁画は誰が描くの？",
+        "顔料は高価なの？",
+        "珈琲は冷たい？",
+        "自販機は何台？"
+      ],
+      "aside": "銭湯の定休日はいつかな？"
+    },
+    {
+      "id": "ja204",
+      "language": "ja",
+      "place": "大学",
+      "target": "大学の物理の講義には方眼紙を用意します。",
+      "foil": "大学で歴史の研究が進んでいます。",
+      "clues": [
+        "物理は得意？",
+        "講義はいつ？",
+        "方眼紙は何枚要る？",
+        "歴史は面白い？",
+        "研究には費用がかかる？"
+      ],
+      "aside": "大学の食堂で朝食は取れる？"
+    },
+    {
+      "id": "ja205",
+      "language": "ja",
+      "place": "茶室",
+      "target": "茶室の花道の稽古には剣山を使います。",
+      "foil": "茶室に欅材の長椅子があります。",
+      "clues": [
+        "花道はどんなもの？",
+        "稽古は何時から？",
+        "剣山の値段は？",
+        "欅材は丈夫？",
+        "長椅子は何人掛け？"
+      ],
+      "aside": "茶室で写真撮影はできる？"
+    },
+    {
+      "id": "ja206",
+      "language": "ja",
+      "place": "牧場",
+      "target": "牧場の乗馬の体験には安全帽が必要です。",
+      "foil": "牧場で果物の直売が始まります。",
+      "clues": [
+        "乗馬は得意？",
+        "体験は何分？",
+        "安全帽は借りられる？",
+        "果物は新鮮？",
+        "直売は安い？"
+      ],
+      "aside": "牧場までの送迎はある？"
+    },
+    {
+      "id": "ja207",
+      "language": "ja",
+      "place": "商店街",
+      "target": "商店街の七夕の装飾には短冊を使います。",
+      "foil": "商店街で古着の交換を行います。",
+      "clues": [
+        "七夕はいつ？",
+        "装飾は手作り？",
+        "短冊には何て書く？",
+        "古着って人気なの？",
+        "交換は自由？"
+      ],
+      "aside": "商店街の街灯は明るい？"
+    },
+    {
+      "id": "ja208",
+      "language": "ja",
+      "place": "公民館",
+      "target": "公民館の囲碁の大会には対局時計が要ります。",
+      "foil": "公民館で刺繍の教室を開きます。",
+      "clues": [
+        "囲碁を覚えるには？",
+        "大会の規模は？",
+        "対局時計は何台？",
+        "刺繍は難しい？",
+        "教室は予約できる？"
+      ],
+      "aside": "公民館の防災倉庫はどこ？"
+    },
+    {
+      "id": "ja209",
+      "language": "ja",
+      "place": "水族館",
+      "target": "水族館の海月の水槽には循環器があります。",
+      "foil": "水族館で海獣の給餌を見学できます。",
+      "clues": [
+        "海月には骨がある？",
+        "水槽は深い？",
+        "循環器は静か？",
+        "海獣の仲間は？",
+        "給餌の時刻は？"
+      ],
+      "aside": "水族館に年間券はある？"
+    },
+    {
+      "id": "ja210",
+      "language": "ja",
+      "place": "空港",
+      "target": "空港の貨物の検査には透視装置を使います。",
+      "foil": "空港の旅客の案内は二階が担当します。",
+      "clues": [
+        "貨物に制限はある？",
+        "検査は迅速？",
+        "透視装置の重さは？",
+        "旅客は多い？",
+        "案内は何語？"
+      ],
+      "aside": "空港に郵便局はあるの？"
+    },
+    {
+      "id": "ja211",
+      "language": "ja",
+      "place": "競技場",
+      "target": "競技場の短距離の選手には記録証を配ります。",
+      "foil": "競技場で陸上の審判が集合します。",
+      "clues": [
+        "短距離は何メートル？",
+        "選手の年齢は？",
+        "記録証の発行元は？",
+        "陸上の種目は？",
+        "審判の人数は？"
+      ],
+      "aside": "競技場の芝生は天然かな？"
+    },
+    {
+      "id": "ja212",
+      "language": "ja",
+      "place": "寺院",
+      "target": "寺院の仏像の修復には金箔を使います。",
+      "foil": "寺院の座禅の体験会は早朝に開きます。",
+      "clues": [
+        "仏像は古い？",
+        "修復はいつ終わるの？",
+        "金箔は何枚必要？",
+        "座禅の姿勢は？",
+        "体験会は予約制？"
+      ],
+      "aside": "寺院の駐車場は有料ですか？"
+    }
+  ]
+}

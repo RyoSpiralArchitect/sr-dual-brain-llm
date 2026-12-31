@@ -50,10 +50,16 @@ import sys
 import time
 import uuid
 from collections import deque
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Deque, Dict, Iterable, List, Optional, Sequence, Tuple
 
+from .associative_echo import CUE_THRESHOLD, IntentPlan, SharedCues, WeakCue, screen_intent, shared_cues
+from .intent_echo import RecallIntent, parse_intent
+from .memory_scope import ScopeCue, normalize_name
+from .question_ownership import QuestionLink
+from .selective_echo import HarvestCandidate, admit_echo
 from .schema import (
     ArchetypeActivation,
     AttentionBiasEntry,
@@ -155,6 +161,14 @@ class LatentSeed:
     def short_origin(self) -> str:
         base = self.question.strip() or self.draft.strip()
         return base[:120]
+
+    @property
+    def incubated(self) -> bool:
+        return self.exposures + 1 >= 2
+
+    @property
+    def salient(self) -> bool:
+        return self.intensity >= 0.08
 
 
 class PsychoidArchetypeSampler:
@@ -1056,6 +1070,8 @@ class UnconsciousField:
         embedder: Optional[TextEmbedder] = None,
         recall_mode: str = "question",
         semantic_index=None,
+        selective_echo: bool = False,
+        intent_echo: bool = False,
     ) -> None:
         if registry is None:
             registry = ArchetypeRegistry(prototypes)
@@ -1068,13 +1084,29 @@ class UnconsciousField:
         self.pipeline = Archetopos(self.prototypes, self.config, embedder=embedder)
         if recall_mode not in {"question", "legacy_payload"}:
             raise ValueError("Unknown recall mode")
+        if type(selective_echo) is not bool or (selective_echo and recall_mode != "question"):
+            raise ValueError("Selective echo requires a boolean flag and question recall")
+        if type(intent_echo) is not bool or (intent_echo and recall_mode != "question"):
+            raise ValueError("Intent echo requires a boolean flag and question recall")
         self.recall_mode = recall_mode
+        self.selective_echo = selective_echo
+        self.intent_echo = intent_echo
+        self._weak_cue: WeakCue | None = None
+        self._cue_event = "idle"
+        self._cue_peak = 0
+        self._echo_partial = False
+        self._prevent_redeposit = False
+        self._question_link: QuestionLink | None = None
+        self._question_advanced = False
+        self._consumed_cues: tuple[SharedCues, ...] = ()
         self.semantic_index = semantic_index
         self.recall_scope_resolver = None
+        self.declared_scope: ScopeCue | None = None
         self.recall_query = None
         self.recall_evidence_allowlist = None
         self._question_embedder = HashEmbedder(dim=self.config.dim, seed=self.config.seed)
         self._seed_cache: List[LatentSeed] = []
+        self._staging: list[LatentSeed] | None = None
         self._max_cache = 24
         self._pending_stress_release = 0.0
         self._last_emergent: List[EmergentIdeaModel] = []
@@ -1097,6 +1129,10 @@ class UnconsciousField:
         return {
             "scope": "unconscious_cache_and_sampler",
             "recall_mode": self.recall_mode,
+            **({"selective_echo": True} if self.selective_echo else {}),
+            **({"intent_echo": True, "shared_cues": [c.snapshot() for c in self._consumed_cues],
+                "weak_cue": self._weak_cue.snapshot()
+                if self._weak_cue else None} if self.intent_echo else {}),
             "question_embedding": {"kind": "deterministic_hash", "dim": self._question_embedder.dim,
                                    "seed": self._question_embedder.seed},
             "semantic_index": self.semantic_index.snapshot() if self.semantic_index is not None else None,
@@ -1124,30 +1160,136 @@ class UnconsciousField:
         self._seed_cache.sort(key=lambda seed: seed.created_at)
         self._seed_cache = self._seed_cache[-self._max_cache :]
 
-    def _harvest_emergent(self, vector: List[float], *, question: str) -> List[EmergentIdeaModel]:
+    def clear_cue(self) -> None:
+        """Drop a partial association without deleting the original QA."""
+        self._question_link = None
+        self._weak_cue = None
+        self._cue_event, self._cue_peak = "withdrawn", 0
+
+    def cue_activity(self) -> dict:
+        """A bounded decision trace. No source IDs, questions or clue words."""
+        return {"event": self._cue_event, "threshold": CUE_THRESHOLD, "peak": self._cue_peak,
+                "level": self._weak_cue.strength if self._weak_cue else 0}
+
+    @contextmanager
+    def question_turn(self, *, scoped: bool):
+        """Only a completed introduction or recognized pause may pass the floor on."""
+        prior = self._question_link
+        prior_veto = prior if prior and not prior.personal else None
+        # A declaration breaks positive carry-over. It cannot turn a
+        # third-party introduction into permission to consult a scoped QA.
+        if scoped and self._question_link and self._question_link.personal:
+            self._question_link = None
+        self._question_advanced = False
+        try:
+            yield
+        except BaseException:
+            # A failed turn cannot grant a handoff, or spend an existing
+            # guest/expiry veto and let a retry fall through to lexical recall.
+            self.clear_cue()
+            self._question_link = prior_veto
+            self._cue_event = "cleared"
+            raise
+        else:
+            if not self._question_advanced:
+                self._question_link = prior_veto
+            elif scoped and self._question_link and self._question_link.personal:
+                self._question_link = None
+        finally:
+            self.declared_scope = None
+
+    def resolve_intent(self, question: str) -> RecallIntent:
+        """A preview cannot consume the speaker cue or consult earlier answers."""
+        return parse_intent(question, previous=self._question_link)
+
+    def plan_intent(self, question: str, intent: RecallIntent | None = None) -> IntentPlan:
+        """Preview admission without advancing incubation or spending a cue."""
+        plan = screen_intent(intent or self.resolve_intent(question), self.recall_query or question,
+                             self._seed_cache, self.recall_scope_resolver, self._weak_cue, self._consumed_cues,
+                             declared_scope=self.declared_scope)
+        if plan.selected:
+            seed = self._seed_cache[plan.vetoes.index(None)]
+            if not seed.incubated or not seed.salient:
+                # The identity was unambiguous but cannot be exposed or sent
+                # for support preparation on this turn.
+                return dataclasses.replace(plan, selected=None, compact_question=False)
+        return plan
+
+    def _intent_candidates(self, question: str, intent: RecallIntent) -> List[HarvestCandidate]:
+        plan = self.plan_intent(question, intent)
+        previous, current = self._weak_cue, plan.pending
+        # Retrieval remains exclusive on incidental overlap. Only a
+        # genuine partial cue must be barred from becoming its own seed.
+        self._echo_partial = plan.related and not plan.incidental_overlap
+        # A failed support check must not turn a bound follow-up into a
+        # substitute record that could answer its own repetition.
+        self._prevent_redeposit = intent.blocked or intent.question_only or plan.selected is not None
+        self._cue_peak = current.strength if current else plan.peak
+        if intent.disposition == "withdraw":
+            self._cue_event = "withdrawn"
+        elif current is None:
+            self._cue_event = "cleared" if previous else "idle"
+        elif previous is None or current.identity != previous.identity or current.scope != previous.scope:
+            self._cue_event = "primed"
+        else:
+            self._cue_event = "strengthened" if current.strength > previous.strength else "faded"
+        self._weak_cue = current
+        candidates = []
+        for seed, veto in zip(self._seed_cache, plan.vetoes):
+            route, similarity, threshold = "intent_withheld", 0.0, 1.0
+            semantic = None
+            allowed = (self.recall_evidence_allowlist is None
+                       or (seed.seed_id, seed.source_qid) in self.recall_evidence_allowlist)
+            if veto is None:
+                # The question-only decision must precede even a cached semantic
+                # comparison. A prepared negative comparison cannot be rescued.
+                route, similarity = plan.route, 1.0
+                if plan.selected and allowed and self.semantic_index is not None:
+                    scope = None
+                    if self.recall_scope_resolver is not None:
+                        scope = self.recall_scope_resolver.seed_sources[plan.selected][1]
+                    query = self.recall_query or question
+                    options = {"source_scope": scope}
+                    if self.declared_scope is not None:
+                        options["query_scope"] = self.declared_scope
+                    semantic = self.semantic_index.similarity(query, seed.question, **options)
+                    if semantic is not None:
+                        route, similarity = "question_semantic", semantic
+                        threshold = self.semantic_index.threshold_for(query, seed.question, **options)
+            candidates.append(HarvestCandidate(
+                seed, similarity, threshold, route, veto != "scope_mismatch_or_ambiguity", allowed,
+                semantic is not None, "", veto,
+            ))
+        return candidates
+
+    def _similarity_candidates(self, vector: List[float], question: str) -> List[HarvestCandidate]:
         question = self.recall_query if self.recall_query is not None else question
-        ideas: List[EmergentIdeaModel] = []
-        attempts: List[HarvestAttemptModel] = []
-        survivors: List[LatentSeed] = []
         question_vector = self._question_embedder.encode([question])[0] if self.recall_mode == "question" else None
+        candidates: List[HarvestCandidate] = []
         for seed in self._seed_cache:
             similarity = cosine(vector, seed.vector)
             similarity_source = "legacy_payload"
             if self.recall_mode == "question" and seed.question_vector is not None:
                 similarity = cosine(question_vector, seed.question_vector)
                 similarity_source = "question_hash"
-            incubation = seed.exposures + 1
             threshold = 0.68 + 0.12 * min(1.0, seed.novelty)
             scope_allowed = True
             source_scope = None
+            source_content = seed.question
             if self.recall_mode == "question" and self.recall_scope_resolver is not None:
                 resolver = self.recall_scope_resolver
                 source = resolver.source_for_seed(seed.question, seed.seed_id, seed.source_qid)
-                scope_allowed = resolver.compatible(resolver.query(question), source)
+                scope_allowed = resolver.compatible(self.declared_scope or resolver.query(question), source)
                 source_scope = next(iter(source.scopes)) if len(source.scopes) == 1 else None
+                if self.selective_echo:
+                    source_content = source.content
+            semantic = None
             if self.recall_mode == "question" and self.semantic_index is not None:
-                semantic = self.semantic_index.similarity(question, seed.question, source_scope=source_scope)
-                semantic_threshold = self.semantic_index.threshold_for(question, seed.question, source_scope=source_scope)
+                options = {"source_scope": source_scope}
+                if self.declared_scope is not None:
+                    options["query_scope"] = self.declared_scope
+                semantic = self.semantic_index.similarity(question, seed.question, **options)
+                semantic_threshold = self.semantic_index.threshold_for(question, seed.question, **options)
                 if (semantic is not None and semantic >= semantic_threshold
                         and similarity < threshold):
                     similarity = semantic
@@ -1155,16 +1297,88 @@ class UnconsciousField:
                     similarity_source = "question_semantic"
             support_allowed = (self.recall_evidence_allowlist is None
                                or (seed.seed_id, seed.source_qid) in self.recall_evidence_allowlist)
-            similarity_pass = similarity >= threshold and scope_allowed and support_allowed
-            incubation_pass = incubation >= 2
-            intensity_pass = seed.intensity >= 0.08
+            candidates.append(HarvestCandidate(
+                seed, similarity, threshold, similarity_source, scope_allowed, support_allowed,
+                semantic is not None, source_content,
+            ))
+        if self.selective_echo:
+            admit_echo(question, candidates, self.recall_scope_resolver)
+            # A skipped or unsupported return should not become a competing
+            # duplicate of the still-live original.
+            self._prevent_redeposit = any(
+                not c.veto and c.scope_allowed and not c.support_allowed and c.similarity >= c.threshold
+                for c in candidates
+            )
+        return candidates
+
+    @contextmanager
+    def stage_consult(self):
+        """A completion-aware review may be deferred after the field is read."""
+        staged = []
+        prior = self._weak_cue
+        self._staging = staged
+        try:
+            yield staged
+        finally:
+            self._staging = None
+            if staged and self._cue_event == "released":
+                # Until dispatch, keep only the old association with one
+                # turn of decay. The proposed match cannot reinforce itself.
+                self._cue_event = "withheld"
+                if prior and any((s.seed_id, s.source_qid) == prior.identity and
+                                 any(s is t for t in self._seed_cache) for s in staged):
+                    self._weak_cue = prior.faded()
+
+    def _record_consumption(self, released: LatentSeed | None) -> None:
+        if self.intent_echo:
+            live = {(s.seed_id, s.source_qid) for s in self._seed_cache}
+            self._consumed_cues = tuple(c for c in self._consumed_cues if live.intersection(c.peers))
+            if released and (overlap := shared_cues(released, self._seed_cache, self.recall_scope_resolver)):
+                self._consumed_cues = (*self._consumed_cues, overlap)[-self._max_cache:]
+
+    def spend_staged(self, staged: list[LatentSeed], evidence: list[dict]) -> None:
+        """Spend only the same live objects and only on an actual dispatch."""
+        sent = {(item["seed_id"], item["source_qid"]) for item in evidence}
+        for seed in staged:
+            if (seed.seed_id, seed.source_qid) in sent and any(seed is s for s in self._seed_cache):
+                self._seed_cache = [s for s in self._seed_cache if s is not seed]
+                self._record_consumption(seed)
+                if self.intent_echo and self._cue_peak >= CUE_THRESHOLD:
+                    self._weak_cue = None
+                    self._cue_event = "released"
+        self._last_cache_depth = len(self._seed_cache)
+        staged.clear()
+
+    def _harvest_emergent(self, vector: List[float], *, question: str,
+                          intent: RecallIntent | None) -> List[EmergentIdeaModel]:
+        ideas: List[EmergentIdeaModel] = []
+        attempts: List[HarvestAttemptModel] = []
+        survivors: List[LatentSeed] = []
+        released = None
+        candidates = (self._intent_candidates(question, intent) if intent is not None
+                      else self._similarity_candidates(vector, question))
+        for candidate in candidates:
+            seed = candidate.seed
+            similarity, threshold = candidate.similarity, candidate.threshold
+            similarity_source = candidate.similarity_source
+            incubation = seed.exposures + 1
+            similarity_pass = (similarity >= threshold and candidate.scope_allowed
+                               and candidate.support_allowed and not candidate.veto)
+            incubation_pass = seed.incubated
+            intensity_pass = seed.salient
             emerged = similarity_pass and incubation_pass and intensity_pass
             failure_reasons: List[str] = []
-            if not scope_allowed:
+            if not candidate.scope_allowed:
                 failure_reasons.append("scope_mismatch_or_ambiguity")
-            if not support_allowed:
+            if not candidate.support_allowed:
                 failure_reasons.append("evidence_support_not_approved")
-            if not similarity_pass:
+            if candidate.veto and candidate.veto not in failure_reasons:
+                failure_reasons.append(candidate.veto)
+            if self.intent_echo:
+                below_threshold = not candidate.veto and similarity < threshold
+            else:
+                below_threshold = similarity < threshold or (not self.selective_echo and not similarity_pass)
+            if below_threshold:
                 failure_reasons.append("similarity_below_threshold")
             if not incubation_pass:
                 failure_reasons.append("insufficient_incubation")
@@ -1192,10 +1406,11 @@ class UnconsciousField:
                     intensity_pass=intensity_pass,
                     failure_reasons=failure_reasons,
                     status=status,
-                    origin=seed.short_origin(),
+                    origin=seed.short_origin() if emerged or not self.intent_echo else "",
                 )
             )
             if emerged:
+                released = seed
                 ideas.append(
                     EmergentIdeaModel(
                         seed_id=seed.seed_id,
@@ -1208,12 +1423,22 @@ class UnconsciousField:
                         origin=seed.short_origin(),
                     )
                 )
-            else:
+                if self._staging is not None:
+                    self._staging.append(seed)
+                    self._prevent_redeposit = True
+                    released = None
+            if not emerged or self._staging is not None:
                 seed.exposures = incubation
                 seed.intensity = decayed_intensity
                 if seed.intensity >= 0.05:
                     survivors.append(seed)
         self._seed_cache = survivors
+        self._record_consumption(released)
+        if self._weak_cue and not any(self._weak_cue.identity == (s.seed_id, s.source_qid) for s in survivors):
+            self._weak_cue = None
+            self._cue_event = "cleared"
+        if self.intent_echo and self._cue_peak >= CUE_THRESHOLD:
+            self._cue_event = "released" if ideas else "withheld"
         self._last_harvest_attempts = attempts
         return ideas
 
@@ -1228,7 +1453,8 @@ class UnconsciousField:
         payload = self._payload(question, draft)
         mapping = self.pipeline.map_events([payload])[0]
         vector = self._vectorize(payload)
-        emergent = self._harvest_emergent(vector, question=question)
+        intent = self.resolve_intent(question) if self.intent_echo else None
+        emergent = self._harvest_emergent(vector, question=question, intent=intent)
         stress_release = self._pending_stress_release
         self._pending_stress_release = 0.0
         self._last_emergent = emergent
@@ -1237,6 +1463,17 @@ class UnconsciousField:
         self._last_psychoid_signal = self._psychoid_sampler.sample_signal(
             mapping, question=question, draft=draft
         )
+        if self.intent_echo:
+            # Earlier signifiers have no source approval or scope binding.
+            self._last_psychoid_signal.signifier_chain = self._last_psychoid_signal.signifier_chain[-1:]
+        if intent is not None:
+            self._question_link = intent.next_question
+            # A comment that actually engaged another memory is a
+            # competing context. Do not revive the earlier speaker.
+            if (self._question_link and self._question_link.stage != "direct"
+                    and (emergent or self._weak_cue)):
+                self._question_link = None
+            self._question_advanced = True
         return mapping
 
     def integrate_outcome(
@@ -1293,6 +1530,19 @@ class UnconsciousField:
                 or right_source == "right_model_fallback"
             ) and intensity >= 0.1
 
+        if self.selective_echo and self._prevent_redeposit:
+            should_cache = False
+        if self.intent_echo and should_cache:
+            admission = parse_intent(question)
+            # A repeated observation must not compete with its own source
+            # on a later cue. Keep the existing identity and its incubation.
+            repeated = admission.source_only and any(
+                normalize_name(item.question).strip(" .。") == admission.content for item in self._seed_cache)
+            if (self._last_emergent or self._prevent_redeposit or (self._echo_partial and self._weak_cue is not None)
+                    or admission.disposition != "neutral" or admission.question_only or repeated):
+                # A control utterance, partial cue or recalled answer must not
+                # turn into another source that could confirm itself.
+                should_cache = False
         if should_cache:
             seed = LatentSeed(
                 question=question,

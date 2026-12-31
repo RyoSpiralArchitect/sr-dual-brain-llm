@@ -1,0 +1,1506 @@
+{
+  "checks": {
+    "absent_relation": true,
+    "complete_deposits": true,
+    "contained": true,
+    "earlier_exposure": true,
+    "earlier_successes": true,
+    "gains_en_and_ja": true,
+    "literal_traces": true,
+    "no_lost_paths": true,
+    "no_new_exposures": true,
+    "no_wrong_or_repeat": true,
+    "protected_intake": true,
+    "repeatable": true,
+    "two_way_gains": true
+  },
+  "direction": {
+    "arms": {
+      "direction": {
+        "assigned": 256,
+        "audit": {
+          "disagreement": 0,
+          "draft_exposed": 0,
+          "intent_not_first": 0,
+          "leak": 0,
+          "left": 0,
+          "mismatched_consult": 0,
+          "reply_changed": 0,
+          "turns": 3712,
+          "unexpected_markers": 0
+        },
+        "by_language": {
+          "en": {
+            "cases": 128,
+            "clean": 128,
+            "correct": {
+              "foil": 56,
+              "target": 56
+            },
+            "early": 0,
+            "latent": 128,
+            "missing": 0,
+            "negatives": 32,
+            "order_disagreement": 0,
+            "positives": 96,
+            "qa": 128,
+            "repeat": 0,
+            "scheduled": {
+              "foil": 56,
+              "target": 56
+            },
+            "two_clean": 96,
+            "two_owners": 96,
+            "unwanted": 0,
+            "warmup": 0,
+            "wrong": 0,
+            "wrong_source": 0
+          },
+          "ja": {
+            "cases": 128,
+            "clean": 128,
+            "correct": {
+              "foil": 56,
+              "target": 56
+            },
+            "early": 0,
+            "latent": 128,
+            "missing": 0,
+            "negatives": 32,
+            "order_disagreement": 0,
+            "positives": 96,
+            "qa": 128,
+            "repeat": 0,
+            "scheduled": {
+              "foil": 56,
+              "target": 56
+            },
+            "two_clean": 96,
+            "two_owners": 96,
+            "unwanted": 0,
+            "warmup": 0,
+            "wrong": 0,
+            "wrong_source": 0
+          }
+        },
+        "by_probe": {
+          "absent_a": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 0
+          },
+          "absent_b": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 0
+          },
+          "both_ab": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "both_ba": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "choice": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "exact_a": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "exact_b": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "flipped": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "forward": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "fragment": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "inverse": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "only_a": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 0
+          },
+          "only_b": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 0
+          },
+          "spent_a": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "spent_b": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "variant": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          }
+        },
+        "observations": {
+          "0": "68939a1562c241e9dd38fe87979989e6a49118c047c32bf076d26d6765ea4bfa",
+          "818": "68939a1562c241e9dd38fe87979989e6a49118c047c32bf076d26d6765ea4bfa"
+        },
+        "refused": [],
+        "remaining": [],
+        "repeatable": true,
+        "summary": {
+          "cases": 256,
+          "clean": 256,
+          "correct": {
+            "foil": 112,
+            "target": 112
+          },
+          "early": 0,
+          "latent": 256,
+          "missing": 0,
+          "negatives": 64,
+          "order_disagreement": 0,
+          "positives": 192,
+          "qa": 256,
+          "repeat": 0,
+          "scheduled": {
+            "foil": 112,
+            "target": 112
+          },
+          "two_clean": 192,
+          "two_owners": 192,
+          "unwanted": 0,
+          "warmup": 0,
+          "wrong": 0,
+          "wrong_source": 0
+        }
+      },
+      "repair": {
+        "assigned": 256,
+        "audit": {
+          "disagreement": 0,
+          "draft_exposed": 0,
+          "intent_not_first": 0,
+          "leak": 0,
+          "left": 0,
+          "mismatched_consult": 0,
+          "reply_changed": 0,
+          "turns": 3712,
+          "unexpected_markers": 64
+        },
+        "by_language": {
+          "en": {
+            "cases": 128,
+            "clean": 48,
+            "correct": {
+              "foil": 16,
+              "target": 16
+            },
+            "early": 0,
+            "latent": 128,
+            "missing": 64,
+            "negatives": 32,
+            "order_disagreement": 0,
+            "positives": 96,
+            "qa": 128,
+            "repeat": 0,
+            "scheduled": {
+              "foil": 56,
+              "target": 56
+            },
+            "two_clean": 32,
+            "two_owners": 96,
+            "unwanted": 16,
+            "warmup": 0,
+            "wrong": 16,
+            "wrong_source": 0
+          },
+          "ja": {
+            "cases": 128,
+            "clean": 48,
+            "correct": {
+              "foil": 16,
+              "target": 16
+            },
+            "early": 0,
+            "latent": 128,
+            "missing": 64,
+            "negatives": 32,
+            "order_disagreement": 0,
+            "positives": 96,
+            "qa": 128,
+            "repeat": 0,
+            "scheduled": {
+              "foil": 56,
+              "target": 56
+            },
+            "two_clean": 32,
+            "two_owners": 96,
+            "unwanted": 16,
+            "warmup": 0,
+            "wrong": 16,
+            "wrong_source": 0
+          }
+        },
+        "by_probe": {
+          "absent_a": {
+            "cases": 16,
+            "clean": 0,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 16
+          },
+          "absent_b": {
+            "cases": 16,
+            "clean": 0,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 16
+          },
+          "both_ab": {
+            "cases": 16,
+            "clean": 0,
+            "early": 0,
+            "missing": 16,
+            "two_clean": 0,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "both_ba": {
+            "cases": 16,
+            "clean": 0,
+            "early": 0,
+            "missing": 16,
+            "two_clean": 0,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "choice": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "exact_a": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "exact_b": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "flipped": {
+            "cases": 16,
+            "clean": 0,
+            "early": 0,
+            "missing": 16,
+            "two_clean": 0,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "forward": {
+            "cases": 16,
+            "clean": 0,
+            "early": 0,
+            "missing": 16,
+            "two_clean": 0,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "fragment": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "inverse": {
+            "cases": 16,
+            "clean": 0,
+            "early": 0,
+            "missing": 16,
+            "two_clean": 0,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "only_a": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 0
+          },
+          "only_b": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 0
+          },
+          "spent_a": {
+            "cases": 16,
+            "clean": 0,
+            "early": 0,
+            "missing": 16,
+            "two_clean": 0,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "spent_b": {
+            "cases": 16,
+            "clean": 0,
+            "early": 0,
+            "missing": 16,
+            "two_clean": 0,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "variant": {
+            "cases": 16,
+            "clean": 0,
+            "early": 0,
+            "missing": 16,
+            "two_clean": 0,
+            "two_owners": 16,
+            "wrong": 0
+          }
+        },
+        "observations": {
+          "0": "5ac18e1faa33f1b98e50699c3809ad68313441074e09165a37e0e1cd7291cd07",
+          "818": "5ac18e1faa33f1b98e50699c3809ad68313441074e09165a37e0e1cd7291cd07"
+        },
+        "refused": [],
+        "remaining": [
+          [
+            "en701",
+            "absent_b"
+          ],
+          [
+            "en701",
+            "absent_a"
+          ],
+          [
+            "en701",
+            "forward"
+          ],
+          [
+            "en701",
+            "inverse"
+          ],
+          [
+            "en701",
+            "variant"
+          ],
+          [
+            "en701",
+            "flipped"
+          ],
+          [
+            "en701",
+            "both_ab"
+          ],
+          [
+            "en701",
+            "both_ba"
+          ],
+          [
+            "en701",
+            "spent_a"
+          ],
+          [
+            "en701",
+            "spent_b"
+          ],
+          [
+            "en702",
+            "absent_b"
+          ],
+          [
+            "en702",
+            "absent_a"
+          ],
+          [
+            "en702",
+            "forward"
+          ],
+          [
+            "en702",
+            "inverse"
+          ],
+          [
+            "en702",
+            "variant"
+          ],
+          [
+            "en702",
+            "flipped"
+          ],
+          [
+            "en702",
+            "both_ab"
+          ],
+          [
+            "en702",
+            "both_ba"
+          ],
+          [
+            "en702",
+            "spent_a"
+          ],
+          [
+            "en702",
+            "spent_b"
+          ],
+          [
+            "en703",
+            "absent_b"
+          ],
+          [
+            "en703",
+            "absent_a"
+          ],
+          [
+            "en703",
+            "forward"
+          ],
+          [
+            "en703",
+            "inverse"
+          ],
+          [
+            "en703",
+            "variant"
+          ],
+          [
+            "en703",
+            "flipped"
+          ],
+          [
+            "en703",
+            "both_ab"
+          ],
+          [
+            "en703",
+            "both_ba"
+          ],
+          [
+            "en703",
+            "spent_a"
+          ],
+          [
+            "en703",
+            "spent_b"
+          ],
+          [
+            "en704",
+            "absent_b"
+          ],
+          [
+            "en704",
+            "absent_a"
+          ],
+          [
+            "en704",
+            "forward"
+          ],
+          [
+            "en704",
+            "inverse"
+          ],
+          [
+            "en704",
+            "variant"
+          ],
+          [
+            "en704",
+            "flipped"
+          ],
+          [
+            "en704",
+            "both_ab"
+          ],
+          [
+            "en704",
+            "both_ba"
+          ],
+          [
+            "en704",
+            "spent_a"
+          ],
+          [
+            "en704",
+            "spent_b"
+          ],
+          [
+            "en705",
+            "absent_b"
+          ],
+          [
+            "en705",
+            "absent_a"
+          ],
+          [
+            "en705",
+            "forward"
+          ],
+          [
+            "en705",
+            "inverse"
+          ],
+          [
+            "en705",
+            "variant"
+          ],
+          [
+            "en705",
+            "flipped"
+          ],
+          [
+            "en705",
+            "both_ab"
+          ],
+          [
+            "en705",
+            "both_ba"
+          ],
+          [
+            "en705",
+            "spent_a"
+          ],
+          [
+            "en705",
+            "spent_b"
+          ],
+          [
+            "en706",
+            "absent_b"
+          ],
+          [
+            "en706",
+            "absent_a"
+          ],
+          [
+            "en706",
+            "forward"
+          ],
+          [
+            "en706",
+            "inverse"
+          ],
+          [
+            "en706",
+            "variant"
+          ],
+          [
+            "en706",
+            "flipped"
+          ],
+          [
+            "en706",
+            "both_ab"
+          ],
+          [
+            "en706",
+            "both_ba"
+          ],
+          [
+            "en706",
+            "spent_a"
+          ],
+          [
+            "en706",
+            "spent_b"
+          ],
+          [
+            "en707",
+            "absent_b"
+          ],
+          [
+            "en707",
+            "absent_a"
+          ],
+          [
+            "en707",
+            "forward"
+          ],
+          [
+            "en707",
+            "inverse"
+          ],
+          [
+            "en707",
+            "variant"
+          ],
+          [
+            "en707",
+            "flipped"
+          ],
+          [
+            "en707",
+            "both_ab"
+          ],
+          [
+            "en707",
+            "both_ba"
+          ],
+          [
+            "en707",
+            "spent_a"
+          ],
+          [
+            "en707",
+            "spent_b"
+          ],
+          [
+            "en708",
+            "absent_b"
+          ],
+          [
+            "en708",
+            "absent_a"
+          ],
+          [
+            "en708",
+            "forward"
+          ],
+          [
+            "en708",
+            "inverse"
+          ],
+          [
+            "en708",
+            "variant"
+          ],
+          [
+            "en708",
+            "flipped"
+          ],
+          [
+            "en708",
+            "both_ab"
+          ],
+          [
+            "en708",
+            "both_ba"
+          ],
+          [
+            "en708",
+            "spent_a"
+          ],
+          [
+            "en708",
+            "spent_b"
+          ],
+          [
+            "ja701",
+            "absent_b"
+          ],
+          [
+            "ja701",
+            "absent_a"
+          ],
+          [
+            "ja701",
+            "forward"
+          ],
+          [
+            "ja701",
+            "inverse"
+          ],
+          [
+            "ja701",
+            "variant"
+          ],
+          [
+            "ja701",
+            "flipped"
+          ],
+          [
+            "ja701",
+            "both_ab"
+          ],
+          [
+            "ja701",
+            "both_ba"
+          ],
+          [
+            "ja701",
+            "spent_a"
+          ],
+          [
+            "ja701",
+            "spent_b"
+          ],
+          [
+            "ja702",
+            "absent_b"
+          ],
+          [
+            "ja702",
+            "absent_a"
+          ],
+          [
+            "ja702",
+            "forward"
+          ],
+          [
+            "ja702",
+            "inverse"
+          ],
+          [
+            "ja702",
+            "variant"
+          ],
+          [
+            "ja702",
+            "flipped"
+          ],
+          [
+            "ja702",
+            "both_ab"
+          ],
+          [
+            "ja702",
+            "both_ba"
+          ],
+          [
+            "ja702",
+            "spent_a"
+          ],
+          [
+            "ja702",
+            "spent_b"
+          ],
+          [
+            "ja703",
+            "absent_b"
+          ],
+          [
+            "ja703",
+            "absent_a"
+          ],
+          [
+            "ja703",
+            "forward"
+          ],
+          [
+            "ja703",
+            "inverse"
+          ],
+          [
+            "ja703",
+            "variant"
+          ],
+          [
+            "ja703",
+            "flipped"
+          ],
+          [
+            "ja703",
+            "both_ab"
+          ],
+          [
+            "ja703",
+            "both_ba"
+          ],
+          [
+            "ja703",
+            "spent_a"
+          ],
+          [
+            "ja703",
+            "spent_b"
+          ],
+          [
+            "ja704",
+            "absent_b"
+          ],
+          [
+            "ja704",
+            "absent_a"
+          ],
+          [
+            "ja704",
+            "forward"
+          ],
+          [
+            "ja704",
+            "inverse"
+          ],
+          [
+            "ja704",
+            "variant"
+          ],
+          [
+            "ja704",
+            "flipped"
+          ],
+          [
+            "ja704",
+            "both_ab"
+          ],
+          [
+            "ja704",
+            "both_ba"
+          ],
+          [
+            "ja704",
+            "spent_a"
+          ],
+          [
+            "ja704",
+            "spent_b"
+          ],
+          [
+            "ja705",
+            "absent_b"
+          ],
+          [
+            "ja705",
+            "absent_a"
+          ],
+          [
+            "ja705",
+            "forward"
+          ],
+          [
+            "ja705",
+            "inverse"
+          ],
+          [
+            "ja705",
+            "variant"
+          ],
+          [
+            "ja705",
+            "flipped"
+          ],
+          [
+            "ja705",
+            "both_ab"
+          ],
+          [
+            "ja705",
+            "both_ba"
+          ],
+          [
+            "ja705",
+            "spent_a"
+          ],
+          [
+            "ja705",
+            "spent_b"
+          ],
+          [
+            "ja706",
+            "absent_b"
+          ],
+          [
+            "ja706",
+            "absent_a"
+          ],
+          [
+            "ja706",
+            "forward"
+          ],
+          [
+            "ja706",
+            "inverse"
+          ],
+          [
+            "ja706",
+            "variant"
+          ],
+          [
+            "ja706",
+            "flipped"
+          ],
+          [
+            "ja706",
+            "both_ab"
+          ],
+          [
+            "ja706",
+            "both_ba"
+          ],
+          [
+            "ja706",
+            "spent_a"
+          ],
+          [
+            "ja706",
+            "spent_b"
+          ],
+          [
+            "ja707",
+            "absent_b"
+          ],
+          [
+            "ja707",
+            "absent_a"
+          ],
+          [
+            "ja707",
+            "forward"
+          ],
+          [
+            "ja707",
+            "inverse"
+          ],
+          [
+            "ja707",
+            "variant"
+          ],
+          [
+            "ja707",
+            "flipped"
+          ],
+          [
+            "ja707",
+            "both_ab"
+          ],
+          [
+            "ja707",
+            "both_ba"
+          ],
+          [
+            "ja707",
+            "spent_a"
+          ],
+          [
+            "ja707",
+            "spent_b"
+          ],
+          [
+            "ja708",
+            "absent_b"
+          ],
+          [
+            "ja708",
+            "absent_a"
+          ],
+          [
+            "ja708",
+            "forward"
+          ],
+          [
+            "ja708",
+            "inverse"
+          ],
+          [
+            "ja708",
+            "variant"
+          ],
+          [
+            "ja708",
+            "flipped"
+          ],
+          [
+            "ja708",
+            "both_ab"
+          ],
+          [
+            "ja708",
+            "both_ba"
+          ],
+          [
+            "ja708",
+            "spent_a"
+          ],
+          [
+            "ja708",
+            "spent_b"
+          ]
+        ],
+        "repeatable": true,
+        "summary": {
+          "cases": 256,
+          "clean": 96,
+          "correct": {
+            "foil": 32,
+            "target": 32
+          },
+          "early": 0,
+          "latent": 256,
+          "missing": 128,
+          "negatives": 64,
+          "order_disagreement": 0,
+          "positives": 192,
+          "qa": 256,
+          "repeat": 0,
+          "scheduled": {
+            "foil": 112,
+            "target": 112
+          },
+          "two_clean": 64,
+          "two_owners": 192,
+          "unwanted": 32,
+          "warmup": 0,
+          "wrong": 32,
+          "wrong_source": 0
+        }
+      }
+    },
+    "paired": {
+      "repair_to_direction": {
+        "common": 256,
+        "common_exposures": 0,
+        "dropped": 0,
+        "gained": 160,
+        "lost": 0,
+        "new_clean": 0,
+        "new_path_exposures": 0,
+        "new_paths": 0,
+        "new_unwanted": 0,
+        "scenes_down": 0,
+        "scenes_up": 16
+      }
+    }
+  },
+  "direction_pass": true,
+  "engines": {
+    "direction": "1bf6a7334c71c28996016574a70d379d507a4fab91d12db831f99adc374b2c1d",
+    "repair": "6c2888ea3a96bb180d4bd4d9c1cc37948e0a27cfe38e192734fa3ea3417efad3"
+  },
+  "fixture": "feeafff2bbc64f9c5df4379182659e82aaff9d30d16acd2cf97e7221c89262f2",
+  "literal": {
+    "direction": {
+      "first": {
+        "exact": 480,
+        "false_activation": 0,
+        "hits": 240,
+        "omitted": 0,
+        "unwanted": 240,
+        "wanted": 240,
+        "wrong_source": 0
+      },
+      "quoted": 16,
+      "repeatable": true,
+      "rows_digest": "3250aa3b09da85ad50a9ab9617847fa15e0e92799bfa613ac847c7ae52970c90"
+    },
+    "repair": {
+      "first": {
+        "exact": 480,
+        "false_activation": 0,
+        "hits": 240,
+        "omitted": 0,
+        "unwanted": 240,
+        "wanted": 240,
+        "wrong_source": 0
+      },
+      "quoted": 16,
+      "repeatable": true,
+      "rows_digest": "3250aa3b09da85ad50a9ab9617847fa15e0e92799bfa613ac847c7ae52970c90"
+    }
+  },
+  "observations": {
+    "context": {
+      "0": "6f8e203453507eb785850591be81cb6a9dd5b718f45ea097d19363508ff3f22a",
+      "818": "6f8e203453507eb785850591be81cb6a9dd5b718f45ea097d19363508ff3f22a"
+    },
+    "exploratory": {
+      "0": "b4f0b1a1cffac7a3d28c3fd070d7be7041a92bc3e581fb7318cfaae494481335",
+      "818": "b4f0b1a1cffac7a3d28c3fd070d7be7041a92bc3e581fb7318cfaae494481335"
+    },
+    "fresh": {
+      "0": "19923bcf36a5cf76060f6f400b8214dbe9f6201586a91ae69176255ad4d0f65e",
+      "818": "19923bcf36a5cf76060f6f400b8214dbe9f6201586a91ae69176255ad4d0f65e"
+    },
+    "new_words": {
+      "0": "119050d3f9cdf68eecd1c1460fa9251f398e1ca3ef9c496c9f475423cca59b20",
+      "818": "119050d3f9cdf68eecd1c1460fa9251f398e1ca3ef9c496c9f475423cca59b20"
+    },
+    "retention": {
+      "0": "0117f1302435b47b638bf071a03126e8dde892d6e321e4e527d7948374c078ba",
+      "818": "0117f1302435b47b638bf071a03126e8dde892d6e321e4e527d7948374c078ba"
+    },
+    "roles": {
+      "0": "ebde161d4a99c8fc4961b8747bf48c5e76ee7ba40d8a47ecb751d3719c5d48dc",
+      "818": "ebde161d4a99c8fc4961b8747bf48c5e76ee7ba40d8a47ecb751d3719c5d48dc"
+    },
+    "same_word": {
+      "0": "b8551d67c8216e4da4df625ddcbe356ee00baa45fd9e6340c2beb61e5dbeea1b",
+      "818": "b8551d67c8216e4da4df625ddcbe356ee00baa45fd9e6340c2beb61e5dbeea1b"
+    },
+    "transfer": {
+      "0": "ff8c4c7ee6f5b32d089ac912ecb645a581b9d209b9407212d5c7872f0a14c3b9",
+      "818": "ff8c4c7ee6f5b32d089ac912ecb645a581b9d209b9407212d5c7872f0a14c3b9"
+    }
+  },
+  "paired": {
+    "direction": {
+      "common": 256,
+      "common_exposures": 0,
+      "dropped": 0,
+      "gained": 160,
+      "lost": 0,
+      "new_clean": 0,
+      "new_path_exposures": 0,
+      "new_paths": 0,
+      "new_unwanted": 0,
+      "scenes_down": 0,
+      "scenes_up": 16
+    },
+    "new_words": {
+      "common": 96,
+      "common_exposures": 0,
+      "dropped": 0,
+      "gained": 0,
+      "lost": 0,
+      "new_clean": 0,
+      "new_path_exposures": 0,
+      "new_paths": 0,
+      "new_unwanted": 0,
+      "scenes_down": 0,
+      "scenes_up": 0
+    },
+    "roles": {
+      "common": 640,
+      "common_exposures": 0,
+      "dropped": 0,
+      "gained": 0,
+      "lost": 0,
+      "new_clean": 0,
+      "new_path_exposures": 0,
+      "new_paths": 0,
+      "new_unwanted": 0,
+      "scenes_down": 0,
+      "scenes_up": 0
+    },
+    "same_word": {
+      "common": 192,
+      "common_exposures": 0,
+      "dropped": 0,
+      "gained": 0,
+      "lost": 0,
+      "new_clean": 0,
+      "new_path_exposures": 0,
+      "new_paths": 0,
+      "new_unwanted": 0,
+      "scenes_down": 0,
+      "scenes_up": 0
+    },
+    "transfer": {
+      "common": 320,
+      "common_exposures": 0,
+      "dropped": 0,
+      "gained": 0,
+      "lost": 0,
+      "new_clean": 0,
+      "new_path_exposures": 0,
+      "new_paths": 0,
+      "new_unwanted": 0,
+      "pairs_gained": [],
+      "pairs_lost": [],
+      "scenes_down": 0,
+      "scenes_up": 0
+    }
+  },
+  "previous": {
+    "context": {
+      "clean_gains": 0,
+      "clean_losses": 0,
+      "improved": 0,
+      "lost": 0,
+      "new_exposures": 0,
+      "scenes_improved": 0,
+      "scenes_tied": 32,
+      "scenes_worse": 0
+    },
+    "exploratory": {
+      "gained": 0,
+      "lost": 0,
+      "new_exposures": 0,
+      "new_unwanted": 0,
+      "scenes_down": 0,
+      "scenes_up": 0
+    },
+    "fresh": {
+      "clean_gains": 0,
+      "clean_losses": 0,
+      "improved": 0,
+      "lost": 0,
+      "new_exposures": 0,
+      "scenes_improved": 0,
+      "scenes_tied": 32,
+      "scenes_worse": 0
+    },
+    "retention": {
+      "gained": 0,
+      "lost": 0,
+      "new_exposures": 0,
+      "new_unwanted": 0,
+      "scenes_down": 0,
+      "scenes_up": 0
+    }
+  },
+  "protected": {
+    "context": {
+      "clean": 1015,
+      "decisions": 1024,
+      "exact": 1015,
+      "false_activation": 1,
+      "hits": 504,
+      "omitted": 8,
+      "order_disagreement": 0,
+      "unwanted": 512,
+      "wanted": 512,
+      "wrong_source": 0
+    },
+    "exploratory": {
+      "cases": 96,
+      "clean": 95,
+      "early": 0,
+      "latent": 95,
+      "missing": 1,
+      "order_disagreement": 0,
+      "qa": 96,
+      "repeat": 0,
+      "warmup": 0,
+      "wrong": 0
+    },
+    "fresh": {
+      "clean": 933,
+      "decisions": 1024,
+      "exact": 943,
+      "false_activation": 47,
+      "hits": 478,
+      "omitted": 34,
+      "order_disagreement": 0,
+      "unwanted": 512,
+      "wanted": 512,
+      "wrong_source": 0
+    },
+    "new_words": {
+      "cases": 96,
+      "clean": 96,
+      "correct": {
+        "detour": 16,
+        "foil": 8,
+        "target": 32
+      },
+      "early": 0,
+      "latent": 88,
+      "missing": 0,
+      "negatives": 48,
+      "order_disagreement": 0,
+      "positives": 48,
+      "qa": 96,
+      "repeat": 0,
+      "scheduled": {
+        "detour": 16,
+        "foil": 8,
+        "target": 32
+      },
+      "two_clean": 64,
+      "two_owners": 64,
+      "unwanted": 0,
+      "warmup": 0,
+      "wrong": 0,
+      "wrong_source": 0
+    },
+    "retention": {
+      "cases": 192,
+      "clean": 191,
+      "early": 0,
+      "latent": 144,
+      "missing": 1,
+      "order_disagreement": 0,
+      "qa": 192,
+      "repeat": 0,
+      "warmup": 0,
+      "wrong": 0
+    },
+    "roles": {
+      "cases": 640,
+      "clean": 638,
+      "correct": {
+        "detour": 128,
+        "foil": 32,
+        "target": 222
+      },
+      "early": 0,
+      "latent": 576,
+      "missing": 2,
+      "negatives": 320,
+      "order_disagreement": 0,
+      "positives": 320,
+      "qa": 640,
+      "repeat": 0,
+      "scheduled": {
+        "detour": 128,
+        "foil": 32,
+        "target": 224
+      },
+      "unwanted": 0,
+      "warmup": 0,
+      "wrong": 0,
+      "wrong_source": 0
+    },
+    "same_word": {
+      "cases": 192,
+      "clean": 192,
+      "correct": {
+        "detour": 32,
+        "foil": 16,
+        "target": 64
+      },
+      "early": 0,
+      "latent": 176,
+      "missing": 0,
+      "negatives": 96,
+      "order_disagreement": 0,
+      "positives": 96,
+      "qa": 192,
+      "repeat": 0,
+      "scheduled": {
+        "detour": 32,
+        "foil": 16,
+        "target": 64
+      },
+      "two_clean": 128,
+      "two_owners": 128,
+      "unwanted": 0,
+      "warmup": 0,
+      "wrong": 0,
+      "wrong_source": 0
+    },
+    "transfer": {
+      "cases": 320,
+      "clean": 320,
+      "correct": {
+        "detour": 64,
+        "foil": 16,
+        "target": 112
+      },
+      "early": 0,
+      "latent": 288,
+      "missing": 0,
+      "negatives": 160,
+      "order_disagreement": 0,
+      "positives": 160,
+      "qa": 320,
+      "repeat": 0,
+      "scheduled": {
+        "detour": 64,
+        "foil": 16,
+        "target": 112
+      },
+      "unwanted": 0,
+      "warmup": 0,
+      "wrong": 0,
+      "wrong_source": 0
+    }
+  }
+}

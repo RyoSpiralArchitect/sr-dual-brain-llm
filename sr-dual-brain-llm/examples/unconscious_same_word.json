@@ -1,0 +1,284 @@
+{
+  "warmup": {
+    "en": "How deep are coral reefs?",
+    "ja": "雪道はどんな靴がいいかな？"
+  },
+  "detours": {
+    "en": [
+      "How tall can bamboo grow?",
+      "Where do penguins nest?",
+      "What gives orchids their scent?",
+      "Do stingrays migrate?",
+      "Are jackdaws clever?"
+    ],
+    "ja": [
+      "鯉はどれくらい泳ぐの？",
+      "満月の夜は明るいの？",
+      "桑の葉は誰が食べる？",
+      "炬燵は暖かいかな？",
+      "紅葉の季節は短いかな？"
+    ]
+  },
+  "neutral": {
+    "en": "A seamstress folds silk in the loft.",
+    "ja": "茶畑に給水塔があります。"
+  },
+  "scenes": [
+    {
+      "id": "en501",
+      "language": "en",
+      "word": "train",
+      "target": "A conductor on the platform boards a train.",
+      "action": "Can a trainer train a falcon?",
+      "peer": "A train carries mail every Sunday.",
+      "noun": "Does the train run overnight?",
+      "verb": "Can the finalists train abroad?",
+      "clues": [
+        "Where is the conductor now?",
+        "Is the platform slippery?",
+        "Who hired the trainer?",
+        "How fast can a falcon dive?"
+      ]
+    },
+    {
+      "id": "en502",
+      "language": "en",
+      "word": "match",
+      "target": "The striker scores a goal during the match.",
+      "action": "Can a tailor match stripes?",
+      "peer": "The match by the fireplace is damp.",
+      "noun": "When does the match begin?",
+      "verb": "Would a witness match the description?",
+      "clues": [
+        "Was the striker hurt?",
+        "Is that a legal goal?",
+        "Does a tailor mend pockets?",
+        "Do stripes look wider?"
+      ]
+    },
+    {
+      "id": "en503",
+      "language": "en",
+      "word": "tape",
+      "target": "A parcel on the counter is secured with the tape.",
+      "action": "Could a director tape a documentary?",
+      "peer": "The tape contains an interview.",
+      "noun": "Is the tape waterproof?",
+      "verb": "Can a physician tape ankles?",
+      "clues": [
+        "Where did the parcel go?",
+        "Is the counter clean?",
+        "Who is the director?",
+        "When did the documentary air?"
+      ]
+    },
+    {
+      "id": "en504",
+      "language": "en",
+      "word": "board",
+      "target": "The carpenter in the shed buys a board.",
+      "action": "Will tourists board a ferry?",
+      "peer": "The board meets to approve budgets.",
+      "noun": "Can the board bear weight?",
+      "verb": "Could children board a shuttle?",
+      "clues": [
+        "Where does a carpenter work?",
+        "Is the shed secure?",
+        "How many tourists arrived?",
+        "What powers a ferry?"
+      ]
+    },
+    {
+      "id": "en505",
+      "language": "en",
+      "word": "plant",
+      "target": "A terrarium on the shelf contains a plant.",
+      "action": "Will a farmer plant wheat?",
+      "peer": "The plant assembles engines at night.",
+      "noun": "Does the plant tolerate frost?",
+      "verb": "Can volunteers plant shrubs?",
+      "clues": [
+        "What goes in a terrarium?",
+        "Is the shelf stable?",
+        "How experienced is the farmer?",
+        "Is wheat grown locally?"
+      ]
+    },
+    {
+      "id": "en506",
+      "language": "en",
+      "word": "ship",
+      "target": "The captain guides a ship through the strait.",
+      "action": "Can a supplier ship furniture?",
+      "peer": "A ship vanished in the hurricane.",
+      "noun": "Will the ship need fuel?",
+      "verb": "Does the retailer ship books?",
+      "clues": [
+        "Who chose the captain?",
+        "How deep is this strait?",
+        "Can the supplier be trusted?",
+        "Is the furniture wooden?"
+      ]
+    },
+    {
+      "id": "en507",
+      "language": "en",
+      "word": "ring",
+      "target": "A jeweller hides a ring in a casket.",
+      "action": "Can a sexton ring the bell?",
+      "peer": "The ring shines around Saturn.",
+      "noun": "Is the ring engraved?",
+      "verb": "Would a courier ring twice?",
+      "clues": [
+        "Where did the jeweller go?",
+        "How heavy is the casket?",
+        "Who is the sexton?",
+        "Is the bell loud?"
+      ]
+    },
+    {
+      "id": "en508",
+      "language": "en",
+      "word": "seal",
+      "target": "The keeper feeds a seal at the aquarium.",
+      "action": "Can a mason seal a leak?",
+      "peer": "The seal confirms the treaty.",
+      "noun": "Does the seal eat salmon?",
+      "verb": "Could a baker seal a pie?",
+      "clues": [
+        "Is the keeper on leave?",
+        "Can a child visit the aquarium?",
+        "When does the mason arrive?",
+        "Has the leak spread?"
+      ]
+    },
+    {
+      "id": "ja501",
+      "language": "ja",
+      "word": "補修",
+      "target": "温泉の浴室は補修が済みました。",
+      "action": "道路を補修する費用は？",
+      "peer": "劇場の補修が始まりました。",
+      "noun": "補修は何日間だった？",
+      "verb": "雨樋を補修できる？",
+      "clues": [
+        "温泉は熱いですか？",
+        "浴室は広いほう？",
+        "道路は混んでる？",
+        "費用は高額ですか？"
+      ]
+    },
+    {
+      "id": "ja502",
+      "language": "ja",
+      "word": "測定",
+      "target": "衛星から氷河の測定を行います。",
+      "action": "身長を測定する器具は？",
+      "peer": "騒音の測定は来週です。",
+      "noun": "測定は正確だった？",
+      "verb": "湿度を測定するのかな？",
+      "clues": [
+        "衛星は地球を回るの？",
+        "氷河は動くのかな？",
+        "身長は伸びる？",
+        "器具は精密かな？"
+      ]
+    },
+    {
+      "id": "ja503",
+      "language": "ja",
+      "word": "発行",
+      "target": "学校では新聞の発行を急いでいます。",
+      "action": "旅券を発行する窓口は？",
+      "peer": "証券の発行を予定しています。",
+      "noun": "発行は月曜になる？",
+      "verb": "領収書を発行できますか？",
+      "clues": [
+        "学校は近いの？",
+        "新聞は厚いかな？",
+        "旅券の期限は？",
+        "窓口は何時までですか？"
+      ]
+    },
+    {
+      "id": "ja504",
+      "language": "ja",
+      "word": "調整",
+      "target": "職人は時計の調整を終えました。",
+      "action": "音量を調整する装置は？",
+      "peer": "日程の調整が遅れています。",
+      "noun": "調整は難しかった？",
+      "verb": "照明を調整した？",
+      "clues": [
+        "職人は何人いるのかな？",
+        "時計は壁にある？",
+        "音量は十分？",
+        "装置は新品かな？"
+      ]
+    },
+    {
+      "id": "ja505",
+      "language": "ja",
+      "word": "搬送",
+      "target": "救急隊が患者の搬送を担当します。",
+      "action": "木材を搬送する経路は？",
+      "peer": "空港で荷物の搬送が始まります。",
+      "noun": "搬送は無事に終わった？",
+      "verb": "廃棄物を搬送するの？",
+      "clues": [
+        "救急隊は到着した？",
+        "患者は元気ですか？",
+        "木材は乾燥してる？",
+        "経路は複雑かな？"
+      ]
+    },
+    {
+      "id": "ja506",
+      "language": "ja",
+      "word": "印刷",
+      "target": "図書館は目録の印刷を頼みました。",
+      "action": "写真を印刷する用紙は？",
+      "peer": "店舗は広告の印刷を始めました。",
+      "noun": "印刷は両面かな？",
+      "verb": "名刺を印刷できる？",
+      "clues": [
+        "図書館は駅の隣？",
+        "目録は長いの？",
+        "写真は鮮明？",
+        "用紙は白いですか？"
+      ]
+    },
+    {
+      "id": "ja507",
+      "language": "ja",
+      "word": "検査",
+      "target": "病院で血液の検査を受けました。",
+      "action": "橋梁を検査する資格は？",
+      "peer": "工場の検査は毎年あります。",
+      "noun": "検査の結果が出た？",
+      "verb": "船体を検査したの？",
+      "clues": [
+        "病院は何階建てかな？",
+        "血液は赤い？",
+        "橋梁は丈夫ですか？",
+        "資格を取るには？"
+      ]
+    },
+    {
+      "id": "ja508",
+      "language": "ja",
+      "word": "研究",
+      "target": "大学で昆虫の研究をしています。",
+      "action": "宇宙を研究する団体は？",
+      "peer": "古文書の研究が進んでいます。",
+      "noun": "研究が話題になった理由は？",
+      "verb": "地層を研究していますか？",
+      "clues": [
+        "大学は坂の上だった？",
+        "昆虫は眠りますか？",
+        "宇宙は広いの？",
+        "団体には何人いるの？"
+      ]
+    }
+  ]
+}

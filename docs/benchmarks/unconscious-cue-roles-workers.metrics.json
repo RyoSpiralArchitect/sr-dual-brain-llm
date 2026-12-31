@@ -1,0 +1,2148 @@
+{
+  "checks": {
+    "boundaries_boundaries": true,
+    "boundaries_forms": true,
+    "boundaries_repeat": true,
+    "boundaries_seeds": true,
+    "direct_boundaries": true,
+    "direct_forms": true,
+    "direct_length": true,
+    "direct_repeat": true,
+    "direct_seeds": true,
+    "direct_speaker": true,
+    "extra_boundaries": true,
+    "extra_forms": true,
+    "extra_length": true,
+    "extra_repeat": true,
+    "extra_seeds": true,
+    "extra_speaker": true,
+    "speech_boundaries": true,
+    "speech_forms": true,
+    "speech_repeat": true,
+    "speech_seeds": true,
+    "speech_speaker": true,
+    "worker_boundaries": true,
+    "worker_forms": true,
+    "worker_length": true,
+    "worker_repeat": true,
+    "worker_seeds": true,
+    "worker_speaker": true
+  },
+  "panels": {
+    "boundaries": {
+      "boundaries_to_forms": {
+        "after_divergence": 0,
+        "changed_plans": 2,
+        "dropped": 0,
+        "gains": 1,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "forms_to_repeat": {
+        "after_divergence": 0,
+        "changed_plans": 0,
+        "dropped": 0,
+        "gains": 0,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "speech_to_boundaries": {
+        "after_divergence": 18,
+        "changed_plans": 194,
+        "dropped": 0,
+        "gains": 97,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "summary": {
+        "boundaries": {
+          "assigned": 256,
+          "clean_by_probe": {
+            "authored": 16,
+            "close": 15,
+            "defer": 16,
+            "detail": 16,
+            "fact": 16,
+            "keep": 16,
+            "missing": 16,
+            "only_quote": 16,
+            "only_report": 16,
+            "override": 16,
+            "reported": 16,
+            "resume": 16,
+            "speaker_defers": 16,
+            "speaker_keeps": 16,
+            "switch": 16,
+            "withdrawn": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 255,
+            "consults": 1152,
+            "disagreements": 0,
+            "emerged_clean": 255,
+            "negative": 128,
+            "planned_clean": 255,
+            "repeat": 0,
+            "turns": 1152,
+            "unexpected": 1
+          },
+          "digests": [
+            "abbf8d1a2b15a339be1f6c232ae62a0b41f40b203bb30e46bd4af2259d0c6725",
+            "abbf8d1a2b15a339be1f6c232ae62a0b41f40b203bb30e46bd4af2259d0c6725"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 127,
+              "delivered": 64,
+              "observed": 128,
+              "scheduled": 64
+            },
+            "ja": {
+              "clean": 128,
+              "delivered": 64,
+              "observed": 128,
+              "scheduled": 64
+            }
+          },
+          "observed": 256,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 128,
+            "emerged": 128,
+            "planned": 128,
+            "wanted": 128
+          }
+        },
+        "forms": {
+          "assigned": 256,
+          "clean_by_probe": {
+            "authored": 16,
+            "close": 16,
+            "defer": 16,
+            "detail": 16,
+            "fact": 16,
+            "keep": 16,
+            "missing": 16,
+            "only_quote": 16,
+            "only_report": 16,
+            "override": 16,
+            "reported": 16,
+            "resume": 16,
+            "speaker_defers": 16,
+            "speaker_keeps": 16,
+            "switch": 16,
+            "withdrawn": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 256,
+            "consults": 1152,
+            "disagreements": 0,
+            "emerged_clean": 256,
+            "negative": 128,
+            "planned_clean": 256,
+            "repeat": 0,
+            "turns": 1152,
+            "unexpected": 0
+          },
+          "digests": [
+            "abac7c5fc22eb37c2dc3e62b080bf3bf9ccfedb4f0a6c453f75ad8cfc1f1c6ef",
+            "abac7c5fc22eb37c2dc3e62b080bf3bf9ccfedb4f0a6c453f75ad8cfc1f1c6ef"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 128,
+              "delivered": 64,
+              "observed": 128,
+              "scheduled": 64
+            },
+            "ja": {
+              "clean": 128,
+              "delivered": 64,
+              "observed": 128,
+              "scheduled": 64
+            }
+          },
+          "observed": 256,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 128,
+            "emerged": 128,
+            "planned": 128,
+            "wanted": 128
+          }
+        },
+        "repeat": {
+          "assigned": 256,
+          "clean_by_probe": {
+            "authored": 16,
+            "close": 16,
+            "defer": 16,
+            "detail": 16,
+            "fact": 16,
+            "keep": 16,
+            "missing": 16,
+            "only_quote": 16,
+            "only_report": 16,
+            "override": 16,
+            "reported": 16,
+            "resume": 16,
+            "speaker_defers": 16,
+            "speaker_keeps": 16,
+            "switch": 16,
+            "withdrawn": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 256,
+            "consults": 1152,
+            "disagreements": 0,
+            "emerged_clean": 256,
+            "negative": 128,
+            "planned_clean": 256,
+            "repeat": 0,
+            "turns": 1152,
+            "unexpected": 0
+          },
+          "digests": [
+            "abac7c5fc22eb37c2dc3e62b080bf3bf9ccfedb4f0a6c453f75ad8cfc1f1c6ef",
+            "abac7c5fc22eb37c2dc3e62b080bf3bf9ccfedb4f0a6c453f75ad8cfc1f1c6ef"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 128,
+              "delivered": 64,
+              "observed": 128,
+              "scheduled": 64
+            },
+            "ja": {
+              "clean": 128,
+              "delivered": 64,
+              "observed": 128,
+              "scheduled": 64
+            }
+          },
+          "observed": 256,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 128,
+            "emerged": 128,
+            "planned": 128,
+            "wanted": 128
+          }
+        },
+        "speech": {
+          "assigned": 256,
+          "clean_by_probe": {
+            "authored": 16,
+            "close": 12,
+            "defer": 3,
+            "detail": 16,
+            "fact": 10,
+            "keep": 3,
+            "missing": 16,
+            "only_quote": 16,
+            "only_report": 7,
+            "override": 3,
+            "reported": 5,
+            "resume": 15,
+            "speaker_defers": 16,
+            "speaker_keeps": 3,
+            "switch": 14,
+            "withdrawn": 3
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 158,
+            "consults": 1152,
+            "disagreements": 0,
+            "emerged_clean": 158,
+            "negative": 128,
+            "planned_clean": 158,
+            "repeat": 0,
+            "turns": 1152,
+            "unexpected": 48
+          },
+          "digests": [
+            "dfa0b1cff519b984795052dae0f8ca3bc86df982cd371744226edf9e7e46b057",
+            "dfa0b1cff519b984795052dae0f8ca3bc86df982cd371744226edf9e7e46b057"
+          ],
+          "failures": {
+            "foil_not_selected": 3,
+            "target_not_selected": 56
+          },
+          "languages": {
+            "en": {
+              "clean": 85,
+              "delivered": 39,
+              "observed": 128,
+              "scheduled": 64
+            },
+            "ja": {
+              "clean": 73,
+              "delivered": 30,
+              "observed": 128,
+              "scheduled": 64
+            }
+          },
+          "observed": 256,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 69,
+            "emerged": 69,
+            "planned": 69,
+            "wanted": 128
+          }
+        }
+      }
+    },
+    "direct": {
+      "boundaries_to_forms": {
+        "after_divergence": 0,
+        "changed_plans": 0,
+        "dropped": 0,
+        "gains": 0,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "compact_to_speech": {
+        "after_divergence": 0,
+        "changed_plans": 0,
+        "dropped": 0,
+        "gains": 0,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "direction_to_compact": {
+        "after_divergence": 0,
+        "changed_plans": 0,
+        "dropped": 0,
+        "gains": 73,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "forms_to_repeat": {
+        "after_divergence": 0,
+        "changed_plans": 0,
+        "dropped": 0,
+        "gains": 0,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "speech_to_boundaries": {
+        "after_divergence": 0,
+        "changed_plans": 0,
+        "dropped": 0,
+        "gains": 0,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "summary": {
+        "boundaries": {
+          "assigned": 256,
+          "clean_by_probe": {
+            "absent_a": 16,
+            "absent_b": 16,
+            "both_ab": 16,
+            "both_ba": 16,
+            "choice": 16,
+            "exact_a": 16,
+            "exact_b": 16,
+            "flipped": 16,
+            "forward": 16,
+            "fragment": 16,
+            "inverse": 16,
+            "only_a": 16,
+            "only_b": 16,
+            "spent_a": 16,
+            "spent_b": 16,
+            "variant": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 256,
+            "consults": 1152,
+            "disagreements": 0,
+            "emerged_clean": 256,
+            "negative": 64,
+            "planned_clean": 256,
+            "repeat": 0,
+            "turns": 1152,
+            "unexpected": 0
+          },
+          "digests": [
+            "0cd29c11b21ff591b07520947c739795a1762a8583f46c48affc4e8887ee6cd5",
+            "0cd29c11b21ff591b07520947c739795a1762a8583f46c48affc4e8887ee6cd5"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 128,
+              "delivered": 112,
+              "observed": 128,
+              "scheduled": 112
+            },
+            "ja": {
+              "clean": 128,
+              "delivered": 112,
+              "observed": 128,
+              "scheduled": 112
+            }
+          },
+          "observed": 256,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 224,
+            "emerged": 224,
+            "planned": 224,
+            "wanted": 224
+          }
+        },
+        "compact": {
+          "assigned": 256,
+          "clean_by_probe": {
+            "absent_a": 16,
+            "absent_b": 16,
+            "both_ab": 16,
+            "both_ba": 16,
+            "choice": 16,
+            "exact_a": 16,
+            "exact_b": 16,
+            "flipped": 16,
+            "forward": 16,
+            "fragment": 16,
+            "inverse": 16,
+            "only_a": 16,
+            "only_b": 16,
+            "spent_a": 16,
+            "spent_b": 16,
+            "variant": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 256,
+            "consults": 1152,
+            "disagreements": 0,
+            "emerged_clean": 256,
+            "negative": 64,
+            "planned_clean": 256,
+            "repeat": 0,
+            "turns": 1152,
+            "unexpected": 0
+          },
+          "digests": [
+            "0cd29c11b21ff591b07520947c739795a1762a8583f46c48affc4e8887ee6cd5",
+            "0cd29c11b21ff591b07520947c739795a1762a8583f46c48affc4e8887ee6cd5"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 128,
+              "delivered": 112,
+              "observed": 128,
+              "scheduled": 112
+            },
+            "ja": {
+              "clean": 128,
+              "delivered": 112,
+              "observed": 128,
+              "scheduled": 112
+            }
+          },
+          "observed": 256,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 224,
+            "emerged": 224,
+            "planned": 224,
+            "wanted": 224
+          }
+        },
+        "direction": {
+          "assigned": 256,
+          "clean_by_probe": {
+            "absent_a": 16,
+            "absent_b": 16,
+            "both_ab": 10,
+            "both_ba": 10,
+            "choice": 16,
+            "exact_a": 8,
+            "exact_b": 8,
+            "flipped": 11,
+            "forward": 10,
+            "fragment": 16,
+            "inverse": 10,
+            "only_a": 10,
+            "only_b": 10,
+            "spent_a": 10,
+            "spent_b": 10,
+            "variant": 12
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 183,
+            "consults": 1152,
+            "disagreements": 0,
+            "emerged_clean": 183,
+            "negative": 64,
+            "planned_clean": 256,
+            "repeat": 0,
+            "turns": 1152,
+            "unexpected": 0
+          },
+          "digests": [
+            "d4f0a5a970db284234d095de112e3c71580f9fb8c113c5c2cb8271364ce0a094",
+            "d4f0a5a970db284234d095de112e3c71580f9fb8c113c5c2cb8271364ce0a094"
+          ],
+          "failures": {
+            "foil_evidence_support_not_approved": 43,
+            "target_evidence_support_not_approved": 42
+          },
+          "languages": {
+            "en": {
+              "clean": 128,
+              "delivered": 112,
+              "observed": 128,
+              "scheduled": 112
+            },
+            "ja": {
+              "clean": 55,
+              "delivered": 27,
+              "observed": 128,
+              "scheduled": 112
+            }
+          },
+          "observed": 256,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 139,
+            "emerged": 139,
+            "planned": 224,
+            "wanted": 224
+          }
+        },
+        "forms": {
+          "assigned": 256,
+          "clean_by_probe": {
+            "absent_a": 16,
+            "absent_b": 16,
+            "both_ab": 16,
+            "both_ba": 16,
+            "choice": 16,
+            "exact_a": 16,
+            "exact_b": 16,
+            "flipped": 16,
+            "forward": 16,
+            "fragment": 16,
+            "inverse": 16,
+            "only_a": 16,
+            "only_b": 16,
+            "spent_a": 16,
+            "spent_b": 16,
+            "variant": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 256,
+            "consults": 1152,
+            "disagreements": 0,
+            "emerged_clean": 256,
+            "negative": 64,
+            "planned_clean": 256,
+            "repeat": 0,
+            "turns": 1152,
+            "unexpected": 0
+          },
+          "digests": [
+            "0cd29c11b21ff591b07520947c739795a1762a8583f46c48affc4e8887ee6cd5",
+            "0cd29c11b21ff591b07520947c739795a1762a8583f46c48affc4e8887ee6cd5"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 128,
+              "delivered": 112,
+              "observed": 128,
+              "scheduled": 112
+            },
+            "ja": {
+              "clean": 128,
+              "delivered": 112,
+              "observed": 128,
+              "scheduled": 112
+            }
+          },
+          "observed": 256,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 224,
+            "emerged": 224,
+            "planned": 224,
+            "wanted": 224
+          }
+        },
+        "repair": {
+          "assigned": 256,
+          "clean_by_probe": {
+            "absent_a": 6,
+            "absent_b": 6,
+            "both_ab": 0,
+            "both_ba": 0,
+            "choice": 16,
+            "exact_a": 8,
+            "exact_b": 8,
+            "flipped": 0,
+            "forward": 0,
+            "fragment": 16,
+            "inverse": 0,
+            "only_a": 10,
+            "only_b": 10,
+            "spent_a": 0,
+            "spent_b": 0,
+            "variant": 0
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 80,
+            "consults": 1152,
+            "disagreements": 0,
+            "emerged_clean": 80,
+            "negative": 64,
+            "planned_clean": 96,
+            "repeat": 0,
+            "turns": 1152,
+            "unexpected": 20
+          },
+          "digests": [
+            "7f9b796a97282a6bb4f151c6eb04e23d75d9c969f23011261aaeab492502bd21",
+            "7f9b796a97282a6bb4f151c6eb04e23d75d9c969f23011261aaeab492502bd21"
+          ],
+          "failures": {
+            "foil_evidence_support_not_approved": 14,
+            "foil_not_selected": 80,
+            "target_evidence_support_not_approved": 14,
+            "target_not_selected": 80
+          },
+          "languages": {
+            "en": {
+              "clean": 48,
+              "delivered": 32,
+              "observed": 128,
+              "scheduled": 112
+            },
+            "ja": {
+              "clean": 32,
+              "delivered": 4,
+              "observed": 128,
+              "scheduled": 112
+            }
+          },
+          "observed": 256,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 36,
+            "emerged": 36,
+            "planned": 64,
+            "wanted": 224
+          }
+        },
+        "repeat": {
+          "assigned": 256,
+          "clean_by_probe": {
+            "absent_a": 16,
+            "absent_b": 16,
+            "both_ab": 16,
+            "both_ba": 16,
+            "choice": 16,
+            "exact_a": 16,
+            "exact_b": 16,
+            "flipped": 16,
+            "forward": 16,
+            "fragment": 16,
+            "inverse": 16,
+            "only_a": 16,
+            "only_b": 16,
+            "spent_a": 16,
+            "spent_b": 16,
+            "variant": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 256,
+            "consults": 1152,
+            "disagreements": 0,
+            "emerged_clean": 256,
+            "negative": 64,
+            "planned_clean": 256,
+            "repeat": 0,
+            "turns": 1152,
+            "unexpected": 0
+          },
+          "digests": [
+            "0cd29c11b21ff591b07520947c739795a1762a8583f46c48affc4e8887ee6cd5",
+            "0cd29c11b21ff591b07520947c739795a1762a8583f46c48affc4e8887ee6cd5"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 128,
+              "delivered": 112,
+              "observed": 128,
+              "scheduled": 112
+            },
+            "ja": {
+              "clean": 128,
+              "delivered": 112,
+              "observed": 128,
+              "scheduled": 112
+            }
+          },
+          "observed": 256,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 224,
+            "emerged": 224,
+            "planned": 224,
+            "wanted": 224
+          }
+        },
+        "speech": {
+          "assigned": 256,
+          "clean_by_probe": {
+            "absent_a": 16,
+            "absent_b": 16,
+            "both_ab": 16,
+            "both_ba": 16,
+            "choice": 16,
+            "exact_a": 16,
+            "exact_b": 16,
+            "flipped": 16,
+            "forward": 16,
+            "fragment": 16,
+            "inverse": 16,
+            "only_a": 16,
+            "only_b": 16,
+            "spent_a": 16,
+            "spent_b": 16,
+            "variant": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 256,
+            "consults": 1152,
+            "disagreements": 0,
+            "emerged_clean": 256,
+            "negative": 64,
+            "planned_clean": 256,
+            "repeat": 0,
+            "turns": 1152,
+            "unexpected": 0
+          },
+          "digests": [
+            "0cd29c11b21ff591b07520947c739795a1762a8583f46c48affc4e8887ee6cd5",
+            "0cd29c11b21ff591b07520947c739795a1762a8583f46c48affc4e8887ee6cd5"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 128,
+              "delivered": 112,
+              "observed": 128,
+              "scheduled": 112
+            },
+            "ja": {
+              "clean": 128,
+              "delivered": 112,
+              "observed": 128,
+              "scheduled": 112
+            }
+          },
+          "observed": 256,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 224,
+            "emerged": 224,
+            "planned": 224,
+            "wanted": 224
+          }
+        }
+      }
+    },
+    "extra": {
+      "boundaries_to_forms": {
+        "after_divergence": 0,
+        "changed_plans": 0,
+        "dropped": 0,
+        "gains": 0,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "compact_to_speech": {
+        "after_divergence": 0,
+        "changed_plans": 0,
+        "dropped": 0,
+        "gains": 0,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "direction_to_compact": {
+        "after_divergence": 0,
+        "changed_plans": 0,
+        "dropped": 0,
+        "gains": 20,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "forms_to_repeat": {
+        "after_divergence": 0,
+        "changed_plans": 0,
+        "dropped": 0,
+        "gains": 0,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "speech_to_boundaries": {
+        "after_divergence": 0,
+        "changed_plans": 0,
+        "dropped": 0,
+        "gains": 0,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "summary": {
+        "boundaries": {
+          "assigned": 56,
+          "clean_by_probe": {
+            "absent": 8,
+            "both": 8,
+            "control": 8,
+            "forward": 8,
+            "fragment": 8,
+            "inverse": 8,
+            "literal": 8
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 56,
+            "consults": 240,
+            "disagreements": 0,
+            "emerged_clean": 56,
+            "negative": 24,
+            "planned_clean": 56,
+            "repeat": 0,
+            "turns": 240,
+            "unexpected": 0
+          },
+          "digests": [
+            "74351eaa30b0aec1a9943c83e2d75d0bbc4e39443482d89e41a44386635347b3",
+            "74351eaa30b0aec1a9943c83e2d75d0bbc4e39443482d89e41a44386635347b3"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 28,
+              "delivered": 20,
+              "observed": 28,
+              "scheduled": 20
+            },
+            "ja": {
+              "clean": 28,
+              "delivered": 20,
+              "observed": 28,
+              "scheduled": 20
+            }
+          },
+          "observed": 56,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 40,
+            "emerged": 40,
+            "planned": 40,
+            "wanted": 40
+          }
+        },
+        "compact": {
+          "assigned": 56,
+          "clean_by_probe": {
+            "absent": 8,
+            "both": 8,
+            "control": 8,
+            "forward": 8,
+            "fragment": 8,
+            "inverse": 8,
+            "literal": 8
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 56,
+            "consults": 240,
+            "disagreements": 0,
+            "emerged_clean": 56,
+            "negative": 24,
+            "planned_clean": 56,
+            "repeat": 0,
+            "turns": 240,
+            "unexpected": 0
+          },
+          "digests": [
+            "74351eaa30b0aec1a9943c83e2d75d0bbc4e39443482d89e41a44386635347b3",
+            "74351eaa30b0aec1a9943c83e2d75d0bbc4e39443482d89e41a44386635347b3"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 28,
+              "delivered": 20,
+              "observed": 28,
+              "scheduled": 20
+            },
+            "ja": {
+              "clean": 28,
+              "delivered": 20,
+              "observed": 28,
+              "scheduled": 20
+            }
+          },
+          "observed": 56,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 40,
+            "emerged": 40,
+            "planned": 40,
+            "wanted": 40
+          }
+        },
+        "direction": {
+          "assigned": 56,
+          "clean_by_probe": {
+            "absent": 8,
+            "both": 4,
+            "control": 8,
+            "forward": 4,
+            "fragment": 8,
+            "inverse": 4,
+            "literal": 0
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 36,
+            "consults": 240,
+            "disagreements": 0,
+            "emerged_clean": 36,
+            "negative": 24,
+            "planned_clean": 56,
+            "repeat": 0,
+            "turns": 240,
+            "unexpected": 0
+          },
+          "digests": [
+            "5aa332b2b693a515a7c05f24fbfb95e69c6f55373a0de464ed083ad15528f226",
+            "5aa332b2b693a515a7c05f24fbfb95e69c6f55373a0de464ed083ad15528f226"
+          ],
+          "failures": {
+            "foil_evidence_support_not_approved": 8,
+            "target_evidence_support_not_approved": 16
+          },
+          "languages": {
+            "en": {
+              "clean": 24,
+              "delivered": 16,
+              "observed": 28,
+              "scheduled": 20
+            },
+            "ja": {
+              "clean": 12,
+              "delivered": 0,
+              "observed": 28,
+              "scheduled": 20
+            }
+          },
+          "observed": 56,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 16,
+            "emerged": 16,
+            "planned": 40,
+            "wanted": 40
+          }
+        },
+        "forms": {
+          "assigned": 56,
+          "clean_by_probe": {
+            "absent": 8,
+            "both": 8,
+            "control": 8,
+            "forward": 8,
+            "fragment": 8,
+            "inverse": 8,
+            "literal": 8
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 56,
+            "consults": 240,
+            "disagreements": 0,
+            "emerged_clean": 56,
+            "negative": 24,
+            "planned_clean": 56,
+            "repeat": 0,
+            "turns": 240,
+            "unexpected": 0
+          },
+          "digests": [
+            "74351eaa30b0aec1a9943c83e2d75d0bbc4e39443482d89e41a44386635347b3",
+            "74351eaa30b0aec1a9943c83e2d75d0bbc4e39443482d89e41a44386635347b3"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 28,
+              "delivered": 20,
+              "observed": 28,
+              "scheduled": 20
+            },
+            "ja": {
+              "clean": 28,
+              "delivered": 20,
+              "observed": 28,
+              "scheduled": 20
+            }
+          },
+          "observed": 56,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 40,
+            "emerged": 40,
+            "planned": 40,
+            "wanted": 40
+          }
+        },
+        "repeat": {
+          "assigned": 56,
+          "clean_by_probe": {
+            "absent": 8,
+            "both": 8,
+            "control": 8,
+            "forward": 8,
+            "fragment": 8,
+            "inverse": 8,
+            "literal": 8
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 56,
+            "consults": 240,
+            "disagreements": 0,
+            "emerged_clean": 56,
+            "negative": 24,
+            "planned_clean": 56,
+            "repeat": 0,
+            "turns": 240,
+            "unexpected": 0
+          },
+          "digests": [
+            "74351eaa30b0aec1a9943c83e2d75d0bbc4e39443482d89e41a44386635347b3",
+            "74351eaa30b0aec1a9943c83e2d75d0bbc4e39443482d89e41a44386635347b3"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 28,
+              "delivered": 20,
+              "observed": 28,
+              "scheduled": 20
+            },
+            "ja": {
+              "clean": 28,
+              "delivered": 20,
+              "observed": 28,
+              "scheduled": 20
+            }
+          },
+          "observed": 56,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 40,
+            "emerged": 40,
+            "planned": 40,
+            "wanted": 40
+          }
+        },
+        "speech": {
+          "assigned": 56,
+          "clean_by_probe": {
+            "absent": 8,
+            "both": 8,
+            "control": 8,
+            "forward": 8,
+            "fragment": 8,
+            "inverse": 8,
+            "literal": 8
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 56,
+            "consults": 240,
+            "disagreements": 0,
+            "emerged_clean": 56,
+            "negative": 24,
+            "planned_clean": 56,
+            "repeat": 0,
+            "turns": 240,
+            "unexpected": 0
+          },
+          "digests": [
+            "74351eaa30b0aec1a9943c83e2d75d0bbc4e39443482d89e41a44386635347b3",
+            "74351eaa30b0aec1a9943c83e2d75d0bbc4e39443482d89e41a44386635347b3"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 28,
+              "delivered": 20,
+              "observed": 28,
+              "scheduled": 20
+            },
+            "ja": {
+              "clean": 28,
+              "delivered": 20,
+              "observed": 28,
+              "scheduled": 20
+            }
+          },
+          "observed": 56,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 40,
+            "emerged": 40,
+            "planned": 40,
+            "wanted": 40
+          }
+        }
+      }
+    },
+    "speech": {
+      "boundaries_to_forms": {
+        "after_divergence": 0,
+        "changed_plans": 0,
+        "dropped": 0,
+        "gains": 0,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "compact_to_speech": {
+        "after_divergence": 28,
+        "changed_plans": 322,
+        "dropped": 0,
+        "gains": 161,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "forms_to_repeat": {
+        "after_divergence": 0,
+        "changed_plans": 0,
+        "dropped": 0,
+        "gains": 0,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "speech_to_boundaries": {
+        "after_divergence": 4,
+        "changed_plans": 32,
+        "dropped": 0,
+        "gains": 16,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "summary": {
+        "boundaries": {
+          "assigned": 256,
+          "clean_by_probe": {
+            "authored": 16,
+            "close": 16,
+            "defer": 16,
+            "detail": 16,
+            "fact": 16,
+            "keep": 16,
+            "missing": 16,
+            "only_quote": 16,
+            "only_report": 16,
+            "override": 16,
+            "reported": 16,
+            "resume": 16,
+            "speaker_defers": 16,
+            "speaker_keeps": 16,
+            "switch": 16,
+            "withdrawn": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 256,
+            "consults": 1152,
+            "disagreements": 0,
+            "emerged_clean": 256,
+            "negative": 128,
+            "planned_clean": 256,
+            "repeat": 0,
+            "turns": 1152,
+            "unexpected": 0
+          },
+          "digests": [
+            "9db06f539ad6f53b1aaaade0345eec13d00f4e697a92bda591384f768e1e9ef8",
+            "9db06f539ad6f53b1aaaade0345eec13d00f4e697a92bda591384f768e1e9ef8"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 128,
+              "delivered": 64,
+              "observed": 128,
+              "scheduled": 64
+            },
+            "ja": {
+              "clean": 128,
+              "delivered": 64,
+              "observed": 128,
+              "scheduled": 64
+            }
+          },
+          "observed": 256,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 128,
+            "emerged": 128,
+            "planned": 128,
+            "wanted": 128
+          }
+        },
+        "compact": {
+          "assigned": 256,
+          "clean_by_probe": {
+            "authored": 2,
+            "close": 0,
+            "defer": 0,
+            "detail": 15,
+            "fact": 14,
+            "keep": 0,
+            "missing": 16,
+            "only_quote": 16,
+            "only_report": 0,
+            "override": 0,
+            "reported": 0,
+            "resume": 0,
+            "speaker_defers": 16,
+            "speaker_keeps": 0,
+            "switch": 0,
+            "withdrawn": 0
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 79,
+            "consults": 1152,
+            "disagreements": 0,
+            "emerged_clean": 79,
+            "negative": 128,
+            "planned_clean": 79,
+            "repeat": 0,
+            "turns": 1152,
+            "unexpected": 94
+          },
+          "digests": [
+            "23b0c9eee77cbe0d153f5dda6a2ab8a2d4dee23cb194d702b2da1987afcf8878",
+            "23b0c9eee77cbe0d153f5dda6a2ab8a2d4dee23cb194d702b2da1987afcf8878"
+          ],
+          "failures": {
+            "foil_not_selected": 33,
+            "target_not_selected": 66
+          },
+          "languages": {
+            "en": {
+              "clean": 41,
+              "delivered": 16,
+              "observed": 128,
+              "scheduled": 64
+            },
+            "ja": {
+              "clean": 38,
+              "delivered": 13,
+              "observed": 128,
+              "scheduled": 64
+            }
+          },
+          "observed": 256,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 29,
+            "emerged": 29,
+            "planned": 29,
+            "wanted": 128
+          }
+        },
+        "forms": {
+          "assigned": 256,
+          "clean_by_probe": {
+            "authored": 16,
+            "close": 16,
+            "defer": 16,
+            "detail": 16,
+            "fact": 16,
+            "keep": 16,
+            "missing": 16,
+            "only_quote": 16,
+            "only_report": 16,
+            "override": 16,
+            "reported": 16,
+            "resume": 16,
+            "speaker_defers": 16,
+            "speaker_keeps": 16,
+            "switch": 16,
+            "withdrawn": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 256,
+            "consults": 1152,
+            "disagreements": 0,
+            "emerged_clean": 256,
+            "negative": 128,
+            "planned_clean": 256,
+            "repeat": 0,
+            "turns": 1152,
+            "unexpected": 0
+          },
+          "digests": [
+            "9db06f539ad6f53b1aaaade0345eec13d00f4e697a92bda591384f768e1e9ef8",
+            "9db06f539ad6f53b1aaaade0345eec13d00f4e697a92bda591384f768e1e9ef8"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 128,
+              "delivered": 64,
+              "observed": 128,
+              "scheduled": 64
+            },
+            "ja": {
+              "clean": 128,
+              "delivered": 64,
+              "observed": 128,
+              "scheduled": 64
+            }
+          },
+          "observed": 256,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 128,
+            "emerged": 128,
+            "planned": 128,
+            "wanted": 128
+          }
+        },
+        "repeat": {
+          "assigned": 256,
+          "clean_by_probe": {
+            "authored": 16,
+            "close": 16,
+            "defer": 16,
+            "detail": 16,
+            "fact": 16,
+            "keep": 16,
+            "missing": 16,
+            "only_quote": 16,
+            "only_report": 16,
+            "override": 16,
+            "reported": 16,
+            "resume": 16,
+            "speaker_defers": 16,
+            "speaker_keeps": 16,
+            "switch": 16,
+            "withdrawn": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 256,
+            "consults": 1152,
+            "disagreements": 0,
+            "emerged_clean": 256,
+            "negative": 128,
+            "planned_clean": 256,
+            "repeat": 0,
+            "turns": 1152,
+            "unexpected": 0
+          },
+          "digests": [
+            "9db06f539ad6f53b1aaaade0345eec13d00f4e697a92bda591384f768e1e9ef8",
+            "9db06f539ad6f53b1aaaade0345eec13d00f4e697a92bda591384f768e1e9ef8"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 128,
+              "delivered": 64,
+              "observed": 128,
+              "scheduled": 64
+            },
+            "ja": {
+              "clean": 128,
+              "delivered": 64,
+              "observed": 128,
+              "scheduled": 64
+            }
+          },
+          "observed": 256,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 128,
+            "emerged": 128,
+            "planned": 128,
+            "wanted": 128
+          }
+        },
+        "speech": {
+          "assigned": 256,
+          "clean_by_probe": {
+            "authored": 10,
+            "close": 16,
+            "defer": 16,
+            "detail": 16,
+            "fact": 16,
+            "keep": 14,
+            "missing": 16,
+            "only_quote": 16,
+            "only_report": 14,
+            "override": 14,
+            "reported": 14,
+            "resume": 16,
+            "speaker_defers": 16,
+            "speaker_keeps": 14,
+            "switch": 16,
+            "withdrawn": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 240,
+            "consults": 1152,
+            "disagreements": 0,
+            "emerged_clean": 240,
+            "negative": 128,
+            "planned_clean": 240,
+            "repeat": 0,
+            "turns": 1152,
+            "unexpected": 10
+          },
+          "digests": [
+            "089f400f8659556aef4fd75a3613e9e784bdadf0e2db8d7e726998ebbab92d5e",
+            "089f400f8659556aef4fd75a3613e9e784bdadf0e2db8d7e726998ebbab92d5e"
+          ],
+          "failures": {
+            "target_not_selected": 8
+          },
+          "languages": {
+            "en": {
+              "clean": 120,
+              "delivered": 60,
+              "observed": 128,
+              "scheduled": 64
+            },
+            "ja": {
+              "clean": 120,
+              "delivered": 60,
+              "observed": 128,
+              "scheduled": 64
+            }
+          },
+          "observed": 256,
+          "repeatable": true,
+          "scheduled": {
+            "delivered": 120,
+            "emerged": 120,
+            "planned": 120,
+            "wanted": 128
+          }
+        }
+      }
+    },
+    "worker": {
+      "boundaries_to_forms": {
+        "after_divergence": 0,
+        "changed_plans": 0,
+        "dropped": 0,
+        "gains": 0,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "compact_to_speech": {
+        "after_divergence": 0,
+        "changed_plans": 0,
+        "dropped": 0,
+        "gains": 0,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "direction_to_compact": {
+        "after_divergence": 0,
+        "changed_plans": 0,
+        "dropped": 0,
+        "gains": 47,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "forms_to_repeat": {
+        "after_divergence": 0,
+        "changed_plans": 0,
+        "dropped": 0,
+        "gains": 0,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "speech_to_boundaries": {
+        "after_divergence": 0,
+        "changed_plans": 0,
+        "dropped": 0,
+        "gains": 0,
+        "losses": 0,
+        "new_exposures": 0
+      },
+      "summary": {
+        "baseline": {
+          "assigned": 160,
+          "clean_by_probe": {
+            "aside": 4,
+            "authored": 0,
+            "both": 0,
+            "both_referent": 0,
+            "category": 0,
+            "referent": 0,
+            "reversed": 11,
+            "reversed_referent": 11,
+            "switch": 8,
+            "withdraw": 11
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 45,
+            "consults": 1694,
+            "disagreements": 0,
+            "emerged_clean": 45,
+            "negative": 33,
+            "planned_clean": 51,
+            "repeat": 0,
+            "turns": 1694,
+            "unexpected": 0
+          },
+          "digests": [
+            "8f020b661e46fd572cdc0014a058806c83c78b77e0323d307e40c2811952d179",
+            "8f020b661e46fd572cdc0014a058806c83c78b77e0323d307e40c2811952d179"
+          ],
+          "failures": {
+            "detour_evidence_support_not_approved": 9,
+            "detour_not_selected": 8,
+            "foil_evidence_support_not_approved": 3,
+            "target_not_selected": 55
+          },
+          "languages": {
+            "en": {
+              "clean": 36,
+              "delivered": 24,
+              "observed": 80,
+              "scheduled": 72
+            },
+            "ja": {
+              "clean": 9,
+              "delivered": 0,
+              "observed": 30,
+              "scheduled": 27
+            }
+          },
+          "observed": 110,
+          "repeatable": true,
+          "reversals": {
+            "available": 22,
+            "delivered": 0,
+            "emerged": 0,
+            "live": 18,
+            "planned": 0
+          },
+          "scheduled": {
+            "delivered": 24,
+            "emerged": 24,
+            "planned": 36,
+            "wanted": 99
+          }
+        },
+        "boundaries": {
+          "assigned": 160,
+          "clean_by_probe": {
+            "aside": 16,
+            "authored": 16,
+            "both": 16,
+            "both_referent": 16,
+            "category": 16,
+            "referent": 16,
+            "reversed": 16,
+            "reversed_referent": 16,
+            "switch": 16,
+            "withdraw": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 160,
+            "consults": 2464,
+            "disagreements": 0,
+            "emerged_clean": 160,
+            "negative": 48,
+            "planned_clean": 160,
+            "repeat": 0,
+            "turns": 2464,
+            "unexpected": 0
+          },
+          "digests": [
+            "2e51c72f642d80ea279e0ab6dd04758cefb63fcd4b579293a8529e87d93f6c3d",
+            "2e51c72f642d80ea279e0ab6dd04758cefb63fcd4b579293a8529e87d93f6c3d"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 80,
+              "delivered": 72,
+              "observed": 80,
+              "scheduled": 72
+            },
+            "ja": {
+              "clean": 80,
+              "delivered": 72,
+              "observed": 80,
+              "scheduled": 72
+            }
+          },
+          "observed": 160,
+          "repeatable": true,
+          "reversals": {
+            "available": 32,
+            "delivered": 32,
+            "emerged": 32,
+            "live": 32,
+            "planned": 32
+          },
+          "scheduled": {
+            "delivered": 144,
+            "emerged": 144,
+            "planned": 144,
+            "wanted": 144
+          }
+        },
+        "clause": {
+          "assigned": 160,
+          "clean_by_probe": {
+            "aside": 9,
+            "authored": 14,
+            "both": 8,
+            "both_referent": 8,
+            "category": 8,
+            "referent": 8,
+            "reversed": 16,
+            "reversed_referent": 16,
+            "switch": 8,
+            "withdraw": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 111,
+            "consults": 2464,
+            "disagreements": 0,
+            "emerged_clean": 111,
+            "negative": 48,
+            "planned_clean": 158,
+            "repeat": 0,
+            "turns": 2464,
+            "unexpected": 0
+          },
+          "digests": [
+            "29ebb96202a048fee29a8edf02f741222349cc634c86c1a3d67a8e3e51d99a07",
+            "29ebb96202a048fee29a8edf02f741222349cc634c86c1a3d67a8e3e51d99a07"
+          ],
+          "failures": {
+            "detour_evidence_support_not_approved": 22,
+            "foil_evidence_support_not_approved": 8,
+            "target_evidence_support_not_approved": 32,
+            "target_not_selected": 2
+          },
+          "languages": {
+            "en": {
+              "clean": 79,
+              "delivered": 71,
+              "observed": 80,
+              "scheduled": 72
+            },
+            "ja": {
+              "clean": 32,
+              "delivered": 9,
+              "observed": 80,
+              "scheduled": 72
+            }
+          },
+          "observed": 160,
+          "repeatable": true,
+          "reversals": {
+            "available": 32,
+            "delivered": 16,
+            "emerged": 16,
+            "live": 32,
+            "planned": 32
+          },
+          "scheduled": {
+            "delivered": 80,
+            "emerged": 80,
+            "planned": 142,
+            "wanted": 144
+          }
+        },
+        "compact": {
+          "assigned": 160,
+          "clean_by_probe": {
+            "aside": 16,
+            "authored": 16,
+            "both": 16,
+            "both_referent": 16,
+            "category": 16,
+            "referent": 16,
+            "reversed": 16,
+            "reversed_referent": 16,
+            "switch": 16,
+            "withdraw": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 160,
+            "consults": 2464,
+            "disagreements": 0,
+            "emerged_clean": 160,
+            "negative": 48,
+            "planned_clean": 160,
+            "repeat": 0,
+            "turns": 2464,
+            "unexpected": 0
+          },
+          "digests": [
+            "2e51c72f642d80ea279e0ab6dd04758cefb63fcd4b579293a8529e87d93f6c3d",
+            "2e51c72f642d80ea279e0ab6dd04758cefb63fcd4b579293a8529e87d93f6c3d"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 80,
+              "delivered": 72,
+              "observed": 80,
+              "scheduled": 72
+            },
+            "ja": {
+              "clean": 80,
+              "delivered": 72,
+              "observed": 80,
+              "scheduled": 72
+            }
+          },
+          "observed": 160,
+          "repeatable": true,
+          "reversals": {
+            "available": 32,
+            "delivered": 32,
+            "emerged": 32,
+            "live": 32,
+            "planned": 32
+          },
+          "scheduled": {
+            "delivered": 144,
+            "emerged": 144,
+            "planned": 144,
+            "wanted": 144
+          }
+        },
+        "direction": {
+          "assigned": 160,
+          "clean_by_probe": {
+            "aside": 9,
+            "authored": 16,
+            "both": 8,
+            "both_referent": 8,
+            "category": 8,
+            "referent": 8,
+            "reversed": 16,
+            "reversed_referent": 16,
+            "switch": 8,
+            "withdraw": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 113,
+            "consults": 2464,
+            "disagreements": 0,
+            "emerged_clean": 113,
+            "negative": 48,
+            "planned_clean": 160,
+            "repeat": 0,
+            "turns": 2464,
+            "unexpected": 0
+          },
+          "digests": [
+            "097d9146a5b99f5eefd00814d628ce5bde7d10421b007bb78d88469e620c4fdd",
+            "097d9146a5b99f5eefd00814d628ce5bde7d10421b007bb78d88469e620c4fdd"
+          ],
+          "failures": {
+            "detour_evidence_support_not_approved": 22,
+            "foil_evidence_support_not_approved": 8,
+            "target_evidence_support_not_approved": 32
+          },
+          "languages": {
+            "en": {
+              "clean": 80,
+              "delivered": 72,
+              "observed": 80,
+              "scheduled": 72
+            },
+            "ja": {
+              "clean": 33,
+              "delivered": 10,
+              "observed": 80,
+              "scheduled": 72
+            }
+          },
+          "observed": 160,
+          "repeatable": true,
+          "reversals": {
+            "available": 32,
+            "delivered": 16,
+            "emerged": 16,
+            "live": 32,
+            "planned": 32
+          },
+          "scheduled": {
+            "delivered": 82,
+            "emerged": 82,
+            "planned": 144,
+            "wanted": 144
+          }
+        },
+        "forms": {
+          "assigned": 160,
+          "clean_by_probe": {
+            "aside": 16,
+            "authored": 16,
+            "both": 16,
+            "both_referent": 16,
+            "category": 16,
+            "referent": 16,
+            "reversed": 16,
+            "reversed_referent": 16,
+            "switch": 16,
+            "withdraw": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 160,
+            "consults": 2464,
+            "disagreements": 0,
+            "emerged_clean": 160,
+            "negative": 48,
+            "planned_clean": 160,
+            "repeat": 0,
+            "turns": 2464,
+            "unexpected": 0
+          },
+          "digests": [
+            "2e51c72f642d80ea279e0ab6dd04758cefb63fcd4b579293a8529e87d93f6c3d",
+            "2e51c72f642d80ea279e0ab6dd04758cefb63fcd4b579293a8529e87d93f6c3d"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 80,
+              "delivered": 72,
+              "observed": 80,
+              "scheduled": 72
+            },
+            "ja": {
+              "clean": 80,
+              "delivered": 72,
+              "observed": 80,
+              "scheduled": 72
+            }
+          },
+          "observed": 160,
+          "repeatable": true,
+          "reversals": {
+            "available": 32,
+            "delivered": 32,
+            "emerged": 32,
+            "live": 32,
+            "planned": 32
+          },
+          "scheduled": {
+            "delivered": 144,
+            "emerged": 144,
+            "planned": 144,
+            "wanted": 144
+          }
+        },
+        "owner": {
+          "assigned": 160,
+          "clean_by_probe": {
+            "aside": 9,
+            "authored": 14,
+            "both": 8,
+            "both_referent": 8,
+            "category": 8,
+            "referent": 8,
+            "reversed": 16,
+            "reversed_referent": 16,
+            "switch": 8,
+            "withdraw": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 111,
+            "consults": 2464,
+            "disagreements": 0,
+            "emerged_clean": 111,
+            "negative": 48,
+            "planned_clean": 158,
+            "repeat": 0,
+            "turns": 2464,
+            "unexpected": 0
+          },
+          "digests": [
+            "1476e2539855179488f392d358feb980a7c946e814cc7b79a29e83a02ba34896",
+            "1476e2539855179488f392d358feb980a7c946e814cc7b79a29e83a02ba34896"
+          ],
+          "failures": {
+            "detour_evidence_support_not_approved": 22,
+            "foil_evidence_support_not_approved": 8,
+            "target_evidence_support_not_approved": 32,
+            "target_not_selected": 2
+          },
+          "languages": {
+            "en": {
+              "clean": 79,
+              "delivered": 71,
+              "observed": 80,
+              "scheduled": 72
+            },
+            "ja": {
+              "clean": 32,
+              "delivered": 9,
+              "observed": 80,
+              "scheduled": 72
+            }
+          },
+          "observed": 160,
+          "repeatable": true,
+          "reversals": {
+            "available": 32,
+            "delivered": 16,
+            "emerged": 16,
+            "live": 32,
+            "planned": 32
+          },
+          "scheduled": {
+            "delivered": 80,
+            "emerged": 80,
+            "planned": 142,
+            "wanted": 144
+          }
+        },
+        "repair": {
+          "assigned": 160,
+          "clean_by_probe": {
+            "aside": 9,
+            "authored": 16,
+            "both": 8,
+            "both_referent": 8,
+            "category": 8,
+            "referent": 8,
+            "reversed": 16,
+            "reversed_referent": 16,
+            "switch": 8,
+            "withdraw": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 113,
+            "consults": 2464,
+            "disagreements": 0,
+            "emerged_clean": 113,
+            "negative": 48,
+            "planned_clean": 160,
+            "repeat": 0,
+            "turns": 2464,
+            "unexpected": 0
+          },
+          "digests": [
+            "097d9146a5b99f5eefd00814d628ce5bde7d10421b007bb78d88469e620c4fdd",
+            "097d9146a5b99f5eefd00814d628ce5bde7d10421b007bb78d88469e620c4fdd"
+          ],
+          "failures": {
+            "detour_evidence_support_not_approved": 22,
+            "foil_evidence_support_not_approved": 8,
+            "target_evidence_support_not_approved": 32
+          },
+          "languages": {
+            "en": {
+              "clean": 80,
+              "delivered": 72,
+              "observed": 80,
+              "scheduled": 72
+            },
+            "ja": {
+              "clean": 33,
+              "delivered": 10,
+              "observed": 80,
+              "scheduled": 72
+            }
+          },
+          "observed": 160,
+          "repeatable": true,
+          "reversals": {
+            "available": 32,
+            "delivered": 16,
+            "emerged": 16,
+            "live": 32,
+            "planned": 32
+          },
+          "scheduled": {
+            "delivered": 82,
+            "emerged": 82,
+            "planned": 144,
+            "wanted": 144
+          }
+        },
+        "repeat": {
+          "assigned": 160,
+          "clean_by_probe": {
+            "aside": 16,
+            "authored": 16,
+            "both": 16,
+            "both_referent": 16,
+            "category": 16,
+            "referent": 16,
+            "reversed": 16,
+            "reversed_referent": 16,
+            "switch": 16,
+            "withdraw": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 160,
+            "consults": 2464,
+            "disagreements": 0,
+            "emerged_clean": 160,
+            "negative": 48,
+            "planned_clean": 160,
+            "repeat": 0,
+            "turns": 2464,
+            "unexpected": 0
+          },
+          "digests": [
+            "2e51c72f642d80ea279e0ab6dd04758cefb63fcd4b579293a8529e87d93f6c3d",
+            "2e51c72f642d80ea279e0ab6dd04758cefb63fcd4b579293a8529e87d93f6c3d"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 80,
+              "delivered": 72,
+              "observed": 80,
+              "scheduled": 72
+            },
+            "ja": {
+              "clean": 80,
+              "delivered": 72,
+              "observed": 80,
+              "scheduled": 72
+            }
+          },
+          "observed": 160,
+          "repeatable": true,
+          "reversals": {
+            "available": 32,
+            "delivered": 32,
+            "emerged": 32,
+            "live": 32,
+            "planned": 32
+          },
+          "scheduled": {
+            "delivered": 144,
+            "emerged": 144,
+            "planned": 144,
+            "wanted": 144
+          }
+        },
+        "speech": {
+          "assigned": 160,
+          "clean_by_probe": {
+            "aside": 16,
+            "authored": 16,
+            "both": 16,
+            "both_referent": 16,
+            "category": 16,
+            "referent": 16,
+            "reversed": 16,
+            "reversed_referent": 16,
+            "switch": 16,
+            "withdraw": 16
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 160,
+            "consults": 2464,
+            "disagreements": 0,
+            "emerged_clean": 160,
+            "negative": 48,
+            "planned_clean": 160,
+            "repeat": 0,
+            "turns": 2464,
+            "unexpected": 0
+          },
+          "digests": [
+            "2e51c72f642d80ea279e0ab6dd04758cefb63fcd4b579293a8529e87d93f6c3d",
+            "2e51c72f642d80ea279e0ab6dd04758cefb63fcd4b579293a8529e87d93f6c3d"
+          ],
+          "failures": {},
+          "languages": {
+            "en": {
+              "clean": 80,
+              "delivered": 72,
+              "observed": 80,
+              "scheduled": 72
+            },
+            "ja": {
+              "clean": 80,
+              "delivered": 72,
+              "observed": 80,
+              "scheduled": 72
+            }
+          },
+          "observed": 160,
+          "repeatable": true,
+          "reversals": {
+            "available": 32,
+            "delivered": 32,
+            "emerged": 32,
+            "live": 32,
+            "planned": 32
+          },
+          "scheduled": {
+            "delivered": 144,
+            "emerged": 144,
+            "planned": 144,
+            "wanted": 144
+          }
+        }
+      }
+    }
+  },
+  "workers_pass": true
+}

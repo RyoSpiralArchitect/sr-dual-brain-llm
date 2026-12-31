@@ -241,6 +241,43 @@ grading alongside confirmed results.
 For the creativity and multi-turn incubation suites, see
 [`docs/unconscious_benchmark_results.md`](docs/unconscious_benchmark_results.md)
 for run commands and metric interpretation.
+The experimental [intent echo evaluation](docs/benchmarks/unconscious-intent-echo-2026-12-30.md)
+checks which topic survives a withdrawal and whether two clues separated by
+a conversation turn can reactivate an eligible record. The option stays
+off by default. A [literal replay](docs/benchmarks/unconscious-cue-dynamics-2026-12-30.md)
+recovered all 16 previously missed continuations next to a quoted withdrawal.
+The [two-order study](docs/benchmarks/unconscious-cue-order-2026-12-30.md)
+shows how a new clue strengthens a partial association, intervening turns
+weaken it, and an actual withdrawal clears it. On a fresh controlled-source
+set that policy was correct in both deposit orders on 984/1,024 decisions.
+A [crossed comparison](docs/benchmarks/unconscious-cue-competition.md)
+recovered 31 of those 40 errors and improved a separate set from 728 to
+928/1,024 with zero lost successes. Separating storage from current
+competition preserved the ability to return to a digression. In 24 more
+scenes, 191/192 complete paths passed. The broader challenge initially
+had 49 omissions, 47 false activations and ten early deliveries.
+The [conversation role study](docs/benchmarks/unconscious-cue-roles.md)
+recovered those cases and tests who asked about which event when the
+words are identical. In additional local worker conversations, clean
+paths rose from 80 to 116 of 128 after correcting one contradictory
+control. The [speaker handoff study](docs/benchmarks/unconscious-dialogue-flow.md)
+recovered the remaining 12 paths. On 64 additional pairs with identical
+last questions, remembering who introduced the question raised complete
+pairs from 0 to 64.
+
+The [social detour study](docs/benchmarks/unconscious-question-detours.md)
+tested the same final question after 1, 2, 4, 8 and 12 social messages.
+Preserving the speaker cue raised complete pairs from 0 to 480 of 480.
+The [supplementary sweep](docs/benchmarks/unconscious-question-positions.metrics.json)
+filled in the seven remaining lengths through 12 on the same scenes.
+All 672 additional pairs passed. At 13, the chosen handoff limit
+prevented all 96 personal returns. In a [separate test of incidental
+remarks](docs/benchmarks/unconscious-question-recovery.md), a later
+social cue helped recover 64 personal requests. The final reader
+missed 80 of 252 and triggered on none of the 252 guest questions.
+These offline tests score delivery of saved evidence to the consult.
+The feature remains off by default.
+
 To turn any benchmark JSON report into a Markdown brief with summary metrics,
 count breakdowns, tag coverage, and per-case detail rows:
 `python3 sr-dual-brain-llm/scripts/summarize_benchmark_report.py path/to/report.json --output path/to/report.md --top 8`.

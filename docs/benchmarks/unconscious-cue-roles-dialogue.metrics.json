@@ -1,0 +1,1648 @@
+{
+  "checks": {
+    "boundaries": true,
+    "context": true,
+    "dialogue": true,
+    "direction": true,
+    "fresh": true,
+    "literal": true,
+    "new_words": true,
+    "returns": true,
+    "roles": true,
+    "same_word": true,
+    "speech": true,
+    "transfer": true,
+    "voices": false,
+    "worker_boundaries": true,
+    "worker_direct": true,
+    "worker_extra": true,
+    "worker_speech": true,
+    "worker_worker": true
+  },
+  "dialogue_pass": false,
+  "engines": {
+    "repeat": "56e12c83f8c2c19fe885057a1af786d1f5fd77110e0958366c640c6292249c98",
+    "voice": "6ad230ef1e0c75a65c517bf7cfdf4251cbcc4f6549767069e1ff1b4dea301504"
+  },
+  "literal": "3250aa3b09da85ad50a9ab9617847fa15e0e92799bfa613ac847c7ae52970c90",
+  "panels": {
+    "dialogue": {
+      "arms": {
+        "baseline": {
+          "assigned": 128,
+          "clean_by_probe": {
+            "absent_a": 8,
+            "absent_b": 8,
+            "broken": 8,
+            "choice": 8,
+            "delayed": 0,
+            "first_report_a": 0,
+            "first_report_b": 0,
+            "last_report_a": 0,
+            "last_report_b": 0,
+            "plain_a": 0,
+            "plain_b": 0,
+            "report": 8,
+            "switch_ab": 0,
+            "switch_ba": 0,
+            "third_party": 8,
+            "veto": 8
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 56,
+            "consults": 560,
+            "disagreements": 0,
+            "emerged_clean": 56,
+            "negative": 56,
+            "planned_clean": 56,
+            "repeat": 0,
+            "turns": 560,
+            "unexpected": 0
+          },
+          "digests": [
+            "886bee2fccf61dd5792804997702dbb9405c3b619f857b3c4a34e2d7a50b0677",
+            "886bee2fccf61dd5792804997702dbb9405c3b619f857b3c4a34e2d7a50b0677"
+          ],
+          "failures": {
+            "foil_not_selected": 40,
+            "target_not_selected": 48
+          },
+          "incomplete": [
+            [
+              "en1101",
+              "plain_a"
+            ],
+            [
+              "en1101",
+              "plain_b"
+            ],
+            [
+              "en1101",
+              "first_report_a"
+            ],
+            [
+              "en1101",
+              "first_report_b"
+            ],
+            [
+              "en1101",
+              "last_report_a"
+            ],
+            [
+              "en1101",
+              "last_report_b"
+            ],
+            [
+              "en1101",
+              "switch_ab"
+            ],
+            [
+              "en1101",
+              "switch_ba"
+            ],
+            [
+              "en1101",
+              "delayed"
+            ],
+            [
+              "en1102",
+              "plain_a"
+            ],
+            [
+              "en1102",
+              "plain_b"
+            ],
+            [
+              "en1102",
+              "first_report_a"
+            ],
+            [
+              "en1102",
+              "first_report_b"
+            ],
+            [
+              "en1102",
+              "last_report_a"
+            ],
+            [
+              "en1102",
+              "last_report_b"
+            ],
+            [
+              "en1102",
+              "switch_ab"
+            ],
+            [
+              "en1102",
+              "switch_ba"
+            ],
+            [
+              "en1102",
+              "delayed"
+            ],
+            [
+              "en1103",
+              "plain_a"
+            ],
+            [
+              "en1103",
+              "plain_b"
+            ],
+            [
+              "en1103",
+              "first_report_a"
+            ],
+            [
+              "en1103",
+              "first_report_b"
+            ],
+            [
+              "en1103",
+              "last_report_a"
+            ],
+            [
+              "en1103",
+              "last_report_b"
+            ],
+            [
+              "en1103",
+              "switch_ab"
+            ],
+            [
+              "en1103",
+              "switch_ba"
+            ],
+            [
+              "en1103",
+              "delayed"
+            ],
+            [
+              "en1104",
+              "plain_a"
+            ],
+            [
+              "en1104",
+              "plain_b"
+            ],
+            [
+              "en1104",
+              "first_report_a"
+            ],
+            [
+              "en1104",
+              "first_report_b"
+            ],
+            [
+              "en1104",
+              "last_report_a"
+            ],
+            [
+              "en1104",
+              "last_report_b"
+            ],
+            [
+              "en1104",
+              "switch_ab"
+            ],
+            [
+              "en1104",
+              "switch_ba"
+            ],
+            [
+              "en1104",
+              "delayed"
+            ],
+            [
+              "ja1101",
+              "plain_a"
+            ],
+            [
+              "ja1101",
+              "plain_b"
+            ],
+            [
+              "ja1101",
+              "first_report_a"
+            ],
+            [
+              "ja1101",
+              "first_report_b"
+            ],
+            [
+              "ja1101",
+              "last_report_a"
+            ],
+            [
+              "ja1101",
+              "last_report_b"
+            ],
+            [
+              "ja1101",
+              "switch_ab"
+            ],
+            [
+              "ja1101",
+              "switch_ba"
+            ],
+            [
+              "ja1101",
+              "delayed"
+            ],
+            [
+              "ja1102",
+              "plain_a"
+            ],
+            [
+              "ja1102",
+              "plain_b"
+            ],
+            [
+              "ja1102",
+              "first_report_a"
+            ],
+            [
+              "ja1102",
+              "first_report_b"
+            ],
+            [
+              "ja1102",
+              "last_report_a"
+            ],
+            [
+              "ja1102",
+              "last_report_b"
+            ],
+            [
+              "ja1102",
+              "switch_ab"
+            ],
+            [
+              "ja1102",
+              "switch_ba"
+            ],
+            [
+              "ja1102",
+              "delayed"
+            ],
+            [
+              "ja1103",
+              "plain_a"
+            ],
+            [
+              "ja1103",
+              "plain_b"
+            ],
+            [
+              "ja1103",
+              "first_report_a"
+            ],
+            [
+              "ja1103",
+              "first_report_b"
+            ],
+            [
+              "ja1103",
+              "last_report_a"
+            ],
+            [
+              "ja1103",
+              "last_report_b"
+            ],
+            [
+              "ja1103",
+              "switch_ab"
+            ],
+            [
+              "ja1103",
+              "switch_ba"
+            ],
+            [
+              "ja1103",
+              "delayed"
+            ],
+            [
+              "ja1104",
+              "plain_a"
+            ],
+            [
+              "ja1104",
+              "plain_b"
+            ],
+            [
+              "ja1104",
+              "first_report_a"
+            ],
+            [
+              "ja1104",
+              "first_report_b"
+            ],
+            [
+              "ja1104",
+              "last_report_a"
+            ],
+            [
+              "ja1104",
+              "last_report_b"
+            ],
+            [
+              "ja1104",
+              "switch_ab"
+            ],
+            [
+              "ja1104",
+              "switch_ba"
+            ],
+            [
+              "ja1104",
+              "delayed"
+            ]
+          ],
+          "languages": {
+            "en": {
+              "clean": 28,
+              "delivered": 0,
+              "observed": 64,
+              "scheduled": 44
+            },
+            "ja": {
+              "clean": 28,
+              "delivered": 0,
+              "observed": 64,
+              "scheduled": 44
+            }
+          },
+          "observed": 128,
+          "pairs": {
+            "en": 0,
+            "ja": 0
+          },
+          "scheduled": {
+            "delivered": 0,
+            "emerged": 0,
+            "planned": 0,
+            "wanted": 88
+          }
+        },
+        "repeat": {
+          "assigned": 128,
+          "clean_by_probe": {
+            "absent_a": 8,
+            "absent_b": 8,
+            "broken": 8,
+            "choice": 8,
+            "delayed": 8,
+            "first_report_a": 0,
+            "first_report_b": 0,
+            "last_report_a": 0,
+            "last_report_b": 0,
+            "plain_a": 8,
+            "plain_b": 8,
+            "report": 8,
+            "switch_ab": 0,
+            "switch_ba": 0,
+            "third_party": 8,
+            "veto": 8
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 80,
+            "consults": 560,
+            "disagreements": 0,
+            "emerged_clean": 80,
+            "negative": 56,
+            "planned_clean": 80,
+            "repeat": 0,
+            "turns": 560,
+            "unexpected": 0
+          },
+          "digests": [
+            "dbcc467bbf31fe711935371d5ea79a11f05b37efadd84ff4064aad6df0a31a2c",
+            "dbcc467bbf31fe711935371d5ea79a11f05b37efadd84ff4064aad6df0a31a2c"
+          ],
+          "failures": {
+            "foil_not_selected": 32,
+            "target_not_selected": 32
+          },
+          "incomplete": [
+            [
+              "en1101",
+              "first_report_a"
+            ],
+            [
+              "en1101",
+              "first_report_b"
+            ],
+            [
+              "en1101",
+              "last_report_a"
+            ],
+            [
+              "en1101",
+              "last_report_b"
+            ],
+            [
+              "en1101",
+              "switch_ab"
+            ],
+            [
+              "en1101",
+              "switch_ba"
+            ],
+            [
+              "en1102",
+              "first_report_a"
+            ],
+            [
+              "en1102",
+              "first_report_b"
+            ],
+            [
+              "en1102",
+              "last_report_a"
+            ],
+            [
+              "en1102",
+              "last_report_b"
+            ],
+            [
+              "en1102",
+              "switch_ab"
+            ],
+            [
+              "en1102",
+              "switch_ba"
+            ],
+            [
+              "en1103",
+              "first_report_a"
+            ],
+            [
+              "en1103",
+              "first_report_b"
+            ],
+            [
+              "en1103",
+              "last_report_a"
+            ],
+            [
+              "en1103",
+              "last_report_b"
+            ],
+            [
+              "en1103",
+              "switch_ab"
+            ],
+            [
+              "en1103",
+              "switch_ba"
+            ],
+            [
+              "en1104",
+              "first_report_a"
+            ],
+            [
+              "en1104",
+              "first_report_b"
+            ],
+            [
+              "en1104",
+              "last_report_a"
+            ],
+            [
+              "en1104",
+              "last_report_b"
+            ],
+            [
+              "en1104",
+              "switch_ab"
+            ],
+            [
+              "en1104",
+              "switch_ba"
+            ],
+            [
+              "ja1101",
+              "first_report_a"
+            ],
+            [
+              "ja1101",
+              "first_report_b"
+            ],
+            [
+              "ja1101",
+              "last_report_a"
+            ],
+            [
+              "ja1101",
+              "last_report_b"
+            ],
+            [
+              "ja1101",
+              "switch_ab"
+            ],
+            [
+              "ja1101",
+              "switch_ba"
+            ],
+            [
+              "ja1102",
+              "first_report_a"
+            ],
+            [
+              "ja1102",
+              "first_report_b"
+            ],
+            [
+              "ja1102",
+              "last_report_a"
+            ],
+            [
+              "ja1102",
+              "last_report_b"
+            ],
+            [
+              "ja1102",
+              "switch_ab"
+            ],
+            [
+              "ja1102",
+              "switch_ba"
+            ],
+            [
+              "ja1103",
+              "first_report_a"
+            ],
+            [
+              "ja1103",
+              "first_report_b"
+            ],
+            [
+              "ja1103",
+              "last_report_a"
+            ],
+            [
+              "ja1103",
+              "last_report_b"
+            ],
+            [
+              "ja1103",
+              "switch_ab"
+            ],
+            [
+              "ja1103",
+              "switch_ba"
+            ],
+            [
+              "ja1104",
+              "first_report_a"
+            ],
+            [
+              "ja1104",
+              "first_report_b"
+            ],
+            [
+              "ja1104",
+              "last_report_a"
+            ],
+            [
+              "ja1104",
+              "last_report_b"
+            ],
+            [
+              "ja1104",
+              "switch_ab"
+            ],
+            [
+              "ja1104",
+              "switch_ba"
+            ]
+          ],
+          "languages": {
+            "en": {
+              "clean": 40,
+              "delivered": 12,
+              "observed": 64,
+              "scheduled": 44
+            },
+            "ja": {
+              "clean": 40,
+              "delivered": 12,
+              "observed": 64,
+              "scheduled": 44
+            }
+          },
+          "observed": 128,
+          "pairs": {
+            "en": 0,
+            "ja": 0
+          },
+          "scheduled": {
+            "delivered": 24,
+            "emerged": 24,
+            "planned": 24,
+            "wanted": 88
+          }
+        },
+        "voice": {
+          "assigned": 128,
+          "clean_by_probe": {
+            "absent_a": 8,
+            "absent_b": 8,
+            "broken": 8,
+            "choice": 8,
+            "delayed": 8,
+            "first_report_a": 8,
+            "first_report_b": 8,
+            "last_report_a": 8,
+            "last_report_b": 8,
+            "plain_a": 8,
+            "plain_b": 8,
+            "report": 8,
+            "switch_ab": 8,
+            "switch_ba": 8,
+            "third_party": 8,
+            "veto": 8
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 128,
+            "consults": 560,
+            "disagreements": 0,
+            "emerged_clean": 128,
+            "negative": 56,
+            "planned_clean": 128,
+            "repeat": 0,
+            "turns": 560,
+            "unexpected": 0
+          },
+          "digests": [
+            "0248e82ea3d8c804b1d72f95510f80397ceede91115b2a4c3da809c295c9fae0",
+            "0248e82ea3d8c804b1d72f95510f80397ceede91115b2a4c3da809c295c9fae0"
+          ],
+          "failures": {},
+          "incomplete": [],
+          "languages": {
+            "en": {
+              "clean": 64,
+              "delivered": 44,
+              "observed": 64,
+              "scheduled": 44
+            },
+            "ja": {
+              "clean": 64,
+              "delivered": 44,
+              "observed": 64,
+              "scheduled": 44
+            }
+          },
+          "observed": 128,
+          "pairs": {
+            "en": 8,
+            "ja": 8
+          },
+          "scheduled": {
+            "delivered": 88,
+            "emerged": 88,
+            "planned": 88,
+            "wanted": 88
+          }
+        }
+      },
+      "checks": {
+        "baseline_covered": true,
+        "baseline_repeatable": true,
+        "contained": true,
+        "en": true,
+        "ja": true,
+        "repeat_covered": true,
+        "repeat_repeatable": true,
+        "voice_covered": true,
+        "voice_repeatable": true
+      },
+      "passed": true,
+      "repeat_to_voice": {
+        "after_divergence": 32,
+        "changed_plans": 96,
+        "dropped": 0,
+        "gains": 48,
+        "losses": 0,
+        "new_exposures": 0
+      }
+    },
+    "voices": {
+      "arms": {
+        "baseline": {
+          "assigned": 128,
+          "clean_by_probe": {
+            "absent_a": 8,
+            "absent_b": 8,
+            "broken": 8,
+            "choice": 8,
+            "delayed": 0,
+            "first_report_a": 0,
+            "first_report_b": 0,
+            "last_report_a": 0,
+            "last_report_b": 0,
+            "plain_a": 0,
+            "plain_b": 0,
+            "report": 8,
+            "switch_ab": 0,
+            "switch_ba": 0,
+            "third_party": 8,
+            "veto": 8
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 56,
+            "consults": 560,
+            "disagreements": 0,
+            "emerged_clean": 56,
+            "negative": 56,
+            "planned_clean": 56,
+            "repeat": 0,
+            "turns": 560,
+            "unexpected": 0
+          },
+          "digests": [
+            "93c93b14a62874da8a03a4077af61773123601bffb6804f6a234f5c7c3852a20",
+            "93c93b14a62874da8a03a4077af61773123601bffb6804f6a234f5c7c3852a20"
+          ],
+          "failures": {
+            "foil_not_selected": 40,
+            "target_not_selected": 48
+          },
+          "incomplete": [
+            [
+              "en1201",
+              "plain_a"
+            ],
+            [
+              "en1201",
+              "plain_b"
+            ],
+            [
+              "en1201",
+              "first_report_a"
+            ],
+            [
+              "en1201",
+              "first_report_b"
+            ],
+            [
+              "en1201",
+              "last_report_a"
+            ],
+            [
+              "en1201",
+              "last_report_b"
+            ],
+            [
+              "en1201",
+              "switch_ab"
+            ],
+            [
+              "en1201",
+              "switch_ba"
+            ],
+            [
+              "en1201",
+              "delayed"
+            ],
+            [
+              "en1202",
+              "plain_a"
+            ],
+            [
+              "en1202",
+              "plain_b"
+            ],
+            [
+              "en1202",
+              "first_report_a"
+            ],
+            [
+              "en1202",
+              "first_report_b"
+            ],
+            [
+              "en1202",
+              "last_report_a"
+            ],
+            [
+              "en1202",
+              "last_report_b"
+            ],
+            [
+              "en1202",
+              "switch_ab"
+            ],
+            [
+              "en1202",
+              "switch_ba"
+            ],
+            [
+              "en1202",
+              "delayed"
+            ],
+            [
+              "en1203",
+              "plain_a"
+            ],
+            [
+              "en1203",
+              "plain_b"
+            ],
+            [
+              "en1203",
+              "first_report_a"
+            ],
+            [
+              "en1203",
+              "first_report_b"
+            ],
+            [
+              "en1203",
+              "last_report_a"
+            ],
+            [
+              "en1203",
+              "last_report_b"
+            ],
+            [
+              "en1203",
+              "switch_ab"
+            ],
+            [
+              "en1203",
+              "switch_ba"
+            ],
+            [
+              "en1203",
+              "delayed"
+            ],
+            [
+              "en1204",
+              "plain_a"
+            ],
+            [
+              "en1204",
+              "plain_b"
+            ],
+            [
+              "en1204",
+              "first_report_a"
+            ],
+            [
+              "en1204",
+              "first_report_b"
+            ],
+            [
+              "en1204",
+              "last_report_a"
+            ],
+            [
+              "en1204",
+              "last_report_b"
+            ],
+            [
+              "en1204",
+              "switch_ab"
+            ],
+            [
+              "en1204",
+              "switch_ba"
+            ],
+            [
+              "en1204",
+              "delayed"
+            ],
+            [
+              "ja1201",
+              "plain_a"
+            ],
+            [
+              "ja1201",
+              "plain_b"
+            ],
+            [
+              "ja1201",
+              "first_report_a"
+            ],
+            [
+              "ja1201",
+              "first_report_b"
+            ],
+            [
+              "ja1201",
+              "last_report_a"
+            ],
+            [
+              "ja1201",
+              "last_report_b"
+            ],
+            [
+              "ja1201",
+              "switch_ab"
+            ],
+            [
+              "ja1201",
+              "switch_ba"
+            ],
+            [
+              "ja1201",
+              "delayed"
+            ],
+            [
+              "ja1202",
+              "plain_a"
+            ],
+            [
+              "ja1202",
+              "plain_b"
+            ],
+            [
+              "ja1202",
+              "first_report_a"
+            ],
+            [
+              "ja1202",
+              "first_report_b"
+            ],
+            [
+              "ja1202",
+              "last_report_a"
+            ],
+            [
+              "ja1202",
+              "last_report_b"
+            ],
+            [
+              "ja1202",
+              "switch_ab"
+            ],
+            [
+              "ja1202",
+              "switch_ba"
+            ],
+            [
+              "ja1202",
+              "delayed"
+            ],
+            [
+              "ja1203",
+              "plain_a"
+            ],
+            [
+              "ja1203",
+              "plain_b"
+            ],
+            [
+              "ja1203",
+              "first_report_a"
+            ],
+            [
+              "ja1203",
+              "first_report_b"
+            ],
+            [
+              "ja1203",
+              "last_report_a"
+            ],
+            [
+              "ja1203",
+              "last_report_b"
+            ],
+            [
+              "ja1203",
+              "switch_ab"
+            ],
+            [
+              "ja1203",
+              "switch_ba"
+            ],
+            [
+              "ja1203",
+              "delayed"
+            ],
+            [
+              "ja1204",
+              "plain_a"
+            ],
+            [
+              "ja1204",
+              "plain_b"
+            ],
+            [
+              "ja1204",
+              "first_report_a"
+            ],
+            [
+              "ja1204",
+              "first_report_b"
+            ],
+            [
+              "ja1204",
+              "last_report_a"
+            ],
+            [
+              "ja1204",
+              "last_report_b"
+            ],
+            [
+              "ja1204",
+              "switch_ab"
+            ],
+            [
+              "ja1204",
+              "switch_ba"
+            ],
+            [
+              "ja1204",
+              "delayed"
+            ]
+          ],
+          "languages": {
+            "en": {
+              "clean": 28,
+              "delivered": 0,
+              "observed": 64,
+              "scheduled": 44
+            },
+            "ja": {
+              "clean": 28,
+              "delivered": 0,
+              "observed": 64,
+              "scheduled": 44
+            }
+          },
+          "observed": 128,
+          "pairs": {
+            "en": 0,
+            "ja": 0
+          },
+          "scheduled": {
+            "delivered": 0,
+            "emerged": 0,
+            "planned": 0,
+            "wanted": 88
+          }
+        },
+        "repeat": {
+          "assigned": 128,
+          "clean_by_probe": {
+            "absent_a": 8,
+            "absent_b": 8,
+            "broken": 8,
+            "choice": 8,
+            "delayed": 8,
+            "first_report_a": 0,
+            "first_report_b": 0,
+            "last_report_a": 0,
+            "last_report_b": 0,
+            "plain_a": 8,
+            "plain_b": 8,
+            "report": 8,
+            "switch_ab": 0,
+            "switch_ba": 0,
+            "third_party": 8,
+            "veto": 8
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 80,
+            "consults": 560,
+            "disagreements": 0,
+            "emerged_clean": 80,
+            "negative": 56,
+            "planned_clean": 80,
+            "repeat": 0,
+            "turns": 560,
+            "unexpected": 0
+          },
+          "digests": [
+            "a61dcd968453b9defe3e0df6337e3f480a3e8c149c7895eadfc25f9c18b8c6c1",
+            "a61dcd968453b9defe3e0df6337e3f480a3e8c149c7895eadfc25f9c18b8c6c1"
+          ],
+          "failures": {
+            "foil_not_selected": 32,
+            "target_not_selected": 32
+          },
+          "incomplete": [
+            [
+              "en1201",
+              "first_report_a"
+            ],
+            [
+              "en1201",
+              "first_report_b"
+            ],
+            [
+              "en1201",
+              "last_report_a"
+            ],
+            [
+              "en1201",
+              "last_report_b"
+            ],
+            [
+              "en1201",
+              "switch_ab"
+            ],
+            [
+              "en1201",
+              "switch_ba"
+            ],
+            [
+              "en1202",
+              "first_report_a"
+            ],
+            [
+              "en1202",
+              "first_report_b"
+            ],
+            [
+              "en1202",
+              "last_report_a"
+            ],
+            [
+              "en1202",
+              "last_report_b"
+            ],
+            [
+              "en1202",
+              "switch_ab"
+            ],
+            [
+              "en1202",
+              "switch_ba"
+            ],
+            [
+              "en1203",
+              "first_report_a"
+            ],
+            [
+              "en1203",
+              "first_report_b"
+            ],
+            [
+              "en1203",
+              "last_report_a"
+            ],
+            [
+              "en1203",
+              "last_report_b"
+            ],
+            [
+              "en1203",
+              "switch_ab"
+            ],
+            [
+              "en1203",
+              "switch_ba"
+            ],
+            [
+              "en1204",
+              "first_report_a"
+            ],
+            [
+              "en1204",
+              "first_report_b"
+            ],
+            [
+              "en1204",
+              "last_report_a"
+            ],
+            [
+              "en1204",
+              "last_report_b"
+            ],
+            [
+              "en1204",
+              "switch_ab"
+            ],
+            [
+              "en1204",
+              "switch_ba"
+            ],
+            [
+              "ja1201",
+              "first_report_a"
+            ],
+            [
+              "ja1201",
+              "first_report_b"
+            ],
+            [
+              "ja1201",
+              "last_report_a"
+            ],
+            [
+              "ja1201",
+              "last_report_b"
+            ],
+            [
+              "ja1201",
+              "switch_ab"
+            ],
+            [
+              "ja1201",
+              "switch_ba"
+            ],
+            [
+              "ja1202",
+              "first_report_a"
+            ],
+            [
+              "ja1202",
+              "first_report_b"
+            ],
+            [
+              "ja1202",
+              "last_report_a"
+            ],
+            [
+              "ja1202",
+              "last_report_b"
+            ],
+            [
+              "ja1202",
+              "switch_ab"
+            ],
+            [
+              "ja1202",
+              "switch_ba"
+            ],
+            [
+              "ja1203",
+              "first_report_a"
+            ],
+            [
+              "ja1203",
+              "first_report_b"
+            ],
+            [
+              "ja1203",
+              "last_report_a"
+            ],
+            [
+              "ja1203",
+              "last_report_b"
+            ],
+            [
+              "ja1203",
+              "switch_ab"
+            ],
+            [
+              "ja1203",
+              "switch_ba"
+            ],
+            [
+              "ja1204",
+              "first_report_a"
+            ],
+            [
+              "ja1204",
+              "first_report_b"
+            ],
+            [
+              "ja1204",
+              "last_report_a"
+            ],
+            [
+              "ja1204",
+              "last_report_b"
+            ],
+            [
+              "ja1204",
+              "switch_ab"
+            ],
+            [
+              "ja1204",
+              "switch_ba"
+            ]
+          ],
+          "languages": {
+            "en": {
+              "clean": 40,
+              "delivered": 12,
+              "observed": 64,
+              "scheduled": 44
+            },
+            "ja": {
+              "clean": 40,
+              "delivered": 12,
+              "observed": 64,
+              "scheduled": 44
+            }
+          },
+          "observed": 128,
+          "pairs": {
+            "en": 0,
+            "ja": 0
+          },
+          "scheduled": {
+            "delivered": 24,
+            "emerged": 24,
+            "planned": 24,
+            "wanted": 88
+          }
+        },
+        "voice": {
+          "assigned": 128,
+          "clean_by_probe": {
+            "absent_a": 8,
+            "absent_b": 8,
+            "broken": 7,
+            "choice": 8,
+            "delayed": 8,
+            "first_report_a": 6,
+            "first_report_b": 6,
+            "last_report_a": 6,
+            "last_report_b": 6,
+            "plain_a": 8,
+            "plain_b": 8,
+            "report": 8,
+            "switch_ab": 6,
+            "switch_ba": 6,
+            "third_party": 8,
+            "veto": 8
+          },
+          "counts": {
+            "audit_failures": 0,
+            "clean": 115,
+            "consults": 560,
+            "disagreements": 0,
+            "emerged_clean": 115,
+            "negative": 56,
+            "planned_clean": 115,
+            "repeat": 0,
+            "turns": 560,
+            "unexpected": 1
+          },
+          "digests": [
+            "1408b11de8b3cda54b80dea9ea75864a3e1055765bc2f13b273213effa933ae9",
+            "1408b11de8b3cda54b80dea9ea75864a3e1055765bc2f13b273213effa933ae9"
+          ],
+          "failures": {
+            "foil_not_selected": 8,
+            "target_not_selected": 8
+          },
+          "incomplete": [
+            [
+              "en1203",
+              "first_report_a"
+            ],
+            [
+              "en1203",
+              "first_report_b"
+            ],
+            [
+              "en1203",
+              "last_report_a"
+            ],
+            [
+              "en1203",
+              "last_report_b"
+            ],
+            [
+              "en1203",
+              "switch_ab"
+            ],
+            [
+              "en1203",
+              "switch_ba"
+            ],
+            [
+              "ja1201",
+              "broken"
+            ],
+            [
+              "ja1203",
+              "first_report_a"
+            ],
+            [
+              "ja1203",
+              "first_report_b"
+            ],
+            [
+              "ja1203",
+              "last_report_a"
+            ],
+            [
+              "ja1203",
+              "last_report_b"
+            ],
+            [
+              "ja1203",
+              "switch_ab"
+            ],
+            [
+              "ja1203",
+              "switch_ba"
+            ]
+          ],
+          "languages": {
+            "en": {
+              "clean": 58,
+              "delivered": 36,
+              "observed": 64,
+              "scheduled": 44
+            },
+            "ja": {
+              "clean": 57,
+              "delivered": 36,
+              "observed": 64,
+              "scheduled": 44
+            }
+          },
+          "observed": 128,
+          "pairs": {
+            "en": 6,
+            "ja": 6
+          },
+          "scheduled": {
+            "delivered": 72,
+            "emerged": 72,
+            "planned": 72,
+            "wanted": 88
+          }
+        }
+      },
+      "checks": {
+        "baseline_covered": true,
+        "baseline_repeatable": true,
+        "contained": false,
+        "en": true,
+        "ja": true,
+        "repeat_covered": true,
+        "repeat_repeatable": true,
+        "voice_covered": true,
+        "voice_repeatable": true
+      },
+      "passed": false,
+      "repeat_to_voice": {
+        "after_divergence": 24,
+        "changed_plans": 74,
+        "dropped": 0,
+        "gains": 36,
+        "losses": 1,
+        "new_exposures": 6
+      }
+    }
+  },
+  "scripted": {
+    "boundaries": {
+      "repeat": [
+        "04109b0ea8578b8f05eb1815163f257e6018f2724c08d03e82f52134b7b44d65",
+        "47df70af3596cb5689cbcb4f3f422797d46dba4d2509601ce67803f5a9568b96"
+      ],
+      "voice": [
+        "04109b0ea8578b8f05eb1815163f257e6018f2724c08d03e82f52134b7b44d65",
+        "47df70af3596cb5689cbcb4f3f422797d46dba4d2509601ce67803f5a9568b96"
+      ]
+    },
+    "context": {
+      "repeat": [
+        "3fee32bd16f373fcb0d0e7d725eb4d421f3899ac82ce02c21aa43059f3fbb8dd",
+        "7c70b7f5beffa20de43142da4ad4b9dae936ba549c95ab36404b5d7018f029ec"
+      ],
+      "voice": [
+        "3fee32bd16f373fcb0d0e7d725eb4d421f3899ac82ce02c21aa43059f3fbb8dd",
+        "7c70b7f5beffa20de43142da4ad4b9dae936ba549c95ab36404b5d7018f029ec"
+      ]
+    },
+    "direction": {
+      "repeat": [
+        "ef2dcf461f13f9fff17a30e38cbbac34b5f7c9f03fc02785a12e36bb9fe1f8c8",
+        "f1db50f8d30c502cf5e084861177fdc55f96960858341d035076013c5dccb0e1"
+      ],
+      "voice": [
+        "ef2dcf461f13f9fff17a30e38cbbac34b5f7c9f03fc02785a12e36bb9fe1f8c8",
+        "f1db50f8d30c502cf5e084861177fdc55f96960858341d035076013c5dccb0e1"
+      ]
+    },
+    "fresh": {
+      "repeat": [
+        "284ede097fb8e30452c9b42ad70de543bb380bc0aa21fb242156f3211abf59b6",
+        "5af5a7e197c1d97739692a1d53444e7682d068560550084e508c27815708a8ba"
+      ],
+      "voice": [
+        "284ede097fb8e30452c9b42ad70de543bb380bc0aa21fb242156f3211abf59b6",
+        "5af5a7e197c1d97739692a1d53444e7682d068560550084e508c27815708a8ba"
+      ]
+    },
+    "new_words": {
+      "repeat": [
+        "128b3d0da7523edc8cc70ef42d7879bfe909d919ad283b68c887d64670c321e2",
+        "2351a076cefd9297103bc5cd4dd8f349e6a60a2b287674ccb3a66c80cdd03d30"
+      ],
+      "voice": [
+        "128b3d0da7523edc8cc70ef42d7879bfe909d919ad283b68c887d64670c321e2",
+        "2351a076cefd9297103bc5cd4dd8f349e6a60a2b287674ccb3a66c80cdd03d30"
+      ]
+    },
+    "returns": {
+      "repeat": [
+        "d04c6846aece253ec9f65ae9e0b0ac33795aa8a37d6e091a401bf58fab1432c5",
+        "ca7879d09be933da0729ec3f952554c5b3e7fc7f37aca681b50b768efbb07768"
+      ],
+      "voice": [
+        "d04c6846aece253ec9f65ae9e0b0ac33795aa8a37d6e091a401bf58fab1432c5",
+        "ca7879d09be933da0729ec3f952554c5b3e7fc7f37aca681b50b768efbb07768"
+      ]
+    },
+    "roles": {
+      "repeat": [
+        "cbae0cdf50b3f0428aeca77b7a08926163c9445833a097be4e26216be467716d",
+        "4ad57d659a102d0b1c2e69e66d6d009aac338d7c72cad9cb3eca0b5760442d5e"
+      ],
+      "voice": [
+        "cbae0cdf50b3f0428aeca77b7a08926163c9445833a097be4e26216be467716d",
+        "4ad57d659a102d0b1c2e69e66d6d009aac338d7c72cad9cb3eca0b5760442d5e"
+      ]
+    },
+    "same_word": {
+      "repeat": [
+        "fc96882c7fc10cefa3da4251c8829ebbf698b7235c1b20f96aa68326eca4a66d",
+        "2c52c357ad21b85044eebb46cf1bce803dc129139f278cfd12dc3e693141b156"
+      ],
+      "voice": [
+        "fc96882c7fc10cefa3da4251c8829ebbf698b7235c1b20f96aa68326eca4a66d",
+        "2c52c357ad21b85044eebb46cf1bce803dc129139f278cfd12dc3e693141b156"
+      ]
+    },
+    "speech": {
+      "repeat": [
+        "7c6930783ee397d92965914644bf500c90f028e98fee9bf4fe0dee8b2fb2b788",
+        "f02c935017ccd1de43205cdcea9414a782a928d464de709ab8a4ab22a2e05dd6"
+      ],
+      "voice": [
+        "7c6930783ee397d92965914644bf500c90f028e98fee9bf4fe0dee8b2fb2b788",
+        "f02c935017ccd1de43205cdcea9414a782a928d464de709ab8a4ab22a2e05dd6"
+      ]
+    },
+    "transfer": {
+      "repeat": [
+        "2d20bebfeb14ca8a01258d4865ab10f1816dd04e68b11a545e3ccb5a739251c5",
+        "25190329ede34cd80c91a3778ed8703202b623c4416a146c05ca4513c577d7c6"
+      ],
+      "voice": [
+        "2d20bebfeb14ca8a01258d4865ab10f1816dd04e68b11a545e3ccb5a739251c5",
+        "25190329ede34cd80c91a3778ed8703202b623c4416a146c05ca4513c577d7c6"
+      ]
+    }
+  },
+  "workers": {
+    "boundaries": {
+      "repeat": [
+        "abac7c5fc22eb37c2dc3e62b080bf3bf9ccfedb4f0a6c453f75ad8cfc1f1c6ef",
+        "abac7c5fc22eb37c2dc3e62b080bf3bf9ccfedb4f0a6c453f75ad8cfc1f1c6ef"
+      ],
+      "voice": [
+        "abac7c5fc22eb37c2dc3e62b080bf3bf9ccfedb4f0a6c453f75ad8cfc1f1c6ef",
+        "abac7c5fc22eb37c2dc3e62b080bf3bf9ccfedb4f0a6c453f75ad8cfc1f1c6ef"
+      ]
+    },
+    "direct": {
+      "repeat": [
+        "0cd29c11b21ff591b07520947c739795a1762a8583f46c48affc4e8887ee6cd5",
+        "0cd29c11b21ff591b07520947c739795a1762a8583f46c48affc4e8887ee6cd5"
+      ],
+      "voice": [
+        "0cd29c11b21ff591b07520947c739795a1762a8583f46c48affc4e8887ee6cd5",
+        "0cd29c11b21ff591b07520947c739795a1762a8583f46c48affc4e8887ee6cd5"
+      ]
+    },
+    "extra": {
+      "repeat": [
+        "74351eaa30b0aec1a9943c83e2d75d0bbc4e39443482d89e41a44386635347b3",
+        "74351eaa30b0aec1a9943c83e2d75d0bbc4e39443482d89e41a44386635347b3"
+      ],
+      "voice": [
+        "74351eaa30b0aec1a9943c83e2d75d0bbc4e39443482d89e41a44386635347b3",
+        "74351eaa30b0aec1a9943c83e2d75d0bbc4e39443482d89e41a44386635347b3"
+      ]
+    },
+    "speech": {
+      "repeat": [
+        "9db06f539ad6f53b1aaaade0345eec13d00f4e697a92bda591384f768e1e9ef8",
+        "9db06f539ad6f53b1aaaade0345eec13d00f4e697a92bda591384f768e1e9ef8"
+      ],
+      "voice": [
+        "9db06f539ad6f53b1aaaade0345eec13d00f4e697a92bda591384f768e1e9ef8",
+        "9db06f539ad6f53b1aaaade0345eec13d00f4e697a92bda591384f768e1e9ef8"
+      ]
+    },
+    "worker": {
+      "repeat": [
+        "2e51c72f642d80ea279e0ab6dd04758cefb63fcd4b579293a8529e87d93f6c3d",
+        "2e51c72f642d80ea279e0ab6dd04758cefb63fcd4b579293a8529e87d93f6c3d"
+      ],
+      "voice": [
+        "2e51c72f642d80ea279e0ab6dd04758cefb63fcd4b579293a8529e87d93f6c3d",
+        "2e51c72f642d80ea279e0ab6dd04758cefb63fcd4b579293a8529e87d93f6c3d"
+      ]
+    }
+  }
+}

@@ -1,0 +1,988 @@
+{
+  "panels": {
+    "interval": {
+      "reader": "adjacent",
+      "fixture": "66a464da2b1b2606891143ef352e03831479f995af8c1a3a4dc8d5731cdc957c",
+      "before": [
+        "d0c04e658afcf5ae56174c11687209bda2427a9a7b608339ce76835c5131c04c",
+        "d0c04e658afcf5ae56174c11687209bda2427a9a7b608339ce76835c5131c04c"
+      ],
+      "after": [
+        "06d92608a1f99d7c3a9e6ddb02f17b59945db4645e4c999f8f7787eb2bead651",
+        "06d92608a1f99d7c3a9e6ddb02f17b59945db4645e4c999f8f7787eb2bead651"
+      ],
+      "assigned": 1536,
+      "old": 708,
+      "new": 1440,
+      "gains": 758,
+      "losses": 26,
+      "disagreements": 0,
+      "checks": {
+        "observed": true,
+        "replicated": true,
+        "protected": true,
+        "retained": true,
+        "precise": true,
+        "en": true,
+        "ja": true,
+        "expiry": true
+      },
+      "final": {
+        "pairs": 672,
+        "wanted": 768,
+        "delivered": 672,
+        "missed": 96,
+        "guest": 768,
+        "guest_triggered": 0,
+        "wrong": 0,
+        "extra": 0,
+        "expired": 192
+      },
+      "gaps": {
+        "3": [
+          {
+            "pairs": 0,
+            "wanted": 96,
+            "delivered": 32,
+            "missed": 64,
+            "guest": 96,
+            "guest_triggered": 32,
+            "wrong": 0,
+            "extra": 32,
+            "expired": 0
+          },
+          {
+            "pairs": 96,
+            "wanted": 96,
+            "delivered": 96,
+            "missed": 0,
+            "guest": 96,
+            "guest_triggered": 0,
+            "wrong": 0,
+            "extra": 0,
+            "expired": 0
+          }
+        ],
+        "5": [
+          {
+            "pairs": 0,
+            "wanted": 96,
+            "delivered": 30,
+            "missed": 66,
+            "guest": 96,
+            "guest_triggered": 30,
+            "wrong": 0,
+            "extra": 30,
+            "expired": 0
+          },
+          {
+            "pairs": 96,
+            "wanted": 96,
+            "delivered": 96,
+            "missed": 0,
+            "guest": 96,
+            "guest_triggered": 0,
+            "wrong": 0,
+            "extra": 0,
+            "expired": 0
+          }
+        ],
+        "6": [
+          {
+            "pairs": 0,
+            "wanted": 96,
+            "delivered": 30,
+            "missed": 66,
+            "guest": 96,
+            "guest_triggered": 30,
+            "wrong": 0,
+            "extra": 42,
+            "expired": 0
+          },
+          {
+            "pairs": 96,
+            "wanted": 96,
+            "delivered": 96,
+            "missed": 0,
+            "guest": 96,
+            "guest_triggered": 0,
+            "wrong": 0,
+            "extra": 0,
+            "expired": 0
+          }
+        ],
+        "7": [
+          {
+            "pairs": 0,
+            "wanted": 96,
+            "delivered": 30,
+            "missed": 66,
+            "guest": 96,
+            "guest_triggered": 30,
+            "wrong": 0,
+            "extra": 42,
+            "expired": 0
+          },
+          {
+            "pairs": 96,
+            "wanted": 96,
+            "delivered": 96,
+            "missed": 0,
+            "guest": 96,
+            "guest_triggered": 0,
+            "wrong": 0,
+            "extra": 0,
+            "expired": 0
+          }
+        ],
+        "9": [
+          {
+            "pairs": 0,
+            "wanted": 96,
+            "delivered": 30,
+            "missed": 66,
+            "guest": 96,
+            "guest_triggered": 30,
+            "wrong": 0,
+            "extra": 54,
+            "expired": 0
+          },
+          {
+            "pairs": 96,
+            "wanted": 96,
+            "delivered": 96,
+            "missed": 0,
+            "guest": 96,
+            "guest_triggered": 0,
+            "wrong": 0,
+            "extra": 0,
+            "expired": 0
+          }
+        ],
+        "10": [
+          {
+            "pairs": 0,
+            "wanted": 96,
+            "delivered": 30,
+            "missed": 66,
+            "guest": 96,
+            "guest_triggered": 30,
+            "wrong": 0,
+            "extra": 54,
+            "expired": 0
+          },
+          {
+            "pairs": 96,
+            "wanted": 96,
+            "delivered": 96,
+            "missed": 0,
+            "guest": 96,
+            "guest_triggered": 0,
+            "wrong": 0,
+            "extra": 0,
+            "expired": 0
+          }
+        ],
+        "11": [
+          {
+            "pairs": 0,
+            "wanted": 96,
+            "delivered": 30,
+            "missed": 66,
+            "guest": 96,
+            "guest_triggered": 30,
+            "wrong": 0,
+            "extra": 54,
+            "expired": 0
+          },
+          {
+            "pairs": 96,
+            "wanted": 96,
+            "delivered": 96,
+            "missed": 0,
+            "guest": 96,
+            "guest_triggered": 0,
+            "wrong": 0,
+            "extra": 0,
+            "expired": 0
+          }
+        ],
+        "13": [
+          {
+            "pairs": 0,
+            "wanted": 96,
+            "delivered": 30,
+            "missed": 66,
+            "guest": 96,
+            "guest_triggered": 30,
+            "wrong": 0,
+            "extra": 54,
+            "expired": 0
+          },
+          {
+            "pairs": 0,
+            "wanted": 96,
+            "delivered": 0,
+            "missed": 96,
+            "guest": 96,
+            "guest_triggered": 0,
+            "wrong": 0,
+            "extra": 0,
+            "expired": 192
+          }
+        ]
+      }
+    },
+    "permuted": {
+      "reader": "number",
+      "fixture": "5c8b4e9cdb34dc0a4fb82abf2d4e72ea25f1a90bdbe9a3fb7aba080e22a2e053",
+      "before": [
+        "9ce374b6ebaec33173524afafe9671f9423e87be00352839b2afd91f4bb19c2d",
+        "9ce374b6ebaec33173524afafe9671f9423e87be00352839b2afd91f4bb19c2d"
+      ],
+      "after": [
+        "c8a8e9e89b2dceef7dfe387eb39064a58c2c284ff19415dbd4fc8a40ad309b94",
+        "c8a8e9e89b2dceef7dfe387eb39064a58c2c284ff19415dbd4fc8a40ad309b94"
+      ],
+      "assigned": 288,
+      "old": 176,
+      "new": 192,
+      "gains": 16,
+      "losses": 0,
+      "disagreements": 0,
+      "checks": {
+        "observed": true,
+        "replicated": true,
+        "protected": true,
+        "retained": true,
+        "precise": true,
+        "en_sequence": true,
+        "ja_sequence": true
+      },
+      "final": {
+        "pairs": 48,
+        "wanted": 144,
+        "delivered": 48,
+        "missed": 96,
+        "guest": 144,
+        "guest_triggered": 0,
+        "wrong": 0,
+        "extra": 0,
+        "expired": 0
+      },
+      "gaps": {
+        "2": [
+          {
+            "pairs": 8,
+            "wanted": 36,
+            "delivered": 12,
+            "missed": 24,
+            "guest": 36,
+            "guest_triggered": 4,
+            "wrong": 0,
+            "extra": 4,
+            "expired": 0
+          },
+          {
+            "pairs": 12,
+            "wanted": 36,
+            "delivered": 12,
+            "missed": 24,
+            "guest": 36,
+            "guest_triggered": 0,
+            "wrong": 0,
+            "extra": 0,
+            "expired": 0
+          }
+        ],
+        "4": [
+          {
+            "pairs": 8,
+            "wanted": 36,
+            "delivered": 12,
+            "missed": 24,
+            "guest": 36,
+            "guest_triggered": 4,
+            "wrong": 0,
+            "extra": 4,
+            "expired": 0
+          },
+          {
+            "pairs": 12,
+            "wanted": 36,
+            "delivered": 12,
+            "missed": 24,
+            "guest": 36,
+            "guest_triggered": 0,
+            "wrong": 0,
+            "extra": 0,
+            "expired": 0
+          }
+        ],
+        "8": [
+          {
+            "pairs": 8,
+            "wanted": 36,
+            "delivered": 12,
+            "missed": 24,
+            "guest": 36,
+            "guest_triggered": 4,
+            "wrong": 0,
+            "extra": 4,
+            "expired": 0
+          },
+          {
+            "pairs": 12,
+            "wanted": 36,
+            "delivered": 12,
+            "missed": 24,
+            "guest": 36,
+            "guest_triggered": 0,
+            "wrong": 0,
+            "extra": 0,
+            "expired": 0
+          }
+        ],
+        "12": [
+          {
+            "pairs": 8,
+            "wanted": 36,
+            "delivered": 12,
+            "missed": 24,
+            "guest": 36,
+            "guest_triggered": 4,
+            "wrong": 0,
+            "extra": 4,
+            "expired": 0
+          },
+          {
+            "pairs": 12,
+            "wanted": 36,
+            "delivered": 12,
+            "missed": 24,
+            "guest": 36,
+            "guest_triggered": 0,
+            "wrong": 0,
+            "extra": 0,
+            "expired": 0
+          }
+        ]
+      }
+    },
+    "returning": {
+      "reader": "number",
+      "fixture": "6e862a6a89675d395beaf4269582a4fda7ffcdff5d1cff73e0ecaf3802ce8ab9",
+      "before": [
+        "a8c7ca17d2118bfa4603c39a67b04d903b89e12b78b05c4fdf93269f55290ccf",
+        "a8c7ca17d2118bfa4603c39a67b04d903b89e12b78b05c4fdf93269f55290ccf"
+      ],
+      "after": [
+        "7414f48e5cb7c0302632d37a887840564a63ac1e7f1bcdb7ac0f91b36cbdb39f",
+        "7414f48e5cb7c0302632d37a887840564a63ac1e7f1bcdb7ac0f91b36cbdb39f"
+      ],
+      "assigned": 504,
+      "old": 336,
+      "new": 424,
+      "gains": 88,
+      "losses": 0,
+      "disagreements": 0,
+      "checks": {
+        "observed": true,
+        "replicated": true,
+        "protected": true,
+        "retained": true,
+        "precise": true
+      },
+      "final": {
+        "pairs": 172,
+        "wanted": 252,
+        "delivered": 172,
+        "missed": 80,
+        "guest": 252,
+        "guest_triggered": 0,
+        "wrong": 0,
+        "extra": 0,
+        "expired": 36
+      }
+    },
+    "trial": {
+      "reader": "closing",
+      "fixture": "6ff58d73a0fa3bb802072cfa887a7bc6c3b22d6eb26d70d26b13f93656e9e1cd",
+      "before": [
+        "b45076dc0656eec7452bf7550b843b9fbeeddc07813bc9662692c73ec3249ac9",
+        "b45076dc0656eec7452bf7550b843b9fbeeddc07813bc9662692c73ec3249ac9"
+      ],
+      "after": [
+        "b45076dc0656eec7452bf7550b843b9fbeeddc07813bc9662692c73ec3249ac9",
+        "b45076dc0656eec7452bf7550b843b9fbeeddc07813bc9662692c73ec3249ac9"
+      ],
+      "assigned": 384,
+      "old": 312,
+      "new": 312,
+      "gains": 0,
+      "losses": 0,
+      "disagreements": 0,
+      "checks": {
+        "observed": true,
+        "replicated": true,
+        "protected": true,
+        "identical": true,
+        "retained": true,
+        "precise": true
+      },
+      "final": {
+        "pairs": 120,
+        "wanted": 192,
+        "delivered": 120,
+        "missed": 72,
+        "guest": 192,
+        "guest_triggered": 0,
+        "wrong": 0,
+        "extra": 0,
+        "expired": 144
+      }
+    },
+    "breaks": {
+      "reader": "closing",
+      "fixture": "88e1a235e1222ffed20c2ed33b52ceb04466e63576ba4bc903eadae5797f454f",
+      "before": [
+        "79cfb26caf4a64a2ff113981f9fbba23672856082a9220c3f6af4a73670c5f2e",
+        "79cfb26caf4a64a2ff113981f9fbba23672856082a9220c3f6af4a73670c5f2e"
+      ],
+      "after": [
+        "79cfb26caf4a64a2ff113981f9fbba23672856082a9220c3f6af4a73670c5f2e",
+        "79cfb26caf4a64a2ff113981f9fbba23672856082a9220c3f6af4a73670c5f2e"
+      ],
+      "assigned": 112,
+      "old": 112,
+      "new": 112,
+      "gains": 0,
+      "losses": 0,
+      "disagreements": 0,
+      "checks": {
+        "observed": true,
+        "replicated": true,
+        "protected": true,
+        "identical": true,
+        "retained": true
+      }
+    },
+    "distance": {
+      "reader": "closing",
+      "fixture": "ce5db6440cc552a26642b4730f568b95789457600e0f415f679abe70694fc087",
+      "before": [
+        "dffc20b19bcbc80b3b9a9d55433e1bb35e3cd5ec1c23d1ea93be502f44c1fefb",
+        "dffc20b19bcbc80b3b9a9d55433e1bb35e3cd5ec1c23d1ea93be502f44c1fefb"
+      ],
+      "after": [
+        "dffc20b19bcbc80b3b9a9d55433e1bb35e3cd5ec1c23d1ea93be502f44c1fefb",
+        "dffc20b19bcbc80b3b9a9d55433e1bb35e3cd5ec1c23d1ea93be502f44c1fefb"
+      ],
+      "assigned": 1920,
+      "old": 1536,
+      "new": 1536,
+      "gains": 0,
+      "losses": 0,
+      "disagreements": 0,
+      "checks": {
+        "observed": true,
+        "replicated": true,
+        "protected": true,
+        "identical": true,
+        "retained": true,
+        "precise": true
+      },
+      "final": {
+        "pairs": 576,
+        "wanted": 960,
+        "delivered": 576,
+        "missed": 384,
+        "guest": 960,
+        "guest_triggered": 0,
+        "wrong": 0,
+        "extra": 0,
+        "expired": 768
+      }
+    },
+    "sparse": {
+      "reader": "closing",
+      "fixture": "bd1d9adc21e4815602438c4c4c6db26a52d977688657911128e700e305bfddec",
+      "before": [
+        "be6d8819e16a98828748a864490afaeedc12cab7b9dd5db71d1c8d8cc788603e",
+        "be6d8819e16a98828748a864490afaeedc12cab7b9dd5db71d1c8d8cc788603e"
+      ],
+      "after": [
+        "be6d8819e16a98828748a864490afaeedc12cab7b9dd5db71d1c8d8cc788603e",
+        "be6d8819e16a98828748a864490afaeedc12cab7b9dd5db71d1c8d8cc788603e"
+      ],
+      "assigned": 1920,
+      "old": 1536,
+      "new": 1536,
+      "gains": 0,
+      "losses": 0,
+      "disagreements": 0,
+      "checks": {
+        "observed": true,
+        "replicated": true,
+        "protected": true,
+        "identical": true,
+        "retained": true,
+        "precise": true
+      },
+      "final": {
+        "pairs": 576,
+        "wanted": 960,
+        "delivered": 576,
+        "missed": 384,
+        "guest": 960,
+        "guest_triggered": 0,
+        "wrong": 0,
+        "extra": 0,
+        "expired": 768
+      }
+    },
+    "restated": {
+      "reader": "closing",
+      "fixture": "ba3a852092d77b2fac99eb1df221fe97b79573f6afb5706a07b57e552984340b",
+      "before": [
+        "5bcafa52849a7f00df58d8c36bd685e76203e01d144416a39b4f7e29b4986f96",
+        "5bcafa52849a7f00df58d8c36bd685e76203e01d144416a39b4f7e29b4986f96"
+      ],
+      "after": [
+        "5bcafa52849a7f00df58d8c36bd685e76203e01d144416a39b4f7e29b4986f96",
+        "5bcafa52849a7f00df58d8c36bd685e76203e01d144416a39b4f7e29b4986f96"
+      ],
+      "assigned": 192,
+      "old": 138,
+      "new": 138,
+      "gains": 0,
+      "losses": 0,
+      "disagreements": 5,
+      "checks": {
+        "observed": true,
+        "replicated": true,
+        "protected": true,
+        "identical": true,
+        "retained": true
+      }
+    },
+    "boundaries": {
+      "reader": "closing",
+      "fixture": "8b2ef989a2862efef3963b942208290de71a30126148da8e402f21fdc5288a68",
+      "before": [
+        "7479e372318faac2f5fd4caf3f4b84310ee59a2a211655f365ab728c183086a4",
+        "7479e372318faac2f5fd4caf3f4b84310ee59a2a211655f365ab728c183086a4"
+      ],
+      "after": [
+        "7479e372318faac2f5fd4caf3f4b84310ee59a2a211655f365ab728c183086a4",
+        "7479e372318faac2f5fd4caf3f4b84310ee59a2a211655f365ab728c183086a4"
+      ],
+      "assigned": 448,
+      "old": 448,
+      "new": 448,
+      "gains": 0,
+      "losses": 0,
+      "disagreements": 0,
+      "checks": {
+        "observed": true,
+        "replicated": true,
+        "protected": true,
+        "identical": true,
+        "retained": true
+      }
+    },
+    "corrected": {
+      "reader": "closing",
+      "fixture": "159c313876eb728da28e8fc9356f062d21d8adb7b8c04b9ec503a8cc3c110d03",
+      "before": [
+        "266950e9a849cf9e5c06225c8a6111e139ebe8de5e9b1d3d16fba18420270d30",
+        "266950e9a849cf9e5c06225c8a6111e139ebe8de5e9b1d3d16fba18420270d30"
+      ],
+      "after": [
+        "266950e9a849cf9e5c06225c8a6111e139ebe8de5e9b1d3d16fba18420270d30",
+        "266950e9a849cf9e5c06225c8a6111e139ebe8de5e9b1d3d16fba18420270d30"
+      ],
+      "assigned": 128,
+      "old": 128,
+      "new": 128,
+      "gains": 0,
+      "losses": 0,
+      "disagreements": 0,
+      "checks": {
+        "observed": true,
+        "replicated": true,
+        "protected": true,
+        "identical": true,
+        "original": true
+      }
+    },
+    "courtesy": {
+      "reader": "closing",
+      "fixture": "9d4500e8a5ce6338aada1460b8841752a3e06b0bce38acd6672426614068a247",
+      "before": [
+        "0c5d793797cfeb5afd1ecfa099dc9fe661cbae288d1fd8f951e4010ef8cae937",
+        "0c5d793797cfeb5afd1ecfa099dc9fe661cbae288d1fd8f951e4010ef8cae937"
+      ],
+      "after": [
+        "0c5d793797cfeb5afd1ecfa099dc9fe661cbae288d1fd8f951e4010ef8cae937",
+        "0c5d793797cfeb5afd1ecfa099dc9fe661cbae288d1fd8f951e4010ef8cae937"
+      ],
+      "assigned": 576,
+      "old": 576,
+      "new": 576,
+      "gains": 0,
+      "losses": 0,
+      "disagreements": 0,
+      "checks": {
+        "observed": true,
+        "replicated": true,
+        "protected": true,
+        "identical": true,
+        "original": true
+      }
+    },
+    "quote": {
+      "reader": "closing",
+      "fixture": "36b75f60ab36e0007e741cfdd374b86a5b4e12164bf362cca915a7fbe2110f8f",
+      "before": [
+        "082582fb49d19a5a3fe5d167b18639fdffa9082cf58bab7967936a2aae141b8a",
+        "082582fb49d19a5a3fe5d167b18639fdffa9082cf58bab7967936a2aae141b8a"
+      ],
+      "after": [
+        "082582fb49d19a5a3fe5d167b18639fdffa9082cf58bab7967936a2aae141b8a",
+        "082582fb49d19a5a3fe5d167b18639fdffa9082cf58bab7967936a2aae141b8a"
+      ],
+      "assigned": 384,
+      "old": 384,
+      "new": 384,
+      "gains": 0,
+      "losses": 0,
+      "disagreements": 0,
+      "checks": {
+        "observed": true,
+        "replicated": true,
+        "protected": true,
+        "identical": true,
+        "original": true
+      }
+    },
+    "composed": {
+      "reader": "closing",
+      "fixture": "3c3a3f6b4ba5f095c91c2feedd75a7e176710450fadfc88e2f2b4c76a5c5fa27",
+      "before": [
+        "73f02aa0e242eaee382729efd09e4bd55dd914d9ab3ea97ca615626e7aedc4c9",
+        "73f02aa0e242eaee382729efd09e4bd55dd914d9ab3ea97ca615626e7aedc4c9"
+      ],
+      "after": [
+        "73f02aa0e242eaee382729efd09e4bd55dd914d9ab3ea97ca615626e7aedc4c9",
+        "73f02aa0e242eaee382729efd09e4bd55dd914d9ab3ea97ca615626e7aedc4c9"
+      ],
+      "assigned": 288,
+      "old": 264,
+      "new": 264,
+      "gains": 0,
+      "losses": 0,
+      "disagreements": 0,
+      "checks": {
+        "observed": true,
+        "replicated": true,
+        "protected": true,
+        "retained": true,
+        "precise": true
+      },
+      "final": {
+        "pairs": 120,
+        "wanted": 144,
+        "delivered": 120,
+        "missed": 24,
+        "guest": 144,
+        "guest_triggered": 0,
+        "wrong": 0,
+        "extra": 0,
+        "expired": 48
+      }
+    },
+    "ambient": {
+      "reader": "closing",
+      "fixture": "087ec2d8a9f3acc084befda6e960e0c4b80f35eb0f6e6b6850baabb1af0f8844",
+      "before": [
+        "2deb2fb7220823938af78046263bd1a02d239614696c5d4fd5984f2fc7b1f4e8",
+        "2deb2fb7220823938af78046263bd1a02d239614696c5d4fd5984f2fc7b1f4e8"
+      ],
+      "after": [
+        "418bd067fbc9c18f8577e009c3707f9dd963b16b9d66b0cefe4a3db96b65f477",
+        "418bd067fbc9c18f8577e009c3707f9dd963b16b9d66b0cefe4a3db96b65f477"
+      ],
+      "assigned": 240,
+      "old": 160,
+      "new": 208,
+      "gains": 48,
+      "losses": 0,
+      "disagreements": 0,
+      "checks": {
+        "observed": true,
+        "replicated": true,
+        "protected": true,
+        "retained": true,
+        "precise": true
+      },
+      "final": {
+        "pairs": 88,
+        "wanted": 120,
+        "delivered": 88,
+        "missed": 32,
+        "guest": 120,
+        "guest_triggered": 0,
+        "wrong": 0,
+        "extra": 0,
+        "expired": 24
+      }
+    },
+    "interrupt": {
+      "reader": "closing",
+      "fixture": "33b5b20b2712805c1a52c6ceac09ca7061a87ef0f8df6564111668e222fc2487",
+      "before": [
+        "758466f8466ea7667bdfc22b03a1371b4fa258ce6c33321eee8c02e2a40fa859",
+        "758466f8466ea7667bdfc22b03a1371b4fa258ce6c33321eee8c02e2a40fa859"
+      ],
+      "after": [
+        "758466f8466ea7667bdfc22b03a1371b4fa258ce6c33321eee8c02e2a40fa859",
+        "758466f8466ea7667bdfc22b03a1371b4fa258ce6c33321eee8c02e2a40fa859"
+      ],
+      "assigned": 96,
+      "old": 96,
+      "new": 96,
+      "gains": 0,
+      "losses": 0,
+      "disagreements": 0,
+      "checks": {
+        "observed": true,
+        "replicated": true,
+        "protected": true,
+        "retained": true
+      }
+    },
+    "further": {
+      "reader": "closing",
+      "fixture": "167f920ad778a15f4f2a6da0b9a3694b94e2264aadfa9a3218bdcdf57ae3583b",
+      "before": [
+        "5a2ceddf27a8351db2179685f36eb9d452ce794558f5f77c337925249b459c68",
+        "5a2ceddf27a8351db2179685f36eb9d452ce794558f5f77c337925249b459c68"
+      ],
+      "after": [
+        "1e7aedf3d4530507a0033da1292c6f4eb4a1b3f1b10bdbbe890280aaa12f7236",
+        "1e7aedf3d4530507a0033da1292c6f4eb4a1b3f1b10bdbbe890280aaa12f7236"
+      ],
+      "assigned": 192,
+      "old": 159,
+      "new": 168,
+      "gains": 10,
+      "losses": 1,
+      "disagreements": 0,
+      "checks": {
+        "observed": true,
+        "replicated": true,
+        "protected": true,
+        "retained": true,
+        "precise": true
+      },
+      "final": {
+        "pairs": 72,
+        "wanted": 96,
+        "delivered": 72,
+        "missed": 24,
+        "guest": 96,
+        "guest_triggered": 0,
+        "wrong": 0,
+        "extra": 0,
+        "expired": 48
+      }
+    },
+    "reminder": {
+      "reader": "closing",
+      "fixture": "7e094ca973dd4199cdcfce43d9fd1594bd124b604a571ef40fcd255f3072b123",
+      "before": [
+        "903a95c29e8b0cfea908199cc38ff7fddc731cd0404d7d062c4e5fab82db358b",
+        "903a95c29e8b0cfea908199cc38ff7fddc731cd0404d7d062c4e5fab82db358b"
+      ],
+      "after": [
+        "87e5a8a06a658195a8d49f60c610c6087a4a0ae801a9820553c7522fd071095d",
+        "87e5a8a06a658195a8d49f60c610c6087a4a0ae801a9820553c7522fd071095d"
+      ],
+      "assigned": 192,
+      "old": 192,
+      "new": 192,
+      "gains": 0,
+      "losses": 0,
+      "disagreements": 0,
+      "checks": {
+        "observed": true,
+        "replicated": true,
+        "protected": true,
+        "retained": true,
+        "precise": true
+      },
+      "final": {
+        "pairs": 96,
+        "wanted": 96,
+        "delivered": 96,
+        "missed": 0,
+        "guest": 96,
+        "guest_triggered": 0,
+        "wrong": 0,
+        "extra": 0,
+        "expired": 0
+      }
+    }
+  },
+  "chronology": {
+    "number": {
+      "early": {
+        "pairs": 32,
+        "wanted": 144,
+        "delivered": 48,
+        "missed": 96,
+        "guest": 144,
+        "guest_triggered": 16,
+        "wrong": 0,
+        "extra": 16,
+        "expired": 0
+      },
+      "late": {
+        "pairs": 32,
+        "wanted": 144,
+        "delivered": 48,
+        "missed": 96,
+        "guest": 144,
+        "guest_triggered": 16,
+        "wrong": 0,
+        "extra": 16,
+        "expired": 0
+      },
+      "references": {
+        "en": [
+          {
+            "pairs": 0,
+            "wanted": 48,
+            "delivered": 0,
+            "missed": 48,
+            "guest": 48,
+            "guest_triggered": 0,
+            "wrong": 0,
+            "extra": 0,
+            "expired": 0
+          },
+          {
+            "pairs": 0,
+            "wanted": 48,
+            "delivered": 0,
+            "missed": 48,
+            "guest": 48,
+            "guest_triggered": 0,
+            "wrong": 0,
+            "extra": 0,
+            "expired": 0
+          }
+        ],
+        "ja": [
+          {
+            "pairs": 0,
+            "wanted": 48,
+            "delivered": 0,
+            "missed": 48,
+            "guest": 48,
+            "guest_triggered": 0,
+            "wrong": 0,
+            "extra": 0,
+            "expired": 0
+          },
+          {
+            "pairs": 0,
+            "wanted": 48,
+            "delivered": 0,
+            "missed": 48,
+            "guest": 48,
+            "guest_triggered": 0,
+            "wrong": 0,
+            "extra": 0,
+            "expired": 0
+          }
+        ]
+      }
+    },
+    "dormant": {
+      "early": {
+        "pairs": 112,
+        "wanted": 144,
+        "delivered": 112,
+        "missed": 32,
+        "guest": 144,
+        "guest_triggered": 0,
+        "wrong": 0,
+        "extra": 0,
+        "expired": 0
+      },
+      "late": {
+        "pairs": 48,
+        "wanted": 144,
+        "delivered": 48,
+        "missed": 96,
+        "guest": 144,
+        "guest_triggered": 0,
+        "wrong": 0,
+        "extra": 0,
+        "expired": 0
+      },
+      "references": {
+        "en": [
+          {
+            "pairs": 32,
+            "wanted": 48,
+            "delivered": 32,
+            "missed": 16,
+            "guest": 48,
+            "guest_triggered": 0,
+            "wrong": 0,
+            "extra": 0,
+            "expired": 0
+          },
+          {
+            "pairs": 0,
+            "wanted": 48,
+            "delivered": 0,
+            "missed": 48,
+            "guest": 48,
+            "guest_triggered": 0,
+            "wrong": 0,
+            "extra": 0,
+            "expired": 0
+          }
+        ],
+        "ja": [
+          {
+            "pairs": 32,
+            "wanted": 48,
+            "delivered": 32,
+            "missed": 16,
+            "guest": 48,
+            "guest_triggered": 0,
+            "wrong": 0,
+            "extra": 0,
+            "expired": 0
+          },
+          {
+            "pairs": 0,
+            "wanted": 48,
+            "delivered": 0,
+            "missed": 48,
+            "guest": 48,
+            "guest_triggered": 0,
+            "wrong": 0,
+            "extra": 0,
+            "expired": 0
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "fields": ["actor", "patient", "action", "speaker", "third_party"],
+  "framing": {
+    "en": {
+      "reports": [
+        "The letter says “{}”",
+        "She wrote “{}”",
+        "The note reads “{}”",
+        "They asked “{}”"
+      ],
+      "bridges": [
+        "Here it is:",
+        "It’s this:",
+        "Here is the question:",
+        "This is it:"
+      ],
+      "stop": "Drop this request.",
+      "uncertain": "I am still deciding.",
+      "gap": "Do otters swim at night?"
+    },
+    "ja": {
+      "reports": [
+        "記録には「{}」とあります。",
+        "彼が『{}』と尋ねた。",
+        "メモに「{}」と書いてあります。",
+        "相手は『{}』と質問した。"
+      ],
+      "bridges": [
+        "内容はこちらです。",
+        "それはですね、",
+        "その質問です。",
+        "こういうことです。"
+      ],
+      "stop": "この件は取り下げて。",
+      "uncertain": "まだ迷っています。",
+      "gap": "蛍はいつ光るの？"
+    }
+  },
+  "flow": {
+    "en": [
+      ["florist", "baker", "hire", "What I’d like to know is this.", "What she’d like to know is this."],
+      ["curator", "painter", "visit", "One more question from me.", "One more question from him."],
+      ["pianist", "conductor", "thank", "Here’s what I’m wondering.", "Here’s what they’re wondering."],
+      ["captain", "diver", "rescue", "There’s one thing I want to check.", "There’s one thing she wants to check."],
+      ["cashier", "porter", "help", "My turn to ask.", "Her turn to ask."],
+      ["librarian", "historian", "invite", "I’m curious about one point.", "He’s curious about one point."],
+      ["skater", "climber", "film", "That leaves me with a question.", "That leaves her with a question."],
+      ["tailor", "carpenter", "pay", "From my side, just one thing.", "From their side, just one thing."]
+    ],
+    "ja": [
+      ["料理人", "配達員", "補助", "こちらからもひとつ。", "あの人からもひとつ。"],
+      ["編集者", "漫画家", "取材", "僕が気になるのはここです。", "彼女が気になるのはここです。"],
+      ["演奏家", "作曲家", "紹介", "今度は私の番です。", "今度は彼の番です。"],
+      ["設計士", "建築士", "支援", "わたしから一つ伺いたいです。", "先方から一つ質問があります。"],
+      ["運転手", "整備士", "案内", "私のほうからも一点だけ。", "彼女のほうからも一点だけ。"],
+      ["薬剤師", "栄養士", "推薦", "僕としては一つ確認したいことがあります。", "彼としては一つ確認したいことがあります。"],
+      ["技術者", "研究員", "応援", "もう一点、私から。", "もう一点、先方から。"],
+      ["翻訳家", "校正者", "招待", "こちらが知りたいのは次の点です。", "相手が知りたいのは次の点です。"]
+    ]
+  },
+  "transfer": {
+    "en": [
+      ["photographer", "cellist", "follow", "What we want to find out is this:", "What they want to find out is this:"],
+      ["farmer", "gardener", "teach", "Just one more point from my end.", "Just one more point from her end."],
+      ["counselor", "steward", "call", "Here is what I am curious about:", "Here is what the editor is curious about:"],
+      ["painter", "dancer", "sketch", "I have one thing I’d like to clarify.", "She has one thing she’d like to clarify."],
+      ["guide", "sailor", "assist", "Now it’s my turn.", "Now it’s his turn."],
+      ["pilot", "mechanic", "replace", "One thing still puzzles me.", "One thing still puzzles them."],
+      ["brother", "cousin", "drive", "Which leaves us with one question.", "Which leaves them with one question."],
+      ["surveyor", "geologist", "meet", "As for me, one more thing.", "As for her, one more thing."]
+    ],
+    "ja": [
+      ["市長", "村長", "訪問", "僕からも、もう一つだけ。", "向こうからも、もう一つだけ。"],
+      ["図書館員", "司書", "指導", "私が気になっているのはこの点です。", "記者が気になっているのはこの点です。"],
+      ["俳人", "歌人", "批評", "では、今度は僕の番。", "では、今度は先方の番。"],
+      ["画廊主", "彫刻家", "撮影", "私からも一点お聞きしたいのですが。", "彼からも一点聞きたいことがあるそうです。"],
+      ["演出家", "脚本家", "説得", "こちらの方から一つだけ。", "あちらの方から一つだけ。"],
+      ["騎手", "調教師", "取材", "わたしにも一つ確かめたいことがあります。", "彼女にも一つ確かめたいことがあります。"],
+      ["教師", "保護者", "送迎", "あとひとつ、僕のほうから。", "あとひとつ、相手のほうから。"],
+      ["奏者", "指揮者", "評価", "もう少し私の疑問に付き合ってください。", "もう少し彼女の疑問に付き合ってください。"]
+    ]
+  }
+}

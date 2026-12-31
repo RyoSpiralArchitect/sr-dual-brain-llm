@@ -1,0 +1,106 @@
+{
+  "frames": [
+    {
+      "report": "She asked “{}”",
+      "ask": "My question is: {}",
+      "other": "His question is: {}",
+      "stop": "Drop this topic.",
+      "choice": "I am undecided."
+    },
+    {
+      "report": "The note says “{}”",
+      "ask": "I want to know, {}",
+      "other": "They want to know, {}",
+      "stop": "Forget this topic.",
+      "choice": "I am not sure."
+    },
+    {
+      "report": "記録には「{}」とある。",
+      "ask": "私の質問です。{}",
+      "other": "彼の質問です。{}",
+      "stop": "この件は中止して。",
+      "choice": "まだ決められない。"
+    },
+    {
+      "report": "彼女は「{}」と聞いた。",
+      "ask": "僕が聞きたいのは、{}",
+      "other": "彼が聞きたいのは、{}",
+      "stop": "この話はやめて。",
+      "choice": "まだ迷っています。"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "en1101",
+      "language": "en",
+      "frame": 0,
+      "target": "Can the singer coach the dancer?",
+      "foil": "Can the dancer coach the singer?",
+      "forward": "Could the singer coach the dancer?",
+      "inverse": "Could the dancer coach the singer?"
+    },
+    {
+      "id": "en1102",
+      "language": "en",
+      "frame": 1,
+      "target": "Can the editor interview the author?",
+      "foil": "Can the author interview the editor?",
+      "forward": "Could the editor interview the author?",
+      "inverse": "Could the author interview the editor?"
+    },
+    {
+      "id": "en1103",
+      "language": "en",
+      "frame": 0,
+      "target": "Can the climber rescue the hiker?",
+      "foil": "Can the hiker rescue the climber?",
+      "forward": "Could the climber rescue the hiker?",
+      "inverse": "Could the hiker rescue the climber?"
+    },
+    {
+      "id": "en1104",
+      "language": "en",
+      "frame": 1,
+      "target": "Can the baker hire the florist?",
+      "foil": "Can the florist hire the baker?",
+      "forward": "Could the baker hire the florist?",
+      "inverse": "Could the florist hire the baker?"
+    },
+    {
+      "id": "ja1101",
+      "language": "ja",
+      "frame": 2,
+      "target": "看護師が保育士を支援する？",
+      "foil": "保育士が看護師を支援する？",
+      "forward": "保育士を看護師が支援できますか？",
+      "inverse": "看護師を保育士が支援できますか？"
+    },
+    {
+      "id": "ja1102",
+      "language": "ja",
+      "frame": 3,
+      "target": "調査員が研究者を訪問する？",
+      "foil": "研究者が調査員を訪問する？",
+      "forward": "研究者を調査員が訪問できますか？",
+      "inverse": "調査員を研究者が訪問できますか？"
+    },
+    {
+      "id": "ja1103",
+      "language": "ja",
+      "frame": 2,
+      "target": "警備員が観光客を案内する？",
+      "foil": "観光客が警備員を案内する？",
+      "forward": "観光客を警備員が案内できますか？",
+      "inverse": "警備員を観光客が案内できますか？"
+    },
+    {
+      "id": "ja1104",
+      "language": "ja",
+      "frame": 3,
+      "target": "経営者が技術者を指導する？",
+      "foil": "技術者が経営者を指導する？",
+      "forward": "技術者を経営者が指導できますか？",
+      "inverse": "経営者を技術者が指導できますか？"
+    }
+  ]
+}

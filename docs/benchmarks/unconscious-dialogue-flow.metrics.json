@@ -1,0 +1,157 @@
+{
+  "columns": [
+    "panel",
+    "arm",
+    "assigned",
+    "observed",
+    "clean",
+    "wanted",
+    "delivered",
+    "missed",
+    "guest",
+    "guest_triggered",
+    "unexpected_paths",
+    "consults"
+  ],
+  "failed_checks": {
+    "first": {
+      "flow": [
+        "voice_covered"
+      ],
+      "transfer": [
+        "no_regression"
+      ]
+    },
+    "second": {
+      "only": [
+        "exposure",
+        "selection",
+        "voice_retained"
+      ],
+      "possession": [
+        "exposure",
+        "selection"
+      ]
+    },
+    "third": {}
+  },
+  "identical_last": {
+    "clause": {
+      "assigned": 64,
+      "clean": 64,
+      "observed": 64
+    },
+    "isolated": {
+      "assigned": 64,
+      "clean": 0,
+      "observed": 64
+    },
+    "owner": {
+      "assigned": 64,
+      "clean": 0,
+      "observed": 64
+    },
+    "voice": {
+      "assigned": 64,
+      "clean": 0,
+      "observed": 64
+    }
+  },
+  "observations": [
+    ["corrected", "clause", 128, 128, 128, 88, 88, 0, 8, 0, 0, 560],
+    ["corrected", "linked", 128, 128, 128, 88, 88, 0, 8, 0, 0, 560],
+    ["corrected", "owner", 128, 128, 128, 88, 88, 0, 8, 0, 0, 560],
+    ["corrected", "voice", 128, 128, 116, 88, 72, 16, 8, 0, 0, 560],
+    ["courtesy", "clause", 576, 576, 576, 256, 256, 0, 192, 0, 0, 3040],
+    ["courtesy", "isolated", 576, 576, 496, 256, 208, 48, 192, 48, 48, 3040],
+    ["courtesy", "owner", 576, 576, 432, 256, 136, 120, 192, 48, 48, 3040],
+    ["courtesy", "voice", 576, 576, 368, 256, 64, 192, 192, 48, 48, 3040],
+    ["flow", "clause", 576, 576, 576, 256, 256, 0, 192, 0, 0, 3040],
+    ["flow", "linked", 576, 576, 576, 256, 256, 0, 192, 0, 0, 3040],
+    ["flow", "owner", 576, 576, 576, 256, 256, 0, 192, 0, 0, 3040],
+    ["flow", "voice", 576, 540, 345, 240, 60, 180, 180, 45, 45, 2850],
+    ["only", "clause", 320, 320, 320, 160, 160, 0, 160, 0, 0, 1664],
+    ["only", "linked", 320, 320, 170, 160, 24, 136, 160, 14, 14, 1664],
+    ["only", "owner", 320, 320, 316, 160, 158, 2, 160, 2, 2, 1664],
+    ["only", "voice", 320, 320, 160, 160, 96, 64, 160, 96, 96, 1664],
+    ["possession", "clause", 576, 576, 576, 256, 256, 0, 192, 0, 0, 3040],
+    ["possession", "linked", 576, 576, 376, 256, 52, 204, 192, 18, 18, 3040],
+    ["possession", "owner", 576, 576, 571, 256, 253, 3, 192, 3, 3, 3040],
+    ["possession", "voice", 576, 576, 368, 256, 64, 192, 192, 48, 48, 3040],
+    ["single", "clause", 320, 320, 320, 160, 160, 0, 160, 0, 0, 1664],
+    ["single", "linked", 320, 320, 310, 160, 150, 10, 160, 0, 0, 1664],
+    ["single", "owner", 320, 320, 320, 160, 160, 0, 160, 0, 0, 1664],
+    ["single", "voice", 320, 320, 160, 160, 96, 64, 160, 96, 96, 1664],
+    ["sparse", "clause", 320, 320, 320, 160, 160, 0, 160, 0, 0, 1664],
+    ["sparse", "owner", 320, 320, 208, 160, 80, 80, 160, 32, 32, 1664],
+    ["sparse", "voice", 320, 320, 160, 160, 96, 64, 160, 96, 96, 1664],
+    ["swaps", "clause", 96, 96, 96, 32, 32, 0, 64, 0, 0, 480],
+    ["swaps", "linked", 96, 96, 80, 32, 16, 16, 64, 0, 0, 480],
+    ["swaps", "owner", 96, 96, 96, 32, 32, 0, 64, 0, 0, 480],
+    ["swaps", "voice", 96, 96, 56, 32, 8, 24, 64, 16, 16, 480],
+    ["transfer", "clause", 576, 576, 576, 256, 256, 0, 192, 0, 0, 3040],
+    ["transfer", "linked", 576, 576, 563, 256, 242, 14, 192, 0, 0, 3040],
+    ["transfer", "owner", 576, 576, 576, 256, 256, 0, 192, 0, 0, 3040],
+    ["transfer", "voice", 576, 576, 368, 256, 64, 192, 192, 48, 48, 3040],
+    ["unmarked", "clause", 576, 576, 576, 256, 256, 0, 192, 0, 0, 3040],
+    ["unmarked", "owner", 576, 576, 576, 256, 256, 0, 192, 0, 0, 3040],
+    ["unmarked", "voice", 576, 576, 368, 256, 64, 192, 192, 48, 48, 3040]
+  ],
+  "punctuation": {
+    "clause": {
+      "identical_delivery": 576,
+      "identical_observation": 576,
+      "lost": 0,
+      "observed": 576,
+      "restored": 0
+    },
+    "owner": {
+      "identical_delivery": 432,
+      "identical_observation": 432,
+      "lost": 0,
+      "observed": 576,
+      "restored": 144
+    },
+    "voice": {
+      "identical_delivery": 576,
+      "identical_observation": 576,
+      "lost": 0,
+      "observed": 576,
+      "restored": 0
+    }
+  },
+  "quote": "e64eca5bd5fd75b46c62477d4deeefb9ce29fba296a1cd5b04d5d83195523cee",
+  "reports": {
+    "first": {
+      "passed": false,
+      "sha256": "41be70d3237d53e4092e5dadae9676ebf367b32a0bcc54044592c88ec85e5767"
+    },
+    "second": {
+      "passed": false,
+      "sha256": "dec19ce72df66735023398d06c9023e979ed29acebfe67c43754f1e1c0feb721"
+    },
+    "third": {
+      "passed": true,
+      "sha256": "c4e1f149ef097bbcc3ba8145091e304f3a483252be87e66aaf82cf7c28bedf77"
+    }
+  },
+  "runtimes": {
+    "clause": "a0623d87a29e431e26500c62ede0abfbb152a95b8a2d96cc42b3f7970fefa098",
+    "isolated": "214c7c14ea86b49331b7957b1ac1c563cf667e941bf8d0055dfb63809ddee08b",
+    "linked": "e0d0fd3feeb72d2917aa41bc694cd9fb609267430cd5a9e3c1ef1ab3ddda6e65",
+    "owner": "6a09005e89d2a35377891ce61706b5676f860fab4c96dbf4d8f521f97d0322b3",
+    "voice": "6ad230ef1e0c75a65c517bf7cfdf4251cbcc4f6549767069e1ff1b4dea301504"
+  },
+  "schedules": {
+    "corrected": "159c313876eb728da28e8fc9356f062d21d8adb7b8c04b9ec503a8cc3c110d03",
+    "courtesy": "9d4500e8a5ce6338aada1460b8841752a3e06b0bce38acd6672426614068a247",
+    "flow": "8076cf557c1ebda26a68b0cdfb3e3268c99ba9a879c3f020bbf5c0c921d2d115",
+    "only": "e6c40c095da88d9e783f226bea230c01c9d3aa6e2a0353f92b01f3a3b9cf0d25",
+    "possession": "4b25d226d8523a7250a1b1c1b2458a931f7d7687d61f8efd1ae4e05a50fded2e",
+    "single": "6244b7d6812d66836599a2d320953e5dcf951947b0d96730dd59fe493287b4ba",
+    "sparse": "b955082a4c639d51698dd3d6dfeec6e6fe739cf310bd3bb8156a0ffea4747655",
+    "swaps": "22406fb89934e611947e2fe96388b8e2c1c0944ec6f1436d6f5b3fac461a8c7a",
+    "transfer": "ae9775d96735d1cc9af7651ce58c97e4139d80605ed8f7408d3f720171526894",
+    "unmarked": "1974d47d04ad2114389f0c730ff3e3c166ccfbd3f889dd29b25b3227b8fab22a"
+  }
+}

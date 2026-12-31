@@ -1,0 +1,156 @@
+{
+  "warmup": {
+    "en": "How deep are coral reefs?",
+    "ja": "雪道はどんな靴がいいかな？"
+  },
+  "detours": {
+    "en": [
+      "How tall can bamboo grow?",
+      "Where do penguins nest?",
+      "What gives orchids their scent?",
+      "Do stingrays migrate?",
+      "Are jackdaws clever?"
+    ],
+    "ja": [
+      "鯉はどれくらい泳ぐの？",
+      "満月の夜は明るいの？",
+      "桑の葉は誰が食べる？",
+      "炬燵は暖かいかな？",
+      "紅葉の季節は短いかな？"
+    ]
+  },
+  "neutral": {
+    "en": "A seamstress folds silk in the loft.",
+    "ja": "茶畑に給水塔があります。"
+  },
+  "scenes": [
+    {
+      "id": "en601",
+      "language": "en",
+      "word": "hammer",
+      "target": "The sculptor put a hammer beside the anvil.",
+      "action": "Could a blacksmith hammer copper?",
+      "peer": "A hammer hangs above a toolbox.",
+      "noun": "Did the hammer leave a mark?",
+      "verb": "Can a dentist hammer gold?",
+      "clues": [
+        "Who is that sculptor?",
+        "How heavy is the anvil?",
+        "Who trained the blacksmith?",
+        "Is the copper polished?"
+      ]
+    },
+    {
+      "id": "en602",
+      "language": "en",
+      "word": "brush",
+      "target": "The painter keeps a brush in a drawer.",
+      "action": "Can a groom brush horses?",
+      "peer": "The brush by the sink has bristles.",
+      "noun": "Is the brush clean?",
+      "verb": "Does a tailor brush coats?",
+      "clues": [
+        "Where is the painter?",
+        "Does the drawer lock?",
+        "How old is the groom?",
+        "Are the horses restless?"
+      ]
+    },
+    {
+      "id": "en603",
+      "language": "en",
+      "word": "flag",
+      "target": "A climber raised the flag at the summit.",
+      "action": "Will a scanner flag mistakes?",
+      "peer": "The flag flutters in the breeze.",
+      "noun": "Was the flag still visible?",
+      "verb": "Can auditors flag fraud?",
+      "clues": [
+        "When did the climber arrive?",
+        "Is the summit snowy?",
+        "Who bought the scanner?",
+        "Were the mistakes costly?"
+      ]
+    },
+    {
+      "id": "en604",
+      "language": "en",
+      "word": "box",
+      "target": "The jeweler hid a box beneath a counter.",
+      "action": "Can a machine box apples?",
+      "peer": "The box on the porch is empty.",
+      "noun": "Could the box be opened?",
+      "verb": "Will a clerk box shoes?",
+      "clues": [
+        "Who knows the jeweler?",
+        "What covers the counter?",
+        "Has the machine failed?",
+        "Are the apples ripe?"
+      ]
+    },
+    {
+      "id": "ja601",
+      "language": "ja",
+      "word": "配達",
+      "target": "店長は野菜の配達を終えました。",
+      "action": "新聞を配達する会社は？",
+      "peer": "花束の配達が遅れました。",
+      "noun": "配達は早かった？",
+      "verb": "弁当を配達できる？",
+      "clues": [
+        "店長は出勤した？",
+        "野菜は新鮮かな？",
+        "新聞はどこで買える？",
+        "会社は大きいの？"
+      ]
+    },
+    {
+      "id": "ja602",
+      "language": "ja",
+      "word": "設計",
+      "target": "建築家は劇場の設計を担当しました。",
+      "action": "回路を設計する道具は？",
+      "peer": "橋梁の設計に半年かかります。",
+      "noun": "設計は楽しい？",
+      "verb": "家具を設計したの？",
+      "clues": [
+        "建築家の出身は？",
+        "劇場の座席は多い？",
+        "回路は複雑？",
+        "道具は重いの？"
+      ]
+    },
+    {
+      "id": "ja603",
+      "language": "ja",
+      "word": "購入",
+      "target": "店員は古本の購入を記録しました。",
+      "action": "貴金属を購入する店舗は？",
+      "peer": "衣料品の購入には許可が必要です。",
+      "noun": "購入は難しいですか？",
+      "verb": "自転車を購入できますか？",
+      "clues": [
+        "店員は何人？",
+        "古本は傷んでる？",
+        "貴金属の相場は？",
+        "店舗は駅前かな？"
+      ]
+    },
+    {
+      "id": "ja604",
+      "language": "ja",
+      "word": "清掃",
+      "target": "住民は広場の清掃を済ませました。",
+      "action": "水槽を清掃する業者は？",
+      "peer": "階段の清掃が必要です。",
+      "noun": "清掃は忙しかったかな？",
+      "verb": "車内を清掃している？",
+      "clues": [
+        "住民は集まった？",
+        "広場の面積は？",
+        "水槽はどこにある？",
+        "業者の評判はいい？"
+      ]
+    }
+  ]
+}

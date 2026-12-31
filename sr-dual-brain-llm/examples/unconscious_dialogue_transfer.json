@@ -1,0 +1,134 @@
+{
+  "frames": [
+    {
+      "report": "They wrote, “{}”",
+      "ask": "Our question is: {}",
+      "other": "Their question is: {}",
+      "stop": "Cancel the current request.",
+      "choice": "Maybe."
+    },
+    {
+      "report": "The report states: “{}”",
+      "ask": "We would like to ask: {}",
+      "other": "The committee would like to ask: {}",
+      "stop": "Please stop here.",
+      "choice": "I have not decided."
+    },
+    {
+      "report": "The message reads “{}”",
+      "ask": "What I want to know is this. {}",
+      "other": "What she wants to know is this. {}",
+      "stop": "We can drop this topic.",
+      "choice": "I am unsure."
+    },
+    {
+      "report": "He said “{}”",
+      "ask": "I’d like to know: {}",
+      "other": "He’d like to know: {}",
+      "stop": "Forget the current request.",
+      "choice": "We are undecided."
+    },
+    {
+      "report": "議事録には『{}』と書いてあります。",
+      "ask": "わたしの質問は、{}",
+      "other": "あの人の質問は、{}",
+      "stop": "この件は取り消して。",
+      "choice": "まだ判断がつかない。"
+    },
+    {
+      "report": "相手が「{}」と尋ねた。",
+      "ask": "こちらが知りたいのは、{}",
+      "other": "向こうが知りたいのは、{}",
+      "stop": "この話はやめてください。",
+      "choice": "まだ決められません。"
+    },
+    {
+      "report": "メモに「{}」と書いてある。",
+      "ask": "私からも一点。{}",
+      "other": "彼からも一点。{}",
+      "stop": "今回の依頼は撤回して。",
+      "choice": "迷っています。"
+    },
+    {
+      "report": "先方は「{}」と質問した。",
+      "ask": "僕の質問です。{}",
+      "other": "彼女の質問です。{}",
+      "stop": "この件は中止してください。",
+      "choice": "まだ考え中です。"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "en1201",
+      "language": "en",
+      "frame": 0,
+      "target": "Can the curator invite the sculptor?",
+      "foil": "Can the sculptor invite the curator?",
+      "forward": "Could the curator invite the sculptor?",
+      "inverse": "Could the sculptor invite the curator?"
+    },
+    {
+      "id": "en1202",
+      "language": "en",
+      "frame": 1,
+      "target": "Can the umpire question the captain?",
+      "foil": "Can the captain question the umpire?",
+      "forward": "Could the umpire question the captain?",
+      "inverse": "Could the captain question the umpire?"
+    },
+    {
+      "id": "en1203",
+      "language": "en",
+      "frame": 2,
+      "target": "Can the tailor measure the weaver?",
+      "foil": "Can the weaver measure the tailor?",
+      "forward": "Could the tailor measure the weaver?",
+      "inverse": "Could the weaver measure the tailor?"
+    },
+    {
+      "id": "en1204",
+      "language": "en",
+      "frame": 3,
+      "target": "Can the diver photograph the pilot?",
+      "foil": "Can the pilot photograph the diver?",
+      "forward": "Could the diver photograph the pilot?",
+      "inverse": "Could the pilot photograph the diver?"
+    },
+    {
+      "id": "ja1201",
+      "language": "ja",
+      "frame": 4,
+      "target": "弁護士が通訳者を紹介する？",
+      "foil": "通訳者が弁護士を紹介する？",
+      "forward": "通訳者を弁護士が紹介できますか？",
+      "inverse": "弁護士を通訳者が紹介できますか？"
+    },
+    {
+      "id": "ja1202",
+      "language": "ja",
+      "frame": 5,
+      "target": "陶芸家が彫刻家を推薦する？",
+      "foil": "彫刻家が陶芸家を推薦する？",
+      "forward": "彫刻家を陶芸家が推薦できますか？",
+      "inverse": "陶芸家を彫刻家が推薦できますか？"
+    },
+    {
+      "id": "ja1203",
+      "language": "ja",
+      "frame": 6,
+      "target": "監督が俳優を招待する？",
+      "foil": "俳優が監督を招待する？",
+      "forward": "俳優を監督が招待できますか？",
+      "inverse": "監督を俳優が招待できますか？"
+    },
+    {
+      "id": "ja1204",
+      "language": "ja",
+      "frame": 7,
+      "target": "審判が選手を評価する？",
+      "foil": "選手が審判を評価する？",
+      "forward": "選手を審判が評価できますか？",
+      "inverse": "審判を選手が評価できますか？"
+    }
+  ]
+}

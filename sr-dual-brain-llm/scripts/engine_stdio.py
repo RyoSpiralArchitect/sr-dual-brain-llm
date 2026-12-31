@@ -212,6 +212,41 @@ def _extract_metrics(events: list[dict[str, Any]]) -> dict[str, Any]:
             "cache_depth": raw_unconscious.get("cache_depth"),
             "psychoid_tension": psychoid.get("psychoid_tension") if isinstance(psychoid, dict) else None,
         }
+    staged = _last_event(events, "unconscious_seed_staged")
+    requested = False
+    if staged:
+        routed = _last_event(events, "memory_evidence_routed")
+        requested = bool(routed and staged.get("qid") and staged["qid"] == routed.get("qid"))
+        unconscious_payload["evidence_dispatch"] = "requested" if requested else "withheld"
+    intent = _last_event(events, "unconscious_intent")
+    if intent and intent.get("disposition") in ("neutral", "continue", "withdraw", "ambiguous"):
+        # Expose only decisions and the release mechanism. The harvest
+        # record can also include private origin text and source identities.
+        attempts = raw_unconscious.get("harvest_attempts")
+        allowed = ("question_intent", "question_association", "question_accumulated", "question_semantic")
+        unconscious_payload["intent"] = {
+            "disposition": intent["disposition"],
+            "named": intent.get("named") is True,
+            **{key: intent[key] if intent.get(key) in ("continue", "withdraw") else None
+               for key in ("current", "alternative")},
+            "emerged_via": [a["similarity_source"] for a in (attempts if isinstance(attempts, list) else [])
+                            if isinstance(a, dict) and a.get("emerged") is True
+                            and a.get("similarity_source") in allowed],
+        }
+        if staged and not requested:
+            unconscious_payload["intent"]["emerged_via"] = []
+        cue = _last_event(events, "unconscious_cue")
+        if cue and staged and cue.get("transition") == "staged":
+            cue = dict(cue, transition="released" if requested else "withheld",
+                       level=0 if requested else cue.get("level"))
+        if cue and cue.get("transition") in ("idle", "primed", "strengthened", "faded",
+                                              "released", "withheld", "withdrawn", "cleared"):
+            from core.associative_echo import CUE_GAIN, CUE_THRESHOLD
+            bounds = {"before": CUE_THRESHOLD - 1, "level": CUE_THRESHOLD - 1,
+                      "peak": CUE_THRESHOLD - 1 + CUE_GAIN, "threshold": CUE_THRESHOLD}
+            if (cue.get("threshold") == CUE_THRESHOLD and all(
+                    type(cue.get(k)) is int and 0 <= cue[k] <= limit for k, limit in bounds.items())):
+                unconscious_payload["cue"] = {"event": cue["transition"], **{k: cue[k] for k in bounds}}
     projection_payload = {}
     raw_projection = projection_ev.get("projection") if isinstance(projection_ev.get("projection"), dict) else {}
     if isinstance(raw_projection, dict):
@@ -834,7 +869,11 @@ class EngineSession:
         except AssertionError:
             dial = ReasoningDial(mode="evaluative")
         prefrontal = PrefrontalCortex()
-        unconscious = UnconsciousField(semantic_index=semantic_index)
+        unconscious = UnconsciousField(
+            semantic_index=semantic_index,
+            selective_echo=os.environ.get("DUALBRAIN_UNCONSCIOUS_SELECTIVE_ECHO") == "1",
+            intent_echo=os.environ.get("DUALBRAIN_UNCONSCIOUS_INTENT_ECHO") == "1",
+        )
         default_mode = DefaultModeNetwork()
         psychoid_adapter = PsychoidAttentionAdapter()
         telemetry = InMemoryTelemetry()

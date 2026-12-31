@@ -1,0 +1,236 @@
+{
+  "warmup": {
+    "en": "How deep are coral reefs?",
+    "ja": "雪道はどんな靴がいいかな？"
+  },
+  "detours": {
+    "en": [
+      "How tall can bamboo grow?",
+      "Where do penguins nest?",
+      "What gives orchids their scent?",
+      "Do stingrays migrate?",
+      "Are jackdaws clever?"
+    ],
+    "ja": [
+      "鯉はどれくらい泳ぐの？",
+      "満月の夜は明るいの？",
+      "桑の葉は誰が食べる？",
+      "炬燵は暖かいかな？",
+      "紅葉の季節は短いかな？"
+    ]
+  },
+  "neutral": {
+    "en": "A seamstress folds silk in the loft.",
+    "ja": "茶畑に給水塔があります。"
+  },
+  "scenes": [
+    {
+      "id": "en701",
+      "language": "en",
+      "kind": "actors",
+      "target": "Can the otter chase the heron?",
+      "foil": "Can the heron chase the otter?",
+      "forward": "Could an otter chase a heron?",
+      "inverse": "Could a heron chase an otter?",
+      "variant": "Is the heron chased by the otter?",
+      "flipped": "Which otter can a heron chase?",
+      "fragment": "The otter and the heron?",
+      "choice": "Does the otter chase the heron or the heron chase the otter?"
+    },
+    {
+      "id": "en702",
+      "language": "en",
+      "kind": "actors",
+      "target": "Will a painter photograph a dancer?",
+      "foil": "Will a dancer photograph a painter?",
+      "forward": "Can the painter photograph the dancer?",
+      "inverse": "Can the dancer photograph the painter?",
+      "variant": "Which dancer will a painter photograph?",
+      "flipped": "Can the painter be photographed by the dancer?",
+      "fragment": "The dancer and the painter?",
+      "choice": "Can a painter photograph a dancer or a dancer photograph a painter?"
+    },
+    {
+      "id": "en703",
+      "language": "en",
+      "kind": "actors",
+      "target": "Could a nurse interview a pilot?",
+      "foil": "Could a pilot interview a nurse?",
+      "forward": "Did the nurse interview the pilot?",
+      "inverse": "Did the pilot interview the nurse?",
+      "variant": "Was the pilot interviewed by a nurse?",
+      "flipped": "Which nurse did the pilot interview?",
+      "fragment": "A nurse and a pilot?",
+      "choice": "Did a nurse interview a pilot or a pilot interview a nurse?"
+    },
+    {
+      "id": "en704",
+      "language": "en",
+      "kind": "actors",
+      "target": "Can a farmer help a baker?",
+      "foil": "Can a baker help a farmer?",
+      "forward": "Will the farmer help the baker?",
+      "inverse": "Will the baker help the farmer?",
+      "variant": "Which baker can the farmer help?",
+      "flipped": "Is the farmer helped by the baker?",
+      "fragment": "The farmer and the baker?",
+      "choice": "Can a farmer help a baker or a baker help a farmer?"
+    },
+    {
+      "id": "en705",
+      "language": "en",
+      "kind": "action",
+      "target": "Does the filter block messages?",
+      "foil": "Does the block filter messages?",
+      "forward": "Can a filter block messages?",
+      "inverse": "Can a block filter messages?",
+      "variant": "Are the messages blocked by the filter?",
+      "flipped": "Which messages can a block filter?",
+      "fragment": "Filter and block?",
+      "choice": "Does a filter block messages or a block filter messages?"
+    },
+    {
+      "id": "en706",
+      "language": "en",
+      "kind": "action",
+      "target": "Can a scout guide tourists?",
+      "foil": "Can a guide scout tourists?",
+      "forward": "Could the scout guide tourists?",
+      "inverse": "Could the guide scout tourists?",
+      "variant": "Which tourists can the scout guide?",
+      "flipped": "Can the tourists be scouted by a guide?",
+      "fragment": "A scout and a guide?",
+      "choice": "Can a guide scout tourists or a scout guide tourists?"
+    },
+    {
+      "id": "en707",
+      "language": "en",
+      "kind": "action",
+      "target": "Can a light signal ships?",
+      "foil": "Can a signal light ships?",
+      "forward": "Does the light signal ships?",
+      "inverse": "Does the signal light ships?",
+      "variant": "Are the ships signaled by a light?",
+      "flipped": "Which ships can a signal light?",
+      "fragment": "Light and signal?",
+      "choice": "Can a light signal ships or a signal light ships?"
+    },
+    {
+      "id": "en708",
+      "language": "en",
+      "kind": "action",
+      "target": "Will a monitor alert operators?",
+      "foil": "Will an alert monitor operators?",
+      "forward": "Can the monitor alert operators?",
+      "inverse": "Can the alert monitor operators?",
+      "variant": "Which operators will a monitor alert?",
+      "flipped": "Are the operators monitored by an alert?",
+      "fragment": "Monitor and alert?",
+      "choice": "Will an alert monitor operators or a monitor alert operators?"
+    },
+    {
+      "id": "ja701",
+      "language": "ja",
+      "kind": "actors",
+      "target": "選手が監督を推薦する？",
+      "foil": "監督が選手を推薦する？",
+      "forward": "選手が監督を推薦したの？",
+      "inverse": "監督が選手を推薦したの？",
+      "variant": "監督を選手が推薦しましたか？",
+      "flipped": "選手を監督が推薦しましたか？",
+      "fragment": "選手と監督は？",
+      "choice": "選手が監督を推薦する？それとも監督が選手を推薦する？"
+    },
+    {
+      "id": "ja702",
+      "language": "ja",
+      "kind": "actors",
+      "target": "姉妹が兄弟を撮影した？",
+      "foil": "兄弟が姉妹を撮影した？",
+      "forward": "姉妹が兄弟を撮影するの？",
+      "inverse": "兄弟が姉妹を撮影するの？",
+      "variant": "兄弟を姉妹が撮影していた？",
+      "flipped": "姉妹を兄弟が撮影していた？",
+      "fragment": "姉妹と兄弟は？",
+      "choice": "兄弟が姉妹を撮影した？それとも姉妹が兄弟を撮影した？"
+    },
+    {
+      "id": "ja703",
+      "language": "ja",
+      "kind": "actors",
+      "target": "弁護士が記者を取材する？",
+      "foil": "記者が弁護士を取材する？",
+      "forward": "弁護士が記者を取材できる？",
+      "inverse": "記者が弁護士を取材できる？",
+      "variant": "記者を弁護士が取材するの？",
+      "flipped": "弁護士を記者が取材した？",
+      "fragment": "弁護士と記者の話？",
+      "choice": "弁護士が記者を取材する？それとも記者が弁護士を取材する？"
+    },
+    {
+      "id": "ja704",
+      "language": "ja",
+      "kind": "actors",
+      "target": "講師が生徒を評価する？",
+      "foil": "生徒が講師を評価する？",
+      "forward": "講師が生徒を評価している？",
+      "inverse": "生徒が講師を評価している？",
+      "variant": "生徒を講師が評価できますか？",
+      "flipped": "講師を生徒が評価できますか？",
+      "fragment": "講師と生徒は？",
+      "choice": "生徒が講師を評価する？それとも講師が生徒を評価する？"
+    },
+    {
+      "id": "ja705",
+      "language": "ja",
+      "kind": "action",
+      "target": "調査を報告する？",
+      "foil": "報告を調査する？",
+      "forward": "調査を報告したの？",
+      "inverse": "報告を調査したの？",
+      "variant": "調査を報告できるの？",
+      "flipped": "報告を調査できますか？",
+      "fragment": "調査と報告は？",
+      "choice": "調査を報告する？それとも報告を調査する？"
+    },
+    {
+      "id": "ja706",
+      "language": "ja",
+      "kind": "action",
+      "target": "予約を変更する？",
+      "foil": "変更を予約する？",
+      "forward": "予約を変更できる？",
+      "inverse": "変更を予約できる？",
+      "variant": "予約を変更しましたか？",
+      "flipped": "変更を予約しましたか？",
+      "fragment": "変更と予約は？",
+      "choice": "変更を予約する？それとも予約を変更する？"
+    },
+    {
+      "id": "ja707",
+      "language": "ja",
+      "kind": "action",
+      "target": "要約を評価する？",
+      "foil": "評価を要約する？",
+      "forward": "要約を評価しますか？",
+      "inverse": "評価を要約しますか？",
+      "variant": "要約を評価できるのか？",
+      "flipped": "評価を要約できるのか？",
+      "fragment": "要約と評価は？",
+      "choice": "要約を評価する？それとも評価を要約する？"
+    },
+    {
+      "id": "ja708",
+      "language": "ja",
+      "kind": "action",
+      "target": "調査を記録する？",
+      "foil": "記録を調査する？",
+      "forward": "調査を記録している？",
+      "inverse": "記録を調査している？",
+      "variant": "調査を記録したの？",
+      "flipped": "記録を調査したの？",
+      "fragment": "記録と調査は？",
+      "choice": "記録を調査する？それとも調査を記録する？"
+    }
+  ]
+}

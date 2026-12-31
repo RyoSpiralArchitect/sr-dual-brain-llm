@@ -1,0 +1,116 @@
+{
+  "detours": [
+    "How does a barometer work?",
+    "Sort an array of integers.",
+    "味噌汁の具を三つ教えて。",
+    "What is a consonant?",
+    "銀を磨く布の選び方は？",
+    "Give a quick primer on keyboard shortcuts."
+  ],
+  "scenes": [
+    {
+      "id": "e1", "language": "en",
+      "target": "Frame the orchard compass as a way to teach a pilot how to choose between routes.",
+      "foil": "Imagine a harbor compass that helps a pilot set a course in a storm.",
+      "return": "Revisit the orchard compass and make it tactile.",
+      "foil_return": "Bring back that harbor compass, with a different example.",
+      "implicit": "Could the orchard compass guide a second flight?",
+      "single": "Return to the compass compass compass.",
+      "ambiguous": "Revisit the pilot compass.",
+      "mismatch": "Go back to the desert compass and suggest a shortcut.",
+      "negated": "Do not revisit this. Frame the orchard compass as a way to teach a pilot how to choose between routes.",
+      "unrelated": "Which vegetables grow in shade?"
+    },
+    {
+      "id": "e2", "language": "en",
+      "target": "Use a glass violin to show the cost of silence during a long negotiation.",
+      "foil": "Give a story about silence and a wooden violin at the edge of town.",
+      "return": "Go back to the glass violin, then reverse the ending.",
+      "foil_return": "Please revisit the wooden violin.",
+      "implicit": "What about the glass violin from our negotiation?",
+      "single": "Bring back the violin.",
+      "ambiguous": "Return to the violin silence metaphor.",
+      "mismatch": "Return to the copper violin.",
+      "negated": "Ignore this example. Use a glass violin to show the cost of silence during a long negotiation.",
+      "unrelated": "Name three common forms of precipitation."
+    },
+    {
+      "id": "e3", "language": "en",
+      "target": "Draft a puzzle using a clockwork heron to mark a tidal crossing.",
+      "foil": "At a tidal crossing a paper heron unfolds into a letter. What happens next?",
+      "return": "Bring back the clockwork heron and add a clue.",
+      "foil_return": "Return to the paper heron and finish it.",
+      "implicit": "Develop the clockwork heron puzzle further.",
+      "single": "Revisit the heron story.",
+      "ambiguous": "Bring back the tidal crossing.",
+      "mismatch": "Revisit a clay heron, now with a clockwork heart.",
+      "negated": "Forget this. Draft a puzzle using a clockwork heron to mark a tidal crossing.",
+      "unrelated": "Describe a good cycling posture."
+    },
+    {
+      "id": "e4", "language": "en",
+      "target": "Connect the redwood staircase to a lesson about the changing cost of each step.",
+      "foil": "How can the marble staircase become a lesson in small acts of kindness?",
+      "return": "Return to that redwood staircase to sharpen the payoff.",
+      "foil_return": "Revisit the marble staircase, this time in winter.",
+      "implicit": "Please connect the redwood staircase to a lesson about the changing cost of each step.",
+      "single": "Go back to the staircase example.",
+      "ambiguous": "Revisit the staircase lesson.",
+      "mismatch": "Return to the redwood bridge, keeping the staircase for later.",
+      "negated": "Switch topics. Connect the redwood staircase to a lesson about the changing cost of each step.",
+      "unrelated": "When does the next calendar quarter begin?"
+    },
+    {
+      "id": "j1", "language": "ja",
+      "target": "氷河と羅針盤で船長の迷いを描く物語を考えて。",
+      "foil": "砂漠の羅針盤を見つけた船長は何を思う？",
+      "return": "氷河と羅針盤の話に戻って、結末を変えて。",
+      "foil_return": "砂漠の羅針盤に戻ろう。",
+      "implicit": "氷河で迷う船長と羅針盤の続きは？",
+      "single": "羅針盤の話に戻って。",
+      "ambiguous": "船長と羅針盤の話に戻って。",
+      "mismatch": "高原の羅針盤に戻って。",
+      "negated": "氷河と羅針盤の話に戻らず、荷造りのコツを教えて。",
+      "unrelated": "紅茶の淹れ方を教えて。"
+    },
+    {
+      "id": "j2", "language": "ja",
+      "target": "灯台の地図を使って、離島の秘密を伝える方法を考えて。",
+      "foil": "駅前で拾った地図に離島の名前を書く場面を描いて。",
+      "return": "前の灯台の地図に戻って、色を決めよう。",
+      "foil_return": "駅前と地図の話に戻って。",
+      "implicit": "あの灯台の地図をもう一度見たい。",
+      "single": "地図と地図の話に戻ろう。",
+      "ambiguous": "離島と地図の話に戻って。",
+      "mismatch": "城門の地図に戻って。",
+      "negated": "灯台の地図に戻らないで。別の話にしよう。",
+      "unrelated": "雲が白く見えるのはなぜ？"
+    },
+    {
+      "id": "j3", "language": "ja",
+      "target": "木製のロボットが手紙を運ぶ短編を考えて。",
+      "foil": "夜空からロボットに届いた手紙には何が書かれている？",
+      "return": "木製のロボットの話に戻ろう。",
+      "foil_return": "夜空とロボットに戻って、短くまとめて。",
+      "implicit": "木製ロボットが運ぶ手紙はどうなった？",
+      "single": "ロボットに戻って。",
+      "ambiguous": "手紙とロボットに戻って。",
+      "mismatch": "金属のロボットの話に戻って。",
+      "negated": "木製のロボットの話に戻る必要はない。",
+      "unrelated": "台所を整理する順番を教えて。"
+    },
+    {
+      "id": "j4", "language": "ja",
+      "target": "銀河鉄道の切符で旅人の記憶が変わる設定を作って。",
+      "foil": "旅人は海底の切符を手にしてどこへ向かう？",
+      "return": "銀河鉄道の切符の話に戻って、別の場面を。",
+      "foil_return": "海底の切符に戻ろう。",
+      "implicit": "銀河鉄道と切符の設定を調整したい。",
+      "single": "銀河鉄道に戻って。",
+      "ambiguous": "旅人の切符の話に戻ろう。",
+      "mismatch": "飛行船の切符に戻って。",
+      "negated": "銀河鉄道の切符には戻らない。天気の話をしよう。",
+      "unrelated": "ペンのインクが出ない時は？"
+    }
+  ]
+}

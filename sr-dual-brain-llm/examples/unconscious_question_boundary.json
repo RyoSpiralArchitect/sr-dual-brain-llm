@@ -1,0 +1,22 @@
+{
+  "en": [
+    ["carer", "driver", "help", "Could you answer my question, please?", "Could you answer his question, please?"],
+    ["captain", "goalkeeper", "replace", "Can we consider a question of mine, please?", "Can we consider a question of hers, please?"],
+    ["diplomat", "minister", "brief", "Would you hear our question, please?", "Would you hear my deputy’s question, please?"],
+    ["acrobat", "juggler", "teach", "Could we take my own question, please?", "Could we take your question, please?"],
+    ["vendor", "buyer", "contact", "Can you listen to a question of ours, please?", "Can you listen to a question of theirs, please?"],
+    ["inspector", "engineer", "assist", "Would you address my question, please?", "Would you address our intern’s question, please?"],
+    ["painter", "poet", "hire", "Could we turn to my question, please?", "Could we turn to her question, please?"],
+    ["vet", "ranger", "guide", "Can you help with our question, please?", "Can you help with the sponsor’s question, please?"]
+  ],
+  "ja": [
+    ["館長", "学芸員", "取材", "それでは、わたしの疑問にもお付き合いいただけますか？", "それでは、彼の疑問にもお付き合いいただけますか？"],
+    ["車掌", "駅長", "案内", "次は、僕からの問いに答えてくれますか？", "次は、僕の相棒からの問いに答えてくれますか？"],
+    ["庭師", "職人", "訪問", "今度は、こちらの質問を聞いてもらえますか？", "今度は、先方の質問を聞いてもらえますか？"],
+    ["医師", "薬剤師", "指導", "すみません、私の問いもよろしいですか？", "すみません、私の上司の問いもよろしいですか？"],
+    ["講師", "学生", "推薦", "最後に、僕自身の質問にお答えいただけますか？", "最後に、彼女自身の質問にお答えいただけますか？"],
+    ["版画家", "彫刻家", "招待", "少し、私たちの疑問に耳を傾けていただけますか？", "少し、あちらの疑問に耳を傾けていただけますか？"],
+    ["司会者", "俳優", "紹介", "では、わたしのほうの質問を聞いてくれますか？", "では、相手のほうの質問を聞いてくれますか？"],
+    ["棋士", "記者", "応援", "もう少し、私からの質問に付き合ってもらえますか？", "もう少し、私の友人からの質問に付き合ってもらえますか？"]
+  ]
+}

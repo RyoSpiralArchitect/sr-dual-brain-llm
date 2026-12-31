@@ -25,11 +25,51 @@ import re
 import json
 from collections import deque
 from dataclasses import dataclass, field
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
+from .hippocampal_roles import (
+    bound_collision, different_partners, named_adjective, names_noun, opposed_uses, relation,
+    setting_with_object, word_use,
+)
 from .memory_clarification import MissingEvidenceCondition, record_choice_clarifications
 from .memory_evidence import request_memory_context
 
+
+# A cheap turn for routing can still contain a decision ("No.", "やめて。").
+# Carrying a question across it needs a whole social act, never mere brevity.
+_COURTESY = re.compile(
+    r"(?:(?:oh|ah|well),? )?(?:hi|hey|hello|cheers|thanks|great|nice|lovely|"
+    r"ok(?:ay)?|right|all right|got it|fine|sure|cool|brb|i see|perfect)|"
+    r"うん+|はい|了解|オッケー|やあ|どうも|ふう|ふぅ|いいねえ?|なるほどね?|ただいま|わかったよ?"
+)
+_PHATIC_EMOJI = re.compile(r"(?:[👍👏🙏🙂😊😄😂🙌👋💛❤☕🌤☀🐈✨🌀😺😸](?:\ufe0f|[🏻-🏿])?(?:\u200d⬛)?){1,4}")
+_ASIDE_INTRO = re.compile(
+    r"^(?:(?:by the way|on a side note|quick aside|as an aside|btw)[,:]?\s+|"
+    r"(?:ちなみに|ところで|(?:ちょっと)?余談(?:ですが|だけど))[、,]?\s*)"
+)
+_EN_CHAT = re.compile(
+    r"(?:(?:hey|hello|hi) there|good (?:morning|afternoon|evening)|"
+    r"(?:many )?thanks(?: a lot| a bunch| so much| very much)?|thank you(?: so much| very much)?|"
+    r"(?:very |pretty )?(?:well|fine|good)(?:,? thanks)?|wonderful|not bad|(?:that )?sounds good|that's better|"
+    r"how (?:are you(?: doing)?|is (?:it|your day) going)|how's (?:it|your day) going|"
+    r"(?:(?:what )?a |(?:it is|it's) a )?(?:nice|lovely|beautiful|great) (?:day|morning|evening|weather)|"
+    r"(?:it's|it is) (?:sunny|raining|rainy|snowing|cold|chilly|warm|hot|cloudy|windy))"
+    r"(?: here| outside| today)?(?:,? isn't it)?|"
+    r"(?:(?:just |wait |hold on |give me )?(?:one|a) (?:sec|second|moment|minute))(?:,? please)?|"
+    r"(?:i'll|i will|let me) (?:just )?(?:grab|get|make|refill) (?:a cup of |some |my )?(?:tea|coffee|water)|"
+    r"(?:time for )?(?:a )?(?:quick )?(?:tea|coffee) break|(?:tea|coffee) time|"
+    r"(?:(?:i'm|i am) )?back(?: now| again)?"
+)
+_JA_CHAT = re.compile(
+    r"(?:あ[、,]?|どうも)?ありがと(?:う(?:ございます|ございました)|[う〜~ー]?(?:ね|です)?)|"
+    r"こんにちは|こんばんは|おはよう(?:ございます)?|どうもです|いいですね|素敵ですね|すてき|"
+    r"了解しました|元気(?:だよ|ですか)?|調子はどう|(?:ぼちぼち|まあまあ)(?:だよ|です)?|"
+    r"(?:(?:今日|こっち|こちら|外)は)?(?:いい天気|晴れ|雨|曇り|雪|寒い|涼しい|暖かい|暑い|"
+    r"気持ち(?:の)?いい(?:朝|日))(?:だ|です)?(?:ね|よ)?|"
+    r"(?:少し|ちょっと|一瞬|ちょい)(?:だけ)?待って(?:ね|ください)?|少々お待ちください|"
+    r"(?:少し|ちょっと)?(?:お?茶|コーヒー|お?水)(?:を(?:入れ|いれ|取っ)て(?:くる|きます)|休憩|の時間(?:だ|です)?)(?:ね|よ)?|"
+    r"戻(?:った|りました)(?:よ|ね)?"
+)
 
 _WORD_RE = re.compile(r"[A-Za-z0-9_]+|[\u3040-\u30ff\u4e00-\u9fff]+", re.UNICODE)
 _CJK_RE = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
@@ -84,6 +124,30 @@ _EN_STOPWORDS = {
     "you",
     "your",
 }
+
+
+# Boundaries in an already classified directive. These phrases limit the
+# speaker's request, not the identity of the memory. Never apply them to
+# stored narrative, unconstrained questions or a literal name in quotes.
+_RECALL_TAIL = re.compile(
+    r" (?:after all|as (?:we )?(?:agreed|discussed)|"
+    r"for (?:a|one|another) (?:minute|moment|second|while|bit|little (?:while|longer)|few (?:minutes|moments|seconds))|"
+    r"for (?:the moment|the time being|today|tonight|the rest of (?:the )?(?:day|week|evening))|"
+    r"this (?:morning|afternoon|evening)|until (?:lunch(?:time)?|dinner|noon|tonight)|"
+    r"from (?:earlier (?:today|on)|(?:this|yesterday) (?:morning|afternoon|evening)|last (?:night|week)|"
+    r"(?:our |the )?(?:previous|last) (?:call|meeting|conversation|chat|session|discussion)|(?:mon|tues|wednes|thurs|fri|satur|sun)day)|"
+    r"in (?:play|the running)(?: despite (?:that|the) (?:old|earlier|previous))?)$"
+)
+_RECALL_FRAME = re.compile(
+    r"^(?:(?:それでも|とは別に|とはいえ|それなら|その上で|改めて|やっぱり)[、, ]*)?"
+    r"(?:(?:今日|本日|今夜|今朝|今度|今回|今後|明日|当面|来週|来月|次の(?:日|週|月|年))(?:から)?(?:は|も|こそ)|"
+    r"(?:週|年)が明けたら|"
+    r"(?:私|僕|こちら)(?:自身|として)?(?:は|の方では|の意向では))[、, ]*"
+)
+RECALL_OWNER_JA = r"(?:私|僕|こちら)(?:自身)?の(?:判断|意向|希望|決定)(?:で|として)"
+_RECALL_QUALIFIER = re.compile(
+    rf"(?:について|に関して)?(?:は|を|には)(?:{RECALL_OWNER_JA}|今後|今夜|今朝|今回|来週|来月)$"
+)
 
 
 def _tokenise(text: str) -> List[str]:
@@ -621,22 +685,34 @@ class PrefrontalCortex:
         seed evidence without new calls or restoration after a memory drop.
         Ordinary semantic context keeps its existing behavior.
         """
-        resolve = getattr(memory, "replay_resolution", None)
-        if not getattr(memory, "conversation_context", False) or not callable(resolve):
-            return context
-        if not resolve(question).requested:
-            return context
-
-        current = memory.retrieve_related(question)
-        retained = current if current and current in (context or "") else ""
-        reference = getattr(memory, "reference_resolution", None)
-        missing = getattr(memory, "missing_evidence", None)
-        refreshed = "\n".join(part for part in (
-            retained,
-            PrefrontalCortex.reference_context(reference(question) if callable(reference) else None,
-                                              approved_qa_supplied=bool(retained)),
-            PrefrontalCortex.clarification_context(missing(question) if callable(missing) else None),
-        ) if part)
+        restriction = getattr(memory, "echo_restriction", None)
+        selective_turn = getattr(memory, "selective_echo_sources", None) is not None
+        selective = selective_turn and request is not None and bool(request.get("unconscious_seed_ids"))
+        if selective_turn and request is not None and request.get("context") == "":
+            # A direct fallback may still hold the old local copy. Respect
+            # the previous dispatch check even after the evidence was removed.
+            context = ""
+        if restriction and restriction.exclusive:
+            # The only eligible context on this path is the checked evidence
+            # packet below. Never retain a previously rendered copy across waits.
+            refreshed = ""
+        else:
+            resolve = getattr(memory, "replay_resolution", None)
+            replay = getattr(memory, "conversation_context", False) and callable(resolve) and resolve(question).requested
+            if not replay and not selective:
+                return context
+            refreshed = context
+            if replay:
+                current = memory.retrieve_related(question)
+                retained = current if current and current in (context or "") else ""
+                reference = getattr(memory, "reference_resolution", None)
+                missing = getattr(memory, "missing_evidence", None)
+                refreshed = "\n".join(part for part in (
+                    retained,
+                    PrefrontalCortex.reference_context(reference(question) if callable(reference) else None,
+                                                      approved_qa_supplied=bool(retained)),
+                    PrefrontalCortex.clarification_context(missing(question) if callable(missing) else None),
+                ) if part)
         if request is not None:
             previous = request.get("memory_evidence")
             if isinstance(previous, (list, tuple)):
@@ -650,6 +726,18 @@ class PrefrontalCortex:
                 else:
                     request.pop("memory_evidence", None)
                     request.pop("memory_evidence_format", None)
+            if selective and set(request["unconscious_seed_ids"]) != {
+                item["seed_id"] for item in request.get("memory_evidence", [])
+            }:
+                # This consult may have been deferred across an integration.
+                # The earlier context can already contain the expired QA,
+                # both as plain text and as a serialized evidence block.
+                refreshed = ""
+                request.pop("memory_evidence", None)
+                request.pop("memory_evidence_format", None)
+            if (selective or restriction and restriction.exclusive) and not request.get("memory_evidence"):
+                request.pop("unconscious_hints", None)
+                request.pop("unconscious_seed_ids", None)
             request["context"] = refreshed
             refreshed = request_memory_context(request)
         return refreshed
@@ -757,19 +845,93 @@ class PrefrontalCortex:
             a = a[: self.working_memory_max_chars] + "..."
         self._working_memory.append(WorkingMemoryTrace(question=q, answer=a, qid=qid, truncated=truncated))
 
-    def working_memory_context(self, *, turns: int = 2) -> str:
+    def working_memory_context(self, *, turns: int = 2,
+                               allowed: Callable[[WorkingMemoryTrace], bool] | None = None) -> str:
         if not self._working_memory:
             return ""
         turns = max(1, min(int(turns), len(self._working_memory)))
         parts: List[str] = []
         for trace in list(self._working_memory)[-turns:]:
-            if trace.truncated:
+            if trace.truncated or (allowed is not None and not allowed(trace)):
                 # A prefix can retain a rule while losing its exception. Keep
                 # bounded bookkeeping, but never deliver that prefix as recall.
                 continue
             parts.append(f"Q:{trace.question}")
             parts.append(f"A:{trace.answer}")
         return "\n".join(parts)
+
+    @staticmethod
+    def focus_recall_object(target: str, *, labels: tuple[str, ...] = ()) -> str:
+        """Keep the governed span, without looking up likely records or padding keywords."""
+        focused = target
+        # A speaker and a time frame can occur in either order. Check
+        # each boundary separately so an outer qualifier can still go
+        # when the literal name itself looks like a second qualifier.
+        for rule in (_RECALL_TAIL, _RECALL_FRAME, _RECALL_FRAME, _RECALL_QUALIFIER):
+            shorter = rule.sub("", focused, count=1).strip()
+            if not shorter:
+                return target
+            if all(shorter.count(label) == focused.count(label) for label in labels):
+                focused = shorter
+        return focused
+
+    @staticmethod
+    def episode_agreement(question: str, candidates: dict[int, str]) -> dict[int, bool | None]:
+        """Distinguish a known reversal from unresolved roles in direct matches."""
+        current = relation(question)
+        if current is None:
+            return {}
+        return {i: current.agrees(relation(source)) for i, source in candidates.items()}
+
+    # A role can invalidate a pending episode's own vote as well as a rival's.
+    conflicts_with_episode = staticmethod(opposed_uses)
+    has_nominal_predicate = staticmethod(named_adjective)
+    incidental_setting = staticmethod(setting_with_object)
+
+    @staticmethod
+    def incidental_recall_role(question: str, source: str, rival: str, anchor: str, overlap: str) -> bool:
+        """Can this occurrence be discounted as a vote for a different episode?"""
+        if anchor == overlap:
+            # One surface form with two owners. The current utterance must
+            # name the pending noun and contradict the other word use.
+            return names_noun(question, source, anchor) and opposed_uses(question, rival, overlap)
+        roles = bound_collision(question, source, rival, anchor, overlap)
+        if not roles:
+            return False
+        past, current = roles
+        if past.predicative != current.predicative:
+            return True
+        # The same action can describe a different concrete subject. With
+        # a pronoun alone, swapping a direct object is too weak to decide.
+        if current.slot == "predicate" and past.slot in {"predicate", "action"}:
+            return different_partners(past, current)
+        if current.slot == past.slot == "property":
+            return different_partners(past, current)
+        # A previous subject is now secondary to the named anchor.
+        return past.slot == "subject" and current.slot in {"object", "dependent"}
+
+    @staticmethod
+    def repeated_recall_frame(question: str, rival: str, overlap: str) -> bool:
+        """A repeated 'who did X' frame can age a cue but never release one."""
+        if not overlap.endswith(("ed", "s")):
+            return False
+        past, current = word_use(rival, overlap), word_use(question, overlap)
+        return bool(past and current and past.slot == current.slot == "agent_question"
+                    and different_partners(past, current))
+
+    @staticmethod
+    def compact_recall_question(question: str, content: str) -> bool:
+        """A short clause, not a greeting, bare clue, quotation or URL.
+
+        This shape is useful only after independent evidence binds a single
+        episode. It cannot itself select a source or contribute another vote.
+        """
+        if not question.strip().endswith(("?", "？")) or not 4 <= len(content) <= 16:
+            return False
+        return bool(
+            re.fullmatch(r"[ぁ-ん一-鿿々ァ-ヺー]*[一-鿿々ァ-ヺー]{2,}(?:は|を|が|の|に|で)[ぁ-ん一-鿿々ァ-ヺー]+", content)
+            or re.fullmatch(r"(?:is|are|can|did|does|who|why|how|what|when|where) [a-z]+(?: [a-z]+)*", content)
+        )
 
     @staticmethod
     def should_include_working_memory(question: str) -> bool:
@@ -861,6 +1023,48 @@ class PrefrontalCortex:
         hippocampal_overlap = max(0.0, min(1.0, hippocampal_overlap))
 
         return FocusSummary(keywords=keywords, relevance=relevance, hippocampal_overlap=hippocampal_overlap)
+
+    @staticmethod
+    def is_social_pause(question: str) -> bool:
+        """Conservative EN/JA aside classification, independent of stored topics."""
+        if not question or len(question) > 96:
+            return False
+        text = " ".join(question.casefold().replace("’", "'").split()).rstrip(".。!?！？")
+        if _PHATIC_EMOJI.fullmatch(text):
+            return True
+
+        def social(act):
+            return (_COURTESY.fullmatch(act) and PrefrontalCortex.is_trivial_chat_turn(act)
+                    or _EN_CHAT.fullmatch(act) or _JA_CHAT.fullmatch(act))
+
+        # Try a complete act first ("nice day, isn't it?"). Then allow
+        # short combinations, accounting for every word on both sides
+        # of an emoji or separator. One message still costs one turn.
+        text = _ASIDE_INTRO.sub("", text)
+        if social(text):
+            return True
+        def act_count(unit: str, remaining: int) -> int:
+            # A comma or wave mark can occur inside an act ("one moment,
+            # please", "ありがと〜ね"). Cover every word in at most three acts.
+            if social(unit):
+                return 1
+            count = remaining + 1
+            if remaining > 1:
+                for boundary in re.finditer("[,、]|[〜~]+", unit):
+                    if social(unit[:boundary.start()].strip()):
+                        tail = unit[boundary.end():].strip()
+                        count = min(count, 1 + act_count(tail, remaining - 1))
+            return count
+
+        units = re.split(r"[.。!?！？…—–]+", _PHATIC_EMOJI.sub("。", text))
+        acts = 0
+        for unit in (s.strip().strip("〜~").strip() for s in units):
+            if not unit:
+                continue
+            acts += act_count(unit, 3 - acts)
+            if acts > 3:
+                return False
+        return acts > 0
 
     @staticmethod
     def is_trivial_chat_turn(question: str) -> bool:

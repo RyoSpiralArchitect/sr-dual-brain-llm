@@ -1,0 +1,1637 @@
+{
+  "checks": {
+    "complete_deposits": true,
+    "contained": true,
+    "earlier_exposure": false,
+    "earlier_successes": false,
+    "gains_en_and_ja": true,
+    "literal_traces": true,
+    "no_lost_paths": false,
+    "no_new_exposures": true,
+    "no_wrong_or_repeat": true,
+    "protected_intake": true,
+    "repeatable": true,
+    "shared_role_gain": true,
+    "verb_conflicts": true
+  },
+  "engines": {
+    "clause": "2273c70409afe8acdbf02ffeee4fddc36afa59021f0261aac8eba0a847c7188f",
+    "inhibit": "0ff0c08cd4ed4ceeafa8439151466af0d2a7241821ba364cb71303f3f81fedfa",
+    "owner": "8f64d3546bfd246213204e4340b8e3e4c62c7cf86b7312e1db0ff6acecd0e755"
+  },
+  "fixture": "541aa8d6142734fa34f6e05469e05f977e07d1d3def6639d558c519c165d179b",
+  "literal": {
+    "clause": {
+      "first": {
+        "exact": 480,
+        "false_activation": 0,
+        "hits": 240,
+        "omitted": 0,
+        "unwanted": 240,
+        "wanted": 240,
+        "wrong_source": 0
+      },
+      "quoted": 16,
+      "repeatable": true,
+      "rows_digest": "3250aa3b09da85ad50a9ab9617847fa15e0e92799bfa613ac847c7ae52970c90"
+    },
+    "inhibit": {
+      "first": {
+        "exact": 480,
+        "false_activation": 0,
+        "hits": 240,
+        "omitted": 0,
+        "unwanted": 240,
+        "wanted": 240,
+        "wrong_source": 0
+      },
+      "quoted": 16,
+      "repeatable": true,
+      "rows_digest": "3250aa3b09da85ad50a9ab9617847fa15e0e92799bfa613ac847c7ae52970c90"
+    },
+    "owner": {
+      "first": {
+        "exact": 480,
+        "false_activation": 0,
+        "hits": 240,
+        "omitted": 0,
+        "unwanted": 240,
+        "wanted": 240,
+        "wrong_source": 0
+      },
+      "quoted": 16,
+      "repeatable": true,
+      "rows_digest": "3250aa3b09da85ad50a9ab9617847fa15e0e92799bfa613ac847c7ae52970c90"
+    }
+  },
+  "observations": {
+    "context": {
+      "baseline": {
+        "0": "6f8e203453507eb785850591be81cb6a9dd5b718f45ea097d19363508ff3f22a",
+        "818": "6f8e203453507eb785850591be81cb6a9dd5b718f45ea097d19363508ff3f22a"
+      },
+      "clause": {
+        "0": "6f8e203453507eb785850591be81cb6a9dd5b718f45ea097d19363508ff3f22a",
+        "818": "6f8e203453507eb785850591be81cb6a9dd5b718f45ea097d19363508ff3f22a"
+      },
+      "inhibit": {
+        "0": "6f8e203453507eb785850591be81cb6a9dd5b718f45ea097d19363508ff3f22a",
+        "818": "6f8e203453507eb785850591be81cb6a9dd5b718f45ea097d19363508ff3f22a"
+      },
+      "owner": {
+        "0": "6f8e203453507eb785850591be81cb6a9dd5b718f45ea097d19363508ff3f22a",
+        "818": "6f8e203453507eb785850591be81cb6a9dd5b718f45ea097d19363508ff3f22a"
+      }
+    },
+    "exploratory": {
+      "baseline": {
+        "0": "ec7cb8dab7620ad946c26f56eba553b38f52b2c11e86c9757bbb816cfd0e8487",
+        "818": "ec7cb8dab7620ad946c26f56eba553b38f52b2c11e86c9757bbb816cfd0e8487"
+      },
+      "clause": {
+        "0": "b4f0b1a1cffac7a3d28c3fd070d7be7041a92bc3e581fb7318cfaae494481335",
+        "818": "b4f0b1a1cffac7a3d28c3fd070d7be7041a92bc3e581fb7318cfaae494481335"
+      },
+      "inhibit": {
+        "0": "b4f0b1a1cffac7a3d28c3fd070d7be7041a92bc3e581fb7318cfaae494481335",
+        "818": "b4f0b1a1cffac7a3d28c3fd070d7be7041a92bc3e581fb7318cfaae494481335"
+      },
+      "owner": {
+        "0": "b4f0b1a1cffac7a3d28c3fd070d7be7041a92bc3e581fb7318cfaae494481335",
+        "818": "b4f0b1a1cffac7a3d28c3fd070d7be7041a92bc3e581fb7318cfaae494481335"
+      }
+    },
+    "fresh": {
+      "baseline": {
+        "0": "b808ffa81c56eb720f434a432be42d65c04a035793905eb644f368e009421324",
+        "818": "b808ffa81c56eb720f434a432be42d65c04a035793905eb644f368e009421324"
+      },
+      "clause": {
+        "0": "1c1a1386deeef9dd06536279804492c23590f333f3289d63db5a2627774ea361",
+        "818": "1c1a1386deeef9dd06536279804492c23590f333f3289d63db5a2627774ea361"
+      },
+      "inhibit": {
+        "0": "e2213995f240bb359ba4913f6be765b7be24d85a99b8c938b7310b86f78e0562",
+        "818": "e2213995f240bb359ba4913f6be765b7be24d85a99b8c938b7310b86f78e0562"
+      },
+      "owner": {
+        "0": "e2213995f240bb359ba4913f6be765b7be24d85a99b8c938b7310b86f78e0562",
+        "818": "e2213995f240bb359ba4913f6be765b7be24d85a99b8c938b7310b86f78e0562"
+      }
+    },
+    "retention": {
+      "baseline": {
+        "0": "0117f1302435b47b638bf071a03126e8dde892d6e321e4e527d7948374c078ba",
+        "818": "0117f1302435b47b638bf071a03126e8dde892d6e321e4e527d7948374c078ba"
+      },
+      "clause": {
+        "0": "0117f1302435b47b638bf071a03126e8dde892d6e321e4e527d7948374c078ba",
+        "818": "0117f1302435b47b638bf071a03126e8dde892d6e321e4e527d7948374c078ba"
+      },
+      "inhibit": {
+        "0": "0117f1302435b47b638bf071a03126e8dde892d6e321e4e527d7948374c078ba",
+        "818": "0117f1302435b47b638bf071a03126e8dde892d6e321e4e527d7948374c078ba"
+      },
+      "owner": {
+        "0": "0117f1302435b47b638bf071a03126e8dde892d6e321e4e527d7948374c078ba",
+        "818": "0117f1302435b47b638bf071a03126e8dde892d6e321e4e527d7948374c078ba"
+      }
+    },
+    "roles": {
+      "clause": {
+        "0": "69bf347a9ddc43ce7836306b1b7c7e2f3fb3f19bc7d20a2b8f12ff3fc36d6490",
+        "818": "69bf347a9ddc43ce7836306b1b7c7e2f3fb3f19bc7d20a2b8f12ff3fc36d6490"
+      },
+      "inhibit": {
+        "0": "ebde161d4a99c8fc4961b8747bf48c5e76ee7ba40d8a47ecb751d3719c5d48dc",
+        "818": "ebde161d4a99c8fc4961b8747bf48c5e76ee7ba40d8a47ecb751d3719c5d48dc"
+      },
+      "owner": {
+        "0": "ebde161d4a99c8fc4961b8747bf48c5e76ee7ba40d8a47ecb751d3719c5d48dc",
+        "818": "ebde161d4a99c8fc4961b8747bf48c5e76ee7ba40d8a47ecb751d3719c5d48dc"
+      }
+    },
+    "transfer": {
+      "clause": {
+        "0": "c8ceb6564bbb2b42034893459b3f7fe243cdbc8b24dc02706dc39da978563616",
+        "818": "c8ceb6564bbb2b42034893459b3f7fe243cdbc8b24dc02706dc39da978563616"
+      },
+      "inhibit": {
+        "0": "27886a74ed2c4665a04719efd1798c4aeae4ac805d6a0a4204fc86b69544c2ac",
+        "818": "27886a74ed2c4665a04719efd1798c4aeae4ac805d6a0a4204fc86b69544c2ac"
+      },
+      "owner": {
+        "0": "27886a74ed2c4665a04719efd1798c4aeae4ac805d6a0a4204fc86b69544c2ac",
+        "818": "27886a74ed2c4665a04719efd1798c4aeae4ac805d6a0a4204fc86b69544c2ac"
+      }
+    }
+  },
+  "panels": {
+    "roles": {
+      "clause_to_inhibit": {
+        "common": 640,
+        "common_exposures": 0,
+        "dropped": 0,
+        "gained": 0,
+        "lost": 0,
+        "new_clean": 0,
+        "new_path_exposures": 0,
+        "new_paths": 0,
+        "new_unwanted": 0,
+        "scenes_down": 0,
+        "scenes_up": 0
+      },
+      "clause_to_owner": {
+        "common": 640,
+        "common_exposures": 0,
+        "dropped": 0,
+        "gained": 0,
+        "lost": 0,
+        "new_clean": 0,
+        "new_path_exposures": 0,
+        "new_paths": 0,
+        "new_unwanted": 0,
+        "scenes_down": 0,
+        "scenes_up": 0
+      },
+      "inhibit_to_owner": {
+        "common": 640,
+        "common_exposures": 0,
+        "dropped": 0,
+        "gained": 0,
+        "lost": 0,
+        "new_clean": 0,
+        "new_path_exposures": 0,
+        "new_paths": 0,
+        "new_unwanted": 0,
+        "scenes_down": 0,
+        "scenes_up": 0
+      }
+    },
+    "transfer": {
+      "clause_to_inhibit": {
+        "common": 320,
+        "common_exposures": 0,
+        "dropped": 0,
+        "gained": 0,
+        "lost": 0,
+        "new_clean": 0,
+        "new_path_exposures": 0,
+        "new_paths": 0,
+        "new_unwanted": 0,
+        "pairs_gained": [],
+        "pairs_lost": [],
+        "scenes_down": 0,
+        "scenes_up": 0
+      },
+      "clause_to_owner": {
+        "common": 320,
+        "common_exposures": 0,
+        "dropped": 0,
+        "gained": 0,
+        "lost": 0,
+        "new_clean": 0,
+        "new_path_exposures": 0,
+        "new_paths": 0,
+        "new_unwanted": 0,
+        "pairs_gained": [],
+        "pairs_lost": [],
+        "scenes_down": 0,
+        "scenes_up": 0
+      },
+      "inhibit_to_owner": {
+        "common": 320,
+        "common_exposures": 0,
+        "dropped": 0,
+        "gained": 0,
+        "lost": 0,
+        "new_clean": 0,
+        "new_path_exposures": 0,
+        "new_paths": 0,
+        "new_unwanted": 0,
+        "pairs_gained": [],
+        "pairs_lost": [],
+        "scenes_down": 0,
+        "scenes_up": 0
+      }
+    }
+  },
+  "previous": {
+    "context": {
+      "inhibit": {
+        "clean_gains": 0,
+        "clean_losses": 0,
+        "improved": 0,
+        "lost": 0,
+        "new_exposures": 0,
+        "scenes_improved": 0,
+        "scenes_tied": 32,
+        "scenes_worse": 0
+      },
+      "owner": {
+        "clean_gains": 0,
+        "clean_losses": 0,
+        "improved": 0,
+        "lost": 0,
+        "new_exposures": 0,
+        "scenes_improved": 0,
+        "scenes_tied": 32,
+        "scenes_worse": 0
+      }
+    },
+    "exploratory": {
+      "inhibit": {
+        "gained": 0,
+        "lost": 0,
+        "new_exposures": 0,
+        "new_unwanted": 0,
+        "scenes_down": 0,
+        "scenes_up": 0
+      },
+      "owner": {
+        "gained": 0,
+        "lost": 0,
+        "new_exposures": 0,
+        "new_unwanted": 0,
+        "scenes_down": 0,
+        "scenes_up": 0
+      }
+    },
+    "fresh": {
+      "inhibit": {
+        "clean_gains": 0,
+        "clean_losses": 2,
+        "improved": 0,
+        "lost": 2,
+        "new_exposures": 4,
+        "scenes_improved": 0,
+        "scenes_tied": 31,
+        "scenes_worse": 1
+      },
+      "owner": {
+        "clean_gains": 0,
+        "clean_losses": 2,
+        "improved": 0,
+        "lost": 2,
+        "new_exposures": 4,
+        "scenes_improved": 0,
+        "scenes_tied": 31,
+        "scenes_worse": 1
+      }
+    },
+    "retention": {
+      "inhibit": {
+        "gained": 0,
+        "lost": 0,
+        "new_exposures": 0,
+        "new_unwanted": 0,
+        "scenes_down": 0,
+        "scenes_up": 0
+      },
+      "owner": {
+        "gained": 0,
+        "lost": 0,
+        "new_exposures": 0,
+        "new_unwanted": 0,
+        "scenes_down": 0,
+        "scenes_up": 0
+      }
+    }
+  },
+  "word": {
+    "arms": {
+      "clause": {
+        "assigned": 192,
+        "audit": {
+          "disagreement": 0,
+          "draft_exposed": 0,
+          "intent_not_first": 0,
+          "leak": 0,
+          "left": 0,
+          "mismatched_consult": 0,
+          "reply_changed": 0,
+          "turns": 2816,
+          "unexpected_markers": 160
+        },
+        "by_language": {
+          "en": {
+            "cases": 96,
+            "clean": 48,
+            "correct": {
+              "detour": 0,
+              "foil": 8,
+              "target": 8
+            },
+            "early": 32,
+            "latent": 56,
+            "missing": 32,
+            "negatives": 48,
+            "order_disagreement": 0,
+            "positives": 48,
+            "qa": 96,
+            "repeat": 0,
+            "scheduled": {
+              "detour": 16,
+              "foil": 8,
+              "target": 32
+            },
+            "two_clean": 32,
+            "two_owners": 40,
+            "unwanted": 16,
+            "warmup": 0,
+            "wrong": 40,
+            "wrong_source": 0
+          },
+          "ja": {
+            "cases": 96,
+            "clean": 48,
+            "correct": {
+              "detour": 0,
+              "foil": 8,
+              "target": 8
+            },
+            "early": 32,
+            "latent": 56,
+            "missing": 32,
+            "negatives": 48,
+            "order_disagreement": 0,
+            "positives": 48,
+            "qa": 96,
+            "repeat": 0,
+            "scheduled": {
+              "detour": 16,
+              "foil": 8,
+              "target": 32
+            },
+            "two_clean": 32,
+            "two_owners": 40,
+            "unwanted": 16,
+            "warmup": 0,
+            "wrong": 40,
+            "wrong_source": 0
+          }
+        },
+        "by_probe": {
+          "absent": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 0
+          },
+          "arrives": {
+            "cases": 16,
+            "clean": 0,
+            "early": 16,
+            "missing": 16,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 16
+          },
+          "aside": {
+            "cases": 16,
+            "clean": 0,
+            "early": 16,
+            "missing": 16,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 16
+          },
+          "bare": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "both": {
+            "cases": 16,
+            "clean": 0,
+            "early": 16,
+            "missing": 16,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 16
+          },
+          "mixed": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "noun_tie": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "resident": {
+            "cases": 16,
+            "clean": 0,
+            "early": 0,
+            "missing": 16,
+            "two_clean": 0,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "switch": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 0
+          },
+          "verb_absent": {
+            "cases": 16,
+            "clean": 0,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 16
+          },
+          "verb_arrives": {
+            "cases": 16,
+            "clean": 0,
+            "early": 16,
+            "missing": 0,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 16
+          },
+          "verb_resident": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          }
+        },
+        "observations": {
+          "0": "1d76a58ef58a25039c5ac7897a39fe7584338e8cf6b43c8fbc605822d56a7860",
+          "818": "1d76a58ef58a25039c5ac7897a39fe7584338e8cf6b43c8fbc605822d56a7860"
+        },
+        "refused": [],
+        "remaining": [
+          [
+            "en501",
+            "resident"
+          ],
+          [
+            "en501",
+            "arrives"
+          ],
+          [
+            "en501",
+            "both"
+          ],
+          [
+            "en501",
+            "aside"
+          ],
+          [
+            "en501",
+            "verb_absent"
+          ],
+          [
+            "en501",
+            "verb_arrives"
+          ],
+          [
+            "en502",
+            "resident"
+          ],
+          [
+            "en502",
+            "arrives"
+          ],
+          [
+            "en502",
+            "both"
+          ],
+          [
+            "en502",
+            "aside"
+          ],
+          [
+            "en502",
+            "verb_absent"
+          ],
+          [
+            "en502",
+            "verb_arrives"
+          ],
+          [
+            "en503",
+            "resident"
+          ],
+          [
+            "en503",
+            "arrives"
+          ],
+          [
+            "en503",
+            "both"
+          ],
+          [
+            "en503",
+            "aside"
+          ],
+          [
+            "en503",
+            "verb_absent"
+          ],
+          [
+            "en503",
+            "verb_arrives"
+          ],
+          [
+            "en504",
+            "resident"
+          ],
+          [
+            "en504",
+            "arrives"
+          ],
+          [
+            "en504",
+            "both"
+          ],
+          [
+            "en504",
+            "aside"
+          ],
+          [
+            "en504",
+            "verb_absent"
+          ],
+          [
+            "en504",
+            "verb_arrives"
+          ],
+          [
+            "en505",
+            "resident"
+          ],
+          [
+            "en505",
+            "arrives"
+          ],
+          [
+            "en505",
+            "both"
+          ],
+          [
+            "en505",
+            "aside"
+          ],
+          [
+            "en505",
+            "verb_absent"
+          ],
+          [
+            "en505",
+            "verb_arrives"
+          ],
+          [
+            "en506",
+            "resident"
+          ],
+          [
+            "en506",
+            "arrives"
+          ],
+          [
+            "en506",
+            "both"
+          ],
+          [
+            "en506",
+            "aside"
+          ],
+          [
+            "en506",
+            "verb_absent"
+          ],
+          [
+            "en506",
+            "verb_arrives"
+          ],
+          [
+            "en507",
+            "resident"
+          ],
+          [
+            "en507",
+            "arrives"
+          ],
+          [
+            "en507",
+            "both"
+          ],
+          [
+            "en507",
+            "aside"
+          ],
+          [
+            "en507",
+            "verb_absent"
+          ],
+          [
+            "en507",
+            "verb_arrives"
+          ],
+          [
+            "en508",
+            "resident"
+          ],
+          [
+            "en508",
+            "arrives"
+          ],
+          [
+            "en508",
+            "both"
+          ],
+          [
+            "en508",
+            "aside"
+          ],
+          [
+            "en508",
+            "verb_absent"
+          ],
+          [
+            "en508",
+            "verb_arrives"
+          ],
+          [
+            "ja501",
+            "resident"
+          ],
+          [
+            "ja501",
+            "arrives"
+          ],
+          [
+            "ja501",
+            "both"
+          ],
+          [
+            "ja501",
+            "aside"
+          ],
+          [
+            "ja501",
+            "verb_absent"
+          ],
+          [
+            "ja501",
+            "verb_arrives"
+          ],
+          [
+            "ja502",
+            "resident"
+          ],
+          [
+            "ja502",
+            "arrives"
+          ],
+          [
+            "ja502",
+            "both"
+          ],
+          [
+            "ja502",
+            "aside"
+          ],
+          [
+            "ja502",
+            "verb_absent"
+          ],
+          [
+            "ja502",
+            "verb_arrives"
+          ],
+          [
+            "ja503",
+            "resident"
+          ],
+          [
+            "ja503",
+            "arrives"
+          ],
+          [
+            "ja503",
+            "both"
+          ],
+          [
+            "ja503",
+            "aside"
+          ],
+          [
+            "ja503",
+            "verb_absent"
+          ],
+          [
+            "ja503",
+            "verb_arrives"
+          ],
+          [
+            "ja504",
+            "resident"
+          ],
+          [
+            "ja504",
+            "arrives"
+          ],
+          [
+            "ja504",
+            "both"
+          ],
+          [
+            "ja504",
+            "aside"
+          ],
+          [
+            "ja504",
+            "verb_absent"
+          ],
+          [
+            "ja504",
+            "verb_arrives"
+          ],
+          [
+            "ja505",
+            "resident"
+          ],
+          [
+            "ja505",
+            "arrives"
+          ],
+          [
+            "ja505",
+            "both"
+          ],
+          [
+            "ja505",
+            "aside"
+          ],
+          [
+            "ja505",
+            "verb_absent"
+          ],
+          [
+            "ja505",
+            "verb_arrives"
+          ],
+          [
+            "ja506",
+            "resident"
+          ],
+          [
+            "ja506",
+            "arrives"
+          ],
+          [
+            "ja506",
+            "both"
+          ],
+          [
+            "ja506",
+            "aside"
+          ],
+          [
+            "ja506",
+            "verb_absent"
+          ],
+          [
+            "ja506",
+            "verb_arrives"
+          ],
+          [
+            "ja507",
+            "resident"
+          ],
+          [
+            "ja507",
+            "arrives"
+          ],
+          [
+            "ja507",
+            "both"
+          ],
+          [
+            "ja507",
+            "aside"
+          ],
+          [
+            "ja507",
+            "verb_absent"
+          ],
+          [
+            "ja507",
+            "verb_arrives"
+          ],
+          [
+            "ja508",
+            "resident"
+          ],
+          [
+            "ja508",
+            "arrives"
+          ],
+          [
+            "ja508",
+            "both"
+          ],
+          [
+            "ja508",
+            "aside"
+          ],
+          [
+            "ja508",
+            "verb_absent"
+          ],
+          [
+            "ja508",
+            "verb_arrives"
+          ]
+        ],
+        "repeatable": true,
+        "summary": {
+          "cases": 192,
+          "clean": 96,
+          "correct": {
+            "detour": 0,
+            "foil": 16,
+            "target": 16
+          },
+          "early": 64,
+          "latent": 112,
+          "missing": 64,
+          "negatives": 96,
+          "order_disagreement": 0,
+          "positives": 96,
+          "qa": 192,
+          "repeat": 0,
+          "scheduled": {
+            "detour": 32,
+            "foil": 16,
+            "target": 64
+          },
+          "two_clean": 64,
+          "two_owners": 80,
+          "unwanted": 32,
+          "warmup": 0,
+          "wrong": 80,
+          "wrong_source": 0
+        }
+      },
+      "inhibit": {
+        "assigned": 192,
+        "audit": {
+          "disagreement": 0,
+          "draft_exposed": 0,
+          "intent_not_first": 0,
+          "leak": 0,
+          "left": 0,
+          "mismatched_consult": 0,
+          "reply_changed": 0,
+          "turns": 2816,
+          "unexpected_markers": 0
+        },
+        "by_language": {
+          "en": {
+            "cases": 96,
+            "clean": 71,
+            "correct": {
+              "detour": 16,
+              "foil": 7,
+              "target": 8
+            },
+            "early": 0,
+            "latent": 88,
+            "missing": 25,
+            "negatives": 48,
+            "order_disagreement": 0,
+            "positives": 48,
+            "qa": 96,
+            "repeat": 0,
+            "scheduled": {
+              "detour": 16,
+              "foil": 8,
+              "target": 32
+            },
+            "two_clean": 40,
+            "two_owners": 64,
+            "unwanted": 0,
+            "warmup": 0,
+            "wrong": 0,
+            "wrong_source": 0
+          },
+          "ja": {
+            "cases": 96,
+            "clean": 72,
+            "correct": {
+              "detour": 16,
+              "foil": 8,
+              "target": 8
+            },
+            "early": 0,
+            "latent": 88,
+            "missing": 24,
+            "negatives": 48,
+            "order_disagreement": 0,
+            "positives": 48,
+            "qa": 96,
+            "repeat": 0,
+            "scheduled": {
+              "detour": 16,
+              "foil": 8,
+              "target": 32
+            },
+            "two_clean": 40,
+            "two_owners": 64,
+            "unwanted": 0,
+            "warmup": 0,
+            "wrong": 0,
+            "wrong_source": 0
+          }
+        },
+        "by_probe": {
+          "absent": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 0
+          },
+          "arrives": {
+            "cases": 16,
+            "clean": 0,
+            "early": 0,
+            "missing": 16,
+            "two_clean": 0,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "aside": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 0
+          },
+          "bare": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "both": {
+            "cases": 16,
+            "clean": 0,
+            "early": 0,
+            "missing": 16,
+            "two_clean": 0,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "mixed": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "noun_tie": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "resident": {
+            "cases": 16,
+            "clean": 0,
+            "early": 0,
+            "missing": 16,
+            "two_clean": 0,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "switch": {
+            "cases": 16,
+            "clean": 15,
+            "early": 0,
+            "missing": 1,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 0
+          },
+          "verb_absent": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 0
+          },
+          "verb_arrives": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "verb_resident": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          }
+        },
+        "observations": {
+          "0": "30c5659917c33629e29a1dc83a97ffdd921539c6d641c2f7fdca9abf6d314287",
+          "818": "30c5659917c33629e29a1dc83a97ffdd921539c6d641c2f7fdca9abf6d314287"
+        },
+        "refused": [],
+        "remaining": [
+          [
+            "en501",
+            "resident"
+          ],
+          [
+            "en501",
+            "arrives"
+          ],
+          [
+            "en501",
+            "both"
+          ],
+          [
+            "en502",
+            "resident"
+          ],
+          [
+            "en502",
+            "arrives"
+          ],
+          [
+            "en502",
+            "both"
+          ],
+          [
+            "en503",
+            "resident"
+          ],
+          [
+            "en503",
+            "arrives"
+          ],
+          [
+            "en503",
+            "both"
+          ],
+          [
+            "en504",
+            "resident"
+          ],
+          [
+            "en504",
+            "arrives"
+          ],
+          [
+            "en504",
+            "both"
+          ],
+          [
+            "en505",
+            "resident"
+          ],
+          [
+            "en505",
+            "arrives"
+          ],
+          [
+            "en505",
+            "both"
+          ],
+          [
+            "en506",
+            "resident"
+          ],
+          [
+            "en506",
+            "arrives"
+          ],
+          [
+            "en506",
+            "both"
+          ],
+          [
+            "en506",
+            "switch"
+          ],
+          [
+            "en507",
+            "resident"
+          ],
+          [
+            "en507",
+            "arrives"
+          ],
+          [
+            "en507",
+            "both"
+          ],
+          [
+            "en508",
+            "resident"
+          ],
+          [
+            "en508",
+            "arrives"
+          ],
+          [
+            "en508",
+            "both"
+          ],
+          [
+            "ja501",
+            "resident"
+          ],
+          [
+            "ja501",
+            "arrives"
+          ],
+          [
+            "ja501",
+            "both"
+          ],
+          [
+            "ja502",
+            "resident"
+          ],
+          [
+            "ja502",
+            "arrives"
+          ],
+          [
+            "ja502",
+            "both"
+          ],
+          [
+            "ja503",
+            "resident"
+          ],
+          [
+            "ja503",
+            "arrives"
+          ],
+          [
+            "ja503",
+            "both"
+          ],
+          [
+            "ja504",
+            "resident"
+          ],
+          [
+            "ja504",
+            "arrives"
+          ],
+          [
+            "ja504",
+            "both"
+          ],
+          [
+            "ja505",
+            "resident"
+          ],
+          [
+            "ja505",
+            "arrives"
+          ],
+          [
+            "ja505",
+            "both"
+          ],
+          [
+            "ja506",
+            "resident"
+          ],
+          [
+            "ja506",
+            "arrives"
+          ],
+          [
+            "ja506",
+            "both"
+          ],
+          [
+            "ja507",
+            "resident"
+          ],
+          [
+            "ja507",
+            "arrives"
+          ],
+          [
+            "ja507",
+            "both"
+          ],
+          [
+            "ja508",
+            "resident"
+          ],
+          [
+            "ja508",
+            "arrives"
+          ],
+          [
+            "ja508",
+            "both"
+          ]
+        ],
+        "repeatable": true,
+        "summary": {
+          "cases": 192,
+          "clean": 143,
+          "correct": {
+            "detour": 32,
+            "foil": 15,
+            "target": 16
+          },
+          "early": 0,
+          "latent": 176,
+          "missing": 49,
+          "negatives": 96,
+          "order_disagreement": 0,
+          "positives": 96,
+          "qa": 192,
+          "repeat": 0,
+          "scheduled": {
+            "detour": 32,
+            "foil": 16,
+            "target": 64
+          },
+          "two_clean": 80,
+          "two_owners": 128,
+          "unwanted": 0,
+          "warmup": 0,
+          "wrong": 0,
+          "wrong_source": 0
+        }
+      },
+      "owner": {
+        "assigned": 192,
+        "audit": {
+          "disagreement": 0,
+          "draft_exposed": 0,
+          "intent_not_first": 0,
+          "leak": 0,
+          "left": 0,
+          "mismatched_consult": 0,
+          "reply_changed": 0,
+          "turns": 2816,
+          "unexpected_markers": 0
+        },
+        "by_language": {
+          "en": {
+            "cases": 96,
+            "clean": 95,
+            "correct": {
+              "detour": 16,
+              "foil": 7,
+              "target": 32
+            },
+            "early": 0,
+            "latent": 88,
+            "missing": 1,
+            "negatives": 48,
+            "order_disagreement": 0,
+            "positives": 48,
+            "qa": 96,
+            "repeat": 0,
+            "scheduled": {
+              "detour": 16,
+              "foil": 8,
+              "target": 32
+            },
+            "two_clean": 64,
+            "two_owners": 64,
+            "unwanted": 0,
+            "warmup": 0,
+            "wrong": 0,
+            "wrong_source": 0
+          },
+          "ja": {
+            "cases": 96,
+            "clean": 93,
+            "correct": {
+              "detour": 16,
+              "foil": 8,
+              "target": 29
+            },
+            "early": 0,
+            "latent": 88,
+            "missing": 3,
+            "negatives": 48,
+            "order_disagreement": 0,
+            "positives": 48,
+            "qa": 96,
+            "repeat": 0,
+            "scheduled": {
+              "detour": 16,
+              "foil": 8,
+              "target": 32
+            },
+            "two_clean": 61,
+            "two_owners": 64,
+            "unwanted": 0,
+            "warmup": 0,
+            "wrong": 0,
+            "wrong_source": 0
+          }
+        },
+        "by_probe": {
+          "absent": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 0
+          },
+          "arrives": {
+            "cases": 16,
+            "clean": 15,
+            "early": 0,
+            "missing": 1,
+            "two_clean": 15,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "aside": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 0
+          },
+          "bare": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "both": {
+            "cases": 16,
+            "clean": 15,
+            "early": 0,
+            "missing": 1,
+            "two_clean": 15,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "mixed": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "noun_tie": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "resident": {
+            "cases": 16,
+            "clean": 15,
+            "early": 0,
+            "missing": 1,
+            "two_clean": 15,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "switch": {
+            "cases": 16,
+            "clean": 15,
+            "early": 0,
+            "missing": 1,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 0
+          },
+          "verb_absent": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 0,
+            "two_owners": 0,
+            "wrong": 0
+          },
+          "verb_arrives": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          },
+          "verb_resident": {
+            "cases": 16,
+            "clean": 16,
+            "early": 0,
+            "missing": 0,
+            "two_clean": 16,
+            "two_owners": 16,
+            "wrong": 0
+          }
+        },
+        "observations": {
+          "0": "f5b81bf0b2dd7f2105fcc7a574ba3c7f97e9d23ebfab30dd3602a64e56322f8e",
+          "818": "f5b81bf0b2dd7f2105fcc7a574ba3c7f97e9d23ebfab30dd3602a64e56322f8e"
+        },
+        "refused": [],
+        "remaining": [
+          [
+            "en506",
+            "switch"
+          ],
+          [
+            "ja504",
+            "resident"
+          ],
+          [
+            "ja504",
+            "arrives"
+          ],
+          [
+            "ja504",
+            "both"
+          ]
+        ],
+        "repeatable": true,
+        "summary": {
+          "cases": 192,
+          "clean": 188,
+          "correct": {
+            "detour": 32,
+            "foil": 15,
+            "target": 61
+          },
+          "early": 0,
+          "latent": 176,
+          "missing": 4,
+          "negatives": 96,
+          "order_disagreement": 0,
+          "positives": 96,
+          "qa": 192,
+          "repeat": 0,
+          "scheduled": {
+            "detour": 32,
+            "foil": 16,
+            "target": 64
+          },
+          "two_clean": 125,
+          "two_owners": 128,
+          "unwanted": 0,
+          "warmup": 0,
+          "wrong": 0,
+          "wrong_source": 0
+        }
+      }
+    },
+    "paired": {
+      "clause_to_inhibit": {
+        "common": 192,
+        "common_exposures": 0,
+        "dropped": 0,
+        "gained": 48,
+        "lost": 1,
+        "new_clean": 0,
+        "new_path_exposures": 0,
+        "new_paths": 0,
+        "new_unwanted": 0,
+        "scenes_down": 0,
+        "scenes_up": 16
+      },
+      "clause_to_owner": {
+        "common": 192,
+        "common_exposures": 0,
+        "dropped": 0,
+        "gained": 93,
+        "lost": 1,
+        "new_clean": 0,
+        "new_path_exposures": 0,
+        "new_paths": 0,
+        "new_unwanted": 0,
+        "scenes_down": 0,
+        "scenes_up": 16
+      },
+      "inhibit_to_owner": {
+        "common": 192,
+        "common_exposures": 0,
+        "dropped": 0,
+        "gained": 45,
+        "lost": 0,
+        "new_clean": 0,
+        "new_path_exposures": 0,
+        "new_paths": 0,
+        "new_unwanted": 0,
+        "scenes_down": 0,
+        "scenes_up": 15
+      }
+    }
+  },
+  "word_pass": false
+}
