@@ -12,6 +12,9 @@ import question_detour_cases as cases
 worker = cases.prior.worker
 ENGINES = {
     "adjacent": "a0623d87a29e431e26500c62ede0abfbb152a95b8a2d96cc42b3f7970fefa098",
+    "four": "61799217291297dd4c3b4253987880400033400abda57636d1f7d86c01ec6a36",
+    "twelve": "b20a6df05b3d70f5f1265205ed3284c030c36fbcb1e3d81728535755d2cf7b38",
+    "wide": "5bd26141af1db4b6d3406e511b804bd2eecfe48db1aa3548b436d58a9e0b0243",
 }
 
 
