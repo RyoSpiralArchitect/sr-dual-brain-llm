@@ -1407,6 +1407,11 @@ class UnconsciousField:
             self._last_psychoid_signal.signifier_chain = self._last_psychoid_signal.signifier_chain[-1:]
         if intent is not None:
             self._question_link = intent.next_question
+            # A comment that actually engaged another memory is a
+            # competing context. Do not revive the earlier speaker.
+            if (self._question_link and self._question_link.stage != "direct"
+                    and (emergent or self._weak_cue)):
+                self._question_link = None
             self._question_advanced = True
         return mapping
 

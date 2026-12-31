@@ -6,7 +6,7 @@ an event or its report cannot vote on the owner of the surrounding turn.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 import re
 from typing import Literal
 
@@ -221,15 +221,33 @@ class QuestionLink:
     personal: bool | None
     repeat: int | None = field(default=None, repr=False)
     gap: int = 0
+    stage: Literal["direct", "dormant", "signalled"] = "direct"
 
-    def paused(self) -> QuestionLink | None:
+    @property
+    def permits_reference(self) -> bool:
+        return bool(self.personal and self.stage != "dormant")
+
+    def after_comment(self, text: str) -> QuestionLink | None:
+        """A neutral observation may leave a trace, never a right to retrieve."""
+        if (not self.personal or self.gap >= MAX_PAUSE_TURNS or not _COMMENT.fullmatch(text)
+                or _RELAY.search(text) or _MENTION.search(text)):
+            return None
+        return replace(self, stage="dormant", gap=self.gap + 1)
+
+    def paused(self, *, social: bool = False) -> QuestionLink | None:
         if self.repeat is not None:
             return None
         if self.gap >= MAX_PAUSE_TURNS:
+            if self.stage != "direct":
+                # The trace only governs explicit references. Expiring
+                # it must not change ordinary independent questions.
+                return None
             # Forget the owner. Falling straight back to lexical recall
             # would silently change an expired guest question into mine.
             return QuestionLink("", None, gap=MAX_PAUSE_TURNS + 1)
-        return QuestionLink(self.language, self.personal, gap=self.gap + 1)
+        if social and self.stage == "dormant":
+            return replace(self, stage="signalled", gap=self.gap + 1)
+        return replace(self, gap=self.gap + 1)
 
 
 @dataclass(frozen=True)
@@ -262,17 +280,25 @@ def resume_question(text: str, previous: QuestionLink | None) -> QuestionDecisio
     tail = match[1]
     if tail is None:
         return QuestionDecision(next_turn=previous.paused() if previous else None)
-    if previous and previous.personal and previous.language == lang:
+    if previous and previous.permits_reference and previous.language == lang:
         return QuestionDecision(_event(tail[:-1]))
     return QuestionDecision()
 
 
-# A short declarative comment can be difficult to classify. Its subject
-# and predicate are not permission to carry *personal* authority. They
-# also do not answer a pending guest question. Only keep a veto here.
+# No topic vocabulary is required. A declarative shape alone is too
+# weak to bind a follow-up. Exclude speech and ownership changes.
 _COMMENT = re.compile(
     r"(?:a|an|the|my|our|this|that|some) [a-z'-]+ [a-z][a-z' -]{1,72}[.!]?|"
     r"[ぁ-ん一-鿿々ァ-ヺー]{1,24}(?:が|は)[ぁ-ん一-鿿々ァ-ヺー]{1,32}(?:た|てる|でる|ている|です|ます|みたい)(?:ね|よ)?[。.!]?"
+)
+_MENTION = re.compile(
+    r"\b(?:told|tell|request\w*|quer(?:y|ies)|want\w*|wonder\w*|reports?|topic|subject|instead|"
+    r"his|her|their|another|next|waiting|mind|wishes|turn|concern\w*)\b|"
+    r"私|僕|彼|先方|相手|相談|確認|発言|言って|伝え|頼ん|希望|求め|依頼|報告|話題|別件|順番|交代"
+)
+_REQUEST = re.compile(
+    r"^(?:how|what|when|who|why|which|where|can|could|may|would|is|are|does|do|please|tell|explain|show)\b|"
+    r"(?:ますか|ですか|ください|でしょうか|教えて|お願い)[。.!]*$"
 )
 
 
@@ -285,7 +311,7 @@ def resolve_question(masked: str, previous: QuestionLink | None) -> QuestionDeci
             return QuestionDecision(next_turn=QuestionLink(frame.language, frame.owner == "self"))
         if frame.owner == "self":
             return QuestionDecision(frame.event)
-        if (frame.owner == "dependent" and previous and previous.personal
+        if (frame.owner == "dependent" and previous and previous.permits_reference
                 and previous.language == frame.language and "\0" not in text):
             return QuestionDecision(frame.event)
         return QuestionDecision()
@@ -293,7 +319,9 @@ def resolve_question(masked: str, previous: QuestionLink | None) -> QuestionDeci
     if previous is None or "\0" in text:
         return None
     if not previous.personal:
-        if previous.repeat is None and _COMMENT.fullmatch(text):
+        # A non-question can continue a veto even when its wording is
+        # too uncertain for a positive trace. Real requests consume it.
+        if previous.repeat is None and len(text) <= 96 and "?" not in text and not _REQUEST.search(text):
             return QuestionDecision(next_turn=previous.paused())
         # Keep no question text or event slots. This process-local equality
         # key is negative-only and expires on the first different utterance.
@@ -301,7 +329,7 @@ def resolve_question(masked: str, previous: QuestionLink | None) -> QuestionDeci
         if previous.repeat is not None and previous.repeat != key:
             return None
         return QuestionDecision(next_turn=QuestionLink(previous.language, False, key))
-    if text.endswith("?"):
+    if previous.stage == "direct" and text.endswith("?"):
         body = text[:-1].strip()
         language = "en" if body.isascii() else "ja"
         if previous.language == language:

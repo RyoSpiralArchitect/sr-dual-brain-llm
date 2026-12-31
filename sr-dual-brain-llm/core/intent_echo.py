@@ -431,7 +431,7 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
         return RecallIntent("ambiguous")
     if not quoted:
         if previous is not None and previous.repeat is None and PrefrontalCortex.is_social_pause(text):
-            return RecallIntent("ambiguous", reported_only=True, next_question=previous.paused())
+            return RecallIntent("ambiguous", reported_only=True, next_question=previous.paused(social=True))
         # A reference to the pending question is not a named continue
         # directive. Require the event itself to pass ordinary intent checks.
         if resumed := resume_question(text, previous):
@@ -522,4 +522,8 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
         return RecallIntent("ambiguous", reported_only=True)
     if not content:
         return RecallIntent("ambiguous", current=current, alternative=alternative)
-    return RecallIntent("continue" if roles else "neutral", content, False, dropped, current, alternative)
+    background = None
+    if previous and not (quoted or protected or roles or named):
+        background = previous.after_comment(text)
+    return RecallIntent("continue" if roles else "neutral", content, False, dropped, current, alternative,
+                        next_question=background)
