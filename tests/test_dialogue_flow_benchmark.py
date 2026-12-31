@@ -76,3 +76,30 @@ def test_inputs_are_pinned_after_expansion(monkeypatch):
     monkeypatch.setattr(cases, "inventory", lambda panel: original)
     with pytest.raises(ValueError, match="Missing|Unpinned"):
         run.scheduled("flow")
+
+
+def test_missing_paths_are_never_counted_as_recoveries():
+    after = list(observations("flow"))[:36]
+    before = deepcopy(after)
+    before[0]["orders"] = [dict(refused=True), dict(refused=True)]
+    before[2]["orders"][0]["turns"][1]["delivered"].clear()
+    for row in before + after:
+        for order in row["orders"]:
+            for turn in order.get("turns", ()):
+                turn.update(emerged=turn["delivered"], markers=turn["delivered"])
+    result = score.matched(before, after)
+    assert result["observed"] == 35
+    assert result["before"]["clean"] == 34 and result["after"]["clean"] == 35
+    assert result["changes"]["gains"] == result["changes"]["dropped"] == 1
+
+
+def test_prior_panel_has_no_multi_turn_ownership_families():
+    prior = list(observations("corrected"))
+    assert score.tally(prior)["other_questions"] == 8
+    assert score.tally(prior)["positive_paths"] == 72
+
+
+def test_cannot_construct_reset_in_the_live_tree(tmp_path):
+    from scripts.build_dialogue_reset import build
+    with pytest.raises(ValueError, match="separate"):
+        build(tmp_path, tmp_path / "subdirectory")

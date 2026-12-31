@@ -12,6 +12,7 @@ import dialogue_flow_cases as cases
 
 worker = cases.worker
 ENGINES = {
+    "reset": "afcdaba3ad82c41816c257b8f0e57e4b0f9e2c7301c525836a8000e379c46bb8",
     "linked": "e0d0fd3feeb72d2917aa41bc694cd9fb609267430cd5a9e3c1ef1ab3ddda6e65",
     "local": "ac9ff9b9768a2678ba4ef169040a4006fb3161a404ff143ad50460d85af58038",
     "voice": worker.ENGINES["voice"],
@@ -56,7 +57,7 @@ def main():
     seed = os.environ.get("PYTHONHASHSEED")
     if args.archive is not None and args.panel != "corrected":
         parser.error("The archive supplies the corrected panel only")
-    if args.panel in cases.PROTECTED and args.arm == "local":
+    if args.panel in cases.PROTECTED and args.arm not in ("voice", "linked"):
         parser.error("Protection compares voice and linked")
     if args.arm == "noun" and args.panel != "flow":
         parser.error("The isolated noun control applies only to the development inventory")

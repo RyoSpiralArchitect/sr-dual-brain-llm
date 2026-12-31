@@ -32,7 +32,7 @@ def captures(directory, panel, arm):
 
 
 def _asked_by_other(probe):
-    return "_other_" in probe or probe == "to_other"
+    return "_other_" in probe or probe in {"to_other", "third_party"}
 
 
 def _observed(row):
@@ -52,15 +52,15 @@ def _pair_counts(index, families):
     return counts
 
 
-def ownership(rows):
+def tally(rows):
     # A third-party probe must be quiet even if only one order emits.
     # 'return' has a third-party question followed by a valid personal one.
     stats = Counter(missed_positive_paths=0, positive_paths=0, missing_deliveries=0,
                     wrong_deliveries=0, extra_deliveries=0, other_paths=0,
                     other_paths_triggered=0, other_questions=0, other_questions_triggered=0,
                     unwanted_plans=0)
-    idx = {(row["scene"], row["probe"]): row for row in rows}
-    for (_, probe), row in idx.items():
+    for row in rows:
+        probe = row["probe"]
         if not _observed(row):
             continue
         if _asked_by_other(probe):
@@ -82,8 +82,62 @@ def ownership(rows):
                 stats["missing_deliveries"] += any(not x for x in got)
                 stats["wrong_deliveries"] += any(x and x != g for x in got)
         stats["missed_positive_paths"] += missed
-    return dict(counts=stats, identical_last=_pair_counts(idx, cases.LINKED),
+    return stats
+
+
+def ownership(rows):
+    idx = {(row["scene"], row["probe"]): row for row in rows}
+    return dict(counts=tally(rows), identical_last=_pair_counts(idx, cases.LINKED),
                 pairs={f: _pair_counts(idx, (f,)) for f in cases.FAMILIES})
+
+
+def matched(left, right):
+    """Compare only observable pairs. A new successful deposit is not a recovery."""
+    pairs = [(a, b) for a, b in zip(left, right, strict=True) if _observed(a) and _observed(b)]
+    summary = {}
+    for key, index in (("before", 0), ("after", 1)):
+        rows = [pair[index] for pair in pairs]
+        stats = tally(rows)
+        summary[key] = dict(clean=sum(map(grade.clean, rows)), **stats)
+    return dict(observed=len(pairs), **summary, changes=grade.compare(left, right))
+
+
+def admission_control(directory, data):
+    noun, hashes = captures(directory, "flow", "noun")
+    old, linked = data["voice"], data["linked"]
+    same = [a == b for a, b in zip(old, noun, strict=True) if _observed(a)]
+    newly = [r for before, r in zip(old, noun, strict=True) if not _observed(before) and _observed(r)]
+    comparison = matched(noun, linked)
+    checks = dict(replicated=len(set(hashes)) == 1, common=len(same) == 540 and all(same),
+                  added=len(newly) == 36 and all(r["scene"] == "ja1308" for r in newly),
+                  coverage=comparison["observed"] == 576,
+                  no_loss=comparison["changes"]["losses"] == 0,
+                  improvement=comparison["after"]["missing_deliveries"] < comparison["before"]["missing_deliveries"])
+    return dict(hashes=hashes, identical=sum(same), newly_observed=len(newly), comparison=comparison,
+                checks=checks, passed=all(checks.values()))
+
+
+def reset_control(directory, panel, linked):
+    rows, hashes = captures(directory, panel, "reset")
+    comparison = matched(rows, linked)
+    checks = dict(replicated=len(set(hashes)) == 1, coverage=comparison["observed"] == len(rows),
+                  no_loss=comparison["changes"]["losses"] == 0)
+    pairs = {}
+    if panel == "corrected":
+        checks["same_replay"] = rows == linked
+    else:
+        for lang in ("en", "ja"):
+            before, after = [ownership([r for r in group if r["scene"].startswith(lang)])["identical_last"]
+                             for group in (rows, linked)]
+            pairs[lang] = dict(before=before, after=after)
+            checks[lang] = before["observed"] == after["observed"] == 32 and before["clean"] < after["clean"]
+        # The linked reader may change a split or a switched owner, never
+        # a single-turn item or a control without an eligible introduction.
+        unchanged = ("before_", "after_", "aside_", "plain", "delayed", "veto", "absent",
+                     "orphan", "broken", "conflicting", "uncertain", "fragment", "reported_intro", "switch")
+        checks["unrelated"] = all(a == b for a, b in zip(rows, linked, strict=True)
+                                  if a["probe"].startswith(unchanged))
+    return dict(hashes=hashes, comparison=comparison, pairs=pairs, checks=checks, passed=all(checks.values()))
 
 
 def panel_score(directory, panel):
@@ -102,7 +156,8 @@ def panel_score(directory, panel):
 
     differences = {arm: grade.compare(data["voice"], data[arm]) for arm in ("local", "linked")}
     final = summary["linked"]
-    checks["no_regression"] = grade.protected(final, differences["linked"])
+    checks["no_regression"] = not differences["linked"]["losses"]
+    checks["delivery_audit"] = not any(final["counts"][key] for key in ("audit_failures", "disagreements", "repeat"))
     checks["no_exposure"] = not final["counts"]["unexpected"]
     if panel == "corrected":
         checks["original"] = summary["voice"]["hashes"][0] == ARCHIVED_ROWS[panel]
@@ -113,15 +168,22 @@ def panel_score(directory, panel):
                                  and not counts["other_paths_triggered"] and not counts["other_questions_triggered"])
         checks["silent_plans"] = not counts["unwanted_plans"]
         for lang, result in final["languages"].items():
-            before = summary["voice"]["languages"][lang]
             local = summary["local"]["languages"][lang]
-            checks[lang + "_gain"] = (result["clean"] > before["clean"]
-                                        and result["delivered"] > before["delivered"])
+            paired = matched(*([r for r in data[arm] if r["scene"].startswith(lang)]
+                               for arm in ("voice", "linked")))
+            checks[lang + "_gain"] = (paired["after"]["clean"] > paired["before"]["clean"]
+                                      and paired["after"]["missing_deliveries"] < paired["before"]["missing_deliveries"])
             checks[lang + "_context"] = (result["ownership"]["identical_last"]["clean"]
                                           > local["ownership"]["identical_last"]["clean"])
     failures = [f'{r["scene"]}/{r["probe"]}' for r in data["linked"]
                 if not _observed(r) or not grade.clean(r)]
-    return dict(summary=summary, changes=differences, checks=checks, failed_paths=failures, passed=all(checks.values()))
+    additional = dict(reset=reset_control(directory, panel, data["linked"]))
+    if panel == "flow":
+        additional["admission"] = admission_control(directory, data)
+    if panel in cases.NEW:
+        additional["matched"] = matched(data["voice"], data["linked"])
+    return dict(summary=summary, changes=differences, checks=checks, failed_paths=failures,
+                controls=additional, passed=all(checks.values()))
 
 
 def score(directory):
@@ -132,7 +194,10 @@ def score(directory):
         guards[p] = dict(paths=len(rows), hashes=hashes, archived=ARCHIVED_ROWS[p],
                          unchanged=all(h == ARCHIVED_ROWS[p] for h in hashes))
     passed = all(x["passed"] for x in reports.values()) and all(x["unchanged"] for x in guards.values())
-    return dict(panels=reports, guards=guards, runtimes=study.ENGINES, fixtures=study.SCHEDULES, passed=passed)
+    controls_passed = all(info["passed"] for result in reports.values()
+                          for name, info in result["controls"].items() if name != "matched")
+    return dict(panels=reports, guards=guards, runtimes=study.ENGINES, fixtures=study.SCHEDULES,
+                controls_passed=controls_passed, passed=passed and controls_passed)
 
 
 if __name__ == "__main__":
