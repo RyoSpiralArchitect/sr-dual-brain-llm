@@ -42,13 +42,18 @@ def inventory(panel):
     if panel not in NEW:
         raise ValueError(panel)
     data = read_pinned(DATA, SHA256)
+    yield from expand(data[panel], data["framing"], 13 + NEW.index(panel))
+
+
+def expand(scenes, framing, batch):
+    """Keep the geometry and all controls constant across new inventories."""
     common = worker.direct.load()
     for lang in ("en", "ja"):
-        frame = data["framing"][lang]
+        frame = framing[lang]
         warm, neutral = common["warmup"][lang], common["neutral"][lang]
         join = (" " if lang == "en" else "").join
-        for i, (actor, patient, verb, own, other) in enumerate(data[panel][lang]):
-            sid = f"{lang}{13 + NEW.index(panel)}{i+1:02d}"
+        for i, (actor, patient, verb, own, other) in enumerate(scenes[lang]):
+            sid = f"{lang}{batch}{i+1:02d}"
             quote = frame["reports"][i % 4].format
             bridge = frame["bridges"][i % 4]
             if lang == "en":
