@@ -17,7 +17,11 @@ PINS = {
     "removed": "1e2a2dd2394826aed0f60ddd1ece4a2b3ca0b982eb22076cc55cc9fc4f2d7866",
     "interruption": "1c346c6a5bfcc65aab702d6bc00e26f9c21c7fb76939a3570c31a50b7e77d501",
 }
-ENGINES = {"closing": primary.ENGINES["closing"]}
+ENGINES = {
+    "closing": primary.ENGINES["closing"],
+    "number": "dbb1067e93472a132abc4cdfa1f1d86fb3b4645bdf92de3ae58acf672b8005fc",
+    "dormant": "7a29ffedd061cd129fe4d0aa2fc2b556a456c4472dcc90f93ff6b954781a2b6a",
+}
 
 
 def expand(panel):
