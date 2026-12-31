@@ -263,8 +263,21 @@ paths rose from 80 to 116 of 128 after correcting one contradictory
 control. The [speaker handoff study](docs/benchmarks/unconscious-dialogue-flow.md)
 recovered the remaining 12 paths. On 64 additional pairs with identical
 last questions, remembering who introduced the question raised complete
-pairs from 0 to 64. These offline tests score delivery of saved evidence
-to the consult. The feature remains off by default.
+pairs from 0 to 64.
+
+The [social detour study](docs/benchmarks/unconscious-question-detours.md)
+tested the same final question after 1, 2, 4, 8 and 12 social messages.
+Preserving the speaker cue raised complete pairs from 0 to 480 of 480.
+The [supplementary sweep](docs/benchmarks/unconscious-question-positions.metrics.json)
+filled in the seven remaining lengths through 12 on the same scenes.
+All 672 additional pairs passed. At 13, the chosen handoff limit
+prevented all 96 personal returns. In a [separate test of incidental
+remarks](docs/benchmarks/unconscious-question-recovery.md), a later
+social cue helped recover 64 personal requests. The final reader
+missed 80 of 252 and triggered on none of the 252 guest questions.
+These offline tests score delivery of saved evidence to the consult.
+The feature remains off by default.
+
 To turn any benchmark JSON report into a Markdown brief with summary metrics,
 count breakdowns, tag coverage, and per-case detail rows:
 `python3 sr-dual-brain-llm/scripts/summarize_benchmark_report.py path/to/report.json --output path/to/report.md --top 8`.
