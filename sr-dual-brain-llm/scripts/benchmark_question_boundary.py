@@ -51,6 +51,23 @@ def scheduled(panel):
     return rows
 
 
+def historical_panel(panel, arm):
+    """Keep the CLI importing a pinned worker separate from the scoring modules."""
+    import benchmark_speech_roles as speech
+
+    if panel in ("context", "fresh"):
+        sys.argv[1:1] = ["--split", panel]
+        panel = "recheck"
+    elif panel in ("roles", "transfer"):
+        sys.argv[1:1] = ["--arm", arm]
+    speech.run_panel("word" if panel == "same_word" else panel, {arm: ENGINES[arm]})
+
+
 if __name__ == "__main__":
-    previous.main(panels=(*EXTRA, *previous.EXTRA, *previous.RECHECK),
-                  engines=ENGINES, schedule=scheduled, pin=fixture)
+    if sys.argv[1:2] == ["--historical-panel"]:
+        _, panel, arm = sys.argv[1:4]
+        del sys.argv[1:4]
+        historical_panel(panel, arm)
+    else:
+        previous.main(panels=(*EXTRA, *previous.EXTRA, *previous.RECHECK),
+                      engines=ENGINES, schedule=scheduled, pin=fixture)

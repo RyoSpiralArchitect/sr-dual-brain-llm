@@ -1,9 +1,11 @@
 """The punctuation ablation must keep all roles and both delivery orders aligned."""
 from copy import deepcopy
+import json
 
 import pytest
 
 from scripts import benchmark_question_boundary as run
+from scripts import reproduce_dialogue_flow as replay
 from scripts import score_question_boundary as score
 from test_question_owner_benchmark import perfect
 
@@ -34,3 +36,16 @@ def test_same_number_of_errors_does_not_make_two_conditions_equivalent():
         observed=4, identical_delivery=2, identical_observation=1, restored=1, lost=1)
     with pytest.raises(ValueError, match="Unpaired"):
         score.compare_pause(rows, paired[::-1])
+
+
+def test_reproduction_reuses_identical_workers_and_keeps_the_failed_gates():
+    planned = replay.plans(True)
+    assert len(planned) == len(set(planned)) == 63
+    assert set(replay.plans(False)) == {("corrected", arm) for arm in ("voice", "clause")}
+    receipt = json.loads(replay.RECEIPT.read_bytes())
+    assert receipt["schedules"] == {p: run.fixture(p) for p in (*score.prior.PANELS, *run.EXTRA)}
+    assert receipt["runtimes"] == run.ENGINES
+    assert {k: v["passed"] for k, v in receipt["reports"].items()} == {
+        "first": False, "second": False, "third": True}
+    for panel, arm, *_ in receipt["observations"]:
+        assert (panel, arm) in planned

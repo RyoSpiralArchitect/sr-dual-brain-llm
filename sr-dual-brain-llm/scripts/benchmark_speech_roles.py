@@ -74,6 +74,16 @@ def cases(s, data):
     yield Case("history", "missing", s["last"], None, ())
 
 
+def run_panel(task, pins):
+    """Run one published inventory against an explicitly pinned reader."""
+    if task in INVENTORIES:
+        bench.main(fingerprints=pins, inventory=(INVENTORIES[task][1], load(task), cases), expected=256)
+    elif task == "direction":
+        direct.word.main(task, pins, schedule=direct.schedules, inventory=(direct.SHA256, direct.load()))
+    else:
+        direct.word.dispatch(task, pins)
+
+
 if __name__ == "__main__":
     task = sys.argv.pop(1)
     pins = PINS
@@ -85,9 +95,4 @@ if __name__ == "__main__":
         task, pins = sys.argv.pop(1), REPEAT
     elif task == "voice":
         task, pins = sys.argv.pop(1), VOICE
-    if task in INVENTORIES:
-        bench.main(fingerprints=pins, inventory=(INVENTORIES[task][1], load(task), cases), expected=256)
-    elif task == "direction":
-        direct.word.main(task, pins, schedule=direct.schedules, inventory=(direct.SHA256, direct.load()))
-    else:
-        direct.word.dispatch(task, pins)
+    run_panel(task, pins)
