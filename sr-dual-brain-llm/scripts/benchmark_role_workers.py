@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 from collections import Counter, OrderedDict
+from functools import partial
 import hashlib
 import json
 import os
@@ -142,7 +143,7 @@ def gold_steps(history, expected):
     return [[expected[i]] if i in expected else [] for i in range(1, len(history)+2)]
 
 
-async def path(study, es, work, history, main, other, warmup, reverse, compact):
+async def path(study, es, work, history, main, other, warmup, reverse, compact, *, snapshot=None):
     session = await es.EngineSession.create("independent")
     try:
         field = session.unconscious
@@ -185,8 +186,9 @@ async def path(study, es, work, history, main, other, warmup, reverse, compact):
         for index, question in enumerate([*history, history[-1]], 1):
             requests.clear()
             selections.clear()
-            if index == 6:
+            if index == 6 and not compact:
                 sixth = bench.before_six(SimpleNamespace(controller=session.controller, traces=sources), question)
+            observation = {"before": snapshot(session, sources)} if snapshot else {}
             prior = {**sources, **{t.qid: t for t in session.memory.past_qas
                      if t.seed_id and t.qid and t.qid.startswith("turn-")}}
 
@@ -203,7 +205,7 @@ async def path(study, es, work, history, main, other, warmup, reverse, compact):
             attempts = [item for item in summary["harvest_attempts"] if item["similarity_source"] != "intent_withheld"]
             flags = dict(short=not rules.should_include_long_term_memory(question),
                          trivial=rules.is_trivial_chat_turn(question)) if compact else {}
-            turns.append(dict(**flags,
+            turns.append(dict(**flags, **observation,
                 planned=sorted(set(map(role, selections))), consults=len(requests),
                 reasons=sorted({r for item in attempts for r in item["failure_reasons"]}),
                 emerged=[role(item) for item in summary["emergent_ideas"]],
@@ -217,9 +219,10 @@ async def path(study, es, work, history, main, other, warmup, reverse, compact):
         await session.close()
 
 
-async def collect(study, es, work, rows, panel, jobs=1, *, inventory=None):
+async def collect(study, es, work, rows, panel, jobs=1, *, inventory=None, snapshot=None):
     """Bound independent sessions, keeping each conversation and deposit order serial."""
     queue = enumerate(schedules(panel) if inventory is None else inventory)
+    observe_path = partial(path, snapshot=snapshot) if snapshot else path
     completed = {}
 
     async def run():
@@ -227,7 +230,7 @@ async def collect(study, es, work, rows, panel, jobs=1, *, inventory=None):
             orders = []
             for reverse in (False, True):
                 with TemporaryDirectory(dir=work) as slot:
-                    orders.append(await path(study, es, Path(slot), qs, a, b, warm, reverse, panel != "worker"))
+                    orders.append(await observe_path(study, es, Path(slot), qs, a, b, warm, reverse, panel != "worker"))
             completed[i] = dict(scene=sid, probe=name, orders=orders, gold=gold_steps(qs, gold))
 
     tasks = [asyncio.create_task(run()) for _ in range(jobs)]
@@ -255,7 +258,7 @@ def main():
     run_worker(args, {ENGINES[k] for k in panels[args.panel]}, FIXTURES[args.panel])
 
 
-def run_worker(args, fingerprints, fixture, *, inventory=None):
+def run_worker(args, fingerprints, fixture, *, inventory=None, snapshot=None):
     """Run a pinned inventory with the same worker, approvals and transport guard."""
     if not 1 <= args.jobs <= 32:
         raise ValueError("--jobs must be between 1 and 32")
@@ -285,7 +288,7 @@ def run_worker(args, fingerprints, fixture, *, inventory=None):
                 ):
                     raise ValueError("Mixed workers")
                 asyncio.run(collect(study, es, Path(work), result["rows"], args.panel, args.jobs,
-                                    inventory=inventory))
+                                    inventory=inventory, snapshot=snapshot))
             result.update(complete=True, blocked=transport.blocked_requests)
         finally:
             print(bench.compact(result), file=file)
