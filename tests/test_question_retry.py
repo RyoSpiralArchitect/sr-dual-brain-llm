@@ -258,3 +258,25 @@ def test_allowing_internal_commas_never_drops_unknown_acts_or_expands_the_act_li
     for too_many in ("Hi, thanks, one moment, please. Hello!", "Thanks. Hello, cheers, one minute, please.",
                      "おはよう、いいね、あ、ありがとう、こんばんは。", "Hi,,one minute, please."):
         assert not PrefrontalCortex.is_social_pause(too_many)
+
+
+@pytest.mark.parametrize("aside", [
+    "ありがとね。", "あ、ありがとね！", "おはよう！あ、ありがとね。", "どうもありがとです。",
+    "いいね、ありがと〜ね。", "はい、ありがとーね！", "ありがと、こんばんは。",
+])
+def test_shortened_thanks_preserve_owner_without_hiding_a_request(aside):
+    other = "先方の質問です。"
+    mine = "私の質問です。"
+    for intro in (other, mine):
+        link = parse_intent(intro).next_question
+        assert parse_intent(aside, previous=link).next_question == link.paused(social=True)
+    f, (t,) = sources(J)
+    f._seed_cache[0].intensity = 0.6
+    for line in (other, Z, aside, Z):
+        assert not observe(f, line).emergent_ideas
+    assert observe(f, mine + Z).emergent_ideas[0].seed_id == t.seed_id
+    owner = parse_intent(other).next_question
+    actual = parse_intent(aside + Z, previous=owner)
+    assert actual.blocked and actual.next_question and actual.next_question.repeat is not None
+    assert parse_intent(Z, previous=actual.next_question).blocked
+    assert not parse_intent("駅の位置を教えてください。", previous=actual.next_question).blocked

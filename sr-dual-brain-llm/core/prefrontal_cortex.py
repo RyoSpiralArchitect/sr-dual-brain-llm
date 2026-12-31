@@ -61,7 +61,7 @@ _EN_CHAT = re.compile(
     r"(?:(?:i'm|i am) )?back(?: now| again)?"
 )
 _JA_CHAT = re.compile(
-    r"(?:あ[、,]?|どうも)?ありがと(?:う(?:ございます|ございました|ね|です)?|[〜~ー])?|"
+    r"(?:あ[、,]?|どうも)?ありがと(?:う(?:ございます|ございました)|[う〜~ー]?(?:ね|です)?)|"
     r"こんにちは|こんばんは|おはよう(?:ございます)?|どうもです|いいですね|素敵ですね|すてき|"
     r"了解しました|元気(?:だよ|ですか)?|調子はどう|(?:ぼちぼち|まあまあ)(?:だよ|です)?|"
     r"(?:(?:今日|こっち|こちら|外)は)?(?:いい天気|晴れ|雨|曇り|雪|寒い|涼しい|暖かい|暑い|"
@@ -1044,21 +1044,23 @@ class PrefrontalCortex:
         if social(text):
             return True
         def act_count(unit: str, remaining: int) -> int:
-            # A comma may be inside one act ("one moment, please") or
-            # between two. Accept only partitions that cover every word.
+            # A comma or wave mark can occur inside an act ("one moment,
+            # please", "ありがと〜ね"). Cover every word in at most three acts.
             if social(unit):
                 return 1
             count = remaining + 1
             if remaining > 1:
-                for comma in re.finditer("[,、]", unit):
-                    if social(unit[:comma.start()].strip()):
-                        tail = unit[comma.end():].strip()
+                for boundary in re.finditer("[,、]|[〜~]+", unit):
+                    if social(unit[:boundary.start()].strip()):
+                        tail = unit[boundary.end():].strip()
                         count = min(count, 1 + act_count(tail, remaining - 1))
             return count
 
-        units = re.split(r"[.。!?！？…〜~—–]+", _PHATIC_EMOJI.sub("。", text))
+        units = re.split(r"[.。!?！？…—–]+", _PHATIC_EMOJI.sub("。", text))
         acts = 0
-        for unit in (s.strip() for s in units if s.strip()):
+        for unit in (s.strip().strip("〜~").strip() for s in units):
+            if not unit:
+                continue
             acts += act_count(unit, 3 - acts)
             if acts > 3:
                 return False
