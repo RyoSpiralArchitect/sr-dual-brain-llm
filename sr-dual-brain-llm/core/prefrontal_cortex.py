@@ -35,6 +35,38 @@ from .memory_clarification import MissingEvidenceCondition, record_choice_clarif
 from .memory_evidence import request_memory_context
 
 
+# A cheap turn for routing can still contain a decision ("No.", "やめて。").
+# Carrying a question across it needs a whole social act, never mere brevity.
+_COURTESY = re.compile(
+    r"(?:(?:oh|ah|well),? )?(?:hi|hey|hello|cheers|thanks|great|nice|lovely|"
+    r"ok(?:ay)?|right|all right|got it|fine|sure|cool|brb|i see|perfect)|"
+    r"うん+|はい|了解|オッケー|やあ|どうも|ふう|ふぅ|いいねえ?|なるほどね?|ただいま|わかったよ?"
+)
+_PHATIC_EMOJI = re.compile(r"(?:[👍👏🙏🙂😊😄😂🙌👋💛❤☕🌤☀🐈✨🌀😺😸](?:\ufe0f|[🏻-🏿])?(?:\u200d⬛)?){1,4}")
+_EN_CHAT = re.compile(
+    r"(?:(?:hey|hello|hi) there|good (?:morning|afternoon|evening)|"
+    r"(?:many )?thanks(?: a lot| so much| very much)?|thank you(?: so much| very much)?|"
+    r"(?:very |pretty )?(?:well|fine|good)(?:,? thanks)?|wonderful|not bad|(?:that )?sounds good|that's better|"
+    r"how (?:are you(?: doing)?|is (?:it|your day) going)|how's (?:it|your day) going|"
+    r"(?:(?:what )?a |(?:it is|it's) a )?(?:nice|lovely|beautiful|great) (?:day|morning|evening|weather)|"
+    r"(?:it's|it is) (?:sunny|raining|rainy|snowing|cold|chilly|warm|hot|cloudy|windy))"
+    r"(?: here| outside| today)?(?:,? isn't it)?|"
+    r"(?:(?:just |wait |hold on |give me )?(?:one|a) (?:sec|second|moment|minute))(?:,? please)?|"
+    r"(?:i'll|i will|let me) (?:just )?(?:grab|get|make|refill) (?:a cup of |some |my )?(?:tea|coffee|water)|"
+    r"(?:time for )?(?:a )?(?:quick )?(?:tea|coffee) break|(?:tea|coffee) time|"
+    r"(?:(?:i'm|i am) )?back(?: now| again)?"
+)
+_JA_CHAT = re.compile(
+    r"(?:あ[、,]?|どうも)?ありがと(?:う(?:ございます|ございました|ね|です)?|[〜~ー])?|"
+    r"こんにちは|こんばんは|おはよう(?:ございます)?|どうもです|いいですね|素敵ですね|すてき|"
+    r"了解しました|元気(?:だよ|ですか)?|調子はどう|(?:ぼちぼち|まあまあ)(?:だよ|です)?|"
+    r"(?:(?:今日|こっち|こちら|外)は)?(?:いい天気|晴れ|雨|曇り|雪|寒い|涼しい|暖かい|暑い|"
+    r"気持ち(?:の)?いい(?:朝|日))(?:だ|です)?(?:ね|よ)?|"
+    r"(?:少し|ちょっと|一瞬|ちょい)(?:だけ)?待って(?:ね|ください)?|少々お待ちください|"
+    r"(?:少し|ちょっと)?(?:お?茶|コーヒー|お?水)(?:を(?:入れ|いれ|取っ)て(?:くる|きます)|休憩|の時間(?:だ|です)?)(?:ね|よ)?|"
+    r"戻(?:った|りました)(?:よ|ね)?"
+)
+
 _WORD_RE = re.compile(r"[A-Za-z0-9_]+|[\u3040-\u30ff\u4e00-\u9fff]+", re.UNICODE)
 _CJK_RE = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
 _EN_STOPWORDS = {
@@ -969,6 +1001,18 @@ class PrefrontalCortex:
         hippocampal_overlap = max(0.0, min(1.0, hippocampal_overlap))
 
         return FocusSummary(keywords=keywords, relevance=relevance, hippocampal_overlap=hippocampal_overlap)
+
+    @staticmethod
+    def is_social_pause(question: str) -> bool:
+        """Conservative EN/JA aside classification, independent of stored topics."""
+        if not question or len(question) > 96:
+            return False
+        text = " ".join(question.casefold().replace("’", "'").split()).rstrip(".。!?！？")
+        return bool(text and (
+            (PrefrontalCortex.is_trivial_chat_turn(text)
+             and (_COURTESY.fullmatch(text) or _PHATIC_EMOJI.fullmatch(text)))
+            or _EN_CHAT.fullmatch(text) or _JA_CHAT.fullmatch(text)
+        ))
 
     @staticmethod
     def is_trivial_chat_turn(question: str) -> bool:

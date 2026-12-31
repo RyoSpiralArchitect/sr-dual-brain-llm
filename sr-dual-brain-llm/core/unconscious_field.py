@@ -1171,7 +1171,7 @@ class UnconsciousField:
 
     @contextmanager
     def question_turn(self, *, scoped: bool):
-        """Only completed, adjacent turns may hand off the floor within a session."""
+        """Only a completed introduction or recognized pause may pass the floor on."""
         # A declaration breaks positive carry-over. It cannot turn a
         # third-party introduction into permission to consult a scoped QA.
         if scoped and self._question_link and self._question_link.personal:

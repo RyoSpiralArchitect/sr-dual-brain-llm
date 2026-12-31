@@ -6,7 +6,7 @@ import re
 
 from .memory_scope import normalize_name
 from .prefrontal_cortex import PrefrontalCortex, RECALL_OWNER_JA
-from .question_ownership import QuestionLink, resolve_question
+from .question_ownership import QuestionLink, resolve_question, resume_question
 
 
 @dataclass(frozen=True)
@@ -429,6 +429,15 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
     text = re.sub(r"[^\S\n]+", " ", masked.replace("\0", ". ")).strip()
     if not text:
         return RecallIntent("ambiguous")
+    if not quoted:
+        if previous is not None and previous.repeat is None and PrefrontalCortex.is_social_pause(text):
+            return RecallIntent("ambiguous", reported_only=True, next_question=previous.paused())
+        # A reference to the pending question is not a named continue
+        # directive. Require the event itself to pass ordinary intent checks.
+        if resumed := resume_question(text, previous):
+            if resumed.event and parse_intent(resumed.event + "?").disposition == "neutral":
+                return RecallIntent("neutral", resumed.event, question_only=True)
+            return RecallIntent("ambiguous", reported_only=True, next_question=resumed.next_turn)
     if _UNCERTAIN.search(text):
         if quoted or _EN_CONTROL.search(text):
             return RecallIntent("ambiguous")

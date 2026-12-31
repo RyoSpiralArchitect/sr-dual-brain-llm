@@ -13,6 +13,7 @@ from typing import Literal
 from .hippocampal_roles import relation
 
 Owner = Literal["self", "other", "dependent"]
+MAX_PAUSE_TURNS = 24
 
 
 @dataclass(frozen=True)
@@ -215,10 +216,20 @@ def question_frame(masked: str) -> QuestionFrame | None:
 
 @dataclass(frozen=True)
 class QuestionLink:
-    """One adjacent handoff. A repeated refusal can only veto an identical input."""
+    """A pending turn, a spent handoff, or an exact-repeat veto. No conversation text."""
     language: str
-    personal: bool
+    personal: bool | None
     repeat: int | None = field(default=None, repr=False)
+    gap: int = 0
+
+    def paused(self) -> QuestionLink | None:
+        if self.repeat is not None:
+            return None
+        if self.gap >= MAX_PAUSE_TURNS:
+            # Forget the owner. Falling straight back to lexical recall
+            # would silently change an expired guest question into mine.
+            return QuestionLink("", None, gap=MAX_PAUSE_TURNS + 1)
+        return QuestionLink(self.language, self.personal, gap=self.gap + 1)
 
 
 @dataclass(frozen=True)
@@ -226,6 +237,34 @@ class QuestionDecision:
     # No event means withhold. No next link means close this handoff.
     event: str | None = field(default=None, repr=False)
     next_turn: QuestionLink | None = None
+
+
+# A reference to the pending question supplies no person and no event.
+# Recognize the whole utterance so that a second instruction cannot hide
+# behind a return marker. Commands with a named object keep their own parser.
+_EN_RETURN = re.compile(
+    r"(?:now,? )?(?:back to|returning to|about|as for|on) "
+    r"(?:that|the(?: earlier| original| previous)?) question(?:[.,:]\s*([a-z][a-z -]{0,159}\?)?)?"
+)
+_JA_RETURN = re.compile(
+    r"(?:では[、,]?)?(?:(?:さっき|先ほど|先程|先|前)の|あの)(?:質問|問い)"
+    r"(?:に戻(?:ると|って|ります)|なんだけど|ですが|だけど|について)"
+    r"(?:[、,。.:]\s*([ぁ-ん一-鿿々ァ-ヺー]{1,64}\?)?)?"
+)
+
+
+def resume_question(text: str, previous: QuestionLink | None) -> QuestionDecision | None:
+    """A complete event may use a live owner. A bare return cannot refresh one."""
+    lang, pattern = ("en", _EN_RETURN) if text.isascii() else ("ja", _JA_RETURN)
+    match = pattern.fullmatch(text)
+    if not match:
+        return None
+    tail = match[1]
+    if tail is None:
+        return QuestionDecision(next_turn=previous.paused() if previous else None)
+    if previous and previous.personal and previous.language == lang:
+        return QuestionDecision(_event(tail[:-1]))
+    return QuestionDecision()
 
 
 def resolve_question(masked: str, previous: QuestionLink | None) -> QuestionDecision | None:
