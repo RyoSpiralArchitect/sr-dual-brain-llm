@@ -13,6 +13,7 @@ import benchmark_dialogue_flow as flow
 cases, worker = flow.cases, flow.worker
 NOUNS = "fa251f298dfcd72dfa05443a9f34858f8c4fac10b909224843dc546bf85617d6"
 ENGINES = {arm: flow.ENGINES[arm] for arm in ("voice", "linked")}
+ENGINES["owner"] = "6a09005e89d2a35377891ce61706b5676f860fab4c96dbf4d8f521f97d0322b3"
 
 
 def swap():

@@ -409,6 +409,15 @@ def _outside_quotes(text: str) -> tuple[str, bool, tuple[str, ...]] | None:
     return "".join(parts).replace("’", "'"), quoted, tuple(protected)
 
 
+def _bound_question(masked: str, previous: QuestionLink | None) -> RecallIntent | None:
+    frame = resolve_question(masked, previous)
+    if frame is None:
+        return None
+    if frame.event is not None:
+        return RecallIntent("neutral", frame.event, question_only=True)
+    return RecallIntent("ambiguous", reported_only=True, next_question=frame.next_turn)
+
+
 def parse_intent(question: str, *, previous: QuestionLink | None = None) -> RecallIntent:
     """Bind actions to local targets. Never infer an unnamed alternative by elimination."""
     if not question or len(question) > 2048 or "\0" in question:
@@ -430,15 +439,17 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
             factual.add(m.end("product"))
         if any(m.end() not in factual for m in _UNCERTAIN.finditer(text)):
             return RecallIntent("ambiguous")
-    if not quoted and (request := _JA_REMINDER.fullmatch(text)) and not _JA_SELF_OR_TASK.search(text):
-        return RecallIntent("neutral", request["subject"])
     if not quoted and _event_statement(text):
         return RecallIntent("neutral", text.rstrip("。."), source_only=True)
+    # These forms have special meanings for "forget" and "stop", but
+    # remain subject to the same speaker check as any other question.
+    if not quoted and (request := _JA_REMINDER.fullmatch(text)) and not _JA_SELF_OR_TASK.search(text):
+        return _bound_question(masked, previous) or RecallIntent("neutral", request["subject"])
     if not quoted and (
         (_EN_STOP_EVENT.fullmatch(text) and not _EN_DECISION.search(text))
         or (_EN_STOP_LOCATION.fullmatch(text) and not _EN_DECISION.search(text.removeprefix("is there ")))
     ):
-        return RecallIntent("neutral", text[:-1])
+        return _bound_question(masked, previous) or RecallIntent("neutral", text[:-1])
     roles = {}
     labels = {}
     named = {}
@@ -496,11 +507,8 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
     if current == "withdraw" or not current and (dropped or alternative == "continue"):
         return RecallIntent("withdraw", current=current, alternative=alternative, excluded=dropped)
     if not roles and not named and not protected and (not quoted or "\0" in masked):
-        frame = resolve_question(masked, previous)
-        if frame is not None:
-            if frame.event is not None:
-                return RecallIntent("neutral", frame.event, question_only=True)
-            return RecallIntent("ambiguous", reported_only=True, next_question=frame.next_turn)
+        if bound := _bound_question(masked, previous):
+            return bound
     if quoted and not roles and not named:
         return RecallIntent("ambiguous", reported_only=True)
     if not content:

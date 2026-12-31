@@ -34,14 +34,24 @@ _JA_REPORT = re.compile(
 
 # A subject, possessor or prepositional object can own the question. Keep
 # each template in one voice throughout (no "her ... I ..." by majority).
-_POINT = r"(?:(?:just |only )?(?:one|a|another)(?: more| other| small| last| further)? (?:question|thing|point))"
+_ONE = r"(?:just |only )?(?:one|a|another)(?: more| other| small| last| further)?"
+_POINT = rf"{_ONE} (?:question|thing|point)"
 _WANT = r"(?: wants? to| would like to|'d like to| needs? to) (?:ask|know|check|confirm|clarify|find out|understand)"
-_CURIOUS = r"(?:'m|'s|'re| am| is| are) (?:wondering|curious about)"
+_CURIOUS = r"(?:'m|'s|'re| am| is| are| was| were) (?:wondering|curious about)"
 
 
-def _english(subject, possessor, obj):
+def _english(subject, possessor, obj, independent):
+    # The person introducing the question ("let me ...") and the
+    # possessor of the head noun ("her question") can be different.
+    noun = (rf"(?:{possessor} (?:own |next |first |last )?question|"
+            rf"{_ONE} question of (?:{independent}|{possessor} own))")
+    request = (r"(?:(?:please|let's|let us|let me|(?:can|could|may|would) (?:i|we|you)(?: please)?) )?"
+               r"(?:hear|consider|answer|address|take|turn to|ask|put|listen to|look at|help with|go over)")
     return re.compile(
-        rf"{possessor} (?:own )?question(?: (?:is|now is))?|"
+        rf"(?:(?:here is|here's|now for|next up is|this is|there's|there is) )?{noun}"
+        r"(?: (?:is|now is|remains|is next|is this))?|"
+        rf"{request} {noun}(?: (?:next|now|please|to you))?|"
+        rf"{subject}(?:'d| would) (?:appreciate|like) (?:some|your) help with {noun}|"
         rf"{subject}{_WANT}|"
         rf"(?:(?:here is|here's) )?what {subject}(?:{_WANT}|{_CURIOUS})(?: is (?:this|the following))?|"
         rf"{_POINT} from (?:{obj}|{possessor} (?:end|side))|"
@@ -51,7 +61,7 @@ def _english(subject, possessor, obj):
         rf"{_POINT} (?:that )?(?:has been|is|'s) on {possessor} mind|"
         rf"let {obj} (?:ask|check|clarify) {_POINT}|"
         rf"(?:now )?(?:it(?:'s| is) )?{possessor} turn(?: to ask)?|"
-        rf"{subject}{_CURIOUS} {_POINT}|"
+        rf"{subject}{_CURIOUS}(?: {_POINT})?|"
         rf"(?:that|this|which) leaves {obj} with {_POINT}|"
         rf"{_POINT} (?:still )?(?:puzzles|troubles|bothers) {obj}"
     )
@@ -62,8 +72,14 @@ _DETAIL = r"(?:ここ|これ|こちら|次の(?:点|こと|質問)|この(?:点|
 
 
 def _japanese(person):
+    noun = rf"{person}(?:自身|の方|のほう|から)?の(?:質問|疑問|問い)"
+    briefly = r"(?:(?:もう)?(?:少し|ちょっと|しばらく)[、,]?)?"
+    polite = r"(?:ください|もらえますか|いただけますか|くれますか|ほしいです)"
     return re.compile(
-        rf"{person}(?:の質問(?:です|は)|が(?:聞きたい|知りたい|尋ねたい|気にな(?:る|っている))のは(?:{_DETAIL})?)|"
+        rf"{briefly}{noun}(?:です|は|はこちらです|を{_COUNT}|(?:も|で)?(?:よろしい|いい)ですか|"
+        rf"に(?:も)?{briefly}(?:お?付き合って|お付き合い|耳を傾けて|お答え|答えて){polite}|"
+        rf"を(?:も)?{briefly}(?:聞いて|お聞き|考えて|ご検討){polite})|"
+        rf"{person}が(?:聞きたい|知りたい|尋ねたい|気にな(?:る|っている))のは(?:{_DETAIL})?|"
         rf"{person}(?:の(?:方|ほう))?から(?:も|は)?[、,]?{_COUNT}"
         r"(?:(?:伺い|お聞きし|聞き|尋ね|確認し)たい(?:です|のですが|のです)?|"
         r"(?:質問|確認)(?:があります|です))?|"
@@ -74,29 +90,49 @@ def _japanese(person):
     )
 
 
-_EN_SELF = _english(r"(?:i|we)", r"(?:my|our)", r"(?:me|us)")
-_NAMED = r"(?:(?:the|my|our|your) [a-z-]{2,28}|[a-z-]{3,28})"
+_EN_SELF = _english(r"(?:i|we)", r"(?:my|our)", r"(?:me|us)", r"(?:mine|ours)")
+_NAMED = r"(?:(?:an?|the|my|our|your) [a-z-]{2,28}|[a-z-]{3,28})"
 _EN_OTHER = _english(rf"(?:he|she|they|you|{_NAMED})", rf"(?:his|her|their|your|{_NAMED}'s)",
-                     rf"(?:him|her|them|you|{_NAMED})")
-_JA_SELF = _japanese(r"(?:私|僕|わたし|こちら|私たち|僕たち|我々)")
-_JA_OTHER = _japanese(r"(?:彼女?|先方|あの人|向こう|そちら|あちら|(?:私の)?[一-鿿々]{2,12}(?:さん)?)")
+                     rf"(?:him|her|them|you|{_NAMED})", rf"(?:his|hers|theirs|yours|{_NAMED}'s)")
+_SPEAKER = r"(?:私|僕|わたし|こちら|私たち|僕たち|我々)"
+_JA_SELF = _japanese(_SPEAKER)
+_JA_OTHER = _japanese(rf"(?:彼女?|先方|あの人|向こう|そちら|あちら|"
+                      rf"(?:{_SPEAKER}の)?(?:[一-鿿々]{{1,12}}|[ァ-ヺー]{{2,12}})(?:さん)?)")
 _EN_BRIDGE = re.compile(r"(?:here it is|here(?:'s| is) the (?:question|point)|it(?:'s| is) this|this is it)")
 _JA_BRIDGE = re.compile(r"(?:内容は(?:こちら|これ)(?:です)?|それは(?:ですね)?|その質問(?:です)?|こういうことです)")
-_EN_QUESTION = re.compile(r"(.+[.,:])\s*([a-z][a-z -]{0,159})\?")
-_JA_QUESTION = re.compile(r"(.+[。:、,.])\s*([ぁ-ん一-鿿々ァ-ヺー]{1,64})\?")
+_EN_QUESTION = re.compile(r"(.+[.,:?])\s*([a-z][a-z -]{0,159})\?")
+_JA_QUESTION = re.compile(r"(.+[。:、,.?])\s*([ぁ-ん一-鿿々ァ-ヺー]{1,64})\?")
+_PERMISSION = re.compile(r"^(?:can|could|may|would) (?:you|we|i) |(?:ます|です)か$")
 # Weak attribution can veto an unbound question, never license an answer.
 # Otherwise one lexical match could win simply because no rival is stored.
 _RELAY = re.compile(
     r"\b(?:asks?|asked|asking|wonders?|wondering|questions?|says?|said|writes?|wrote|"
     r"reading|on (?:someone's |[a-z]+ )?behalf|(?:his|her|their) (?:turn|side|end))\b|"
-    r"伝言|代読|尋ね|聞いて|質問|疑問|知りた|聞きた|確認した|気にな|代わりに|とのこと"
+    r"伝言|代読|尋ね|聞いて|質問|疑問|問い|知りた|聞きた|確認した|気にな|代わりに|とのこと"
 )
 _OTHER = re.compile(
     r"\b(?:she|her|hers|he|his|him|they|them|their|someone|somebody|on behalf of|"
-    r"(?:my|our|the|your) [a-z-]+ (?:asks?|asked|is|was|wants?|has|would))\b|"
-    r"彼女?|先方|あの人|相手|向こう|そちら|あちら|代読|伝言|(?:からの|の)(?:質問|疑問)|そうです|とのこと"
+    r"(?:my|our|the|your) [a-z-]+ (?:asks?|asked|is|was|wants?|has|would|wonders?)|"
+    r"[a-z-]+'s (?:own )?question)\b|"
+    r"彼女?|先方|あの人|相手|向こう|そちら|あちら|代読|伝言|の(?:質問|疑問|問い)|そうです|とのこと"
 )
-_INQUIRY = re.compile(r"\b(?:asks?|asking|wonders?|wondering|questions?)\b|疑問|質問|代読|知りた|聞きた|確認した|気にな")
+# Look at the end of the clause. "She asks the baker for tea" describes
+# an event and does not announce that the next turn belongs to her.
+_INQUIRY = re.compile(
+    r"(?:\b(?:asks?|asked|asking|wonders?|wondering)(?: (?:this|the following|about something))?|"
+    r"\bquestions?(?: (?:for you|next|to ask))?|(?:質問|疑問|問い)(?:です|があります)?|"
+    r"(?:代読|伝言)(?:します|です)|(?:知りた|聞きた|確認した|質問した|気にな|聞いて|尋ねて)"
+    r"[ぁ-ん一-鿿々]{1,16}(?:ことです|そうです|とのことです|います))$"
+)
+# A messenger can speak in the first person. Bind the origin of the
+# request, and only accept these less specific forms as a veto.
+_FORWARDED = re.compile(
+    rf"(?:\bquestions? from (?:him|her|them|{_NAMED})|"
+    rf"\bon (?:his|her|their|{_NAMED}'s) behalf|"
+    r"\basked (?:me|us) to (?:read|pass|forward|relay|ask) (?:you )?(?:this|the following)(?: out| on)?|"
+    r"(?:質問|疑問|問い|伝言)を(?:預か|承|受け取)(?:りました|っています|っている|った)|"
+    r"(?:に代わって|の代わりに)(?:質問|確認)(?:します|させてください))$"
+)
 
 
 def _outside(text: str, report: re.Pattern) -> str | None:
@@ -127,18 +163,22 @@ def question_frame(masked: str) -> QuestionFrame | None:
             continue
         match = shape.fullmatch(outside)
         intro = match[1] if match else outside
-        lead = intro[:-1].strip() if intro[-1] in "。.:、," else intro
+        lead = intro[:-1].strip() if intro[-1] in "。.:、,?" else intro
         if lead.isascii() != (lang == "en"):
             continue
+        if intro.endswith("?") and not _PERMISSION.search(lead):
+            continue
         if lang == "ja":
-            lead = re.sub(r"^(?:では|それでは)[、,]?", "", lead, count=1)
+            lead = re.sub(r"^(?:では|それでは|すみません|次は|今度は|最後に)[、,]?\s*", "", lead, count=1)
         if personal.fullmatch(lead):
             owner = "self"
         elif third.fullmatch(lead):
             owner = "other"
         elif dependent.fullmatch(lead):
             owner = "dependent"
-        elif _RELAY.search(lead) and (match or intro[-1] == ":" or _OTHER.search(lead) and _INQUIRY.search(lead)):
+        elif _FORWARDED.search(lead) or (
+            _RELAY.search(lead) and (match or intro.endswith(":") or _OTHER.search(lead) and _INQUIRY.search(lead))
+        ):
             owner = "other"
         else:
             continue
