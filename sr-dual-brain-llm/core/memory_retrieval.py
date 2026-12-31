@@ -10,6 +10,7 @@ import os
 from typing import Sequence
 
 from .llm_client import LLMClient, LLMConfig, load_llm_config
+from .memory_scope import ScopeCue
 
 
 def normalized_vector(values: Sequence[float]) -> tuple[float, ...]:
@@ -137,19 +138,30 @@ class QuestionSemanticIndex:
             for q in questions if isinstance(q, str) and q.strip() and len(q.encode()) <= 6000
         ))
 
-    def threshold_for(self, left: str, right: str, *, source_scope: str | None = None) -> float:
+    def _query(self, left: str, declared: ScopeCue | None) -> ScopeCue:
+        # The caller can supply a missing identity. It cannot change the
+        # embedded text, override an alias or resolve a conflict here.
+        query = self.scope_resolver.query(left)
+        if declared is None:
+            return query
+        conflict = bool(query.scopes and query.scopes != declared.scopes)
+        return replace(query, scopes=declared.scopes, ambiguous=query.ambiguous or declared.ambiguous or conflict)
+
+    def threshold_for(self, left: str, right: str, *, source_scope: str | None = None,
+                      query_scope: ScopeCue | None = None) -> float:
         if self.scope_resolver is not None:
-            query, source = self.scope_resolver.query(left), self.scope_resolver.source(right, source_scope)
+            query, source = self._query(left, query_scope), self.scope_resolver.source(right, source_scope)
             if query.scopes and source.scopes:
                 return self.scope_min_similarity
         return self.min_similarity
 
-    def similarity(self, left: str, right: str, *, source_scope: str | None = None) -> float | None:
+    def similarity(self, left: str, right: str, *, source_scope: str | None = None,
+                   query_scope: ScopeCue | None = None) -> float | None:
         if (str(self.backend.identity) != self.identity
                 or len(left.encode()) > 6000 or len(right.encode()) > 6000):
             return None
         if self.scope_resolver is not None:
-            query, source = self.scope_resolver.query(left), self.scope_resolver.source(right, source_scope)
+            query, source = self._query(left, query_scope), self.scope_resolver.source(right, source_scope)
             if not self.scope_resolver.compatible(query, source):
                 return -1.0
             left, right = query.content, source.content

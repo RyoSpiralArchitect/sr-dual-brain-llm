@@ -7,6 +7,7 @@ import json
 import re
 import time
 import uuid
+from contextlib import nullcontext
 from copy import deepcopy
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Optional, Sequence
@@ -3643,12 +3644,6 @@ class DualBrainController:
         phase_add: Callable[[str, float], None],
     ) -> RightConsultStageResult:
         payload = consult_plan.payload
-        if payload.get("unconscious_seed_ids"):
-            self.telemetry.log(
-                "unconscious_seed_routed", qid=decision.qid,
-                seed_ids=list(payload["unconscious_seed_ids"]),
-                destination="right_consult_request", status="attempted",
-            )
         consult_started = time.perf_counter()
         candidate_status = self._ordinary_candidate_status(draft) if system2_active else None
         completion_aware = system2_active and _env_flag('DUALBRAIN_CRITIC_COMPLETION_AWARE', False)
@@ -5968,6 +5963,8 @@ class DualBrainController:
                 await maybe
             emitted_any = False
 
+        routed = False
+
         async def _ask_callosum_with_timeout(
             payload_obj: Dict[str, Any],
             *,
@@ -5978,10 +5975,28 @@ class DualBrainController:
             )
 
             async def ask() -> Dict[str, Any]:
+                nonlocal routed
                 original_slot = getattr(self.callosum, "slot_ms", decision.slot_ms)
                 hard_timeout_s = max(0.35, float(timeout_ms) / 1000.0 + 0.2)
                 try:
                     self.callosum.slot_ms = decision.slot_ms
+                    if not routed and payload_obj.get("unconscious_seed_ids"):
+                        evidence = payload_obj.get("memory_evidence", [])
+                        if staged_seeds:
+                            self.unconscious_field.spend_staged(staged_seeds, evidence)
+                        routed = True
+                        self.telemetry.log(
+                            "unconscious_seed_routed", qid=decision.qid,
+                            seed_ids=list(payload_obj["unconscious_seed_ids"]),
+                            destination="right_consult_request", status="attempted",
+                        )
+                        if evidence:
+                            self.telemetry.log(
+                                "memory_evidence_routed", qid=decision.qid,
+                                seed_ids=[item["seed_id"] for item in evidence],
+                                source_qids=[item["source_qid"] for item in evidence],
+                                destination="right_consult_context", status="provided_to_stage",
+                            )
                     ask_task = create_turn_task(
                         self.callosum.ask_detail(payload_obj, timeout_ms=timeout_ms))
                     try:
@@ -6198,18 +6213,22 @@ class DualBrainController:
             self.unconscious_field.recall_evidence_allowlist = frozenset(
                 (t.seed_id, t.qid) for t in current if any(t is original for original in echo_sources)
             )
-        unconscious_stage = self._run_unconscious_resonance_stage(
-            question=question,
-            draft=draft,
-            decision=decision,
-            focus=focus,
-            affect=affect,
-            salience_signal=salience_signal,
-            acc_signal=acc_signal_pre,
-            basal_signal=basal_signal,
-            predictive_frame=predictive_frame,
-            thalamic_relay=thalamic_relay,
-        )
+        # A partial candidate may never reach the critic, or may reach
+        # it for the first time on a later, completed verification round.
+        defer = echo_sources and system2_active and _env_flag("DUALBRAIN_CRITIC_COMPLETION_AWARE", False)
+        with (self.unconscious_field.stage_consult() if defer else nullcontext()) as staged_seeds:
+            unconscious_stage = self._run_unconscious_resonance_stage(
+                question=question,
+                draft=draft,
+                decision=decision,
+                focus=focus,
+                affect=affect,
+                salience_signal=salience_signal,
+                acc_signal=acc_signal_pre,
+                basal_signal=basal_signal,
+                predictive_frame=predictive_frame,
+                thalamic_relay=thalamic_relay,
+            )
         unconscious_profile = unconscious_stage.unconscious_profile
         unconscious_summary = unconscious_stage.unconscious_summary
         if intent is not None and unconscious_summary is not None:
@@ -6340,13 +6359,6 @@ class DualBrainController:
                 )
                 context = request_memory_context(consult_plan.payload)
                 consult_plan.payload["context"] = context
-                if consult_plan.payload.get("memory_evidence"):
-                    self.telemetry.log(
-                        "memory_evidence_routed", qid=decision.qid,
-                        seed_ids=[item["seed_id"] for item in consult_plan.payload["memory_evidence"]],
-                        source_qids=[item["source_qid"] for item in consult_plan.payload["memory_evidence"]],
-                        destination="right_consult_context", status="provided_to_stage",
-                    )
                 payload = consult_plan.payload
                 q_type_hint = consult_plan.q_type_hint
                 system2_draft_limit = consult_plan.system2_draft_limit

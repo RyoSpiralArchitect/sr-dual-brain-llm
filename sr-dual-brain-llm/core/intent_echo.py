@@ -441,6 +441,27 @@ def _after_greeting(masked: str) -> str:
     return masked
 
 
+def _guest_turn(owner: QuestionLink, tail: str, labels: tuple[str, ...]) -> RecallIntent:
+    """Keep control of an inline request with its guest, even on a parser early exit."""
+    if not tail or PrefrontalCortex.is_social_pause(tail):
+        return RecallIntent("ambiguous", reported_only=True, next_question=owner)
+    request = _after_greeting(tail)
+    text = re.sub(r"[^\S\n]+", " ", request.replace("\0", ". ")).strip()
+    # Use the same key as the split-turn directive path. A report or a
+    # greeting can surround an imperative but cannot take ownership of it.
+    commands = [(part, act) for part in _clauses(text) if (act := _action(part, labels=labels))]
+    if commands and all(act[0] == "withdraw" for _, act in commands) and not _JA_STOP_METHOD.fullmatch(text):
+        return RecallIntent("withdraw")
+    if len(commands) == 1:
+        part, (decision, target) = commands[0]
+        if decision == "continue" and _role(target) == "named":
+            text = part
+    pause = None if commands else guest_pause(owner, request)
+    if pause is None:
+        pause = guest_request(owner, text).next_turn
+    return RecallIntent("ambiguous", reported_only=True, next_question=pause)
+
+
 def parse_intent(question: str, *, previous: QuestionLink | None = None) -> RecallIntent:
     """Bind actions to local targets. Never infer an unnamed alternative by elimination."""
     if not question or len(question) > 2048 or "\0" in question:
@@ -466,8 +487,10 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
     owner_text = _after_greeting(masked)
     lead = directive_intro(owner_text)
     if lead and not lead[0].personal:
-        previous = lead[0]
-    pause = guest_pause(previous, lead[1] if lead else text)
+        if _CHANGE.search(text):
+            return RecallIntent("withdraw")
+        return _guest_turn(*lead, protected)
+    pause = guest_pause(previous, text)
     withheld = RecallIntent("ambiguous", next_question=pause)
     if _UNCERTAIN.search(text):
         if quoted or _EN_CONTROL.search(text):
@@ -565,15 +588,6 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
     content = ". ".join(body)
     if current == "withdraw" or not current and (dropped or alternative == "continue"):
         return RecallIntent("withdraw", current=current, alternative=alternative, excluded=dropped)
-    if lead and not lead[0].personal:
-        # A guest can ask a plain question too. Do not let an unparsed
-        # request fall through to ordinary lexical retrieval.
-        owner, tail = lead
-        if not tail or PrefrontalCortex.is_social_pause(tail):
-            return RecallIntent("ambiguous", reported_only=True, next_question=owner)
-        request = _after_greeting(tail)
-        next_turn = guest_pause(owner, request) or guest_request(owner, request).next_turn
-        return RecallIntent("ambiguous", reported_only=True, next_question=next_turn)
     if not roles and not named and not protected and (not quoted or "\0" in masked):
         if bound := _bound_question(owner_text, previous):
             return bound

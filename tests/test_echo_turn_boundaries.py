@@ -5,6 +5,8 @@ from dataclasses import replace
 import pytest
 from core.intent_echo import parse_intent
 from core.memory_answerability import AnswerabilityGate
+from core.memory_retrieval import QuestionSemanticIndex
+from core.memory_scope import ScopeCue
 from core.prefrontal_cortex import PrefrontalCortex
 from core.shared_memory import MemoryTrace, SharedMemory
 from core.unconscious_field import UnconsciousField
@@ -15,6 +17,7 @@ from test_dual_brain import (
 )
 from test_intent_echo import JA, A, Left, observe, sources
 from test_memory_answerability import RecordingChecks
+from test_memory_retrieval import SemanticBackend
 from test_question_handoff import OTHER, OWN
 from test_question_ownership import A as EVENT
 from test_question_ownership import J, X, Z
@@ -372,3 +375,137 @@ async def test_restoring_a_record_cannot_mint_an_unused_seed_permission():
     left, second = await ask(c, "Repeat Project Rowan recorded answer verbatim.")
     assert source.answer in left and not second.get("memory_evidence")
     assert all(s.seed_id != source.seed_id for s in f._seed_cache)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("guest,text", [
+    (OTHER, "Why is my container not starting?"),
+    ("A question from the pilot.", "Why are the packages not loading?"),
+    ("先方の質問です。", "サーバーを止める方法は？"),
+])
+async def test_guest_factual_repeat_cannot_bypass_an_early_exit(guest, text):
+    for parts in ([guest, text], [guest + " " + text], [guest + " 👍! " + text]):
+        f, (source,) = sources(text)
+        m = SharedMemory()
+        m.store(source)
+        c = session(f, m)
+        for line in [*parts, text, text]:
+            left, request = await ask(c, line)
+            assert source.answer not in left + json.dumps(request)
+            assert not request.get("memory_evidence")
+        assert any(seed.seed_id == source.seed_id for seed in f._seed_cache)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("metadata,eligible", [
+    (DECLARATION, True), (None, False), (dict(DECLARATION, id="south", aliases=["South"]), False),
+])
+async def test_declared_scope_applies_to_the_prepared_semantic_comparison(metadata, eligible):
+    f, (source,) = sources(A)
+    backend = SemanticBackend()
+    m = SharedMemory(conversation_context=True, semantic_index=QuestionSemanticIndex(backend))
+    m.store(replace(source, retrieval_scope="north", scope_aliases=("North",)))
+    left, request = await ask(session(f, m), A, metadata=metadata)
+    assert source.answer not in left
+    assert bool(request.get("memory_evidence")) == eligible
+    if eligible:
+        assert request["memory_evidence"][0]["source_qid"] == source.qid
+        assert backend.calls == [[A]]
+    assert bool(f._seed_cache) != eligible
+
+
+@pytest.mark.asyncio
+async def test_declared_identity_cannot_replace_the_embedding_or_override_a_conflict():
+    f, (source,) = sources(A)
+    index = QuestionSemanticIndex(SemanticBackend())
+    m = SharedMemory(conversation_context=True, semantic_index=index)
+    m.store(replace(source, retrieval_scope="north", scope_aliases=("North",)))
+    m.store(replace(source, qid="other", seed_id=None, retrieval_scope="south", scope_aliases=("South",)))
+    m.scope_resolver()
+    declared = ScopeCue(frozenset({"north"}), False, A)
+    await index.prepare([A, "How should I log errors?"])
+    args = {"source_scope": "north", "query_scope": declared}
+    assert index.similarity(A, A, source_scope="north") == -1.
+    assert index.similarity(A, A, **args) == 1.
+    assert index.similarity("How should I log errors?", A, **args) == 0.
+    assert index.similarity("South " + A, A, **args) == -1.
+    assert index.similarity(A, A, source_scope="north", query_scope=replace(declared, ambiguous=True)) == -1.
+    assert index.threshold_for(A, A, **args) == index.scope_min_similarity
+    assert index.threshold_for(A, A, source_scope="north") == index.min_similarity
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("selective", [False, True])
+@pytest.mark.parametrize("status", ["partial", "empty", "no_time"])
+async def test_no_attempted_critic_request_keeps_the_seed(monkeypatch, selective, status):
+    if selective:
+        f, source = prepared(question=A)
+    else:
+        f, (source,) = sources(A)
+    m = SharedMemory()
+    m.store(source)
+    c = session(f, m)
+    age = f._seed_cache[0].exposures
+    with monkeypatch.context() as patch:
+        patch.setenv("DUALBRAIN_CRITIC_COMPLETION_AWARE", "1")
+        patch.setattr(c, "_ordinary_candidate_status", lambda draft: "complete" if status == "no_time" else status)
+        if status == "no_time":
+            patch.setattr("core.dual_brain.remaining_turn_ms", lambda: 7000)
+        await c.process(A, leading_brain="left", system2_mode="on")
+    assert not c.callosum.payloads
+    assert any(e == "critic_review_route" and not d["review_requested"] for e, d in c.telemetry.events)
+    assert [s.seed_id for s in f._seed_cache] == [source.seed_id]
+    assert not any(e == "unconscious_seed_routed" for e, _ in c.telemetry.events)
+    assert f._seed_cache[0].exposures == age + 1
+    assert (await ask(c, A))[1]["memory_evidence"][0]["source_qid"] == source.qid
+    assert not (await ask(c, A))[1].get("memory_evidence")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("revision,expire", [("partial", False), ("complete", False), ("complete", True)])
+async def test_rpc_charges_only_the_first_verified_dispatch(tmp_path, monkeypatch, revision, expire):
+    from test_completion_replanning import pilot, run_turn
+
+    f, (source,) = sources(A)
+    create = pilot.make_session
+    requests = []
+
+    async def with_history(*args, **kwargs):
+        engine, clients = await create(*args, **kwargs)
+        engine.unconscious = engine.controller.unconscious_field = f
+        # Isolate completion receipts from the optional support provider.
+        engine.memory.answerability_gate = None
+        engine.memory.semantic_index = None
+        engine.memory.store(source)
+        consult = engine.callosum.ask_detail
+        integrate = engine.left.integrate_info_async
+
+        async def watch(payload, *args, **kwargs):
+            requests.append(dict(payload))
+            return await consult(payload, *args, **kwargs)
+
+        async def revise(*args, **kwargs):
+            assert f._seed_cache[0].seed_id == source.seed_id
+            result = await integrate(*args, **kwargs)
+            if expire:
+                engine.memory.past_qas[0] = replace(source, valid_until=0)
+            return result
+
+        engine.callosum.ask_detail = watch
+        engine.left.integrate_info_async = revise
+        return engine, clients
+
+    monkeypatch.setattr(pilot, "make_session", with_history)
+    result, provider, _ = await run_turn(tmp_path, A, "A cedar compass.", initial="partial",
+                                         revision=revision, candidate_aware=True)
+    assert result["ok"]
+    reviewed = revision == "complete"
+    assert [r for r, _ in provider.inputs] == ["draft", "integration"] + ["critic"] * reviewed
+    assert [r["round"] for r in requests] == [2] * reviewed
+    if reviewed and not expire:
+        assert requests[0]["memory_evidence"][0]["source_qid"] == source.qid
+    else:
+        assert source.answer not in json.dumps(requests) and source.seed_id not in json.dumps(requests)
+    assert any(s.seed_id == source.seed_id for s in f._seed_cache) == (not reviewed or expire)
+    routes = [e["event"] for e in result["result"]["telemetry"] if e["event"] == "unconscious_seed_routed"]
+    assert len(routes) == int(reviewed and not expire)

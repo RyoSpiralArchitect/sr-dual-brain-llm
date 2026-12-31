@@ -1106,6 +1106,7 @@ class UnconsciousField:
         self.recall_evidence_allowlist = None
         self._question_embedder = HashEmbedder(dim=self.config.dim, seed=self.config.seed)
         self._seed_cache: List[LatentSeed] = []
+        self._staging: list[LatentSeed] | None = None
         self._max_cache = 24
         self._pending_stress_release = 0.0
         self._last_emergent: List[EmergentIdeaModel] = []
@@ -1241,10 +1242,13 @@ class UnconsciousField:
                     if self.recall_scope_resolver is not None:
                         scope = self.recall_scope_resolver.seed_sources[plan.selected][1]
                     query = self.recall_query or question
-                    semantic = self.semantic_index.similarity(query, seed.question, source_scope=scope)
+                    options = {"source_scope": scope}
+                    if self.declared_scope is not None:
+                        options["query_scope"] = self.declared_scope
+                    semantic = self.semantic_index.similarity(query, seed.question, **options)
                     if semantic is not None:
                         route, similarity = "question_semantic", semantic
-                        threshold = self.semantic_index.threshold_for(query, seed.question, source_scope=scope)
+                        threshold = self.semantic_index.threshold_for(query, seed.question, **options)
             candidates.append(HarvestCandidate(
                 seed, similarity, threshold, route, veto != "scope_mismatch_or_ambiguity", allowed,
                 semantic is not None, "", veto,
@@ -1296,6 +1300,33 @@ class UnconsciousField:
                 for c in candidates
             )
         return candidates
+
+    @contextmanager
+    def stage_consult(self):
+        """A completion-aware review may be deferred after the field is read."""
+        staged = []
+        self._staging = staged
+        try:
+            yield staged
+        finally:
+            self._staging = None
+
+    def _record_consumption(self, released: LatentSeed | None) -> None:
+        if self.intent_echo:
+            live = {(s.seed_id, s.source_qid) for s in self._seed_cache}
+            self._consumed_cues = tuple(c for c in self._consumed_cues if live.intersection(c.peers))
+            if released and (overlap := shared_cues(released, self._seed_cache, self.recall_scope_resolver)):
+                self._consumed_cues = (*self._consumed_cues, overlap)[-self._max_cache:]
+
+    def spend_staged(self, staged: list[LatentSeed], evidence: list[dict]) -> None:
+        """Spend only the same live objects and only on an actual dispatch."""
+        sent = {(item["seed_id"], item["source_qid"]) for item in evidence}
+        for seed in staged:
+            if (seed.seed_id, seed.source_qid) in sent and any(seed is s for s in self._seed_cache):
+                self._seed_cache = [s for s in self._seed_cache if s is not seed]
+                self._record_consumption(seed)
+        self._last_cache_depth = len(self._seed_cache)
+        staged.clear()
 
     def _harvest_emergent(self, vector: List[float], *, question: str,
                           intent: RecallIntent | None) -> List[EmergentIdeaModel]:
@@ -1371,17 +1402,17 @@ class UnconsciousField:
                         origin=seed.short_origin(),
                     )
                 )
-            else:
+                if self._staging is not None:
+                    self._staging.append(seed)
+                    self._prevent_redeposit = True
+                    released = None
+            if not emerged or self._staging is not None:
                 seed.exposures = incubation
                 seed.intensity = decayed_intensity
                 if seed.intensity >= 0.05:
                     survivors.append(seed)
         self._seed_cache = survivors
-        if self.intent_echo:
-            live = {(s.seed_id, s.source_qid) for s in survivors}
-            self._consumed_cues = tuple(c for c in self._consumed_cues if live.intersection(c.peers))
-            if released and (overlap := shared_cues(released, survivors, self.recall_scope_resolver)):
-                self._consumed_cues = (*self._consumed_cues, overlap)[-self._max_cache:]
+        self._record_consumption(released)
         if self._weak_cue and not any(self._weak_cue.identity == (s.seed_id, s.source_qid) for s in survivors):
             self._weak_cue = None
             self._cue_event = "cleared"

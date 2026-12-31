@@ -432,6 +432,12 @@ class SharedMemory:
         _, cue = self._retrieval_scope_cue(self.retrieval_question(question))
         return replace(cue, content="")
 
+    def _semantic_scope(self, trace: MemoryTrace, query: ScopeCue) -> dict:
+        scope = {"source_scope": trace.retrieval_scope}
+        if self.echo_restriction and self.conversation_context and self._turn_metadata and not self.primary_write_pending:
+            scope["query_scope"] = query
+        return scope
+
     def missing_evidence(self, question):
         """A bounded request's missing conditions, without unavailable record text."""
         if (not self.conversation_context or self.primary_write_pending
@@ -690,7 +696,7 @@ class SharedMemory:
                 content = resolver.source(trace.question, trace.retrieval_scope).content
                 score = self._score_trace(trace, _tokenize(query.content), _derive_tags(query.content),
                                           (position + 1) / len(self.past_qas), trace_question=content)
-                similarity = (self.semantic_index.similarity(question, trace.question, source_scope=trace.retrieval_scope)
+                similarity = (self.semantic_index.similarity(question, trace.question, **self._semantic_scope(trace, query))
                               if self.semantic_index is not None else None)
                 if similarity is not None:
                     score = max(score, .65 * similarity + .35 * score)
@@ -920,9 +926,10 @@ class SharedMemory:
                                       trace_question=resolver.source(trace.question, trace.retrieval_scope).content
                                       if trace.retrieval_scope else None)
             if self.semantic_index is not None:
-                similarity = self.semantic_index.similarity(question, trace.question, source_scope=trace.retrieval_scope)
+                scope = self._semantic_scope(trace, query)
+                similarity = self.semantic_index.similarity(question, trace.question, **scope)
                 has_semantic_scores = has_semantic_scores or similarity is not None
-                if similarity is not None and similarity >= self.semantic_index.threshold_for(question, trace.question, source_scope=trace.retrieval_scope):
+                if similarity is not None and similarity >= self.semantic_index.threshold_for(question, trace.question, **scope):
                     score = max(score, 0.65 * similarity + 0.35 * score)
                 elif similarity is not None and score < 0.75:
                     # A shared entity/function word is insufficient when the
