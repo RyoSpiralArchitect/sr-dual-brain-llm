@@ -206,3 +206,55 @@ def test_one_complete_social_turn_cannot_spend_a_guest_handoff(record, guest, qu
     assert hit.blocked and hit.next_question and hit.next_question.repeat is not None
     assert parse_intent(question, previous=hit.next_question).blocked
     assert not parse_intent("Do ships float?", previous=hit.next_question).blocked
+
+
+@pytest.mark.parametrize("record,guest,question,aside", [
+    (EVENT, OTHER, X, "Thanks a bunch!"),
+    (EVENT, OTHER, X, "Thanks, one second, please."),
+    (EVENT, OTHER, X, "Hi, lovely weather, isn't it?"),
+    (EVENT, OTHER, X, "Hi, thanks, one moment, please."),
+    (EVENT, OTHER, X, "What a lovely morning, isn't it, thanks!"),
+    (EVENT, OTHER, X, "Thanks a bunch, give me a minute, please."),
+    (J, "先方の質問です。", Z, "いいね、あ、ありがとう！"),
+    (J, "先方の質問です。", Z, "おはよう、あ、ありがとう、いい天気ですね。"),
+])
+def test_complete_social_acts_can_contain_internal_commas(record, guest, question, aside):
+    owner = parse_intent(guest).next_question
+    assert parse_intent(aside, previous=owner).next_question == owner.paused(social=True)
+    for spent in (False, True):
+        f, (t,) = sources(record)
+        f._seed_cache[0].intensity = 0.6
+        for line in (guest, *([question] if spent else []), aside, question, question):
+            assert not observe(f, line).emergent_ideas
+        assert any(seed.seed_id == t.seed_id for seed in f._seed_cache)
+        assert not observe(f, "Where does it rain?").emergent_ideas
+        assert observe(f, question).emergent_ideas[0].seed_id == t.seed_id
+    mixed = parse_intent(aside + " " + question, previous=owner)
+    assert mixed.blocked and mixed.next_question and mixed.next_question.repeat is not None
+
+
+@pytest.mark.parametrize("record,guest,question,aside", [
+    (EVENT, OTHER, X, "My cat jumped on the keyboard."),
+    (J, "先方の質問です。", Z, "家の前でバスが止まったよ。"),
+])
+def test_a_neutral_observation_does_not_turn_a_guest_repeat_into_permission(record, guest, question, aside):
+    f, (t,) = sources(record)
+    f._seed_cache[0].intensity = 0.6
+    for line in [guest, question, aside, "Thanks.", question]:
+        assert not observe(f, line).emergent_ideas
+    assert f._question_link.repeat is not None and not f._question_link.permits_reference
+    assert not observe(f, "Please describe an eclipse.").emergent_ideas
+    assert observe(f, question).emergent_ideas[0].seed_id == t.seed_id
+
+
+def test_allowing_internal_commas_never_drops_unknown_acts_or_expands_the_act_limit():
+    from core.prefrontal_cortex import PrefrontalCortex
+
+    for valid in ("Thanks, one moment, please", "Hey, nice day, isn't it", "いいね、あ、ありがとう"):
+        assert PrefrontalCortex.is_social_pause(valid)
+        for part in ("forget it", "please summarize", "her question", "続けて", "取り消して", "別の依頼"):
+            assert not PrefrontalCortex.is_social_pause(part + ", " + valid)
+            assert not PrefrontalCortex.is_social_pause(valid + "、" + part)
+    for too_many in ("Hi, thanks, one moment, please. Hello!", "Thanks. Hello, cheers, one minute, please.",
+                     "おはよう、いいね、あ、ありがとう、こんばんは。", "Hi,,one minute, please."):
+        assert not PrefrontalCortex.is_social_pause(too_many)

@@ -49,7 +49,7 @@ _ASIDE_INTRO = re.compile(
 )
 _EN_CHAT = re.compile(
     r"(?:(?:hey|hello|hi) there|good (?:morning|afternoon|evening)|"
-    r"(?:many )?thanks(?: a lot| so much| very much)?|thank you(?: so much| very much)?|"
+    r"(?:many )?thanks(?: a lot| a bunch| so much| very much)?|thank you(?: so much| very much)?|"
     r"(?:very |pretty )?(?:well|fine|good)(?:,? thanks)?|wonderful|not bad|(?:that )?sounds good|that's better|"
     r"how (?:are you(?: doing)?|is (?:it|your day) going)|how's (?:it|your day) going|"
     r"(?:(?:what )?a |(?:it is|it's) a )?(?:nice|lovely|beautiful|great) (?:day|morning|evening|weather)|"
@@ -1043,11 +1043,26 @@ class PrefrontalCortex:
         text = _ASIDE_INTRO.sub("", text)
         if social(text):
             return True
+        def act_count(unit: str, remaining: int) -> int:
+            # A comma may be inside one act ("one moment, please") or
+            # between two. Accept only partitions that cover every word.
+            if social(unit):
+                return 1
+            count = remaining + 1
+            if remaining > 1:
+                for comma in re.finditer("[,、]", unit):
+                    if social(unit[:comma.start()].strip()):
+                        tail = unit[comma.end():].strip()
+                        count = min(count, 1 + act_count(tail, remaining - 1))
+            return count
+
         units = re.split(r"[.。!?！？…〜~—–]+", _PHATIC_EMOJI.sub("。", text))
-        acts = []
+        acts = 0
         for unit in (s.strip() for s in units if s.strip()):
-            acts.extend([unit] if social(unit) else re.split("[,、]", unit))
-        return 0 < len(acts) <= 3 and all(social(a.strip()) for a in acts)
+            acts += act_count(unit, 3 - acts)
+            if acts > 3:
+                return False
+        return acts > 0
 
     @staticmethod
     def is_trivial_chat_turn(question: str) -> bool:

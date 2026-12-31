@@ -241,9 +241,13 @@ class QuestionLink:
 
     def after_comment(self, text: str) -> QuestionLink | None:
         """A neutral observation may leave a trace, never a right to retrieve."""
-        if (not self.personal or self.gap >= MAX_PAUSE_TURNS or not _COMMENT.fullmatch(text)
+        if (self.gap >= MAX_PAUSE_TURNS or not _COMMENT.fullmatch(text)
                 or _RELAY.search(text) or _MENTION.search(text)):
             return None
+        if not self.personal:
+            # An observation is not a new request. Keep a negative key
+            # without giving it any of the personal cue's transitions.
+            return self if self.repeat is not None else None
         return replace(self, stage="dormant", gap=self.gap + 1)
 
     def paused(self, *, social: bool = False) -> QuestionLink | None:
