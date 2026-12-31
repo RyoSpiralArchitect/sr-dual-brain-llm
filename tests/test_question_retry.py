@@ -177,3 +177,32 @@ def test_polite_closing_cannot_erase_the_request(record, guest, question, tail, 
         assert any(seed.seed_id == t.seed_id for seed in f._seed_cache)
     own = OWN if record.isascii() else "私の質問です。"
     assert observe(f, own + " " + question).emergent_ideas[0].seed_id == t.seed_id
+
+
+@pytest.mark.parametrize("record,guest,question,aside", [
+    (EVENT, OTHER, X, "Just a second, please."),
+    (EVENT, OTHER, X, "One moment, please."),
+    (EVENT, OTHER, X, "Give me a minute, please!"),
+    (EVENT, OTHER, X, "Lovely weather, isn’t it?"),
+    (EVENT, OTHER, X, "It's warm today, isn't it?"),
+    (EVENT, OTHER, X, "Wait a sec, please."),
+    (EVENT, OTHER, X, "How are you? One minute, please."),
+    (J, "先方の質問です。", Z, "あ、ありがとう！"),
+    (J, "先方の質問です。", Z, "調子はどう？ありがとう！"),
+    (J, "姉の質問です。", Z, "おはよう！少々お待ちください。"),
+])
+def test_one_complete_social_turn_cannot_spend_a_guest_handoff(record, guest, question, aside):
+    owner = parse_intent(guest).next_question
+    assert owner and owner.personal is False and owner.repeat is None
+    age = parse_intent(aside, previous=owner)
+    assert age.blocked and age.next_question == owner.paused(social=True)
+    f, (t,) = sources(record)
+    f._seed_cache[0].intensity = 0.6
+    for line in (guest, "Thanks!", aside, question, question):
+        assert not observe(f, line).emergent_ideas
+        assert any(seed.seed_id == t.seed_id for seed in f._seed_cache)
+    # A request with the same social prefix must still spend the handoff.
+    hit = parse_intent(aside + " " + question, previous=owner)
+    assert hit.blocked and hit.next_question and hit.next_question.repeat is not None
+    assert parse_intent(question, previous=hit.next_question).blocked
+    assert not parse_intent("Do ships float?", previous=hit.next_question).blocked

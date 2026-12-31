@@ -484,6 +484,10 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
     if outside is None:
         return RecallIntent("ambiguous")
     masked, quoted, protected = outside
+    # Test the entire act before peeling off a greeting. Splitting
+    # "One moment, please" would turn "please" into the guest's request.
+    if previous is not None and not quoted and PrefrontalCortex.is_social_pause(masked):
+        return RecallIntent("ambiguous", reported_only=True, next_question=previous.paused(social=True))
     if previous and not previous.personal and not quoted:
         # Use the same repeat identity as an inline handoff. A shorter
         # reading may only veto, never grant permission or ignore a stop.
@@ -501,8 +505,6 @@ def _parse_visible(masked: str, quoted: bool, protected: tuple[str, ...],
     if not text:
         return RecallIntent("ambiguous")
     if not quoted:
-        if previous is not None and PrefrontalCortex.is_social_pause(text):
-            return RecallIntent("ambiguous", reported_only=True, next_question=previous.paused(social=True))
         # A reference to the pending question is not a named continue
         # directive. Require the event itself to pass ordinary intent checks.
         if resumed := resume_question(text, previous):
