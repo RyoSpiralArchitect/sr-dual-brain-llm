@@ -549,11 +549,18 @@ async def test_no_attempted_critic_request_keeps_the_seed(monkeypatch, selective
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("revision,expire", [("partial", False), ("complete", False), ("complete", True)])
-async def test_rpc_charges_only_the_first_verified_dispatch(tmp_path, monkeypatch, revision, expire):
+@pytest.mark.parametrize("revision,expire", [
+    ("partial", None), ("complete", None), ("complete", "expired"), ("complete", "superseded"),
+    ("complete", "replaced"), ("complete", "reset"),
+])
+@pytest.mark.parametrize("selective", [False, True])
+async def test_rpc_charges_only_the_first_verified_dispatch(tmp_path, monkeypatch, revision, expire, selective):
     from test_completion_replanning import pilot, run_turn
 
-    f, (source,) = sources(A)
+    if selective:
+        f, source = prepared(question=A)
+    else:
+        f, (source,) = sources(A)
     create = pilot.make_session
     requests = []
 
@@ -574,8 +581,16 @@ async def test_rpc_charges_only_the_first_verified_dispatch(tmp_path, monkeypatc
         async def revise(*args, **kwargs):
             assert f._seed_cache[0].seed_id == source.seed_id
             result = await integrate(*args, **kwargs)
-            if expire:
+            if expire == "expired":
                 engine.memory.past_qas[0] = replace(source, valid_until=0)
+            elif expire == "superseded":
+                engine.memory.past_qas[0] = replace(source, evidence_status="superseded")
+            elif expire == "replaced":
+                # Even copied identifiers and identical answer text cannot
+                # stand in for the originally approved object.
+                engine.memory.past_qas[0] = replace(source)
+            elif expire == "reset":
+                engine.memory.restore_committed_traces([])
             return result
 
         engine.callosum.ask_detail = watch
@@ -593,6 +608,159 @@ async def test_rpc_charges_only_the_first_verified_dispatch(tmp_path, monkeypatc
         assert requests[0]["memory_evidence"][0]["source_qid"] == source.qid
     else:
         assert source.answer not in json.dumps(requests) and source.seed_id not in json.dumps(requests)
-    assert any(s.seed_id == source.seed_id for s in f._seed_cache) == (not reviewed or expire)
+        assert source.answer not in json.dumps([body for role, body in provider.inputs if role == "critic"])
+    assert any(s.seed_id == source.seed_id for s in f._seed_cache) == (not reviewed or bool(expire))
     routes = [e["event"] for e in result["result"]["telemetry"] if e["event"] == "unconscious_seed_routed"]
     assert len(routes) == int(reviewed and not expire)
+    metrics = result["result"]["metrics"]["brain"]["unconscious"]
+    sent = reviewed and not expire
+    assert metrics["evidence_dispatch"] == ("requested" if sent else "withheld")
+    if not selective:
+        assert bool(metrics["intent"]["emerged_via"]) is sent
+        assert source.seed_id not in json.dumps(metrics["intent"])
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("selective", [False, True])
+@pytest.mark.parametrize("earlier_scope", [None, "south", "replan-scope"])
+async def test_primary_intake_cannot_copy_a_previous_answer(tmp_path, monkeypatch, selective, earlier_scope):
+    from test_completion_replanning import pilot, run_turn
+
+    if selective:
+        f, source = prepared(question=A)
+    else:
+        f, (source,) = sources(A)
+    if earlier_scope:
+        alias = "South" if earlier_scope == "south" else "Replan scope"
+        source = replace(source, retrieval_scope=earlier_scope, scope_aliases=(alias,))
+    create = pilot.make_session
+    requests, records = [], []
+
+    async def with_history(*args, **kwargs):
+        engine, clients = await create(*args, **kwargs)
+        engine.unconscious = engine.controller.unconscious_field = f
+        engine.memory.answerability_gate = None
+        engine.memory.semantic_index = None
+        assert engine.memory.conversation_context
+        engine.memory.store(source)
+        consult, close = engine.callosum.ask_detail, engine.close
+
+        async def watch(payload, *args, **kwargs):
+            requests.append(dict(payload))
+            return await consult(payload, *args, **kwargs)
+
+        async def inspect_storage():
+            records.extend(engine.memory.past_qas)
+            await close()
+
+        engine.callosum.ask_detail = watch
+        engine.close = inspect_storage
+        return engine, clients
+
+    monkeypatch.setattr(pilot, "make_session", with_history)
+    result, provider, _ = await run_turn(tmp_path, A, "A new cedar compass.", initial="complete",
+                                         primary=True, system2="off")
+    assert result["ok"] and requests
+    assert source.answer not in json.dumps(provider.inputs)
+    assert not any(r.get("memory_evidence") or r.get("unconscious_seed_ids") for r in requests)
+    assert source.answer not in json.dumps(requests)
+    assert any(s.seed_id == source.seed_id for s in f._seed_cache)
+    fresh, = [r for r in records if r.qid == "replan"]
+    assert fresh.retrieval_scope == "replan-scope" and not fresh.recalled_answer
+    assert fresh.seed_id and fresh.seed_id != source.seed_id
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("selective", [False, True])
+@pytest.mark.parametrize("scope,eligible", [("north", True), ("south", False), (None, False)])
+async def test_declared_scope_governs_distinct_low_overlap_comparisons(selective, scope, eligible):
+    if selective:
+        f, source = prepared(question=A)
+    else:
+        f, (source,) = sources(A)
+    backend = SemanticBackend()
+    index = QuestionSemanticIndex(backend)
+    m = SharedMemory(conversation_context=True, semantic_index=index)
+    m.store(replace(source, retrieval_scope="north", scope_aliases=("North",)))
+    query = "Please revisit the cedar compass."
+    # Distinct texts with identical prepared embeddings. Verify that
+    # suppressing the query identity actually loses the global comparison.
+    c = session(f, m)
+    _, request = await ask(c, query, metadata=dict(DECLARATION, id=scope, aliases=[scope.title()]) if scope else None)
+    if eligible:
+        assert len(backend.calls) == 1 and set(backend.calls[0]) == {A, query}
+        assert index.similarity(query, A, source_scope="north") == -1.
+    assert bool(request.get("memory_evidence")) is eligible
+    assert any(s.seed_id == source.seed_id for s in f._seed_cache) is not eligible
+    assert f.declared_scope is None and m.echo_restriction is None
+    assert m.selective_echo_sources is None
+
+
+@pytest.mark.asyncio
+async def test_declared_semantic_match_is_required_even_before_the_field_is_consulted():
+    # This pair has no shared terms. Ordinary retrieval needs a scoped
+    # semantic match, even though no seed has emerged yet.
+    question, query = "How should I log errors?", "障害の記録はどう残す？"
+    backend = SemanticBackend()
+    index = QuestionSemanticIndex(backend)
+    m = SharedMemory(conversation_context=True, semantic_index=index)
+    trace = MemoryTrace(question, "Write a report.", qid="first", seed_id="seed",
+                        retrieval_scope="north", scope_aliases=("North",))
+    m.store(trace)
+    m.begin_turn(query, "second", DECLARATION)
+    m.restrict_echo(exclusive=True, selected=("seed", "first"))
+    assert not m.retrieve_related_traces(query)
+    await m.prepare_retrieval(query)
+    assert len(backend.calls) == 1 and set(backend.calls[0]) == {question, query}
+    assert index.similarity(query, question, source_scope="north") == -1.
+    assert m.retrieve_related_traces(query) == [trace]
+    assert m.evidence_for_seeds(["seed"], question=query)[0]["source_qid"] == "first"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("sent", [False, True])
+async def test_accumulated_cue_ages_without_spending_when_no_critic_receives_it(monkeypatch, sent):
+    from scripts.engine_stdio import _extract_metrics
+    from test_cue_dynamics import EN
+
+    record, first, middle, _ = EN
+    f, (source,) = sources(record)
+    m = SharedMemory()
+    m.store(source)
+    assert not observe(f, first).emergent_ideas
+    assert f.cue_activity()["level"] == 4
+    c = session(f, m)
+    with monkeypatch.context() as patch:
+        patch.setenv("DUALBRAIN_CRITIC_COMPLETION_AWARE", "1")
+        patch.setattr(c, "_ordinary_candidate_status", lambda draft: "complete" if sent else "partial")
+        await c.process(middle, leading_brain="left", system2_mode="on")
+    events = [dict(event=k, **values) for k, values in c.telemetry.events]
+    assert any(r["payload"].get("memory_evidence") for r in c.callosum.payloads) == sent
+    metrics = _extract_metrics(events)["brain"]["unconscious"]
+    assert metrics["cue"]["event"] == ("released" if sent else "withheld")
+    assert metrics["cue"]["level"] == f.cue_activity()["level"] == (0 if sent else 3)
+    assert metrics["intent"]["emerged_via"] == (["question_accumulated"] if sent else [])
+    assert metrics["evidence_dispatch"] == ("requested" if sent else "withheld")
+    assert not any(part in json.dumps(metrics["cue"]) for part in (source.qid, source.seed_id, source.answer))
+    # A missing dispatch cannot earn extra strength or consume the clue.
+    assert bool((await ask(c, middle))[1].get("memory_evidence")) != sent
+    assert not (await ask(c, middle))[1].get("memory_evidence")
+
+
+def test_selective_fallback_cannot_restore_an_expired_copy_from_the_old_context():
+    _, original = prepared(question=A)
+    m = SharedMemory()
+    m.store(original)
+    m.selective_echo_sources = (original,)
+    packet = dict(unconscious_seed_ids=[original.seed_id], unconscious_hints=["test"],
+                  memory_evidence=m.evidence_for_seeds([original.seed_id], question=A))
+    refresh = PrefrontalCortex.refresh_record_replay_context
+    old = refresh(m, A, "draft context", request=packet)
+    assert original.answer in old
+    m.past_qas[0] = replace(original, valid_until=0)
+    assert refresh(m, A, old, request=packet) == ""
+    assert packet == {"context": ""}
+    # A fallback can receive the old local variable after the request
+    # itself has already been stripped by a previous stage.
+    assert refresh(m, A, old, request=packet) == ""
+    assert refresh(m, A, old, request=dict(packet)) == ""

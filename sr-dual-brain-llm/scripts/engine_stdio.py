@@ -212,6 +212,12 @@ def _extract_metrics(events: list[dict[str, Any]]) -> dict[str, Any]:
             "cache_depth": raw_unconscious.get("cache_depth"),
             "psychoid_tension": psychoid.get("psychoid_tension") if isinstance(psychoid, dict) else None,
         }
+    staged = _last_event(events, "unconscious_seed_staged")
+    requested = False
+    if staged:
+        routed = _last_event(events, "memory_evidence_routed")
+        requested = bool(routed and staged.get("qid") and staged["qid"] == routed.get("qid"))
+        unconscious_payload["evidence_dispatch"] = "requested" if requested else "withheld"
     intent = _last_event(events, "unconscious_intent")
     if intent and intent.get("disposition") in ("neutral", "continue", "withdraw", "ambiguous"):
         # Expose only decisions and the release mechanism. The harvest
@@ -227,7 +233,12 @@ def _extract_metrics(events: list[dict[str, Any]]) -> dict[str, Any]:
                             if isinstance(a, dict) and a.get("emerged") is True
                             and a.get("similarity_source") in allowed],
         }
+        if staged and not requested:
+            unconscious_payload["intent"]["emerged_via"] = []
         cue = _last_event(events, "unconscious_cue")
+        if cue and staged and cue.get("transition") == "staged":
+            cue = dict(cue, transition="released" if requested else "withheld",
+                       level=0 if requested else cue.get("level"))
         if cue and cue.get("transition") in ("idle", "primed", "strengthened", "faded",
                                               "released", "withheld", "withdrawn", "cleared"):
             from core.associative_echo import CUE_GAIN, CUE_THRESHOLD

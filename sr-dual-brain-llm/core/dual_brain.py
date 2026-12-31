@@ -5754,7 +5754,12 @@ class DualBrainController:
         scope_resolver = getattr(self.memory, "scope_resolver", None)
         if callable(scope_resolver) and hasattr(self.unconscious_field, "recall_scope_resolver"):
             self.unconscious_field.recall_scope_resolver = None if intent and intent.blocked else scope_resolver()
-        if intent is not None:
+        selective = intent is None and getattr(self.unconscious_field, "selective_echo", False)
+        if (intent is not None or selective) and getattr(self.memory, "primary_write_pending", False):
+            # Do not let a global answer enter the draft or critic and
+            # become part of a newly declared source.
+            self.memory.restrict_echo(exclusive=True, selected=None)
+        elif intent is not None:
             if not intent.blocked:
                 self.unconscious_field.declared_scope = self.memory.declared_echo_scope(question)
             # Explicit, bounded whole-record quotation has a separate source
@@ -5799,8 +5804,10 @@ class DualBrainController:
             prepared["latency_ms"] = (time.perf_counter() - prepare_started) * 1000
             self.telemetry.log("memory_semantic_preparation", qid=qid_value, **prepared)
         echo_sources = None
-        if intent is not None or getattr(self.unconscious_field, "selective_echo", False):
+        if intent is not None or selective:
             echo_sources = self._echo_sources(question, None, None)
+            if selective:
+                self.memory.selective_echo_sources = echo_sources
             self.unconscious_field.recall_evidence_allowlist = frozenset((t.seed_id, t.qid) for t in echo_sources)
         elif hasattr(self.unconscious_field, "recall_evidence_allowlist"):
             gate = getattr(self.memory, "answerability_gate", None)
@@ -5970,16 +5977,15 @@ class DualBrainController:
             *,
             timeout_ms: int,
         ) -> Dict[str, Any]:
-            payload_obj["context"] = self._refresh_record_replay_context(
-                question, payload_obj.get("context"), request=payload_obj,
-            )
-
             async def ask() -> Dict[str, Any]:
                 nonlocal routed
                 original_slot = getattr(self.callosum, "slot_ms", decision.slot_ms)
                 hard_timeout_s = max(0.35, float(timeout_ms) / 1000.0 + 0.2)
                 try:
                     self.callosum.slot_ms = decision.slot_ms
+                    payload_obj["context"] = self._refresh_record_replay_context(
+                        question, payload_obj.get("context"), request=payload_obj,
+                    )
                     if not routed and payload_obj.get("unconscious_seed_ids"):
                         evidence = payload_obj.get("memory_evidence", [])
                         if staged_seeds:
@@ -6205,10 +6211,10 @@ class DualBrainController:
             # A skipped consult must still age the field, but cannot spend
             # its one-use permission or claim that a record reached the worker.
             current = self._echo_sources(question, thalamic_relay, director_control) if decision.action else ()
-            resolver = getattr(self.memory, "scope_resolver", None)
+            resolver = getattr(self.memory, "echo_scope_resolver", None)
             self.unconscious_field.recall_scope_resolver = (
                 resolver() if callable(resolver) and not (intent and intent.blocked) else None)
-            if intent and not intent.blocked:
+            if selective or (intent and not intent.blocked):
                 self.unconscious_field.declared_scope = self.memory.declared_echo_scope(question)
             self.unconscious_field.recall_evidence_allowlist = frozenset(
                 (t.seed_id, t.qid) for t in current if any(t is original for original in echo_sources)
@@ -6231,10 +6237,15 @@ class DualBrainController:
             )
         unconscious_profile = unconscious_stage.unconscious_profile
         unconscious_summary = unconscious_stage.unconscious_summary
+        if staged_seeds:
+            # A local activation is not a request. Only the dispatch
+            # callback can record that the critic received evidence.
+            self.telemetry.log("unconscious_seed_staged", qid=decision.qid)
         if intent is not None and unconscious_summary is not None:
             activity = self.unconscious_field.cue_activity()
+            transition = "staged" if staged_seeds and activity["event"] == "withheld" else activity["event"]
             self.telemetry.log("unconscious_cue", qid=decision.qid, before=cue_before,
-                               transition=activity["event"], level=activity["level"],
+                               transition=transition, level=activity["level"],
                                peak=activity["peak"], threshold=activity["threshold"])
         psychoid_signal = unconscious_stage.psychoid_signal
         psychoid_projection = unconscious_stage.psychoid_projection

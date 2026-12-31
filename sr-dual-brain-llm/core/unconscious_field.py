@@ -1279,14 +1279,17 @@ class UnconsciousField:
             if self.recall_mode == "question" and self.recall_scope_resolver is not None:
                 resolver = self.recall_scope_resolver
                 source = resolver.source_for_seed(seed.question, seed.seed_id, seed.source_qid)
-                scope_allowed = resolver.compatible(resolver.query(question), source)
+                scope_allowed = resolver.compatible(self.declared_scope or resolver.query(question), source)
                 source_scope = next(iter(source.scopes)) if len(source.scopes) == 1 else None
                 if self.selective_echo:
                     source_content = source.content
             semantic = None
             if self.recall_mode == "question" and self.semantic_index is not None:
-                semantic = self.semantic_index.similarity(question, seed.question, source_scope=source_scope)
-                semantic_threshold = self.semantic_index.threshold_for(question, seed.question, source_scope=source_scope)
+                options = {"source_scope": source_scope}
+                if self.declared_scope is not None:
+                    options["query_scope"] = self.declared_scope
+                semantic = self.semantic_index.similarity(question, seed.question, **options)
+                semantic_threshold = self.semantic_index.threshold_for(question, seed.question, **options)
                 if (semantic is not None and semantic >= semantic_threshold
                         and similarity < threshold):
                     similarity = semantic
@@ -1312,11 +1315,19 @@ class UnconsciousField:
     def stage_consult(self):
         """A completion-aware review may be deferred after the field is read."""
         staged = []
+        prior = self._weak_cue
         self._staging = staged
         try:
             yield staged
         finally:
             self._staging = None
+            if staged and self._cue_event == "released":
+                # Until dispatch, keep only the old association with one
+                # turn of decay. The proposed match cannot reinforce itself.
+                self._cue_event = "withheld"
+                if prior and any((s.seed_id, s.source_qid) == prior.identity and
+                                 any(s is t for t in self._seed_cache) for s in staged):
+                    self._weak_cue = prior.faded()
 
     def _record_consumption(self, released: LatentSeed | None) -> None:
         if self.intent_echo:
@@ -1332,6 +1343,9 @@ class UnconsciousField:
             if (seed.seed_id, seed.source_qid) in sent and any(seed is s for s in self._seed_cache):
                 self._seed_cache = [s for s in self._seed_cache if s is not seed]
                 self._record_consumption(seed)
+                if self.intent_echo and self._cue_peak >= CUE_THRESHOLD:
+                    self._weak_cue = None
+                    self._cue_event = "released"
         self._last_cache_depth = len(self._seed_cache)
         staged.clear()
 

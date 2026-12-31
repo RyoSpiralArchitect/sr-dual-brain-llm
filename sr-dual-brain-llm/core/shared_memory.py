@@ -199,12 +199,18 @@ def guard_echo_turn(process):
     """Keep the restriction visible to the session worker until consultation drains."""
     @wraps(process)
     async def guarded(self, *args, **kwargs):
-        if not getattr(self.unconscious_field, "intent_echo", False):
+        intent = getattr(self.unconscious_field, "intent_echo", False)
+        selective = not intent and getattr(self.unconscious_field, "selective_echo", False)
+        if not (intent or selective):
             return await process(self, *args, **kwargs)
         try:
+            if selective:
+                # The actual matching records are pinned after preparation.
+                self.memory.selective_echo_sources = ()
             with self.unconscious_field.question_turn(scoped=kwargs.get("memory_context") is not None):
                 return await process(self, *args, **kwargs)
         finally:
+            self.memory.selective_echo_sources = None
             self.memory.echo_restriction = None
     return guarded
 
@@ -223,6 +229,7 @@ class SharedMemory:
         self.answerability_scope_expansion = answerability_scope_expansion
         self._scope_signature = None
         self.echo_restriction: EchoRestriction | None = None
+        self.selective_echo_sources: tuple[MemoryTrace, ...] | None = None
         self._scope_resolver = MemoryScopeResolver()
         self.conversation_context = bool(conversation_context)
         self.track_persistence = bool(track_persistence)
@@ -434,7 +441,8 @@ class SharedMemory:
 
     def _semantic_scope(self, trace: MemoryTrace, query: ScopeCue) -> dict:
         scope = {"source_scope": trace.retrieval_scope}
-        if self.echo_restriction and self.conversation_context and self._turn_metadata and not self.primary_write_pending:
+        if ((self.echo_restriction or self.selective_echo_sources is not None)
+                and self.conversation_context and self._turn_metadata and not self.primary_write_pending):
             scope["query_scope"] = query
         return scope
 
@@ -506,6 +514,8 @@ class SharedMemory:
         """Refresh durable memory without discarding this process's conversation focus."""
         if self.echo_restriction is not None:
             self.echo_restriction = EchoRestriction(True, None, control=True)
+        if self.selective_echo_sources is not None:
+            self.selective_echo_sources = ()
         self.past_qas = list(traces)
         self.pending_memory_writes.clear()
         self.pending_memory_updates.clear()
@@ -635,6 +645,11 @@ class SharedMemory:
     def primary_write_pending(self):
         return bool(self.conversation_context and self._turn_metadata and self._turn_metadata[2])
 
+    def echo_scope_resolver(self) -> MemoryScopeResolver:
+        # A primary write may store an original answer. There is no
+        # earlier record eligible to emerge or compete with it on this turn.
+        return MemoryScopeResolver() if self.primary_write_pending else self.scope_resolver()
+
     def scope_resolver(self) -> MemoryScopeResolver:
         traces = [trace for trace in self.past_qas if self._available(trace, time.time())]
         signature = tuple(traces)
@@ -722,7 +737,10 @@ class SharedMemory:
             if len(matches) != 1:
                 continue
             trace = matches[0]
+            if self.selective_echo_sources is not None and not any(trace is t for t in self.selective_echo_sources):
+                continue
             if eligible is not None and (self.echo_restriction is not None
+                                         or self.selective_echo_sources is not None
                                          or self.answerability_gate is not None or trace.retrieval_scope
                                          or cue.scopes or cue.ambiguous) and id(trace) not in eligible:
                 continue
