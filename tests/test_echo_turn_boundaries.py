@@ -266,6 +266,8 @@ def test_an_interposed_aside_cannot_erase_the_owner_of_a_directive(lead, aside, 
 @pytest.mark.parametrize("text", [
     "The director will take over the company.", "交代で運転した。", "次は昼食です。",
     "I'm worried robots will take over.", "この猫がかわいい理由は？", "石油に代わる燃料は何ですか？",
+    "I passed it to the teacher.", "He took over.", "監督が交代しました。", "バスが交代した。",
+    "I handed this to my colleague.", "今朝、チームが交代しました。",
 ])
 def test_an_unrelated_activity_does_not_assign_the_floor(text):
     intent = parse_intent(text)
@@ -314,6 +316,31 @@ async def test_guest_floor_blocks_both_directives_and_ordinary_lexical_fallback(
         m.store(t)
         c = session(f, m)
         for line in [*parts, command]:
+            left, request = await ask(c, line)
+            assert not request.get("memory_evidence") and t.answer not in left + json.dumps(request)
+        assert any(seed.seed_id == t.seed_id for seed in f._seed_cache)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("record,guest,aside,command", [
+    (A, OTHER, "She is not ready yet.", ASK),
+    (A, "It's her turn.", "She's not sure yet.", ASK),
+    (A, "Sorry, my sister will take over.", "I am not sure.", ASK),
+    (A, "Excuse me, I handed the phone to my colleague.", "She hasn't arrived.", ASK),
+    (A, "My sister took over the call.", "The microphone is not working.", ASK),
+    (JA, "先方の質問です。", "姉はまだ戻っていません。", "琥珀の風鈴を続けて。"),
+    (JA, "姉の質問です。", "まだ迷っています。", "琥珀の風鈴を続けて。"),
+    (JA, "すみません、姉に代わります。", "少し待ってね。", "琥珀の風鈴を続けて。"),
+    (JA, "お母さんに代わります。", "母が戻っていない。", "琥珀の風鈴を続けて。"),
+    (JA, "叔父に電話を代わりました。", "叔父は戻ってきません。", "琥珀の風鈴を続けて。"),
+])
+async def test_guest_floor_survives_a_status_update_before_any_request(record, guest, aside, command):
+    for parts in ([guest], [guest, aside], [guest + " " + aside], ["👍", guest, aside, "👍"]):
+        f, (t,) = sources(record)
+        m = SharedMemory()
+        m.store(t)
+        c = session(f, m)
+        for line in [*parts, command, command]:
             left, request = await ask(c, line)
             assert not request.get("memory_evidence") and t.answer not in left + json.dumps(request)
         assert any(seed.seed_id == t.seed_id for seed in f._seed_cache)

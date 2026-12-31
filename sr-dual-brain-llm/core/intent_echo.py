@@ -163,6 +163,10 @@ _EN_END = re.compile(
 # Skip attributive verbs inside the noun phrase so a later instruction
 # remains visible, including a request to drop a forgotten object.
 _JA_PAST = r"(?:し|っ|れ|い|られ|され|してい|てい|られてい|されてい)?た[一-鿿々ァ-ヺー]"
+_JA_RETURN_STATUS = re.compile(
+    r"[ぁ-ん一-鿿々ァ-ヺー]{1,24}(?:が|は)(?:まだ|もう|すでに|なかなか)?"
+    r"戻って(?:い(?:る|た|ます|ない|ません)|こない|きません|きてい(?:ない|ません))(?:ね|よ)?"
+)
 _JA_ACTION = re.compile(
     r"^(?P<target>.*?)(?:について|の方)?(?:には?|へ|は|を|だけ|も)?"
     r"(?:話を)?(?:、|,)?(?:そのまま)?"
@@ -343,6 +347,8 @@ def _action(clause: str, *, labels: tuple[str, ...] = ()) -> tuple[str, str] | N
         clause = clause.removeprefix("引き続き").lstrip()
     if subject := _soft_stop(clause):
         return "withdraw", subject
+    if _JA_RETURN_STATUS.fullmatch(clause):
+        return None
     match = _EN_ACTION.fullmatch(clause) or _EN_PASSIVE.fullmatch(clause)
     if match:
         target = _EN_END.split(match["target"], maxsplit=1)[0].strip(" :")
@@ -455,18 +461,26 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
             if resumed.event and parse_intent(resumed.event + "?").disposition == "neutral":
                 return RecallIntent("neutral", resumed.event, question_only=True)
             return RecallIntent("ambiguous", reported_only=True, next_question=resumed.next_turn)
+    # Capture a veto before handling uncertainty, reports and negation.
+    # Personal authority always requires the complete request below.
+    owner_text = _after_greeting(masked)
+    lead = directive_intro(owner_text)
+    if lead and not lead[0].personal:
+        previous = lead[0]
+    pause = guest_pause(previous, lead[1] if lead else text)
+    withheld = RecallIntent("ambiguous", next_question=pause)
     if _UNCERTAIN.search(text):
         if quoted or _EN_CONTROL.search(text):
-            return RecallIntent("ambiguous", next_question=guest_pause(previous, text))
+            return withheld
         factual = {m.end() for m in _FACTUAL.finditer(text)}
         if (m := _EN_TRANSITIVE.fullmatch(text)) and not _EN_DECISION.search(text):
             factual.add(m.end("modal"))
         if (m := _JA_PRODUCT.fullmatch(text)) and not _JA_SELF_OR_TASK.search(text):
             factual.add(m.end("product"))
         if any(m.end() not in factual for m in _UNCERTAIN.finditer(text)):
-            return RecallIntent("ambiguous", next_question=guest_pause(previous, text))
+            return withheld
     if not quoted and _event_statement(text):
-        if pause := guest_pause(previous, text):
+        if pause:
             return RecallIntent("ambiguous", reported_only=True, next_question=pause)
         return RecallIntent("neutral", text.rstrip("。."), source_only=True)
     # These forms have special meanings for "forget" and "stop", but
@@ -484,8 +498,6 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
     # A named continuation still belongs to the speaker who introduced
     # it. Parse the same instruction whether the lead was inline or on
     # the preceding turn. Quoted reports never introduce an owner.
-    owner_text = _after_greeting(masked)
-    lead = directive_intro(owner_text)
     if lead:
         rest = re.sub(r"[^\S\n]+", " ", lead[1].replace("\0", ". ")).strip()
         if any(_action(part, labels=protected) for part in _clauses(rest)):
@@ -507,7 +519,7 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
         role = _role(label.strip())
         if separator and label.strip() and role != "named":
             if role in labels or not description.strip() or _action(description.strip()):
-                return RecallIntent("ambiguous")
+                return withheld
             labels[role] = description.strip()
             continue
         action = _action(clause, labels=protected)
@@ -517,7 +529,7 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
             # Unknown or reported directive syntax cannot fall through as cues.
             if re.search(r"\b(?:never|not|don't|instead|no longer|withdraw\w*|cancel\w*|ignore|forget|"
                          r"disregard|retract\w*|abandon\w*|stop|drop|skip)\b|戻ら|撤回|無視|取り?消|取り?下げ|やめて", clause):
-                return RecallIntent("ambiguous")
+                return withheld
             body.append(clause)
             continue
         decision, target = action
@@ -526,7 +538,7 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
         role = _role(target)
         choices, key = (named, target) if role == "named" else (roles, role)
         if key in choices and choices[key] != decision:
-            return RecallIntent("ambiguous")
+            return withheld
         choices[key] = decision
 
     current, alternative = roles.get("current"), roles.get("alternative")
@@ -566,7 +578,7 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
         if bound := _bound_question(owner_text, previous):
             return bound
     if quoted and not roles and not named:
-        return RecallIntent("ambiguous", reported_only=True, next_question=guest_pause(previous, text))
+        return RecallIntent("ambiguous", reported_only=True, next_question=pause)
     if not content:
         return RecallIntent("ambiguous", current=current, alternative=alternative)
     background = None

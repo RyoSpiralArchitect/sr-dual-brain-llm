@@ -305,17 +305,23 @@ _REQUEST = re.compile(
     r"write|compose|draw|sketch|describe|compare|summari[sz]e|generate|list|make|give|draft|outline|find)\b|"
     r"(?:ますか|ですか|ください|でしょうか|教えて|お願い|書いて|描いて|比べて|作って|まとめて|説明して)[。.!]*$"
 )
+# A present or impending turn transfer can be elliptical. In a report
+# about the past require an explicit conversational object.
+_CHANNEL = r"the (?:phone|call|chat|floor)"
+_RECIPIENT = r"(?:お|ご)?[一-鿿々ァ-ヺー]{1,12}(?:さん)?(?:に|が|へ)"
 _HANDOVER = re.compile(
-    rf"(?:(?:he|she|they|{_NAMED}) (?:(?:will take|takes?|has taken|have taken|is taking|are taking|took)"
-    r" over(?: (?:the (?:phone|call|chat)|from me))?|(?:has|have|gets?) the floor|(?:can|will) ask)|"
-    r"(?:(?:i|we)(?:'m|'re| am| are| will)? )?(?:hand|pass)(?:ing|ed)? "
-    rf"(?:it |this |the floor |the phone )?(?:over )?to (?:him|her|them|{_NAMED}))"
-    r"(?: now| next)?[.!]?$|"
-    r"(?:次は|今度は|今から|これから)?(?:電話を)?[一-鿿々ァ-ヺー]{1,12}(?:さん)?(?:に|が|へ)(?:電話を)?"
-    r"(?:(?:代わ|替わ|かわ)(?:ります|りました|った|る)|交代(?:します|しました|する)|引き継(?:ぎます|ぎました|ぐ))"
-    r"(?:ね|よ)?[。.!]?|"
-    r"^(?:次|今度)は(?:彼女?|先方|同僚|友人|上司|先生|姉|妹|兄|弟|母|父|[一-鿿々ァ-ヺー]{1,12}さん)"
-    r"(?:の番)?です[。.!]?$"
+    rf"(?:(?:sorry|excuse me|pardon me),\s*)?(?:(?:he|she|they|{_NAMED}) (?:"
+    rf"(?:will take|takes?|is taking|are taking) over(?: (?:{_CHANNEL}|from me))?|"
+    rf"(?:has taken|have taken|took) over (?:{_CHANNEL}|from me)|"
+    r"(?:has|have|gets?) the floor|(?:can|will) ask)|"
+    r"(?:(?:i|we)(?:'m|'re| am| are| will)? )?(?:hand|pass)"
+    rf"(?:(?:ing)? (?:it |this |{_CHANNEL} )?|ed {_CHANNEL} )(?:over )?to (?:him|her|them|{_NAMED}))"
+    r"(?: now| next)?[.!]?|"
+    r"(?:(?:すみません|失礼します|ごめんなさい)[、,]?\s*)?(?:(?:次は|今度は|今から|これから)?"
+    rf"(?:(?:電話を)?{_RECIPIENT}(?:電話を)?(?:(?:代わ|替わ|かわ)(?:ります|る)|交代(?:します|する)|引き継(?:ぎます|ぐ))|"
+    rf"(?:電話を{_RECIPIENT}|{_RECIPIENT}電話を)(?:(?:代わ|替わ|かわ)(?:りました|った)|交代しました|引き継ぎました))"
+    r"(?:ね|よ)?|(?:次|今度)は(?:彼女?|先方|同僚|友人|上司|先生|姉|妹|兄|弟|母|父|[一-鿿々ァ-ヺー]{1,12}さん)"
+    r"(?:の番)?です)[。.!]?"
 )
 
 
