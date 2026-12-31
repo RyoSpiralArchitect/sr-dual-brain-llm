@@ -48,6 +48,8 @@ def read_capture(directory, panel, arm, seed, runtime, fixture, inventory, *, fi
         if type(a["refused"]) is not bool or a["refused"] is not b["refused"]:
             raise ValueError("Unpaired source coverage")
         if a["refused"]:
+            if any(set(order) != {"refused"} for order in (a, b)):
+                raise ValueError("A refused deposit cannot include observations")
             continue
         for obs in (a, b):
             if len(obs["turns"]) != len(row["gold"]):

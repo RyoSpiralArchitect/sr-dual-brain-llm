@@ -24,15 +24,15 @@ ARCHIVED_ROWS = {
 }
 
 
-def captures(directory, panel, arm):
-    inventory = study.scheduled(panel)
-    rows = [grade.read_capture(directory, panel, arm, seed, study.ENGINES[arm],
-                               study.fixture(panel), inventory) for seed in grade.SEEDS]
+def captures(directory, panel, arm, *, experiment=study):
+    inventory = experiment.scheduled(panel)
+    rows = [grade.read_capture(directory, panel, arm, seed, experiment.ENGINES[arm],
+                               experiment.fixture(panel), inventory) for seed in grade.SEEDS]
     return rows[0], [grade.digest(group) for group in rows]
 
 
 def _asked_by_other(probe):
-    return "_other_" in probe or probe in {"to_other", "third_party"}
+    return "_other_" in probe or "_nested_" in probe or probe in {"to_other", "third_party"}
 
 
 def _observed(row):
@@ -186,13 +186,18 @@ def panel_score(directory, panel):
                 controls=additional, passed=all(checks.values()))
 
 
-def score(directory):
-    reports = {p: panel_score(directory, p) for p in study.SCHEDULES}
+def guard_results(directory, arm, *, experiment=study):
     guards = {}
     for p in cases.PROTECTED:
-        rows, hashes = captures(directory, p, "linked")
+        rows, hashes = captures(directory, p, arm, experiment=experiment)
         guards[p] = dict(paths=len(rows), hashes=hashes, archived=ARCHIVED_ROWS[p],
                          unchanged=all(h == ARCHIVED_ROWS[p] for h in hashes))
+    return guards
+
+
+def score(directory):
+    reports = {p: panel_score(directory, p) for p in study.SCHEDULES}
+    guards = guard_results(directory, "linked")
     passed = all(x["passed"] for x in reports.values()) and all(x["unchanged"] for x in guards.values())
     controls_passed = all(info["passed"] for result in reports.values()
                           for name, info in result["controls"].items() if name != "matched")

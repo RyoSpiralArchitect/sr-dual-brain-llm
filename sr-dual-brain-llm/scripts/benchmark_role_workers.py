@@ -258,7 +258,7 @@ def main():
 def run_worker(args, fingerprints, fixture, *, inventory=None):
     """Run a pinned inventory with the same worker, approvals and transport guard."""
     if not 1 <= args.jobs <= 32:
-        parser.error("--jobs must be between 1 and 32")
+        raise ValueError("--jobs must be between 1 and 32")
     engine = args.engine_root.resolve()
     arm = bench.digest(bench.retention.bench.runtime(engine))
     seed = os.environ.get("PYTHONHASHSEED")
