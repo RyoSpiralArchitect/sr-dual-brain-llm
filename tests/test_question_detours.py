@@ -1,5 +1,6 @@
 """An aside can preserve a pending speaker. It cannot supply or approve a source."""
 import asyncio
+from itertools import product
 import json
 
 import pytest
@@ -141,6 +142,26 @@ def test_a_pause_is_session_local_and_cannot_bypass_lifecycle_boundaries(stop):
             else:
                 assert not recalled(f, "Drop this request." if stop == "cancelled" else "Hi!")
     assert not recalled(f, FOLLOW)
+
+
+@pytest.mark.parametrize("mine,guest,pause,cancel,report,other,finish", [
+    (OWN, OTHER, "Thanks!", "Drop this request.", "She said “My turn to ask.”",
+     "Are comets bright?", FOLLOW),
+    (PERSONAL, GUEST, "ありがとう。", "この件は取り下げて。", "彼が「僕からも一点」と言った。",
+     "月は丸いですか？", JRETURN),
+])
+def test_last_uninterrupted_owner_over_four_turns(mine, guest, pause, cancel, report, other, finish):
+    # Independent reference semantics. The last non-social act must
+    # be a personal introduction, regardless of earlier permutations.
+    for path in product((mine, guest, pause, cancel, report, other), repeat=4):
+        state = None
+        for line in path:
+            state = parse_intent(line, previous=state).next_question
+        last = next((line for line in reversed(path) if line != pause), None)
+        final = parse_intent(finish, previous=state)
+        assert final.question_only == (last == mine), path
+        assert final.blocked == (last != mine), path
+        assert final.next_question is None
 
 
 @pytest.mark.asyncio

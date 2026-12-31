@@ -101,3 +101,51 @@ def test_observation_contains_no_text_or_ids():
     session = SimpleNamespace(memory=SimpleNamespace(past_qas=[trace]), unconscious=field)
     before = worker.snapshot(session, dict(target=trace))
     assert json.dumps(before, sort_keys=True) == '{"gap": 25, "owner": "expired", "target": "present"}'
+
+
+def test_strict_read_requires_both_hashes_and_valid_per_turn_observations(tmp_path):
+    inventory = score.cases.scheduled("breaks")
+    arm, panel = "adjacent", "breaks"
+    runtime, pin = worker.ENGINES[arm], score.cases.PINS[panel]
+    raw = []
+    for scene, probe, a, b, warm, qs, gold in inventory:
+        steps = worker.worker.gold_steps(qs, gold)
+        before = dict(owner="none", gap=0, target="present", foil="present")
+        turn = [dict(planned=g[:], emerged=g[:], delivered=g[:], markers=g[:], consults=1,
+                     draft=False, leaked=False, reasons=[], before=before.copy()) for g in steps]
+        order = dict(refused=False, sixth=None, turns=turn)
+        raw.append(dict(scene=scene, probe=probe, orders=[order, deepcopy(order)], gold=steps))
+
+    def capture(seed, target):
+        envelope = dict(panel=panel, hash_seed=seed, parallel_paths=2)
+        (tmp_path / f"{panel}{arm}{seed}.json").write_text(json.dumps(
+            dict(run=envelope, runtime=runtime, fixture=pin, complete=True, blocked=0, rows=target)))
+
+    capture("0", raw)
+    capture("818", raw)
+    assert len(set(score.read(tmp_path, panel, arm)[1])) == 1
+    raw[-1]["orders"][1]["turns"][0]["before"]["owner"] = "expired"
+    capture("818", raw)
+    assert len(set(score.read(tmp_path, panel, arm)[1])) == 2
+    raw[-1]["orders"][1]["turns"][0]["before"]["owner"] = "unknown"
+    capture("818", raw)
+    with pytest.raises(ValueError, match="snapshot"):
+        score.read(tmp_path, panel, arm)
+
+
+def test_historical_pairings_remain_the_original_inventories():
+    for panel, count in zip(("corrected", "courtesy", "quote"), (128, 576, 384), strict=True):
+        histories, reference = worker.inventory(panel)
+        assert len(histories) == count and worker.worker.bench.digest(histories) == reference
+
+
+def test_reproduction_promotes_only_the_chosen_horizon():
+    from scripts import reproduce_question_detours as replay
+    tasks = replay.tasks("development")
+    assert len(tasks) == len(set(tasks)) == 16
+    assert {arm for _, arm, _ in tasks} == {score.BASE, *score.LIMITS}
+    fresh = replay.tasks("fresh", "twelve")
+    assert len(fresh) == len(set(fresh)) == 16
+    assert {arm for _, arm, _ in fresh} == {score.BASE, "twelve"}
+    assert {p for p, _, _ in fresh} == set(score.cases.TEST)
+    assert len(replay.tasks("history", "twelve")) == 6
