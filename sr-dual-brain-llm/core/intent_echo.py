@@ -6,7 +6,9 @@ import re
 
 from .memory_scope import normalize_name
 from .prefrontal_cortex import PrefrontalCortex, RECALL_OWNER_JA
-from .question_ownership import QuestionLink, directive_intro, guest_request, resolve_question, resume_question
+from .question_ownership import (
+    QuestionLink, directive_intro, guest_pause, guest_request, resolve_question, resume_question,
+)
 
 
 @dataclass(frozen=True)
@@ -424,6 +426,15 @@ def _bound_question(masked: str, previous: QuestionLink | None) -> RecallIntent 
     return RecallIntent("ambiguous", reported_only=True, next_question=frame.next_turn)
 
 
+def _after_greeting(masked: str) -> str:
+    """Skip only a complete social prefix when looking for a speaker."""
+    for boundary in reversed(list(re.finditer(r"[。.!?、,\n]+", masked[:97]))):
+        tail = masked[boundary.end():].strip()
+        if tail and PrefrontalCortex.is_social_pause(masked[:boundary.start()]):
+            return tail
+    return masked
+
+
 def parse_intent(question: str, *, previous: QuestionLink | None = None) -> RecallIntent:
     """Bind actions to local targets. Never infer an unnamed alternative by elimination."""
     if not question or len(question) > 2048 or "\0" in question:
@@ -446,15 +457,17 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
             return RecallIntent("ambiguous", reported_only=True, next_question=resumed.next_turn)
     if _UNCERTAIN.search(text):
         if quoted or _EN_CONTROL.search(text):
-            return RecallIntent("ambiguous")
+            return RecallIntent("ambiguous", next_question=guest_pause(previous, text))
         factual = {m.end() for m in _FACTUAL.finditer(text)}
         if (m := _EN_TRANSITIVE.fullmatch(text)) and not _EN_DECISION.search(text):
             factual.add(m.end("modal"))
         if (m := _JA_PRODUCT.fullmatch(text)) and not _JA_SELF_OR_TASK.search(text):
             factual.add(m.end("product"))
         if any(m.end() not in factual for m in _UNCERTAIN.finditer(text)):
-            return RecallIntent("ambiguous")
+            return RecallIntent("ambiguous", next_question=guest_pause(previous, text))
     if not quoted and _event_statement(text):
+        if pause := guest_pause(previous, text):
+            return RecallIntent("ambiguous", reported_only=True, next_question=pause)
         return RecallIntent("neutral", text.rstrip("。."), source_only=True)
     # These forms have special meanings for "forget" and "stop", but
     # remain subject to the same speaker check as any other question.
@@ -471,7 +484,8 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
     # A named continuation still belongs to the speaker who introduced
     # it. Parse the same instruction whether the lead was inline or on
     # the preceding turn. Quoted reports never introduce an owner.
-    lead = directive_intro(masked)
+    owner_text = _after_greeting(masked)
+    lead = directive_intro(owner_text)
     if lead:
         rest = re.sub(r"[^\S\n]+", " ", lead[1].replace("\0", ". ")).strip()
         if any(_action(part, labels=protected) for part in _clauses(rest)):
@@ -539,11 +553,20 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
     content = ". ".join(body)
     if current == "withdraw" or not current and (dropped or alternative == "continue"):
         return RecallIntent("withdraw", current=current, alternative=alternative, excluded=dropped)
+    if lead and not lead[0].personal:
+        # A guest can ask a plain question too. Do not let an unparsed
+        # request fall through to ordinary lexical retrieval.
+        owner, tail = lead
+        if not tail or PrefrontalCortex.is_social_pause(tail):
+            return RecallIntent("ambiguous", reported_only=True, next_question=owner)
+        request = _after_greeting(tail)
+        next_turn = guest_pause(owner, request) or guest_request(owner, request).next_turn
+        return RecallIntent("ambiguous", reported_only=True, next_question=next_turn)
     if not roles and not named and not protected and (not quoted or "\0" in masked):
-        if bound := _bound_question(masked, previous):
+        if bound := _bound_question(owner_text, previous):
             return bound
     if quoted and not roles and not named:
-        return RecallIntent("ambiguous", reported_only=True)
+        return RecallIntent("ambiguous", reported_only=True, next_question=guest_pause(previous, text))
     if not content:
         return RecallIntent("ambiguous", current=current, alternative=alternative)
     background = None

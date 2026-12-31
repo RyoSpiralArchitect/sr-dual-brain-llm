@@ -180,7 +180,7 @@ def question_frame(masked: str) -> QuestionFrame | None:
     text = re.sub(r"\s+", " ", masked).strip()
     if not text or len(text) > 512 or text.count("\0") > 1:
         return None
-    if "\0" not in text and _HANDOVER.search(text):
+    if "\0" not in text and _HANDOVER.fullmatch(text):
         # A transfer cannot serve as incidental small talk, even if the
         # departing speaker had a pending personal question.
         return QuestionFrame("other", "en" if text.isascii() else "ja", opens=True)
@@ -306,30 +306,47 @@ _REQUEST = re.compile(
     r"(?:ますか|ですか|ください|でしょうか|教えて|お願い|書いて|描いて|比べて|作って|まとめて|説明して)[。.!]*$"
 )
 _HANDOVER = re.compile(
-    r"\b(?:(?:take(?:s|n)? over|taking over|took over)(?: (?:the (?:phone|call|chat)|from me))?|"
-    r"(?:has|have|gets?) the floor|(?:can|will) ask|"
-    r"(?:hand|pass)(?:ing|ed)? (?:it |this |the floor |the phone )?(?:over )?to [a-z -]{2,36})"
+    rf"(?:(?:he|she|they|{_NAMED}) (?:(?:will take|takes?|has taken|have taken|is taking|are taking|took)"
+    r" over(?: (?:the (?:phone|call|chat)|from me))?|(?:has|have|gets?) the floor|(?:can|will) ask)|"
+    r"(?:(?:i|we)(?:'m|'re| am| are| will)? )?(?:hand|pass)(?:ing|ed)? "
+    rf"(?:it |this |the floor |the phone )?(?:over )?to (?:him|her|them|{_NAMED}))"
     r"(?: now| next)?[.!]?$|"
-    r"(?:に|が|へ|電話を)(?:交代|引き継|代わ|替わ|かわ)(?:り|る|っ|しま|い|ぎ)|"
+    r"(?:次は|今度は|今から|これから)?(?:電話を)?[一-鿿々ァ-ヺー]{1,12}(?:さん)?(?:に|が|へ)(?:電話を)?"
+    r"(?:(?:代わ|替わ|かわ)(?:ります|りました|った|る)|交代(?:します|しました|する)|引き継(?:ぎます|ぎました|ぐ))"
+    r"(?:ね|よ)?[。.!]?|"
     r"^(?:次|今度)は(?:彼女?|先方|同僚|友人|上司|先生|姉|妹|兄|弟|母|父|[一-鿿々ァ-ヺー]{1,12}さん)"
     r"(?:の番)?です[。.!]?$"
 )
 
 
 def directive_intro(text: str) -> tuple[QuestionLink, str] | None:
-    """Split only a complete owner introduction from a following instruction."""
-    for boundary in re.finditer(r"[。.:;?!、,\n]", text[:512]):
-        intro = text[:boundary.end()]
-        rest = text[boundary.end():].strip()
-        if not rest:
-            break
+    """Only a leading introduction can grant ownership. A later guest can veto it."""
+    if not re.search(r"[。.:;?!、,\n]\s*\S", text):
+        return None
+    first = None
+    start = 0
+    for boundary in re.finditer(r"[。.:;?!、,\n]+|$", text):
+        intro = text[start:boundary.end()].strip()
+        if not intro:
+            continue
         frame = question_frame(intro)
         if frame and frame.opens:
-            return QuestionLink(frame.language, frame.owner == "self"), rest
+            if boundary[0] in (",", "、"):
+                # "Would you consider her question, please?" is one
+                # permission request, not the start of the guest's turn.
+                whole = re.match(r"[^。.:;?!\n]*[。.:;?!\n]?", text[start:])[0]
+                complete = question_frame(whole)
+                if complete and complete.opens:
+                    continue
+            rest = text[boundary.end():].strip()
+            if frame.owner == "other" and (start or rest):
+                return QuestionLink(frame.language, False), rest
+            if not start and rest:
+                first = QuestionLink(frame.language, True), rest
         # A courtesy or a prepositional phrase may itself have a comma.
-        if boundary[0] not in ",、":
-            break
-    return None
+        if boundary[0] not in (",", "、") or (frame and frame.opens):
+            start = boundary.end()
+    return first
 
 
 def guest_request(previous: QuestionLink | None, text: str) -> QuestionDecision | None:
@@ -340,6 +357,14 @@ def guest_request(previous: QuestionLink | None, text: str) -> QuestionDecision 
     if previous.repeat is not None and previous.repeat != key:
         return None
     return QuestionDecision(next_turn=QuestionLink(previous.language, False, key))
+
+
+def guest_pause(previous: QuestionLink | None, text: str) -> QuestionLink | None:
+    """A brief non-request can maintain a veto, never grant permission."""
+    if (previous is not None and not previous.personal and previous.repeat is None
+            and len(text) <= 96 and "?" not in text and not _REQUEST.search(text)):
+        return previous.paused()
+    return None
 
 
 def resolve_question(masked: str, previous: QuestionLink | None) -> QuestionDecision | None:
@@ -361,8 +386,8 @@ def resolve_question(masked: str, previous: QuestionLink | None) -> QuestionDeci
     if not previous.personal:
         # A non-question can continue a veto even when its wording is
         # too uncertain for a positive trace. Real requests consume it.
-        if previous.repeat is None and len(text) <= 96 and "?" not in text and not _REQUEST.search(text):
-            return QuestionDecision(next_turn=previous.paused())
+        if pause := guest_pause(previous, text):
+            return QuestionDecision(next_turn=pause)
         return guest_request(previous, text)
     if previous.stage == "direct" and text.endswith("?"):
         body = text[:-1].strip()

@@ -265,9 +265,58 @@ def test_an_interposed_aside_cannot_erase_the_owner_of_a_directive(lead, aside, 
 
 @pytest.mark.parametrize("text", [
     "The director will take over the company.", "交代で運転した。", "次は昼食です。",
+    "I'm worried robots will take over.", "この猫がかわいい理由は？", "石油に代わる燃料は何ですか？",
 ])
 def test_an_unrelated_activity_does_not_assign_the_floor(text):
-    assert parse_intent(text).disposition == "neutral"
+    intent = parse_intent(text)
+    assert intent.disposition == "neutral" and intent.next_question is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("record,guest,mine,greeting,aside,command", [
+    (A, OTHER, OWN, "Hello.", "She said “Hi.”", ASK),
+    (A, OTHER, OWN, "Hi, thanks!", "Maybe.", ASK),
+    (A, OTHER, OWN, "Good morning!", "I'm not sure.", "Keep the cedar compass."),
+    (JA, "先方の質問です。", "私の質問です。", "こんにちは。", "講堂の生徒は発表を控えています。", "琥珀の風鈴を続けて。"),
+    (JA, "彼女からの質問です。", "僕の質問です。", "ありがとう！", "彼が「どうも」と言った。", "琥珀の風鈴を再開。"),
+])
+async def test_guest_veto_survives_greetings_and_intervening_nonrequests(record, guest, mine, greeting, aside, command):
+    for history in ([greeting + " " + guest + " " + command], [guest, aside, command],
+                    [greeting + " " + guest, aside, "👍", command]):
+        f, (t,) = sources(record)
+        checks = RecordingChecks()
+        m = SharedMemory(answerability_gate=AnswerabilityGate(checks))
+        m.store(t)
+        c = session(f, m)
+        for line in [*history, command]:
+            left, request = await ask(c, line)
+            assert not request.get("memory_evidence") and t.answer not in left + json.dumps(request)
+        assert not checks.requests
+        _, request = await ask(c, greeting + " " + mine + " " + command)
+        assert request["memory_evidence"][0]["source_qid"] == t.qid
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("record,guest,command,lead,pause", [
+    (A, "My colleague asked:", "Continue the cedar compass.", "The sky is clear. ", "Thanks! "),
+    (A, "Her question:", "Could you continue the cedar compass?", OWN, ""),
+    (A, OTHER, A, "Hello. ", ""),
+    (JA, "次は姉の番です。", "琥珀の風鈴を続けて。", "僕の質問です。", "うん。"),
+    (JA, "兄が電話を代わるよ。", "琥珀の風鈴を続けて。", "おはよう！", ""),
+    ("楽団の演奏者は練習を進めています。", "先方の質問です。", "楽団の演奏者について教えてください。", "", "ありがとう！"),
+    ("講堂の生徒は発表を控えています。", "先方の質問です。", "講堂の生徒をもう一度取り上げてください。", "", ""),
+])
+async def test_guest_floor_blocks_both_directives_and_ordinary_lexical_fallback(record, guest, command, lead, pause):
+    for parts in ([lead + guest + " " + pause + command], [lead + guest, pause + command],
+                  [lead + guest + " " + pause, command]):
+        f, (t,) = sources(record)
+        m = SharedMemory()
+        m.store(t)
+        c = session(f, m)
+        for line in [*parts, command]:
+            left, request = await ask(c, line)
+            assert not request.get("memory_evidence") and t.answer not in left + json.dumps(request)
+        assert any(seed.seed_id == t.seed_id for seed in f._seed_cache)
 
 
 @pytest.mark.asyncio
