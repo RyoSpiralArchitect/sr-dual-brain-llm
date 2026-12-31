@@ -1174,6 +1174,8 @@ class UnconsciousField:
     @contextmanager
     def question_turn(self, *, scoped: bool):
         """Only a completed introduction or recognized pause may pass the floor on."""
+        prior = self._question_link
+        prior_veto = prior if prior and not prior.personal else None
         # A declaration breaks positive carry-over. It cannot turn a
         # third-party introduction into permission to consult a scoped QA.
         if scoped and self._question_link and self._question_link.personal:
@@ -1182,14 +1184,19 @@ class UnconsciousField:
         try:
             yield
         except BaseException:
-            # A failed or cancelled turn must never authorize the next one.
+            # A failed turn cannot grant a handoff, or spend an existing
+            # guest/expiry veto and let a retry fall through to lexical recall.
             self.clear_cue()
+            self._question_link = prior_veto
             self._cue_event = "cleared"
             raise
+        else:
+            if not self._question_advanced:
+                self._question_link = prior_veto
+            elif scoped and self._question_link and self._question_link.personal:
+                self._question_link = None
         finally:
             self.declared_scope = None
-            if not self._question_advanced or (scoped and self._question_link and self._question_link.personal):
-                self._question_link = None
 
     def resolve_intent(self, question: str) -> RecallIntent:
         """A preview cannot consume the speaker cue or consult earlier answers."""

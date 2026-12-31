@@ -22,6 +22,7 @@ class QuestionFrame:
     language: str
     event: str | None = field(default=None, repr=False)
     opens: bool = False
+    body: str | None = field(default=None, repr=False)
 
 
 _EN_REPORT = re.compile(
@@ -95,7 +96,7 @@ _EN_SELF = _english(r"(?:i|we)", r"(?:my|our)", r"(?:me|us)", r"(?:mine|ours)")
 _NAMED = r"(?:(?:an?|the|my|our|your) [a-z-]{2,28}|[a-z-]{3,28})"
 _EN_OTHER = _english(rf"(?:he|she|they|you|{_NAMED})", rf"(?:his|her|their|your|{_NAMED}'s)",
                      rf"(?:him|her|them|you|{_NAMED})", rf"(?:his|hers|theirs|yours|{_NAMED}'s)")
-_SPEAKER = r"(?:私|僕|わたし|こちら|私たち|僕たち|我々)"
+_SPEAKER = r"(?:私|僕|俺|わたし|ぼく|おれ|自分|当方|こちら|私たち|僕たち|我々)"
 _JA_SELF = _japanese(_SPEAKER)
 _JA_OTHER = _japanese(rf"(?:彼女?|先方|あの人|向こう|そちら|あちら|"
                       rf"(?:{_SPEAKER}の)?(?:[一-鿿々]{{1,12}}|[ァ-ヺー]{{2,12}})(?:さん)?)")
@@ -175,12 +176,15 @@ def _relay(lead: str, *, explicit: bool) -> bool:
     return bool(_RELAY.search(lead) and (explicit or _OTHER.search(lead) and _INQUIRY.search(lead)))
 
 
+_TRANSITION = re.compile(r"^(?:(?:now|actually|well|right|so|anyway|next),|(?:あと|なお|さて|それで|ところで|では|それでは)[、,])\s*")
+
+
 def question_frame(masked: str) -> QuestionFrame | None:
     """Distinguish a lead, a lead plus a question, and a dependent question."""
     text = re.sub(r"\s+", " ", masked).strip()
     if not text or len(text) > 512 or text.count("\0") > 1:
         return None
-    if "\0" not in text and _HANDOVER.fullmatch(text):
+    if "\0" not in text and _HANDOVER.fullmatch(_TRANSITION.sub("", text, count=1)):
         # A transfer cannot serve as incidental small talk, even if the
         # departing speaker had a pending personal question.
         return QuestionFrame("other", "en" if text.isascii() else "ja", opens=True)
@@ -205,6 +209,10 @@ def question_frame(masked: str) -> QuestionFrame | None:
         if not lead:
             continue
         owner = _owner(lead, personal, third)
+        # A discourse marker can precede a complete handover, but
+        # removing it must never introduce a positive owner.
+        if not owner and third.fullmatch(_TRANSITION.sub("", lead, count=1)):
+            owner = "other"
         if not owner and dependent.fullmatch(lead):
             owner = "dependent"
         if not owner and _relay(lead, explicit=bool(match) or intro.endswith(":")):
@@ -214,7 +222,7 @@ def question_frame(masked: str) -> QuestionFrame | None:
         event = _event(match[2]) if match else None
         # A report after the lead interrupts its handoff to the next turn.
         opens = not match and "?" not in lead and owner != "dependent" and text.endswith(outside)
-        return QuestionFrame(owner, lang, event, opens=opens)
+        return QuestionFrame(owner, lang, event, opens=opens, body=match[2] if match else None)
     return None
 
 
@@ -256,21 +264,25 @@ class QuestionLink:
 
 @dataclass(frozen=True)
 class QuestionDecision:
-    # No event means withhold. No next link means close this handoff.
+    # Withhold unless an event or an independent question was identified.
+    # A repeat veto is not a new handoff.
     event: str | None = field(default=None, repr=False)
     next_turn: QuestionLink | None = None
+    ordinary: str | None = field(default=None, repr=False)
 
 
 # A reference to the pending question supplies no person and no event.
 # Recognize the whole utterance so that a second instruction cannot hide
 # behind a return marker. Commands with a named object keep their own parser.
 _EN_RETURN = re.compile(
-    r"(?:now,? )?(?:back to|returning to|about|as for|on) "
-    r"(?:that|the(?: earlier| original| previous)?) question(?:[.,:]\s*([a-z][a-z -]{0,159}\?)?)?"
+    r"(?:now,? )?(?:(?:back to|returning to|about|as for|on) "
+    r"(?:that|the(?: earlier| original| previous)?) question|"
+    rf"(?:{_ONE}|the) question from (?:earlier|before|yesterday|today|above))"
+    r"(?:[.,:]\s*([a-z][a-z -]{0,159}\?)?)?"
 )
 _JA_RETURN = re.compile(
-    r"(?:では[、,]?)?(?:(?:さっき|先ほど|先程|先|前)の|あの)(?:質問|問い)"
-    r"(?:に戻(?:ると|って|ります)|なんだけど|ですが|だけど|について)"
+    r"(?:では[、,]?)?(?:(?:さっき|先ほど|先程|先|前|前回|以前|昨日)の|あの)(?:質問|問い)"
+    r"(?:に戻(?:ると|って|ります)|なんだけど|ですが|だけど|について|です)"
     r"(?:[、,。.:]\s*([ぁ-ん一-鿿々ァ-ヺー]{1,64}\?)?)?"
 )
 
@@ -286,7 +298,7 @@ def resume_question(text: str, previous: QuestionLink | None) -> QuestionDecisio
         return QuestionDecision(next_turn=previous.paused() if previous else None)
     if previous and previous.permits_reference and previous.language == lang:
         return QuestionDecision(_event(tail[:-1]))
-    return QuestionDecision()
+    return guest_request(previous, tail) or QuestionDecision()
 
 
 # No topic vocabulary is required. A declarative shape alone is too
@@ -305,6 +317,7 @@ _REQUEST = re.compile(
     r"write|compose|draw|sketch|describe|compare|summari[sz]e|generate|list|make|give|draft|outline|find)\b|"
     r"(?:ますか|ですか|ください|でしょうか|教えて|お願い|書いて|描いて|比べて|作って|まとめて|説明して)[。.!]*$"
 )
+_OBJECT_REQUEST = re.compile(r"を[一-鿿々]{1,6}[ぁ-ん]{0,5}[てで][。.!]*$")
 # A present or impending turn transfer can be elliptical. In a report
 # about the past require an explicit conversational object.
 _CHANNEL = r"the (?:phone|call|chat|floor)"
@@ -369,8 +382,27 @@ def guest_pause(previous: QuestionLink | None, text: str) -> QuestionLink | None
     """A brief non-request can maintain a veto, never grant permission."""
     if (previous is not None and not previous.personal and previous.repeat is None
             and len(text) <= 96 and "?" not in text and not _REQUEST.search(text)):
+        # A stale handoff still vetoes the first request. A new task
+        # with an object and an imperative should spend that veto.
+        if previous.personal is None and _OBJECT_REQUEST.search(text):
+            return None
         return previous.paused()
     return None
+
+
+_WH = re.compile(
+    r"(?:why|how|where|when|what|which) [a-z][a-z' -]{1,154}|"
+    r"[ぁ-ん一-鿿々ァ-ヺー]{0,48}(?:どうして|なぜ|どんな|どのように|どこ|いつ|何)[ぁ-ん一-鿿々ァ-ヺー]{1,32}"
+)
+
+
+def _personal_question(body: str | None, event: str | None) -> QuestionDecision:
+    # A complete ordinary question outside the event grammar gets only
+    # its own content. The introduction cannot supply matching words.
+    if (not event and body and _WH.fullmatch(body)
+            and not (_RELAY.search(body) or _OTHER.search(body) or _MENTION.search(body))):
+        return QuestionDecision(ordinary=body)
+    return QuestionDecision(event)
 
 
 def resolve_question(masked: str, previous: QuestionLink | None) -> QuestionDecision | None:
@@ -381,10 +413,15 @@ def resolve_question(masked: str, previous: QuestionLink | None) -> QuestionDeci
         if frame.opens:
             return QuestionDecision(next_turn=QuestionLink(frame.language, frame.owner == "self"))
         if frame.owner == "self":
-            return QuestionDecision(frame.event)
+            return _personal_question(frame.body if "\0" not in text else None, frame.event)
         if (frame.owner == "dependent" and previous and previous.permits_reference
                 and previous.language == frame.language and "\0" not in text):
             return QuestionDecision(frame.event)
+        if frame.body:
+            owner = QuestionLink(frame.language, False) if frame.owner == "other" else previous
+            # The repeat may omit the introductory clause. Retain only
+            # its veto key, including for a non-event question.
+            return guest_request(owner, frame.body) or QuestionDecision()
         return QuestionDecision()
 
     if previous is None or "\0" in text:
@@ -399,6 +436,6 @@ def resolve_question(masked: str, previous: QuestionLink | None) -> QuestionDeci
         body = text[:-1].strip()
         language = "en" if body.isascii() else "ja"
         if previous.language == language:
-            return QuestionDecision(_event(body))
+            return _personal_question(body, _event(body))
         return QuestionDecision()
     return None

@@ -1,4 +1,5 @@
 """Controller boundaries outside the pre-seeded bilingual experiments."""
+import asyncio
 import json
 from dataclasses import replace
 
@@ -8,6 +9,7 @@ from core.memory_answerability import AnswerabilityGate
 from core.memory_retrieval import QuestionSemanticIndex
 from core.memory_scope import ScopeCue
 from core.prefrontal_cortex import PrefrontalCortex
+from core.question_ownership import MAX_PAUSE_TURNS
 from core.shared_memory import MemoryTrace, SharedMemory
 from core.unconscious_field import UnconsciousField
 from test_dual_brain import (
@@ -15,7 +17,7 @@ from test_dual_brain import (
     InstantDirectorModel,
     make_stage_controller,
 )
-from test_intent_echo import JA, A, Left, observe, sources
+from test_intent_echo import JA, A, Left, observe, process, sources
 from test_memory_answerability import RecordingChecks
 from test_memory_retrieval import SemanticBackend
 from test_question_handoff import OTHER, OWN
@@ -394,6 +396,91 @@ async def test_guest_factual_repeat_cannot_bypass_an_early_exit(guest, text):
             assert source.answer not in left + json.dumps(request)
             assert not request.get("memory_evidence")
         assert any(seed.seed_id == source.seed_id for seed in f._seed_cache)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("guest,text,aside", [
+    (OTHER, "Why is my container not starting?", "Thanks!"),
+    ("A question from the pilot.", "What happened to the cedar compass?", "Good morning!"),
+    ("先方の質問です。", "サーバーを止める方法は？", "ありがとう！"),
+])
+async def test_guest_repeat_ignores_only_complete_social_surroundings(guest, text, aside):
+    for parts in ([guest, aside + " " + text], [guest, text + " 👍"],
+                  [guest + " " + text + " 👍"], [guest, aside + " " + text + " 👍"]):
+        f, (source,) = sources(text)
+        m = SharedMemory()
+        m.store(source)
+        c = session(f, m)
+        for line in [*parts, text, text + " 👍", text]:
+            left, request = await ask(c, line)
+            assert source.answer not in left + json.dumps(request)
+            assert not request.get("memory_evidence")
+        assert any(seed.seed_id == source.seed_id for seed in f._seed_cache)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("source,guest,question,aside", [
+    (EVENT, OTHER, X, "Thanks!"),
+    (J, "彼女からも一点。", Z, "ありがとう。"),
+])
+@pytest.mark.parametrize("expired", [False, True])
+@pytest.mark.parametrize("pause", [False, True])
+async def test_cancelled_turn_preserves_only_the_preexisting_veto(source, guest, question, aside, expired, pause):
+    f, (t,) = sources(source)
+    f._seed_cache[0].intensity = 0.6
+    checks = RecordingChecks()
+    m = SharedMemory(answerability_gate=AnswerabilityGate(checks))
+    m.store(t)
+    await process(f, m, guest)
+    if expired:
+        for _ in range(MAX_PAUSE_TURNS + 1):
+            observe(f, aside)
+    before = f._question_link
+    assert before and before.personal is (None if expired else False)
+
+    def cancel():
+        raise asyncio.CancelledError
+
+    with pytest.raises(asyncio.CancelledError):
+        await process(f, m, aside if pause else question, change=cancel)
+    assert m.echo_restriction is None and f._question_link == before
+    for _ in range(2):
+        _, _, left, request = await process(f, m, question)
+        assert not request.get("memory_evidence") and t.answer not in left + json.dumps(request)
+    assert not checks.requests
+    assert any(seed.seed_id == t.seed_id for seed in f._seed_cache)
+
+
+@pytest.mark.parametrize("scoped", [False, True])
+@pytest.mark.parametrize("failure", [False, True])
+def test_guest_veto_is_transactional_even_after_the_field_has_advanced(scoped, failure):
+    f, _ = sources(EVENT)
+    observe(f, OTHER)
+    prior = f._question_link
+    if failure:
+        with pytest.raises(TimeoutError):
+            with f.question_turn(scoped=scoped):
+                observe(f, OWN)
+                raise TimeoutError
+    else:
+        with f.question_turn(scoped=scoped):
+            pass
+    assert f._question_link == prior and not f.plan_intent(X).selected
+    assert not observe(f, X).emergent_ideas
+    repeated = f._question_link
+    assert repeated.repeat is not None
+    with pytest.raises(RuntimeError):
+        with f.question_turn(scoped=scoped):
+            observe(f, "How are clouds formed?")
+            raise RuntimeError
+    assert f._question_link == repeated and not f.plan_intent(X).selected
+    assert observe(f, OWN + " " + X).emergent_ideas
+
+
+@pytest.mark.parametrize("command", ["Thanks! Forget it?", "Thanks! Drop the cedar compass.",
+                                     "ありがとう！前の依頼を取り下げて。"])
+def test_a_social_prefix_cannot_override_a_withdrawal(command):
+    assert parse_intent(command, previous=parse_intent(OTHER).next_question).disposition == "withdraw"
 
 
 @pytest.mark.asyncio

@@ -202,4 +202,10 @@ def test_a_comment_at_every_position_in_the_window_never_resets_the_clock():
                     decision = parse_intent(question, previous=link)
                     assert decision.question_only == can_use
                     assert decision.blocked != can_use
-                    assert decision.next_question is None
+                    if link and not link.personal and link.repeat is None:
+                        spent = decision.next_question
+                        assert spent and spent.personal is False and spent.repeat is not None
+                        assert parse_intent(X, previous=spent).blocked
+                        assert parse_intent("Are comets bright?", previous=spent).next_question is None
+                    else:
+                        assert decision.next_question is None

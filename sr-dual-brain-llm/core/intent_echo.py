@@ -429,6 +429,8 @@ def _bound_question(masked: str, previous: QuestionLink | None) -> RecallIntent 
         return None
     if frame.event is not None:
         return RecallIntent("neutral", frame.event, question_only=True)
+    if frame.ordinary:
+        return RecallIntent("neutral", frame.ordinary)
     return RecallIntent("ambiguous", reported_only=True, next_question=frame.next_turn)
 
 
@@ -441,16 +443,28 @@ def _after_greeting(masked: str) -> str:
     return masked
 
 
+def _guest_request_body(text: str) -> str:
+    """A complete social aside around a question need not be repeated verbatim."""
+    text = _after_greeting(text)
+    start = max(0, len(text) - 97)
+    for boundary in re.finditer(r"\?", text[start:]):
+        end = start + boundary.end()
+        if PrefrontalCortex.is_social_pause(text[end:].strip()):
+            return text[:end]
+    return text
+
+
 def _guest_turn(owner: QuestionLink, tail: str, labels: tuple[str, ...]) -> RecallIntent:
     """Keep control of an inline request with its guest, even on a parser early exit."""
     if not tail or PrefrontalCortex.is_social_pause(tail):
         return RecallIntent("ambiguous", reported_only=True, next_question=owner)
-    request = _after_greeting(tail)
+    request = _guest_request_body(tail)
     text = re.sub(r"[^\S\n]+", " ", request.replace("\0", ". ")).strip()
     # Use the same key as the split-turn directive path. A report or a
     # greeting can surround an imperative but cannot take ownership of it.
     commands = [(part, act) for part in _clauses(text) if (act := _action(part, labels=labels))]
-    if commands and all(act[0] == "withdraw" for _, act in commands) and not _JA_STOP_METHOD.fullmatch(text):
+    factual = (_JA_STOP_METHOD.fullmatch(text) or _JA_REMINDER.fullmatch(text)) and not _JA_SELF_OR_TASK.search(text)
+    if commands and all(act[0] == "withdraw" for _, act in commands) and not factual:
         return RecallIntent("withdraw")
     if len(commands) == 1:
         part, (decision, target) = commands[0]
@@ -470,6 +484,19 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
     if outside is None:
         return RecallIntent("ambiguous")
     masked, quoted, protected = outside
+    if previous and not previous.personal and not quoted:
+        # Use the same repeat identity as an inline handoff. A shorter
+        # reading may only veto, never grant permission or ignore a stop.
+        bare = _guest_request_body(masked)
+        if bare != masked:
+            veto = _parse_visible(bare, False, (), previous)
+            if veto.blocked and veto.next_question and veto.next_question.repeat is not None:
+                return veto
+    return _parse_visible(masked, quoted, protected, previous)
+
+
+def _parse_visible(masked: str, quoted: bool, protected: tuple[str, ...],
+                   previous: QuestionLink | None) -> RecallIntent:
     text = re.sub(r"[^\S\n]+", " ", masked.replace("\0", ". ")).strip()
     if not text:
         return RecallIntent("ambiguous")

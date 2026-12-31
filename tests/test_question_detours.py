@@ -161,7 +161,14 @@ def test_last_uninterrupted_owner_over_four_turns(mine, guest, pause, cancel, re
         final = parse_intent(finish, previous=state)
         assert final.question_only == (last == mine), path
         assert final.blocked == (last != mine), path
-        assert final.next_question is None
+        if state and not state.personal and state.repeat is None:
+            # The handoff has ended. Only the bare repeat must still be vetoed.
+            spent = final.next_question
+            assert spent and spent.personal is False and spent.repeat is not None, path
+            assert parse_intent(X if finish == FOLLOW else Z, previous=spent).blocked, path
+            assert parse_intent(other, previous=spent).next_question is None, path
+        else:
+            assert final.next_question is None, path
 
 
 @pytest.mark.asyncio

@@ -1,0 +1,138 @@
+"""A change in how a guest frames a question must not turn its repeat into permission."""
+import json
+
+import pytest
+
+from core.intent_echo import parse_intent
+from core.memory_answerability import AnswerabilityGate
+from core.shared_memory import SharedMemory
+from test_echo_turn_boundaries import ask, session
+from test_intent_echo import A, JA, observe, sources
+from test_memory_answerability import RecordingChecks
+from test_question_handoff import OTHER, OWN
+from test_question_ownership import A as EVENT
+from test_question_ownership import J, X, Z
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("record,lead,first,bare", [
+    (EVENT, OTHER, "Here it is: " + X, X),
+    (J, "相手からも一つ。", "その質問です。" + Z, Z),
+    (EVENT, OTHER, "Back to the earlier question: " + X, X),
+    (J, "相手からも一つ。", "さっきの問いに戻ると、" + Z, Z),
+    (EVENT, "", "She is reading this on my behalf. " + X, X),
+    (J, "", "彼がこう聞いています。" + Z, Z),
+    (JA, "", "彼女が質問しています。琥珀の風鈴はどんな音だった？", "琥珀の風鈴はどんな音だった？"),
+    (JA, "", "先方の質問です。琥珀の風鈴を忘れました。もう一度教えてください。",
+     "琥珀の風鈴を忘れました。もう一度教えてください。"),
+    (A, OTHER, "Thanks! Continue this request. " + A, "Continue this request. " + A),
+    (JA, "先方の質問です。", "ありがとう！この依頼を続けて。" + JA, "この依頼を続けて。" + JA),
+])
+async def test_guest_request_then_bare_repeat_never_prepares_or_delivers(record, lead, first, bare):
+    f, (t,) = sources(record)
+    checks = RecordingChecks()
+    m = SharedMemory(answerability_gate=AnswerabilityGate(checks))
+    m.store(t)
+    c = session(f, m)
+    for line in filter(None, [lead, first, bare, first, bare]):
+        left, request = await ask(c, line)
+        assert not request.get("memory_evidence") and t.answer not in left + json.dumps(request)
+        assert not checks.requests
+        assert any(seed.seed_id == t.seed_id for seed in f._seed_cache)
+    # A fresh explicit owner can still request the original.
+    mine = OWN if record.isascii() else "私の質問です。"
+    command = {A: "Continue the cedar compass.", JA: "琥珀の風鈴を続けて。", EVENT: X, J: Z}[record]
+    _, right = await ask(c, mine + " " + command)
+    assert right["memory_evidence"][0]["source_qid"] == t.qid
+
+
+@pytest.mark.parametrize("lead,command,source", [
+    ("Now, it's her turn.", "Could you continue the cedar compass?", A),
+    ("Actually, my sister will take over.", "Could you continue the cedar compass?", A),
+    ("Well, the tutor has the floor.", "Continue the cedar compass.", A),
+    ("あと、姉が代わります。", "琥珀の風鈴を続けて。", JA),
+    ("なお、次は姉の番です。", "琥珀の風鈴を続けて。", JA),
+    ("さて、同僚に電話を代わります。", "琥珀の風鈴を続けて。", JA),
+])
+@pytest.mark.parametrize("inline", [False, True])
+def test_discourse_marker_cannot_hide_a_complete_guest_handover(lead, command, source, inline):
+    f, (t,) = sources(source)
+    parts = [lead + " " + command] if inline else [lead, command]
+    for line in [*parts, command, command]:
+        assert not observe(f, line).emergent_ideas
+        assert any(seed.seed_id == t.seed_id for seed in f._seed_cache)
+
+
+@pytest.mark.parametrize("text", [
+    "Actually, the robots will take over the mill.",
+    "Now, my sister took over the farm.",
+    "Well, the tutor has the floor plans.",
+    "なお、監督が交代した。", "あと、猫がかわいい。", "さて、こちらが担当した。",
+])
+def test_discourse_marker_alone_cannot_decide_the_speaker(text):
+    assert not parse_intent(text).next_question
+
+
+@pytest.mark.parametrize("record,question,own,guest", [
+    (A, "Why does the cedar compass point east?", "I have a question.", "She has a question."),
+    (JA, "あの琥珀の風鈴はどんな音だった？", "私からも一点。", "姉からも一点。"),
+    (J, Z, "俺からの質問です。", "俺の姉からの質問です。"),
+    (J, Z, "自分からも一点。", "先方からも一点。"),
+    (J, Z, "当方の質問です。", "先方の質問です。"),
+])
+def test_direct_wh_questions_retain_their_ordinary_route_without_authorizing_a_guest(record, question, own, guest):
+    f, (t,) = sources(record)
+    assert [i.seed_id for i in observe(f.fork(), question).emergent_ideas] == [t.seed_id]
+    for intro, mine in [(own, True), (guest, False)]:
+        for path in ([intro, question], [intro + " " + question]):
+            branch = f.fork()
+            for line in path[:-1]:
+                assert not observe(branch, line).emergent_ideas
+            assert [i.seed_id for i in observe(branch, path[-1]).emergent_ideas] == [t.seed_id] * mine
+            assert not observe(branch, question).emergent_ideas
+
+
+@pytest.mark.parametrize("text", [
+    "Why did she ask about the cedar compass?", "What did her message say about the cedar compass?",
+    "Why the cedar compass? Actually, forget it.", "Why the cedar compass? The cedar compass?",
+    "Where is the cedar compass, she asked?", "Which one of these, the cedar compass?",
+    "彼女は琥珀の風鈴をなぜ探したの？", "先方は琥珀の風鈴をどうしたの？",
+])
+def test_ordinary_fallback_never_licenses_a_report_or_an_unsplit_mixed_turn(text):
+    f, _ = sources(A if text.isascii() else JA)
+    observe(f, OWN if text.isascii() else "私からも一点。")
+    assert not observe(f, text).emergent_ideas
+
+
+@pytest.mark.parametrize("ref,personal,guest,question,record", [
+    ("One more question from earlier.", OWN, OTHER, X, EVENT),
+    ("A question from yesterday.", OWN, OTHER, X, EVENT),
+    ("先程の質問です。", "私の質問です。", "先方の質問です。", Z, J),
+    ("前回の質問です。", "私の質問です。", "先方の質問です。", Z, J),
+])
+def test_a_time_reference_can_age_an_existing_owner_but_never_install_one(ref, personal, guest, question, record):
+    assert parse_intent(ref).next_question is None
+    for lead, mine in ((personal, True), (guest, False)):
+        f, (t,) = sources(record)
+        for q in (lead, ref):
+            assert not observe(f, q).emergent_ideas
+        assert f._question_link.personal is mine and f._question_link.gap == 1
+        assert [i.seed_id for i in observe(f, question).emergent_ideas] == [t.seed_id] * mine
+        assert not observe(f, question).emergent_ideas
+
+
+@pytest.mark.parametrize("first,second", [
+    ("琥珀の風鈴を飾って。", "真鍮のランプを磨いて。"),
+    ("新しい案を考えて。", "別の絵を描いて。"),
+])
+def test_genuine_requests_spend_a_stale_guest_veto_even_without_a_question_mark(first, second):
+    link = parse_intent("先方の質問です。").next_question
+    for _ in range(16):
+        link = parse_intent("ありがとう！", previous=link).next_question
+    assert link and link.personal is None
+    for line in (first, first):
+        result = parse_intent(line, previous=link)
+        assert result.blocked
+        link = result.next_question
+        assert link and link.repeat is not None
+    assert not parse_intent(second, previous=link).blocked
