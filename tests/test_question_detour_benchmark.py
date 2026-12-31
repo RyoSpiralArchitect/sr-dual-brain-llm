@@ -22,7 +22,7 @@ def paired(gap=1):
 
 def test_pinned_owner_swaps_share_every_aside_and_both_source_conditions():
     inventory = {panel: score.cases.scheduled(panel) for panel in score.cases.PINS}
-    assert [len(rows) for rows in inventory.values()] == [384, 112, 1920, 1920, 192, 448]
+    assert [len(rows) for rows in inventory.values()] == [384, 112, 1920, 1920, 192, 448, 288, 240, 96]
     distance = inventory["distance"]
     assert {r[2] for r in distance}.isdisjoint({r[2] for r in inventory["trial"]})
     intros = {}

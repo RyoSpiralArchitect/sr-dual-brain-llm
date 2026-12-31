@@ -10,13 +10,17 @@ import dialogue_flow_cases as prior
 
 DATA = prior.DATA.with_name("unconscious_question_detours.json")
 SOURCE = "5d9461cd082a92f4f0497262dc51d57ca461db87b3a12bccd6b7017082dd3cdf"
+SMALLTALK = "7e4e1e4cf512e805dcd208469346e79945d8800a60aab5d98c633b0a467cd058"
+EXTRA = ("composed", "ambient", "interrupt")
+CHAT_GAPS = (0, 1, 3, 6, 12, 13)
 TRIAL = (0, 1, 4, 5, 12, 13, 24, 25)
 FRESH = (0, 1, 2, 4, 8, 12, 16, 24, 25, 32)
 RESTATED = (24, 25, 32)
 FIT = ("trial", "breaks")
 TEST = ("distance", "sparse", "restated", "boundaries")
-PAIRED = ("trial", "distance", "sparse")
-LENGTHS = dict(trial=TRIAL, distance=FRESH, sparse=FRESH, restated=RESTATED)
+PAIRED = ("trial", "distance", "sparse", "composed", "ambient")
+LENGTHS = dict(trial=TRIAL, distance=FRESH, sparse=FRESH, restated=RESTATED,
+               composed=CHAT_GAPS, ambient=CHAT_GAPS[1:])
 PINS = {
     "trial": "6ff58d73a0fa3bb802072cfa887a7bc6c3b22d6eb26d70d26b13f93656e9e1cd",
     "breaks": "88e1a235e1222ffed20c2ed33b52ceb04466e63576ba4bc903eadae5797f454f",
@@ -24,6 +28,9 @@ PINS = {
     "sparse": "bd1d9adc21e4815602438c4c4c6db26a52d977688657911128e700e305bfddec",
     "restated": "ba3a852092d77b2fac99eb1df221fe97b79573f6afb5706a07b57e552984340b",
     "boundaries": "8b2ef989a2862efef3963b942208290de71a30126148da8e402f21fdc5288a68",
+    "composed": "3c3a3f6b4ba5f095c91c2feedd75a7e176710450fadfc88e2f2b4c76a5c5fa27",
+    "ambient": "087ec2d8a9f3acc084befda6e960e0c4b80f35eb0f6e6b6850baabb1af0f8844",
+    "interrupt": "33b5b20b2712805c1a52c6ceac09ca7061a87ef0f8df6564111668e222fc2487",
 }
 
 
@@ -83,6 +90,44 @@ def _histories(panel):
                     yield case(f"{gap}_{kind}_other", (guest, *aside[:gap], q))
 
 
+def _smalltalk(panel):
+    data = prior.read_pinned(DATA.with_name("unconscious_question_smalltalk.json"), SMALLTALK)
+    framing = prior.read_pinned(prior.DATA, prior.SHA256)["framing"]
+    original = prior.read_pinned(DATA, SOURCE)
+    rows = list(prior.expand(data["scenes"], framing, 19))
+    turns = {(s, p): qs for s, p, a, b, warm, qs, gold in rows}
+    for s, p, a, b, warm, _, _ in rows:
+        lang, i = s[:2], int(s[-2:]) - 1
+        side, expected = ("a", "target") if i % 2 == 0 else ("b", "foil")
+        if p != "bare_self_" + side:
+            continue
+        own, bare = turns[s, p]
+        guest, _ = turns[s, "bare_other_" + side]
+        bridge = turns[s, "split_self_" + side][1]
+        resume = original["resumption"][lang][i] + bare
+        deck = data["composed"][lang]
+        off = 3 * i
+        chat = deck[off:] + deck[:off]
+        if panel == "ambient":
+            chat[0] = data[panel][lang][i]
+
+        def case(probe, history, answer=False):
+            return s, probe + "_" + side, a, b, warm, history, {len(history): expected} if answer else {}
+
+        if panel == "interrupt":
+            for k, stop in enumerate(data["breaks"][lang]):
+                yield case(f"break{k}", (own, chat[0], stop, chat[1], bridge))
+            yield case("takeover", (guest, chat[0], own, chat[1], resume), True)
+            yield case("forward", (own, chat[0], guest, chat[1], bare))
+            yield case("new", (guest, chat[0], framing[lang]["gap"], bare), True)
+            yield case("independent", (guest, chat[0], framing[lang]["gap"], own, bare), True)
+            continue
+        for n in LENGTHS[panel]:
+            for kind, q in (("bare", bare), ("bridge", bridge), ("resume", resume)):
+                yield case(f"{n}_{kind}_self", (own, *chat[:n], q), True)
+                yield case(f"{n}_{kind}_other", (guest, *chat[:n], q))
+
+
 def pairs(rows):
     for mine, guest in zip(rows[::2], rows[1::2], strict=True):
         if (mine[0] != guest[0] or mine[1].replace("_self_", "_other_") != guest[1]
@@ -94,7 +139,7 @@ def pairs(rows):
 
 
 def scheduled(panel):
-    rows = list(_histories(panel))
+    rows = list(_smalltalk(panel) if panel in EXTRA else _histories(panel))
     if (len({r[2:6] for r in rows}) != len(rows)
             or Counter(r[0][:2] for r in rows) != {"ja": len(rows)//2, "en": len(rows)//2}
             or prior.worker.bench.digest(rows) != PINS[panel]):

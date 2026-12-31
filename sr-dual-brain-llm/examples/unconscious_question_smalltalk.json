@@ -1,0 +1,132 @@
+{
+  "scenes": {
+    "en": [
+      [
+        "gardener",
+        "florist",
+        "visit",
+        "One more question on my mind.",
+        "One more question on his mind."
+      ],
+      [
+        "bowler",
+        "umpire",
+        "call",
+        "Please take our next question.",
+        "Please take the captain’s next question."
+      ],
+      [
+        "chemist",
+        "geologist",
+        "meet",
+        "What I want to confirm is this.",
+        "What the pupil wants to confirm is this."
+      ],
+      [
+        "bassist",
+        "soloist",
+        "follow",
+        "Now it’s my turn.",
+        "Now it’s their turn."
+      ]
+    ],
+    "ja": [
+      [
+        "船員",
+        "漁師",
+        "訪問",
+        "私の方からもう一点。",
+        "先方の方からもう一点。"
+      ],
+      [
+        "大工",
+        "庭師",
+        "招待",
+        "僕にもひとつ確かめたいことがあります。",
+        "彼女にもひとつ確かめたいことがあります。"
+      ],
+      [
+        "作曲家",
+        "演奏家",
+        "紹介",
+        "それでは、僕からもうひとつ。",
+        "それでは、友人からもうひとつ。"
+      ],
+      [
+        "職人",
+        "学者",
+        "案内",
+        "私たちが聞きたいのはこちらです。",
+        "相手が聞きたいのはこちらです。"
+      ]
+    ]
+  },
+  "composed": {
+    "en": [
+      "Hey there! 👋",
+      "👍 Thanks a lot!",
+      "Okay, give me a minute.",
+      "It's sunny here. Lovely weather!",
+      "How are you? 😊",
+      "Pretty good, thanks!",
+      "One sec — I'll make some tea.",
+      "☕ That’s better.",
+      "Oh, thanks! 🙏",
+      "By the way, it's windy today.",
+      "Wait a moment. I'll get my water.",
+      "I’m back. Hello!",
+      "Got it! 😄"
+    ],
+    "ja": [
+      "こんにちは〜！👋",
+      "🙏どうもありがとう！",
+      "うん、少し待ってね。",
+      "今日は晴れだよ。いい天気ですね！",
+      "調子はどう？😊",
+      "ぼちぼちだよ、ありがと。",
+      "ちょっと待って、お茶をいれてきます。",
+      "☕ふぅ。",
+      "あ、ありがとう！✨",
+      "ちなみに、今日は暖かいね。",
+      "一瞬待って。お水を取ってくるよ。",
+      "戻りました。どうもです！",
+      "わかったよ〜🐈‍⬛"
+    ]
+  },
+  "ambient": {
+    "en": [
+      "The doorbell just rang.",
+      "A sparrow landed on my windowsill.",
+      "My kettle is whistling.",
+      "The tram is rattling past."
+    ],
+    "ja": [
+      "玄関のチャイムが鳴った。",
+      "窓辺にスズメが来たよ。",
+      "お湯が沸いたみたい。",
+      "路面電車が通り過ぎてる。"
+    ]
+  },
+  "breaks": {
+    "en": [
+      "Thanks, but forget it.",
+      "Hi! Let’s change the subject. 🙏",
+      "Sorry, I haven’t decided.",
+      "She said “One minute.”",
+      "How’s your day going? Drop the request.",
+      "Back now! Another topic, please.",
+      "👍 What time is it?",
+      "Okay, read her question instead."
+    ],
+    "ja": [
+      "ありがとう、やっぱり撤回して。",
+      "どうも！話題を変えよう。🙏",
+      "ごめん、まだ決められない。",
+      "彼は「ちょっと待って」と言った。",
+      "元気？この件は取り下げて。",
+      "ただいま！別の話にしよう。",
+      "👍 今何時？",
+      "うん、代わりに彼の質問を読んで。"
+    ]
+  }
+}
