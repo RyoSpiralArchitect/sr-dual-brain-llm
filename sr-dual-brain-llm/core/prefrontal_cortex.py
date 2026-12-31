@@ -25,7 +25,7 @@ import re
 import json
 from collections import deque
 from dataclasses import dataclass, field
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from .hippocampal_roles import (
     bound_collision, different_partners, named_adjective, names_noun, opposed_uses, relation,
@@ -828,13 +828,14 @@ class PrefrontalCortex:
             a = a[: self.working_memory_max_chars] + "..."
         self._working_memory.append(WorkingMemoryTrace(question=q, answer=a, qid=qid, truncated=truncated))
 
-    def working_memory_context(self, *, turns: int = 2) -> str:
+    def working_memory_context(self, *, turns: int = 2,
+                               allowed: Callable[[WorkingMemoryTrace], bool] | None = None) -> str:
         if not self._working_memory:
             return ""
         turns = max(1, min(int(turns), len(self._working_memory)))
         parts: List[str] = []
         for trace in list(self._working_memory)[-turns:]:
-            if trace.truncated:
+            if trace.truncated or (allowed is not None and not allowed(trace)):
                 # A prefix can retain a rule while losing its exception. Keep
                 # bounded bookkeeping, but never deliver that prefix as recall.
                 continue

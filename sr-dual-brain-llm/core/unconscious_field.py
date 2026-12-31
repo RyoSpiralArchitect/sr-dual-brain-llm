@@ -57,7 +57,7 @@ from typing import Any, Deque, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from .associative_echo import CUE_THRESHOLD, IntentPlan, SharedCues, WeakCue, screen_intent, shared_cues
 from .intent_echo import RecallIntent, parse_intent
-from .memory_scope import normalize_name
+from .memory_scope import ScopeCue, normalize_name
 from .question_ownership import QuestionLink
 from .selective_echo import HarvestCandidate, admit_echo
 from .schema import (
@@ -1101,6 +1101,7 @@ class UnconsciousField:
         self._consumed_cues: tuple[SharedCues, ...] = ()
         self.semantic_index = semantic_index
         self.recall_scope_resolver = None
+        self.declared_scope: ScopeCue | None = None
         self.recall_query = None
         self.recall_evidence_allowlist = None
         self._question_embedder = HashEmbedder(dim=self.config.dim, seed=self.config.seed)
@@ -1181,9 +1182,11 @@ class UnconsciousField:
             yield
         except BaseException:
             # A failed or cancelled turn must never authorize the next one.
-            self._question_link = None
+            self.clear_cue()
+            self._cue_event = "cleared"
             raise
         finally:
+            self.declared_scope = None
             if not self._question_advanced or (scoped and self._question_link and self._question_link.personal):
                 self._question_link = None
 
@@ -1194,7 +1197,8 @@ class UnconsciousField:
     def plan_intent(self, question: str, intent: RecallIntent | None = None) -> IntentPlan:
         """Preview admission without advancing incubation or spending a cue."""
         plan = screen_intent(intent or self.resolve_intent(question), self.recall_query or question,
-                             self._seed_cache, self.recall_scope_resolver, self._weak_cue, self._consumed_cues)
+                             self._seed_cache, self.recall_scope_resolver, self._weak_cue, self._consumed_cues,
+                             declared_scope=self.declared_scope)
         if plan.selected:
             seed = self._seed_cache[plan.vetoes.index(None)]
             if not seed.incubated or not seed.salient:
@@ -1211,8 +1215,7 @@ class UnconsciousField:
         self._echo_partial = plan.related and not plan.incidental_overlap
         # A failed support check must not turn a bound follow-up into a
         # substitute record that could answer its own repetition.
-        self._prevent_redeposit = (intent.blocked or intent.question_only
-                                    or plan.compact_question and plan.selected is not None)
+        self._prevent_redeposit = intent.blocked or intent.question_only or plan.selected is not None
         self._cue_peak = current.strength if current else plan.peak
         if intent.disposition == "withdraw":
             self._cue_event = "withdrawn"
@@ -1286,6 +1289,12 @@ class UnconsciousField:
             ))
         if self.selective_echo:
             admit_echo(question, candidates, self.recall_scope_resolver)
+            # A skipped or unsupported return should not become a competing
+            # duplicate of the still-live original.
+            self._prevent_redeposit = any(
+                not c.veto and c.scope_allowed and not c.support_allowed and c.similarity >= c.threshold
+                for c in candidates
+            )
         return candidates
 
     def _harvest_emergent(self, vector: List[float], *, question: str,
@@ -1469,6 +1478,8 @@ class UnconsciousField:
                 or right_source == "right_model_fallback"
             ) and intensity >= 0.1
 
+        if self.selective_echo and self._prevent_redeposit:
+            should_cache = False
         if self.intent_echo and should_cache:
             admission = parse_intent(question)
             # A repeated observation must not compete with its own source

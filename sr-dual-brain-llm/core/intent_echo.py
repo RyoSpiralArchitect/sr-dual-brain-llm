@@ -6,7 +6,7 @@ import re
 
 from .memory_scope import normalize_name
 from .prefrontal_cortex import PrefrontalCortex, RECALL_OWNER_JA
-from .question_ownership import QuestionLink, resolve_question, resume_question
+from .question_ownership import QuestionLink, directive_intro, guest_request, resolve_question, resume_question
 
 
 @dataclass(frozen=True)
@@ -99,6 +99,12 @@ _EN_STOP_LOCATION = re.compile(
     r"(?:is there|where is|how far is) (?:a|the|our|this|that) [a-z-]+ stop"
     r"(?: (?:at|in|on|near|by) (?:the |a |our )?[a-z-]+)?[?]"
 )
+# A single factual question can describe a failed process or ask for
+# operating instructions. A decision about the conversation is excluded.
+_EN_NEGATIVE_EVENT = re.compile(
+    r"why (?:is|are|was|were) (?:my|the|an?|our) (?:[a-z-]+ ){1,3}not [a-z-]{2,}ing\?"
+)
+_JA_STOP_METHOD = re.compile(rf"{_JA_PHRASE}を止める(?:方法|手順)(?:は|を教えて(?:ください)?)\?")
 _EN_DECISION = re.compile(
     r"\b(?:this|that|them|something|anything|nothing|both|either|another|other|our|your|"
     r"choices?|topics?|projects?|versions?|requests?|proposals?|tasks?|plans?|ideas?|options?|"
@@ -457,12 +463,24 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
     if not quoted and (
         (_EN_STOP_EVENT.fullmatch(text) and not _EN_DECISION.search(text))
         or (_EN_STOP_LOCATION.fullmatch(text) and not _EN_DECISION.search(text.removeprefix("is there ")))
+        or (_EN_NEGATIVE_EVENT.fullmatch(text) and not _EN_DECISION.search(text)
+            and not _EN_CONTROL.search(text) and not re.search(r"\b(?:continu|resum|withdraw|cancel)\w*", text))
+        or (_JA_STOP_METHOD.fullmatch(text) and not _JA_SELF_OR_TASK.search(text))
     ):
         return _bound_question(masked, previous) or RecallIntent("neutral", text[:-1])
+    # A named continuation still belongs to the speaker who introduced
+    # it. Parse the same instruction whether the lead was inline or on
+    # the preceding turn. Quoted reports never introduce an owner.
+    lead = directive_intro(masked)
+    if lead:
+        rest = re.sub(r"[^\S\n]+", " ", lead[1].replace("\0", ". ")).strip()
+        if any(_action(part, labels=protected) for part in _clauses(rest)):
+            previous, text = lead[0], rest
     roles = {}
     labels = {}
     named = {}
     body = []
+    commands = []
     for clause in _clauses(text):
         # Indirect speech cannot select a source. An explicit first-person
         # request ("I want to ...", "I say ...") is still an instruction.
@@ -489,6 +507,7 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
             body.append(clause)
             continue
         decision, target = action
+        commands.append(clause)
         target = PrefrontalCortex.focus_recall_object(target, labels=protected)
         role = _role(target)
         choices, key = (named, target) if role == "named" else (roles, role)
@@ -499,6 +518,11 @@ def parse_intent(question: str, *, previous: QuestionLink | None = None) -> Reca
     current, alternative = roles.get("current"), roles.get("alternative")
     wanted = [target for target, choice in named.items() if choice == "continue"]
     dropped = tuple(target for target, choice in named.items() if choice == "withdraw")
+    if wanted or "continue" in roles.values():
+        # Compare the complete command, excluding any surrounding greeting.
+        repeat = commands[0] if len(commands) == 1 and wanted else text
+        if veto := guest_request(previous, repeat):
+            return RecallIntent("ambiguous", reported_only=True, next_question=veto.next_turn)
     if labels:
         chosen = [key for key, value in roles.items() if key in labels and value == "continue"]
         if body or named or len(chosen) != 1:

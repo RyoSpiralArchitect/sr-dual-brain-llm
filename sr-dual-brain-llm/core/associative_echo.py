@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 from .hippocampal_lexicon import content_tokens
 from .hippocampal_roles import action_clause, lexical_boundaries, nominal_plan
 from .intent_echo import RecallIntent, parse_intent
-from .memory_scope import MemoryScopeResolver, normalize_name
+from .memory_scope import MemoryScopeResolver, ScopeCue, normalize_name
 from .prefrontal_cortex import PrefrontalCortex
 from .selective_echo import _TERM, _NOISE
 
@@ -273,7 +273,7 @@ class IntentPlan:
 
 def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
                   resolver: MemoryScopeResolver | None, pending: WeakCue | None,
-                  consumed: tuple[SharedCues, ...] = ()) -> IntentPlan:
+                  consumed: tuple[SharedCues, ...] = (), *, declared_scope: ScopeCue | None = None) -> IntentPlan:
     """Compute a non-mutating proposal before scoring, preparation or reading any QA answer."""
     def withhold(reason):
         return IntentPlan(None, "intent_withheld", (reason,) * len(seeds))
@@ -290,7 +290,7 @@ def screen_intent(intent: RecallIntent, question: str, seeds: list[LatentSeed],
         # to retrieve a QA or add a vote to the active association.
         aged = pending.faded() if pending and pending.scope is None else None
         return replace(withhold("intent_event_description"), pending=aged, incidental_overlap=True)
-    query = resolver.query(question) if resolver else None
+    query = (declared_scope or resolver.query(question)) if resolver else None
     if query and (query.ambiguous or len(query.scopes) > 1 or resolver.mentions_unknown_project(question)):
         return withhold("intent_ambiguous_scope")
     scope = next(iter(query.scopes), None) if query else None

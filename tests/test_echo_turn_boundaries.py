@@ -1,0 +1,298 @@
+"""Controller boundaries outside the pre-seeded bilingual experiments."""
+import json
+from dataclasses import replace
+
+import pytest
+from core.intent_echo import parse_intent
+from core.memory_answerability import AnswerabilityGate
+from core.prefrontal_cortex import PrefrontalCortex
+from core.shared_memory import MemoryTrace, SharedMemory
+from core.unconscious_field import UnconsciousField
+from test_dual_brain import (
+    AlwaysConsultPolicy,
+    InstantDirectorModel,
+    make_stage_controller,
+)
+from test_intent_echo import JA, A, Left, observe, sources
+from test_memory_answerability import RecordingChecks
+from test_question_handoff import OTHER, OWN
+from test_question_ownership import A as EVENT
+from test_question_ownership import J, X, Z
+from test_record_replay_intent import memory as replay_memory
+from test_selective_echo import prepared
+
+ASK = "Could you continue the cedar compass?"
+DECLARATION = {"id": "north", "aliases": ["North"], "remember": False}
+
+
+class Skip(InstantDirectorModel):
+    async def advise(self, **kwargs):
+        advice = await super().advise(**kwargs)
+        return replace(advice, control={"consult": "skip"})
+
+
+def session(field, memory, *, cortex=None, change=lambda: None):
+    controller = make_stage_controller(left_model=Left(change), memory=memory,
+                                       prefrontal_cortex=cortex, unconscious_field=field)
+    controller.policy = AlwaysConsultPolicy()
+    return controller
+
+
+async def ask(controller, text, *, metadata=None, skip=False):
+    """Observe the actual draft context and consult payload separately."""
+    controller.director_model = Skip() if skip else None
+    sent = controller.callosum.payloads
+    before = len(sent)
+    await controller.process(text, leading_brain="left", system2_mode="off", memory_context=metadata,
+                             executive_observer_mode="director" if skip else None)
+    assert len(sent) == before + (not skip)
+    assert controller.memory.echo_restriction is None
+    return controller.left_model.contexts[-1], {} if skip else sent[-1]["payload"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("record,query", [
+    ("講堂の生徒は発表を控えています。", "講堂の生徒について教えてください。"),
+    ("楽団の演奏者は練習を進めています。", "楽団の演奏者について教えてください。"),
+])
+async def test_real_intake_is_exclusive_on_write_and_eligible_once_later(record, query):
+    memory = SharedMemory()
+    field = UnconsciousField(intent_echo=True)
+    c = session(field, memory)
+    assert parse_intent(record).source_only
+    left, first = await ask(c, record)
+    assert not left and not first.get("memory_evidence")
+    source, = memory.past_qas
+    assert source.seed_id and not source.recalled_answer
+    assert not (await ask(c, "What makes a comet bright?"))[1].get("memory_evidence")
+    assert any(s.seed_id == source.seed_id and s.incubated and s.salient for s in field._seed_cache)
+    left, request = await ask(c, query)
+    assert not left
+    evidence, = request["memory_evidence"]
+    assert (evidence["source_qid"], evidence["answer"]) == (source.qid, source.answer)
+    assert memory.past_qas[-1].recalled_answer
+    assert not (await ask(c, query))[1].get("memory_evidence")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("record,guest,mine,command", [
+    (A, OTHER, OWN, ASK),
+    (A, "Her question:", "My question:", "Continue the cedar compass."),
+    (JA, "先方の質問です。", "私の質問です。", "琥珀の風鈴を続けて。"),
+    (JA, "姉からの質問です。", "僕からの質問です。", "「琥珀の風鈴」を続けて。"),
+])
+@pytest.mark.parametrize("gap", [None, 0, 1, 5])
+async def test_ownership_precedes_a_governed_target_and_its_repeat(record, guest, mine, command, gap):
+    for preface in (guest, mine):
+        field, (source,) = sources(record)
+        checks = RecordingChecks()
+        memory = SharedMemory(answerability_gate=AnswerabilityGate(checks))
+        memory.store(source)
+        c = session(field, memory)
+        if gap is not None:
+            for line in (preface, *(["Thanks!"] * gap)):
+                left, request = await ask(c, line)
+                assert not left and not request.get("memory_evidence")
+        prompt = preface + " " + command if gap is None else command
+        left, request = await ask(c, prompt)
+        assert not left
+        assert bool(request.get("memory_evidence")) == (preface == mine)
+        if preface == guest:
+            assert source.answer not in json.dumps(request)
+            for repeat in (command, command.upper()):
+                assert not (await ask(c, repeat))[1].get("memory_evidence")
+            assert not checks.requests
+            assert field._seed_cache[0].seed_id == source.seed_id
+            _, request = await ask(c, mine + " " + command)
+        assert request["memory_evidence"][0]["source_qid"] == source.qid
+        assert not (await ask(c, command))[1].get("memory_evidence")
+
+
+@pytest.mark.parametrize("lead,transfer,ref,bare,source", [
+    (OWN, "My sister will take over.", "Back to the earlier question: " + X, X, EVENT),
+    (OWN, "The coordinator has the floor.", "Back to that question, " + X, X, EVENT),
+    ("僕からも一点。", "姉が代わります。", "さっきの問いに戻ると、" + Z, Z, J),
+    ("僕からも一点。", "次は同僚に交代します。", "さっきの問いに戻ると、" + Z, Z, J),
+])
+def test_speaker_transfer_is_not_a_comment(lead, transfer, ref, bare, source):
+    for last in (ref, bare):
+        f, (t,) = sources(source)
+        for q in (lead, transfer, "Thanks!", last, last):
+            assert not observe(f, q).emergent_ideas
+        assert f._seed_cache[0].seed_id == t.seed_id
+
+
+def test_a_guest_request_spends_the_handoff_without_sharing_the_record():
+    for imperative, followup in [
+        ("Write a haiku about rivers.", "Compare Postgres and MySQL."),
+        ("Summarize the previous minutes.", "Draw a bird."),
+        ("川の俳句を書いて。", "水鳥の絵を描いて。"),
+    ]:
+        link = parse_intent(OTHER).next_question
+        for line in [imperative, imperative.upper()]:
+            result = parse_intent(line, previous=link)
+            assert result.blocked
+            link = result.next_question
+        assert parse_intent(followup, previous=link).disposition == "neutral"
+
+
+@pytest.mark.parametrize("text", [
+    "Why is my container not starting?", "Why are the packages not loading?",
+    "サーバーを止める方法は？", "水道の供給を止める手順は？",
+])
+@pytest.mark.asyncio
+async def test_factual_question_about_a_negative_event_is_not_a_memory_command(text):
+    assert parse_intent(text).disposition == "neutral"
+    assert parse_intent(text, previous=parse_intent(OTHER).next_question).blocked
+    m = SharedMemory()
+    await ask(session(UnconsciousField(intent_echo=True), m), text)
+    assert not m.past_qas[-1].recalled_answer
+
+
+@pytest.mark.parametrize("text", [
+    "Why is my request not starting?", "Why is the container not working? Cancel the request.",
+    "Why is the container not working? Keep the compass.", "Why are we not continuing?",
+    "この依頼を止める方法は？", "サーバーを止める方法は？前の案は撤回して。", "サーバーを止めて。",
+])
+def test_decision_or_mixed_command_does_not_take_a_factual_shortcut(text):
+    assert parse_intent(text).blocked
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("metadata,expected", [
+    (DECLARATION, True), ({"id": "south", "aliases": ["South"], "remember": False}, False),
+    (None, False),
+])
+async def test_declared_scope_is_a_filter_even_with_no_alias_in_the_text(metadata, expected):
+    f, (t,) = sources(A)
+    m = SharedMemory(conversation_context=True)
+    m.store(replace(t, retrieval_scope="north", scope_aliases=("North",)))
+    left, request = await ask(session(f, m), A, metadata=metadata)
+    assert t.answer not in left
+    assert bool(request.get("memory_evidence")) == expected
+    assert bool(t.answer in json.dumps(request)) == expected
+    if expected:
+        assert request["memory_evidence"][0]["retrieval_scope"] == "north"
+    assert not f.plan_intent(A).selected
+
+
+@pytest.mark.asyncio
+async def test_scope_and_support_rechecked_before_exposure():
+    for deny in ("expire", "deny", "duplicate"):
+        f, (t,) = sources(A)
+        checks = RecordingChecks()
+        m = SharedMemory(conversation_context=True, answerability_gate=AnswerabilityGate(checks))
+        tr = replace(t, retrieval_scope="north", scope_aliases=("North",),
+                     answer=("DENY " if deny == "deny" else "") + t.answer)
+        m.store(tr)
+
+        def mutate():
+            if deny == "expire":
+                m.past_qas[0] = replace(tr, valid_until=0)
+            if deny == "duplicate":
+                m.store(replace(tr, qid="duplicate"))
+
+        left, request = await ask(session(f, m, change=mutate), A, metadata=DECLARATION)
+        assert checks.requests
+        assert not request.get("memory_evidence")
+        assert t.answer not in left + json.dumps(request)
+        assert f._seed_cache[0].seed_id == t.seed_id
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("cmd", [ASK, A])
+async def test_director_skip_preserves_the_original_for_a_future_consult(cmd):
+    f, (source,) = sources(A)
+    m = SharedMemory()
+    m.store(source)
+    c = session(f, m)
+    age = f._seed_cache[0].exposures
+    left, _ = await ask(c, cmd, skip=True)
+    assert not left
+    assert [s.seed_id for s in f._seed_cache] == [source.seed_id]
+    assert f._seed_cache[0].exposures == age + 1
+    _, request = await ask(c, cmd)
+    assert request["memory_evidence"][0]["source_qid"] == source.qid
+    assert not (await ask(c, cmd))[1].get("memory_evidence")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("kind", ["plain", "expired", "scoped", "duplicate", "seed", "derived",
+                                  "missing", "replaced", "check_required", "truncated"])
+async def test_recent_context_requires_an_ordinary_identical_live_record(kind):
+    f = UnconsciousField(intent_echo=True)
+    m = SharedMemory(answerability_gate=AnswerabilityGate(RecordingChecks()) if kind == "check_required" else None)
+    cortex = PrefrontalCortex()
+    question = "What is a sourdough starter?"
+    answer = "A flour culture." + (" bread" * 250 if kind == "truncated" else "")
+    source = MemoryTrace(question=question, answer=answer, qid="starter")
+    cortex.remember_working_memory(question=question, answer=answer, qid=source.qid)
+    adjustments = dict(expired=dict(valid_until=0), scoped=dict(retrieval_scope="north", scope_aliases=("North",)),
+                       seed=dict(seed_id="seed"), derived=dict(recalled_answer=True),
+                       replaced=dict(answer="New content."))
+    if kind != "missing":
+        m.store(replace(source, **adjustments.get(kind, {})))
+    if kind == "duplicate":
+        m.store(source)
+    left, _ = await ask(session(f, m, cortex=cortex), "Why does it rise?")
+    assert ("A flour culture." in left) == (kind == "plain")
+
+
+def test_failed_turn_cannot_carry_an_association_to_the_next_question():
+    f, _ = sources(A)
+    observe(f, "I can smell cedar.")
+    assert f.cue_activity()["level"] > 0
+    with pytest.raises(RuntimeError):
+        with f.question_turn(scoped=False):
+            raise RuntimeError("no response")
+    assert not observe(f, "Which way is the compass pointing?").emergent_ideas
+
+
+@pytest.mark.parametrize("lead,aside,command,source", [
+    (OTHER, "Okay. ", ASK, A),
+    (OTHER, "She said “Hi.” ", ASK, A),
+    ("Her question:", "Thanks! ", "Keep “the cedar compass”.", A),
+    ("My sister will take over.", "Thanks! ", ASK, A),
+    ("先生の質問です。", "はい！", "琥珀の風鈴を続けて。", JA),
+    ("姉が代わります。", "うん。", "琥珀の風鈴を続けて。", JA),
+])
+def test_an_interposed_aside_cannot_erase_the_owner_of_a_directive(lead, aside, command, source):
+    f, (t,) = sources(source)
+    for text in (lead + " " + aside + command, command):
+        assert not observe(f, text).emergent_ideas
+    assert f._seed_cache[0].seed_id == t.seed_id
+
+
+@pytest.mark.parametrize("text", [
+    "The director will take over the company.", "交代で運転した。", "次は昼食です。",
+])
+def test_an_unrelated_activity_does_not_assign_the_floor(text):
+    assert parse_intent(text).disposition == "neutral"
+
+
+@pytest.mark.asyncio
+async def test_selective_skip_does_not_create_a_competing_copy():
+    f, source = prepared(question=A)
+    m = SharedMemory()
+    m.store(source)
+    c = session(f, m)
+    await ask(c, A, skip=True)
+    assert [s.seed_id for s in f._seed_cache] == [source.seed_id]
+    _, request = await ask(c, A)
+    assert request["memory_evidence"][0]["source_qid"] == source.qid
+
+
+@pytest.mark.asyncio
+async def test_restoring_a_record_cannot_mint_an_unused_seed_permission():
+    # A persisted seed id alone cannot distinguish a spent handoff from
+    # one not yet used. Whole-record replay has its own support check.
+    m = replay_memory()
+    source = replace(m.past_qas[0], seed_id="previous-session")
+    m.restore_committed_traces([source])
+    f = UnconsciousField(intent_echo=True)
+    c = session(f, m)
+    left, first = await ask(c, source.question)
+    assert source.answer not in left + json.dumps(first)
+    left, second = await ask(c, "Repeat Project Rowan recorded answer verbatim.")
+    assert source.answer in left and not second.get("memory_evidence")
+    assert all(s.seed_id != source.seed_id for s in f._seed_cache)

@@ -28,7 +28,7 @@ from functools import wraps
 from typing import Any, Dict, Iterable, List, Sequence, Tuple
 
 from .memory_evidence import EVIDENCE_STATUSES, bounded_evidence
-from .memory_scope import MemoryScopeResolver, normalize_name
+from .memory_scope import MemoryScopeResolver, ScopeCue, normalize_name
 from .record_selection import RecordSelectionCodec
 from .memory_intent import (RecordReplayIntent, RecordReplayResolution, literal_record_replay_requested,
                             literal_record_replay_followup_requested, record_replay_requested,
@@ -261,6 +261,22 @@ class SharedMemory:
         return ((self.echo_restriction is None or self.echo_restriction.allows(trace))
                 and self._available(trace, now))
 
+    def allows_working_copy(self, question: str, copy) -> bool:
+        """Only an ordinary, complete and still identical QA may supply recent context."""
+        if (not self.echo_restriction or self.echo_restriction.exclusive or not copy.qid
+                or self.conversation_context or self.answerability_gate is not None
+                or self.semantic_index is not None):
+            return False
+        resolver, cue = self._retrieval_scope_cue(question)
+        if cue.ambiguous or cue.scopes or resolver.mentions_unknown_project(question):
+            return False
+        matches = [t for t in self.past_qas if t.qid == copy.qid]
+        if len(matches) != 1:
+            return False
+        source = matches[0]
+        return (not source.retrieval_scope and self._retrievable(source, time.time())
+                and (source.question, source.answer) == (copy.question, copy.answer))
+
     def begin_turn(self, question, qid, metadata=None):
         """Caller-declared scope/write intent; never infer a correction from recency."""
         self._turn_question = self._turn_query = None
@@ -408,6 +424,13 @@ class SharedMemory:
             cue = replace(resolver.query(question), scopes=scopes, ambiguous=reference != "resolved")
             return resolver, cue
         return resolver, resolver.query(question)
+
+    def declared_echo_scope(self, question: str) -> ScopeCue | None:
+        """Use the ordinary caller filter without adding a declaration as a seed source."""
+        if not (self.conversation_context and self._turn_metadata and not self.primary_write_pending):
+            return None
+        _, cue = self._retrieval_scope_cue(self.retrieval_question(question))
+        return replace(cue, content="")
 
     def missing_evidence(self, question):
         """A bounded request's missing conditions, without unavailable record text."""

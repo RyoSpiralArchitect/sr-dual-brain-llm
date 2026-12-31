@@ -1066,6 +1066,19 @@ class DualBrainController:
             task_positive_mode=task_positive_mode,
         )
 
+    def _working_context(self, question: str) -> str:
+        cortex = self.prefrontal_cortex
+        if cortex is None or getattr(self.memory, "conversation_context", False):
+            return ""
+        restriction = getattr(self.memory, "echo_restriction", None)
+        if restriction is None:
+            return cortex.working_memory_context(turns=2)
+        if restriction.exclusive:
+            return ""
+        return cortex.working_memory_context(
+            turns=2, allowed=lambda entry: self.memory.allows_working_copy(question, entry)
+        )
+
     def _compose_context(self, question: str) -> tuple[str, FocusSummary | None, dict[str, str]]:
         """Blend working-memory recall with hippocampal episodic cues."""
 
@@ -1076,7 +1089,8 @@ class DualBrainController:
         is_trivial = bool(cortex is not None and cortex.is_trivial_chat_turn(recall_question))
         include_working_memory = bool(
             cortex is not None
-            and not guarded_memory
+            and not getattr(self.memory, "conversation_context", False)
+            and not (restriction and restriction.exclusive)
             and cortex.should_include_working_memory(question)
         )
         include_long_term = bool(
@@ -1090,7 +1104,7 @@ class DualBrainController:
 
         working_memory_context = ""
         if include_working_memory and cortex is not None:
-            working_memory_context = cortex.working_memory_context(turns=2)
+            working_memory_context = self._working_context(question)
 
         memory_context = self.memory.retrieve_related(question) if include_long_term else ""
         schema_context = ""
@@ -1172,10 +1186,11 @@ class DualBrainController:
         if restriction and restriction.exclusive:
             context_parts["memory"] = ""
         if guarded_memory:
-            # These summaries lack exact source identity/lifecycle approvals and
-            # may be truncated. Only the checked complete QA route may deliver
-            # historical facts, including after director "keep" directives.
-            for key in ("working_memory", "schema", "pitfalls", "hippocampal", "replay"):
+            # Recheck the previously admitted recent turns. A director "keep"
+            # cannot add an unchecked summary or revive a stale copy.
+            if context_parts.get("working_memory") and context_parts["working_memory"] != self._working_context(question):
+                context_parts["working_memory"] = ""
+            for key in ("schema", "pitfalls", "hippocampal", "replay"):
                 context_parts[key] = ""
         focus: FocusSummary | None = None
         if self.prefrontal_cortex is not None:
@@ -2417,8 +2432,8 @@ class DualBrainController:
             return self._build_context_frame(question=question, context_parts=context_parts)
         if wm == "drop":
             context_parts["working_memory"] = ""
-        elif wm == "keep" and not guarded_memory and not context_parts.get("working_memory") and cortex is not None:
-            context_parts["working_memory"] = cortex.working_memory_context(turns=2)
+        elif wm == "keep" and not context_parts.get("working_memory") and cortex is not None:
+            context_parts["working_memory"] = self._working_context(question)
 
         if lt == "drop":
             context_parts["memory"] = ""
@@ -5745,13 +5760,17 @@ class DualBrainController:
         if callable(scope_resolver) and hasattr(self.unconscious_field, "recall_scope_resolver"):
             self.unconscious_field.recall_scope_resolver = None if intent and intent.blocked else scope_resolver()
         if intent is not None:
+            if not intent.blocked:
+                self.unconscious_field.declared_scope = self.memory.declared_echo_scope(question)
             # Explicit, bounded whole-record quotation has a separate source
             # binding and approval policy. It never falls back to seed recall.
             if not (intent.disposition == "neutral" and not intent.question_only
                     and self.memory.replay_resolution(question).requested):
                 plan = self.unconscious_field.plan_intent(question, intent)
-                control = intent.disposition != "neutral" or intent.source_only or intent.question_only
-                self.memory.restrict_echo(exclusive=control or plan.related, control=control,
+                # Descriptions are original records. Block earlier evidence on
+                # intake without marking the new QA as a derived answer.
+                control = intent.disposition != "neutral" or intent.question_only
+                self.memory.restrict_echo(exclusive=control or intent.source_only or plan.related, control=control,
                                           selected=plan.selected, compact_question=plan.compact_question)
         prepare_retrieval = getattr(self.memory, "prepare_retrieval", None)
         if (callable(prepare_retrieval) and (getattr(self.memory, "semantic_index", None) is not None
@@ -6168,10 +6187,14 @@ class DualBrainController:
         if echo_sources is not None:
             # A reset, expiry or policy change while drafting may withdraw a
             # record. A late arrival (even with recycled IDs) cannot replace it.
-            current = self._echo_sources(question, thalamic_relay, director_control)
+            # A skipped consult must still age the field, but cannot spend
+            # its one-use permission or claim that a record reached the worker.
+            current = self._echo_sources(question, thalamic_relay, director_control) if decision.action else ()
             resolver = getattr(self.memory, "scope_resolver", None)
             self.unconscious_field.recall_scope_resolver = (
                 resolver() if callable(resolver) and not (intent and intent.blocked) else None)
+            if intent and not intent.blocked:
+                self.unconscious_field.declared_scope = self.memory.declared_echo_scope(question)
             self.unconscious_field.recall_evidence_allowlist = frozenset(
                 (t.seed_id, t.qid) for t in current if any(t is original for original in echo_sources)
             )

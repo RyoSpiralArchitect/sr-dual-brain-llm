@@ -180,6 +180,10 @@ def question_frame(masked: str) -> QuestionFrame | None:
     text = re.sub(r"\s+", " ", masked).strip()
     if not text or len(text) > 512 or text.count("\0") > 1:
         return None
+    if "\0" not in text and _HANDOVER.search(text):
+        # A transfer cannot serve as incidental small talk, even if the
+        # departing speaker had a pending personal question.
+        return QuestionFrame("other", "en" if text.isascii() else "ja", opens=True)
     for lang, report, shape, personal, third, dependent in (
         ("en", _EN_REPORT, _EN_QUESTION, _EN_SELF, _EN_OTHER, _EN_BRIDGE),
         ("ja", _JA_REPORT, _JA_QUESTION, _JA_SELF, _JA_OTHER, _JA_BRIDGE),
@@ -297,9 +301,45 @@ _MENTION = re.compile(
     r"私|僕|彼|先方|相手|相談|確認|発言|言って|伝え|頼ん|希望|求め|依頼|報告|話題|別件|順番|交代"
 )
 _REQUEST = re.compile(
-    r"^(?:how|what|when|who|why|which|where|can|could|may|would|is|are|does|do|please|tell|explain|show)\b|"
-    r"(?:ますか|ですか|ください|でしょうか|教えて|お願い)[。.!]*$"
+    r"^(?:how|what|when|who|why|which|where|can|could|may|would|is|are|does|do|please|tell|explain|show|"
+    r"write|compose|draw|sketch|describe|compare|summari[sz]e|generate|list|make|give|draft|outline|find)\b|"
+    r"(?:ますか|ですか|ください|でしょうか|教えて|お願い|書いて|描いて|比べて|作って|まとめて|説明して)[。.!]*$"
 )
+_HANDOVER = re.compile(
+    r"\b(?:(?:take(?:s|n)? over|taking over|took over)(?: (?:the (?:phone|call|chat)|from me))?|"
+    r"(?:has|have|gets?) the floor|(?:can|will) ask|"
+    r"(?:hand|pass)(?:ing|ed)? (?:it |this |the floor |the phone )?(?:over )?to [a-z -]{2,36})"
+    r"(?: now| next)?[.!]?$|"
+    r"(?:に|が|へ|電話を)(?:交代|引き継|代わ|替わ|かわ)(?:り|る|っ|しま|い|ぎ)|"
+    r"^(?:次|今度)は(?:彼女?|先方|同僚|友人|上司|先生|姉|妹|兄|弟|母|父|[一-鿿々ァ-ヺー]{1,12}さん)"
+    r"(?:の番)?です[。.!]?$"
+)
+
+
+def directive_intro(text: str) -> tuple[QuestionLink, str] | None:
+    """Split only a complete owner introduction from a following instruction."""
+    for boundary in re.finditer(r"[。.:;?!、,\n]", text[:512]):
+        intro = text[:boundary.end()]
+        rest = text[boundary.end():].strip()
+        if not rest:
+            break
+        frame = question_frame(intro)
+        if frame and frame.opens:
+            return QuestionLink(frame.language, frame.owner == "self"), rest
+        # A courtesy or a prepositional phrase may itself have a comma.
+        if boundary[0] not in ",、":
+            break
+    return None
+
+
+def guest_request(previous: QuestionLink | None, text: str) -> QuestionDecision | None:
+    """Spend a guest handoff on any request. Only its exact repeat is still blocked."""
+    if previous is None or previous.personal:
+        return None
+    key = hash(re.sub(r"\s+", "", text.rstrip(".。?!")))
+    if previous.repeat is not None and previous.repeat != key:
+        return None
+    return QuestionDecision(next_turn=QuestionLink(previous.language, False, key))
 
 
 def resolve_question(masked: str, previous: QuestionLink | None) -> QuestionDecision | None:
@@ -323,12 +363,7 @@ def resolve_question(masked: str, previous: QuestionLink | None) -> QuestionDeci
         # too uncertain for a positive trace. Real requests consume it.
         if previous.repeat is None and len(text) <= 96 and "?" not in text and not _REQUEST.search(text):
             return QuestionDecision(next_turn=previous.paused())
-        # Keep no question text or event slots. This process-local equality
-        # key is negative-only and expires on the first different utterance.
-        key = hash(re.sub(r"\s+", "", text.rstrip(".。?!")))
-        if previous.repeat is not None and previous.repeat != key:
-            return None
-        return QuestionDecision(next_turn=QuestionLink(previous.language, False, key))
+        return guest_request(previous, text)
     if previous.stage == "direct" and text.endswith("?"):
         body = text[:-1].strip()
         language = "en" if body.isascii() else "ja"
