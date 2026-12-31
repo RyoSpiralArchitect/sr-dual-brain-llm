@@ -59,7 +59,7 @@ def _english(subject, possessor, obj, independent):
         rf"(?:from {possessor} (?:end|side)|as for {obj}|for {obj}),? {_POINT}|"
         rf"(?:there(?:'s| is)|{subject} (?:have|has)) {_POINT} (?:that )?{subject}{_WANT}|"
         rf"{subject}(?: have| has|'ve got|'s got) {_POINT}(?: to (?:ask|check|clarify))?|"
-        rf"{_POINT} (?:that )?(?:has been|is|'s) on {possessor} mind|"
+        rf"{_POINT}(?: (?:that )?(?:has been|is)|(?: that)?'s)? on {possessor} minds?|"
         rf"let {obj} (?:ask|check|clarify) {_POINT}|"
         rf"(?:now )?(?:it(?:'s| is) )?{possessor} turn(?: to ask)?|"
         rf"{subject}{_CURIOUS}(?: {_POINT})?|"

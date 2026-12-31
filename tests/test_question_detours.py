@@ -236,3 +236,26 @@ def test_fragments_and_joiners_cannot_disguise_a_new_instruction():
                 assert not PrefrontalCortex.is_social_pause(a + joiner + b)
     assert not PrefrontalCortex.is_social_pause("Thanks! " * 4)
     assert not PrefrontalCortex.is_social_pause("Thanks! " * 20)
+
+
+@pytest.mark.parametrize("head,personal,other", [
+    ("One more question", "my", "his"), ("Another small point", "our", "our lead’s"),
+    ("One thing", "my", "their"), ("Just one last question", "our", "the buyer's"),
+])
+def test_intro_verb_omission_changes_neither_the_owner_nor_the_interruptions(head, personal, other):
+    for person, mine in ((personal, True), (other, False)):
+        for verb in ("", " is", " that is", " that’s", " has been", " that has been"):
+            intro = f"{head}{verb} on {person} mind."
+            link = parse_intent(intro).next_question
+            assert link and link.personal is mine, intro
+            after = parse_intent("One minute. Thanks!", previous=link).next_question
+            assert parse_intent(RETURN, previous=after).question_only is mine
+            assert not parse_intent("Never mind.", previous=after).next_question
+            for unsafe in (f"She said “{intro}”", intro + " Actually, never mind.", "Maybe " + intro):
+                assert not parse_intent(unsafe).next_question
+
+
+def test_a_possessor_does_not_bind_the_intro_to_an_unrelated_mention():
+    for text in ("One more question on the table.", "My mind is made up.",
+                 "One more question on my mind or his.", "One idea on her mind."):
+        assert not parse_intent(text).next_question
