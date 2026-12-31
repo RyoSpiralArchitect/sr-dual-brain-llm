@@ -1,0 +1,166 @@
+{
+  "scenes": {
+    "en": [
+      [
+        "porter",
+        "passenger",
+        "help",
+        "One small point from my side.",
+        "One small point from their side."
+      ],
+      [
+        "conductor",
+        "composer",
+        "thank",
+        "Another question on my mind.",
+        "Another question on her mind."
+      ],
+      [
+        "designer",
+        "illustrator",
+        "contact",
+        "We have another point to clarify.",
+        "They have another point to clarify."
+      ],
+      [
+        "carpenter",
+        "plumber",
+        "call",
+        "Just one thing still puzzles me.",
+        "Just one thing still puzzles our host."
+      ],
+      [
+        "tutor",
+        "mentor",
+        "guide",
+        "Here is my next question.",
+        "Here is the apprentice’s next question."
+      ],
+      [
+        "botanist",
+        "chemist",
+        "visit",
+        "It’s our turn to ask.",
+        "It’s your turn to ask."
+      ]
+    ],
+    "ja": [
+      [
+        "左官",
+        "塗装工",
+        "紹介",
+        "私にも聞きたいことがあります。",
+        "友人にも聞きたいことがあります。"
+      ],
+      [
+        "料理人",
+        "生産者",
+        "応援",
+        "僕は伺いたいことがある。",
+        "委員長は伺いたいことがある。"
+      ],
+      [
+        "騎手",
+        "調教師",
+        "招待",
+        "こちらも確かめたいことがあります。",
+        "先方も確かめたいことがあります。"
+      ],
+      [
+        "写真家",
+        "鉄道員",
+        "撮影",
+        "私たちにも一つ質問があります。",
+        "彼女にも一つ質問があります。"
+      ],
+      [
+        "調律師",
+        "奏者",
+        "訪問",
+        "僕からもひとつだけ。",
+        "彼からもひとつだけ。"
+      ],
+      [
+        "調査員",
+        "住民",
+        "案内",
+        "次は私たちの番です。",
+        "次は相手の番です。"
+      ]
+    ]
+  },
+  "remarks": {
+    "en": [
+      "A delivery van pulled up outside.",
+      "My dog fell asleep under the table.",
+      "The microwave just beeped.",
+      "A gust of wind rattled the shutters.",
+      "It's gotten quiet all of a sudden.",
+      "Oh wow, a rainbow!"
+    ],
+    "ja": [
+      "外で風が吹いてる。",
+      "宅配便が届いたよ。",
+      "遠くで花火が上がっている。",
+      "うちの犬が昼寝してる。",
+      "この辺、すごく静かだね。",
+      "わあ、虹だ！"
+    ]
+  },
+  "social": {
+    "en": [
+      "Thanks! 👋",
+      "Just a minute, please.",
+      "How's it going?",
+      "Well, thanks!",
+      "It's cloudy here.",
+      "Let me just get some tea.",
+      "Back again.",
+      "Oh, right!",
+      "Got it! 👍",
+      "What a lovely morning.",
+      "One moment, please.",
+      "All right, thanks."
+    ],
+    "ja": [
+      "どうもありがとうね！",
+      "ちょっとだけ待って。",
+      "調子はどう？",
+      "まあまあです。",
+      "今日は曇りだね。",
+      "少しお茶をいれてきます。",
+      "戻りましたよ。",
+      "なるほどね。",
+      "了解！👍",
+      "気持ちいい日ですね。",
+      "ちょい待ってね。",
+      "はい、ありがとう！"
+    ]
+  },
+  "stop": {
+    "en": [
+      "No, never mind.",
+      "Switch the subject.",
+      "It’s still up in the air.",
+      "The author sent a question.",
+      "My friend told me to ask something.",
+      "The next question comes from them.",
+      "The reviewer wants to know something.",
+      "She said “That’s my question.”",
+      "Why do moths like light?",
+      "Thanks! Ignore the request."
+    ],
+    "ja": [
+      "やっぱり取り消して。",
+      "話題を変えて。",
+      "まだ迷っている。",
+      "著者が質問を送ってきた。",
+      "仲間が聞いてほしいと言っていた。",
+      "次の質問は彼のものです。",
+      "先方が知りたがっているみたい。",
+      "彼女は「私の質問です」と言った。",
+      "蛾はなぜ光に集まるの？",
+      "ありがとう！撤回して。"
+    ]
+  }
+}
