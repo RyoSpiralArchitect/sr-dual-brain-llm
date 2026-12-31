@@ -19,7 +19,6 @@ from .director_reasoner import DirectorAdvice, DirectorReasonerModel
 from .executive_reasoner import ExecutiveAdvice, ExecutiveReasonerModel
 from .temporal_hippocampal_indexing import TemporalHippocampalIndexing
 from .memory_evidence import request_memory_context
-from .intent_echo import parse_intent
 from .shared_memory import guard_echo_turn
 from .turn_lifecycle import begin_turn_commit, create_turn_task, cancel_task, remaining_turn_ms, turn_abandoned
 from .advisor_timing import AdvisorWork, LatencyEstimate, RecoveryStatus, model_profile
@@ -5731,7 +5730,7 @@ class DualBrainController:
         qid_value = str(qid) if qid else str(uuid.uuid4())
         intent = None
         if getattr(self.unconscious_field, "intent_echo", False):
-            intent = parse_intent(question)
+            intent = self.unconscious_field.resolve_intent(question)
             self.telemetry.log("unconscious_intent", qid=qid_value, **intent.summary())
             cue_before = self.unconscious_field.cue_activity()["level"]
             if intent.disposition == "withdraw":

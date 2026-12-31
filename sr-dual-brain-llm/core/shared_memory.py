@@ -202,7 +202,8 @@ def guard_echo_turn(process):
         if not getattr(self.unconscious_field, "intent_echo", False):
             return await process(self, *args, **kwargs)
         try:
-            return await process(self, *args, **kwargs)
+            with self.unconscious_field.question_turn(scoped=kwargs.get("memory_context") is not None):
+                return await process(self, *args, **kwargs)
         finally:
             self.memory.echo_restriction = None
     return guarded

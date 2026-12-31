@@ -47,6 +47,9 @@ def _english(subject, possessor, obj):
         rf"{_POINT} from (?:{obj}|{possessor} (?:end|side))|"
         rf"(?:from {possessor} (?:end|side)|as for {obj}|for {obj}),? {_POINT}|"
         rf"(?:there(?:'s| is)|{subject} (?:have|has)) {_POINT} (?:that )?{subject}{_WANT}|"
+        rf"{subject}(?: have| has|'ve got|'s got) {_POINT}(?: to (?:ask|check|clarify))?|"
+        rf"{_POINT} (?:that )?(?:has been|is|'s) on {possessor} mind|"
+        rf"let {obj} (?:ask|check|clarify) {_POINT}|"
         rf"(?:now )?(?:it(?:'s| is) )?{possessor} turn(?: to ask)?|"
         rf"{subject}{_CURIOUS} {_POINT}|"
         rf"(?:that|this|which) leaves {obj} with {_POINT}|"
@@ -66,7 +69,8 @@ def _japanese(person):
         r"(?:質問|確認)(?:があります|です))?|"
         rf"{_COUNT}[、,]?{person}(?:の(?:方|ほう))?から(?:です)?|"
         rf"(?:今度は|次は)?{person}の番(?:です|だ)?|"
-        rf"{person}(?:としては|にも|は|も){_COUNT}(?:確認し|伺い|聞き|尋ね|確かめ)たいことが(?:あります|ある)"
+        rf"{person}(?:としては|にも|は|も){_COUNT}(?:確認し|伺い|聞き|尋ね|確かめ)たいことが(?:あります|ある)|"
+        rf"{person}(?:にも|からも?)(?:{_COUNT})?(?:質問|疑問|確認事項)が(?:あります|ある)"
     )
 
 
@@ -76,7 +80,7 @@ _EN_OTHER = _english(rf"(?:he|she|they|you|{_NAMED})", rf"(?:his|her|their|your|
                      rf"(?:him|her|them|you|{_NAMED})")
 _JA_SELF = _japanese(r"(?:私|僕|わたし|こちら|私たち|僕たち|我々)")
 _JA_OTHER = _japanese(r"(?:彼女?|先方|あの人|向こう|そちら|あちら|(?:私の)?[一-鿿々]{2,12}(?:さん)?)")
-_EN_BRIDGE = re.compile(r"(?:here(?:'s| is) (?:it|the (?:question|point))|it(?:'s| is) this|this is it)")
+_EN_BRIDGE = re.compile(r"(?:here it is|here(?:'s| is) the (?:question|point)|it(?:'s| is) this|this is it)")
 _JA_BRIDGE = re.compile(r"(?:内容は(?:こちら|これ)(?:です)?|それは(?:ですね)?|その質問(?:です)?|こういうことです)")
 _EN_QUESTION = re.compile(r"(.+[.,:])\s*([a-z][a-z -]{0,159})\?")
 _JA_QUESTION = re.compile(r"(.+[。:、,.])\s*([ぁ-ん一-鿿々ァ-ヺー]{1,64})\?")
@@ -85,8 +89,14 @@ _JA_QUESTION = re.compile(r"(.+[。:、,.])\s*([ぁ-ん一-鿿々ァ-ヺー]{1,6
 _RELAY = re.compile(
     r"\b(?:asks?|asked|asking|wonders?|wondering|questions?|says?|said|writes?|wrote|"
     r"reading|on (?:someone's |[a-z]+ )?behalf|(?:his|her|their) (?:turn|side|end))\b|"
-    r"伝言|代読|尋ね|聞いて|質問|代わりに|とのこと|(?:彼女?|先方|相手|向こう|そちら|あちら)(?:の|から|が|にも)"
+    r"伝言|代読|尋ね|聞いて|質問|疑問|知りた|聞きた|確認した|気にな|代わりに|とのこと"
 )
+_OTHER = re.compile(
+    r"\b(?:she|her|hers|he|his|him|they|them|their|someone|somebody|on behalf of|"
+    r"(?:my|our|the|your) [a-z-]+ (?:asks?|asked|is|was|wants?|has|would))\b|"
+    r"彼女?|先方|あの人|相手|向こう|そちら|あちら|代読|伝言|(?:からの|の)(?:質問|疑問)|そうです|とのこと"
+)
+_INQUIRY = re.compile(r"\b(?:asks?|asking|wonders?|wondering|questions?)\b|疑問|質問|代読|知りた|聞きた|確認した|気にな")
 
 
 def _outside(text: str, report: re.Pattern) -> str | None:
@@ -96,6 +106,11 @@ def _outside(text: str, report: re.Pattern) -> str | None:
     if not match or (match.start() and match.end() != len(text)):
         return None
     return (text[:match.start()] or text[match.end():]).strip()
+
+
+def _event(text: str) -> str | None:
+    frame = relation(text)
+    return text if frame and frame.actor else None
 
 
 def question_frame(masked: str) -> QuestionFrame | None:
@@ -112,9 +127,9 @@ def question_frame(masked: str) -> QuestionFrame | None:
             continue
         match = shape.fullmatch(outside)
         intro = match[1] if match else outside
-        if intro[-1] not in "。.:、,":
+        lead = intro[:-1].strip() if intro[-1] in "。.:、," else intro
+        if lead.isascii() != (lang == "en"):
             continue
-        lead = intro[:-1].strip()
         if lang == "ja":
             lead = re.sub(r"^(?:では|それでは)[、,]?", "", lead, count=1)
         if personal.fullmatch(lead):
@@ -123,10 +138,59 @@ def question_frame(masked: str) -> QuestionFrame | None:
             owner = "other"
         elif dependent.fullmatch(lead):
             owner = "dependent"
-        elif _RELAY.search(lead) and (match or intro[-1] == ":"):
+        elif _RELAY.search(lead) and (match or intro[-1] == ":" or _OTHER.search(lead) and _INQUIRY.search(lead)):
             owner = "other"
         else:
             continue
-        event = match[2] if match and relation(match[2]) is not None else None
-        return QuestionFrame(owner, lang, event, opens=not match and owner != "dependent")
+        event = _event(match[2]) if match else None
+        # A report after the lead interrupts its handoff to the next turn.
+        opens = not match and "?" not in lead and owner != "dependent" and text.endswith(outside)
+        return QuestionFrame(owner, lang, event, opens=opens)
+    return None
+
+
+@dataclass(frozen=True)
+class QuestionLink:
+    """One adjacent handoff. A repeated refusal can only veto an identical input."""
+    language: str
+    personal: bool
+    repeat: int | None = field(default=None, repr=False)
+
+
+@dataclass(frozen=True)
+class QuestionDecision:
+    # No event means withhold. No next link means close this handoff.
+    event: str | None = field(default=None, repr=False)
+    next_turn: QuestionLink | None = None
+
+
+def resolve_question(masked: str, previous: QuestionLink | None) -> QuestionDecision | None:
+    """Resolve the current clause first. None leaves normal intent handling intact."""
+    frame = question_frame(masked)
+    text = " ".join(masked.split())
+    if frame is not None:
+        if frame.opens:
+            return QuestionDecision(next_turn=QuestionLink(frame.language, frame.owner == "self"))
+        if frame.owner == "self":
+            return QuestionDecision(frame.event)
+        if (frame.owner == "dependent" and previous and previous.personal
+                and previous.language == frame.language and "\0" not in text):
+            return QuestionDecision(frame.event)
+        return QuestionDecision()
+
+    if previous is None or "\0" in text:
+        return None
+    if not previous.personal:
+        # Keep no question text or event slots. This process-local equality
+        # key is negative-only and expires on the first different utterance.
+        key = hash(re.sub(r"\s+", "", text.rstrip(".。?!")))
+        if previous.repeat is not None and previous.repeat != key:
+            return None
+        return QuestionDecision(next_turn=QuestionLink(previous.language, False, key))
+    if text.endswith("?"):
+        body = text[:-1].strip()
+        language = "en" if body.isascii() else "ja"
+        if previous.language == language:
+            return QuestionDecision(_event(body))
+        return QuestionDecision()
     return None

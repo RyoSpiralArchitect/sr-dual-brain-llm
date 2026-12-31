@@ -50,6 +50,7 @@ import sys
 import time
 import uuid
 from collections import deque
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Deque, Dict, Iterable, List, Optional, Sequence, Tuple
@@ -57,6 +58,7 @@ from typing import Any, Deque, Dict, Iterable, List, Optional, Sequence, Tuple
 from .associative_echo import CUE_THRESHOLD, IntentPlan, SharedCues, WeakCue, screen_intent, shared_cues
 from .intent_echo import RecallIntent, parse_intent
 from .memory_scope import normalize_name
+from .question_ownership import QuestionLink
 from .selective_echo import HarvestCandidate, admit_echo
 from .schema import (
     ArchetypeActivation,
@@ -1093,7 +1095,9 @@ class UnconsciousField:
         self._cue_event = "idle"
         self._cue_peak = 0
         self._echo_partial = False
-        self._compact_return = False
+        self._prevent_redeposit = False
+        self._question_link: QuestionLink | None = None
+        self._question_advanced = False
         self._consumed_cues: tuple[SharedCues, ...] = ()
         self.semantic_index = semantic_index
         self.recall_scope_resolver = None
@@ -1156,6 +1160,7 @@ class UnconsciousField:
 
     def clear_cue(self) -> None:
         """Drop a partial association without deleting the original QA."""
+        self._question_link = None
         self._weak_cue = None
         self._cue_event, self._cue_peak = "withdrawn", 0
 
@@ -1164,9 +1169,31 @@ class UnconsciousField:
         return {"event": self._cue_event, "threshold": CUE_THRESHOLD, "peak": self._cue_peak,
                 "level": self._weak_cue.strength if self._weak_cue else 0}
 
+    @contextmanager
+    def question_turn(self, *, scoped: bool):
+        """Only completed, adjacent turns may hand off the floor within a session."""
+        # A declaration breaks positive carry-over. It cannot turn a
+        # third-party introduction into permission to consult a scoped QA.
+        if scoped and self._question_link and self._question_link.personal:
+            self._question_link = None
+        self._question_advanced = False
+        try:
+            yield
+        except BaseException:
+            # A failed or cancelled turn must never authorize the next one.
+            self._question_link = None
+            raise
+        finally:
+            if not self._question_advanced or (scoped and self._question_link and self._question_link.personal):
+                self._question_link = None
+
+    def resolve_intent(self, question: str) -> RecallIntent:
+        """A preview cannot consume the speaker cue or consult earlier answers."""
+        return parse_intent(question, previous=self._question_link)
+
     def plan_intent(self, question: str, intent: RecallIntent | None = None) -> IntentPlan:
         """Preview admission without advancing incubation or spending a cue."""
-        plan = screen_intent(intent or parse_intent(question), self.recall_query or question,
+        plan = screen_intent(intent or self.resolve_intent(question), self.recall_query or question,
                              self._seed_cache, self.recall_scope_resolver, self._weak_cue, self._consumed_cues)
         if plan.selected:
             seed = self._seed_cache[plan.vetoes.index(None)]
@@ -1176,8 +1203,7 @@ class UnconsciousField:
                 return dataclasses.replace(plan, selected=None, compact_question=False)
         return plan
 
-    def _intent_candidates(self, question: str) -> List[HarvestCandidate]:
-        intent = parse_intent(question)
+    def _intent_candidates(self, question: str, intent: RecallIntent) -> List[HarvestCandidate]:
         plan = self.plan_intent(question, intent)
         previous, current = self._weak_cue, plan.pending
         # Retrieval remains exclusive on incidental overlap. Only a
@@ -1185,7 +1211,8 @@ class UnconsciousField:
         self._echo_partial = plan.related and not plan.incidental_overlap
         # A failed support check must not turn a bound follow-up into a
         # substitute record that could answer its own repetition.
-        self._compact_return = plan.compact_question and plan.selected is not None
+        self._prevent_redeposit = (intent.blocked or intent.question_only
+                                    or plan.compact_question and plan.selected is not None)
         self._cue_peak = current.strength if current else plan.peak
         if intent.disposition == "withdraw":
             self._cue_event = "withdrawn"
@@ -1261,12 +1288,13 @@ class UnconsciousField:
             admit_echo(question, candidates, self.recall_scope_resolver)
         return candidates
 
-    def _harvest_emergent(self, vector: List[float], *, question: str) -> List[EmergentIdeaModel]:
+    def _harvest_emergent(self, vector: List[float], *, question: str,
+                          intent: RecallIntent | None) -> List[EmergentIdeaModel]:
         ideas: List[EmergentIdeaModel] = []
         attempts: List[HarvestAttemptModel] = []
         survivors: List[LatentSeed] = []
         released = None
-        candidates = (self._intent_candidates(question) if self.intent_echo
+        candidates = (self._intent_candidates(question, intent) if intent is not None
                       else self._similarity_candidates(vector, question))
         for candidate in candidates:
             seed = candidate.seed
@@ -1364,7 +1392,8 @@ class UnconsciousField:
         payload = self._payload(question, draft)
         mapping = self.pipeline.map_events([payload])[0]
         vector = self._vectorize(payload)
-        emergent = self._harvest_emergent(vector, question=question)
+        intent = self.resolve_intent(question) if self.intent_echo else None
+        emergent = self._harvest_emergent(vector, question=question, intent=intent)
         stress_release = self._pending_stress_release
         self._pending_stress_release = 0.0
         self._last_emergent = emergent
@@ -1376,6 +1405,9 @@ class UnconsciousField:
         if self.intent_echo:
             # Earlier signifiers have no source approval or scope binding.
             self._last_psychoid_signal.signifier_chain = self._last_psychoid_signal.signifier_chain[-1:]
+        if intent is not None:
+            self._question_link = intent.next_question
+            self._question_advanced = True
         return mapping
 
     def integrate_outcome(
@@ -1438,7 +1470,7 @@ class UnconsciousField:
             # on a later cue. Keep the existing identity and its incubation.
             repeated = admission.source_only and any(
                 normalize_name(item.question).strip(" .。") == admission.content for item in self._seed_cache)
-            if (self._last_emergent or self._compact_return or (self._echo_partial and self._weak_cue is not None)
+            if (self._last_emergent or self._prevent_redeposit or (self._echo_partial and self._weak_cue is not None)
                     or admission.disposition != "neutral" or admission.question_only or repeated):
                 # A control utterance, partial cue or recalled answer must not
                 # turn into another source that could confirm itself.

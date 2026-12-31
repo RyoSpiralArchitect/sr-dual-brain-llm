@@ -1,4 +1,4 @@
-"""A bounded EN/JA directive grammar. No history, embedding or draft is consulted."""
+"""Bounded EN/JA directives and question roles. No transcript, embedding or draft."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -6,7 +6,7 @@ import re
 
 from .memory_scope import normalize_name
 from .prefrontal_cortex import PrefrontalCortex, RECALL_OWNER_JA
-from .question_ownership import question_frame
+from .question_ownership import QuestionLink, resolve_question
 
 
 @dataclass(frozen=True)
@@ -20,6 +20,7 @@ class RecallIntent:
     reported_only: bool = False
     source_only: bool = False
     question_only: bool = False
+    next_question: QuestionLink | None = None
 
     @property
     def blocked(self) -> bool:
@@ -408,7 +409,7 @@ def _outside_quotes(text: str) -> tuple[str, bool, tuple[str, ...]] | None:
     return "".join(parts).replace("’", "'"), quoted, tuple(protected)
 
 
-def parse_intent(question: str) -> RecallIntent:
+def parse_intent(question: str, *, previous: QuestionLink | None = None) -> RecallIntent:
     """Bind actions to local targets. Never infer an unnamed alternative by elimination."""
     if not question or len(question) > 2048 or "\0" in question:
         return RecallIntent("ambiguous")
@@ -494,12 +495,12 @@ def parse_intent(question: str) -> RecallIntent:
     content = ". ".join(body)
     if current == "withdraw" or not current and (dropped or alternative == "continue"):
         return RecallIntent("withdraw", current=current, alternative=alternative, excluded=dropped)
-    if not roles and not named and not protected:
-        frame = question_frame(masked)
+    if not roles and not named and not protected and (not quoted or "\0" in masked):
+        frame = resolve_question(masked, previous)
         if frame is not None:
-            if frame.owner == "self" and frame.event is not None:
+            if frame.event is not None:
                 return RecallIntent("neutral", frame.event, question_only=True)
-            return RecallIntent("ambiguous", reported_only=True)
+            return RecallIntent("ambiguous", reported_only=True, next_question=frame.next_turn)
     if quoted and not roles and not named:
         return RecallIntent("ambiguous", reported_only=True)
     if not content:
