@@ -169,5 +169,19 @@ def fresh(directory, arm):
     return dict(panels=panels, selection=arm, passed=all(group[arm]["passed"] for group in panels.values()))
 
 
+def history(directory, arm):
+    """Match the prior results down to each plan, cue and consultation."""
+    panels = {}
+    for panel, expected in study.REFERENCE.items():
+        schedule, pin = study.inventory(panel)
+        hashes = []
+        for seed in grade.SEEDS:
+            rows = grade.read_capture(directory, panel, arm, seed, study.ENGINES[arm], pin, schedule)
+            hashes.append(grade.digest(rows))
+        panels[panel] = dict(assigned=len(schedule), hashes=hashes, reference=expected,
+                             matched=all(h == expected for h in hashes))
+    return dict(panels=panels, selection=arm, passed=all(v["matched"] for v in panels.values()))
+
+
 def render(data):
     return (json.dumps(data, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
