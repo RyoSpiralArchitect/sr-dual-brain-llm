@@ -161,3 +161,45 @@ def test_a_guest_cannot_supply_a_bare_question_through_unfamiliar_fragments():
         assert not recalled(f, q)
     assert not recalled(f, OWN)
     assert recalled(f, X)
+
+
+@pytest.mark.parametrize(
+    "intro,guest,comment,social,reference,direct,first,second",
+    [
+        (OWN, OTHER, "A radio started playing.", "Nice!", RETURN, X, A, B),
+        (PERSONAL, GUEST, "隣で音楽が流れている。", "いいね！", JRETURN, Z, J, K),
+    ],
+)
+def test_order_of_identical_asides_only_changes_the_dependent_personal_return(
+    intro, guest, comment, social, reference, direct, first, second
+):
+    base, (trace, _) = sources(first, second)
+    for who, messages in product((intro, guest), ((comment, social), (social, comment))):
+        trial = base.fork()
+        for line in (who, *messages):
+            assert not recalled(trial, line)
+        # A free-standing event still goes through ordinary source checks.
+        assert recalled(trial.fork(), direct) == ([trace.seed_id] if who == intro else [])
+        allowed = who == intro and messages[-1] == social
+        assert trial.resolve_intent(reference).question_only == allowed
+        assert recalled(trial, reference) == ([trace.seed_id] if allowed else [])
+        assert not recalled(trial, reference)
+
+
+def test_a_comment_at_every_position_in_the_window_never_resets_the_clock():
+    social = "Okay."
+    for gap in range(1, MAX_PAUSE_TURNS + 2):
+        for position in range(gap):
+            for lead in (OWN, OTHER):
+                link = parse_intent(lead).next_question
+                for i in range(gap):
+                    message = "A radio started playing." if i == position else social
+                    link = parse_intent(message, previous=link).next_question
+                    if link and link.personal is not None:
+                        assert link.gap == i + 1
+                can_use = lead == OWN and gap <= MAX_PAUSE_TURNS and position + 1 < gap
+                for question in (FOLLOW, RETURN):
+                    decision = parse_intent(question, previous=link)
+                    assert decision.question_only == can_use
+                    assert decision.blocked != can_use
+                    assert decision.next_question is None
