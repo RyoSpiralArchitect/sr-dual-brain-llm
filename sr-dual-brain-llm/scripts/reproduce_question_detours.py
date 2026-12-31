@@ -32,13 +32,21 @@ def export(directory, arm):
         tmp.seek(0)
         subprocess.run(["tar", "-xf", "-"], cwd=base, stdin=tmp, check=True)
     engine = base / "sr-dual-brain-llm"
-    if arm in score.LIMITS:
+    horizon = study.CUT_FROM if arm == "cut" else arm
+    if horizon in score.LIMITS:
         path = engine / "core/question_ownership.py"
         raw = path.read_bytes()
         line = b"MAX_PAUSE_TURNS = 24\n"
         if raw.count(line) != 1:
             raise ValueError("No unique pause horizon")
-        path.write_bytes(raw.replace(line, f"MAX_PAUSE_TURNS = {score.LIMITS[arm]}\n".encode()))
+        path.write_bytes(raw.replace(line, f"MAX_PAUSE_TURNS = {score.LIMITS[horizon]}\n".encode()))
+    if arm == "cut":
+        path = engine / "core/intent_echo.py"
+        source = path.read_bytes()
+        target = b"next_question=previous.paused()"
+        if source.count(target) != 1:
+            raise ValueError("The social pause branch is no longer unique")
+        path.write_bytes(source.replace(target, b"next_question=None"))
     observed = study.worker.bench.retention.bench.runtime(engine)
     if study.worker.bench.digest(observed) != study.ENGINES[arm]:
         raise ValueError(f"Unpinned runtime for {arm}")
@@ -47,9 +55,11 @@ def export(directory, arm):
 
 def tasks(phase, selected=None):
     if phase == "development":
-        panels = ((panel, tuple(study.ENGINES)) for panel in score.cases.FIT)
+        panels = ((panel, (score.BASE, *score.LIMITS)) for panel in score.cases.FIT)
     elif phase == "fresh":
         panels = ((panel, (score.BASE, selected)) for panel in score.cases.TEST)
+    elif phase == "control":
+        panels = [("distance", ("cut",))]
     elif phase == "history":
         panels = ((panel, (selected,)) for panel in study.REFERENCE)
     else:
@@ -116,7 +126,7 @@ def main():
         engines = {arm: export(root, arm) for arm in study.ENGINES}
     reports = {}
     choice = None
-    for phase in (("development", "fresh", "history") if args.all else ("development",)):
+    for phase in (("development", "fresh", "control", "history") if args.all else ("development",)):
         if not args.rescore:
             collect(rows, engines, args.jobs, args.processes, tasks(phase, choice))
         if phase == "development":

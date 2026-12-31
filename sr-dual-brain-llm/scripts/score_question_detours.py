@@ -169,6 +169,29 @@ def fresh(directory, arm):
     return dict(panels=panels, selection=arm, passed=all(group[arm]["passed"] for group in panels.values()))
 
 
+def control(directory, arm):
+    """Same parser. Suppress only the outgoing handoff of a recognized aside."""
+    if arm != study.CUT_FROM:
+        raise ValueError("Ablation does not match the selected cap")
+    cut, control_hashes = read(directory, "distance", "cut")
+    active, hashes = read(directory, "distance", arm)
+
+    def changes(select):
+        a, b = ([r for r in group if select(r)] for group in (cut, active))
+        return dict(control=summarize(a), active=summarize(b), changes=grade.compare(a, b))
+
+    detail = {}
+    for kind in ("bare", "bridge", "resume"):
+        detail[kind] = changes(lambda r: gap(r) > 0 and f"_{kind}_" in r["probe"])
+    checks = dict(observed=all(map(admitted, cut + active)),
+                  seeds=len(set(control_hashes)) == len(set(hashes)) == 1,
+                  immediate=[r for r in cut if gap(r) == 0] == [r for r in active if gap(r) == 0])
+    return dict(control=describe(cut, "distance"), control_hashes=control_hashes, selected_hashes=hashes,
+                checks=checks, passed=all(checks.values()), selection=arm, by_form_after_gap=detail,
+                all_changes=grade.compare(cut, active),
+                by_gap={str(n): changes(lambda r: gap(r) == n) for n in cases.FRESH})
+
+
 def history(directory, arm):
     """Match the prior results down to each plan, cue and consultation."""
     panels = {}

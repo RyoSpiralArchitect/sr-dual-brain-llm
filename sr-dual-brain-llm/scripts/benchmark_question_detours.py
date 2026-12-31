@@ -11,7 +11,9 @@ import benchmark_quoted_owner as quoted
 import question_detour_cases as cases
 
 worker = cases.prior.worker
+CUT_FROM = "twelve"
 ENGINES = {
+    "cut": "3d5f6a663be5e6b823cc61c753f78c7810928bc210834018b3e93f7ed9338947",
     "adjacent": "a0623d87a29e431e26500c62ede0abfbb152a95b8a2d96cc42b3f7970fefa098",
     "four": "61799217291297dd4c3b4253987880400033400abda57636d1f7d86c01ec6a36",
     "twelve": "b20a6df05b3d70f5f1265205ed3284c030c36fbcb1e3d81728535755d2cf7b38",

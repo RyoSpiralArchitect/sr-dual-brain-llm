@@ -13,7 +13,7 @@ from typing import Literal
 from .hippocampal_roles import relation
 
 Owner = Literal["self", "other", "dependent"]
-MAX_PAUSE_TURNS = 24
+MAX_PAUSE_TURNS = 12
 
 
 @dataclass(frozen=True)
