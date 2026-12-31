@@ -267,6 +267,15 @@ def resume_question(text: str, previous: QuestionLink | None) -> QuestionDecisio
     return QuestionDecision()
 
 
+# A short declarative comment can be difficult to classify. Its subject
+# and predicate are not permission to carry *personal* authority. They
+# also do not answer a pending guest question. Only keep a veto here.
+_COMMENT = re.compile(
+    r"(?:a|an|the|my|our|this|that|some) [a-z'-]+ [a-z][a-z' -]{1,72}[.!]?|"
+    r"[ぁ-ん一-鿿々ァ-ヺー]{1,24}(?:が|は)[ぁ-ん一-鿿々ァ-ヺー]{1,32}(?:た|てる|でる|ている|です|ます|みたい)(?:ね|よ)?[。.!]?"
+)
+
+
 def resolve_question(masked: str, previous: QuestionLink | None) -> QuestionDecision | None:
     """Resolve the current clause first. None leaves normal intent handling intact."""
     frame = question_frame(masked)
@@ -284,6 +293,8 @@ def resolve_question(masked: str, previous: QuestionLink | None) -> QuestionDeci
     if previous is None or "\0" in text:
         return None
     if not previous.personal:
+        if previous.repeat is None and _COMMENT.fullmatch(text):
+            return QuestionDecision(next_turn=previous.paused())
         # Keep no question text or event slots. This process-local equality
         # key is negative-only and expires on the first different utterance.
         key = hash(re.sub(r"\s+", "", text.rstrip(".。?!")))

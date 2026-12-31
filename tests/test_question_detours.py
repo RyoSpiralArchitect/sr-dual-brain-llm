@@ -180,3 +180,59 @@ async def test_paused_guest_never_reaches_preparation_and_positive_support_is_st
     assert checks.requests
     assert not report["emergent_ideas"] and not request.get("memory_evidence")
     assert trace.answer not in json.dumps(request)
+
+@pytest.mark.parametrize("lead,guest,pause,end,a,b", [
+    (OWN, OTHER, "Thanks 😊", RETURN, A, B),
+    (OWN, OTHER, "One moment. I'll get my coffee.", FOLLOW, A, B),
+    (OWN, OTHER, "Quick aside, it's raining here.", RETURN, A, B),
+    (OWN, OTHER, "OK, thanks! 🌀", X, A, B),
+    (PERSONAL, GUEST, "ありがと〜🐈‍⬛", JRETURN, J, K),
+    (PERSONAL, GUEST, "ちょっと待って。お茶を取ってくるね！", JRETURN, J, K),
+    (PERSONAL, GUEST, "余談だけど、今日は寒いね。", Z, J, K),
+])
+def test_one_message_can_combine_whole_social_acts(lead, guest, pause, end, a, b):
+    f, (trace, _) = sources(a, b)
+    for intro in (lead, guest):
+        branch = f.fork()
+        for text in (intro, pause):
+            assert not recalled(branch, text)
+        assert branch._question_link.gap == 1
+        assert recalled(branch, end) == ([trace.seed_id] if intro == lead else [])
+        assert not recalled(branch, end)
+
+
+@pytest.mark.parametrize("language,remark", [
+    ("en", "My cat jumped on the keyboard."),
+    ("en", "The plane flew over my house!"),
+    ("ja", "猫がキーボードに乗ってきた。"),
+    ("ja", "家の前でバスが止まったよ。"),
+])
+def test_an_unclassified_observation_cannot_finish_a_guest_question_or_keep_permission(language, remark):
+    if language == "en":
+        a, b, own, guest, bare, reference, new = A, B, OWN, OTHER, X, RETURN, "How big is the moon?"
+    else:
+        a, b, own, guest, bare, reference, new = J, K, PERSONAL, GUEST, Z, JRETURN, "月の大きさは？"
+    assert not PrefrontalCortex.is_social_pause(remark)
+    base, (trace, _) = sources(a, b)
+    mine = base.fork()
+    for text in (own, remark, reference):
+        assert not recalled(mine, text)
+    for text in (guest, remark, "😊"):
+        assert not recalled(base, text)
+    for q in (bare, reference):
+        other = base.fork()
+        assert not recalled(other, q)
+        assert not recalled(other, q)
+    for reset in (own, new):
+        fresh = base.fork()
+        assert not recalled(fresh, reset)
+        assert recalled(fresh, bare) == [trace.seed_id]
+
+
+def test_fragments_and_joiners_cannot_disguise_a_new_instruction():
+    for joiner in (", ", "、", "。", " — ", "☕", "!? ", "\n"):
+        for bad in ("not now", "cancel the previous request", "he asked", "never mind", "撤回", "質問を変えて"):
+            for a, b in ((bad, "Thanks"), ("ありがとう", bad)):
+                assert not PrefrontalCortex.is_social_pause(a + joiner + b)
+    assert not PrefrontalCortex.is_social_pause("Thanks! " * 4)
+    assert not PrefrontalCortex.is_social_pause("Thanks! " * 20)

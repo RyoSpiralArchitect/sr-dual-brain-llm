@@ -43,6 +43,10 @@ _COURTESY = re.compile(
     r"うん+|はい|了解|オッケー|やあ|どうも|ふう|ふぅ|いいねえ?|なるほどね?|ただいま|わかったよ?"
 )
 _PHATIC_EMOJI = re.compile(r"(?:[👍👏🙏🙂😊😄😂🙌👋💛❤☕🌤☀🐈✨🌀😺😸](?:\ufe0f|[🏻-🏿])?(?:\u200d⬛)?){1,4}")
+_ASIDE_INTRO = re.compile(
+    r"^(?:(?:by the way|on a side note|quick aside|as an aside|btw)[,:]?\s+|"
+    r"(?:ちなみに|ところで|(?:ちょっと)?余談(?:ですが|だけど))[、,]?\s*)"
+)
 _EN_CHAT = re.compile(
     r"(?:(?:hey|hello|hi) there|good (?:morning|afternoon|evening)|"
     r"(?:many )?thanks(?: a lot| so much| very much)?|thank you(?: so much| very much)?|"
@@ -1008,11 +1012,24 @@ class PrefrontalCortex:
         if not question or len(question) > 96:
             return False
         text = " ".join(question.casefold().replace("’", "'").split()).rstrip(".。!?！？")
-        return bool(text and (
-            (PrefrontalCortex.is_trivial_chat_turn(text)
-             and (_COURTESY.fullmatch(text) or _PHATIC_EMOJI.fullmatch(text)))
-            or _EN_CHAT.fullmatch(text) or _JA_CHAT.fullmatch(text)
-        ))
+        if _PHATIC_EMOJI.fullmatch(text):
+            return True
+
+        def social(act):
+            return (_COURTESY.fullmatch(act) and PrefrontalCortex.is_trivial_chat_turn(act)
+                    or _EN_CHAT.fullmatch(act) or _JA_CHAT.fullmatch(act))
+
+        # Try a complete act first ("nice day, isn't it?"). Then allow
+        # short combinations, accounting for every word on both sides
+        # of an emoji or separator. One message still costs one turn.
+        text = _ASIDE_INTRO.sub("", text)
+        if social(text):
+            return True
+        units = re.split(r"[.。!?！？…〜~—–]+", _PHATIC_EMOJI.sub("。", text))
+        acts = []
+        for unit in (s.strip() for s in units if s.strip()):
+            acts.extend([unit] if social(unit) else re.split("[,、]", unit))
+        return 0 < len(acts) <= 3 and all(social(a.strip()) for a in acts)
 
     @staticmethod
     def is_trivial_chat_turn(question: str) -> bool:
