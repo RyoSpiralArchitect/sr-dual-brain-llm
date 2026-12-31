@@ -22,14 +22,14 @@ LITERAL = {
 }
 
 
-def historical(folder, arm):
+def historical(folder, arm, *, engines=study.ENGINES, literal_pins=LITERAL):
     """Check all scripted returns and rescore both copies of the 480 literal paths."""
     prior = study.cases.read_pinned(ORIGINAL, "f8dd3f23ae9d487b07c191a93af9295e5eb440cd75ab985439c719a153c5a39e")
     result = {}
     for panel, engines in prior["scripted"].items():
-        hashes = [scripted.fingerprint(folder / panel, arm, seed, pins=study.ENGINES) for seed in grade.SEEDS]
+        hashes = [scripted.fingerprint(folder / panel, arm, seed, pins=engines) for seed in grade.SEEDS]
         result[panel] = dict(observed=hashes, previous=engines["voice"], match=hashes == engines["voice"])
-    literal = saved.saved_results(folder / "saved", fingerprints={arm: LITERAL[arm]})[arm]
+    literal = saved.saved_results(folder / "saved", fingerprints={arm: literal_pins[arm]})[arm]
     result["literal"] = dict(observed=literal["rows_digest"], previous=prior["literal"],
                              match=literal["repeatable"] and literal["rows_digest"] == prior["literal"])
     return result
@@ -56,9 +56,9 @@ def invalid(rows):
     return [f'{r["scene"]}/{r["probe"]}' for r in rows if r["orders"][0]["refused"] or not grade.clean(r)]
 
 
-def compare(panel, data):
+def compare(panel, data, *, candidate="owner"):
     summary = {k: summarize(rows, panel) for k, rows in data.items()}
-    revised = summary["owner"]
+    revised = summary[candidate]
     checks, changes = {}, {}
     for arm, totals in summary.items():
         # Preserve the recorded pre-flow refusal. It is not a successful silence.
@@ -67,8 +67,8 @@ def compare(panel, data):
             checks["original_refusals"] = len(refused) == 36 and all(s == "ja1308" for s, _ in refused)
         else:
             checks[arm + "_covered"] = not refused
-        if arm != "owner":
-            delta = changes[arm] = flow.matched(data[arm], data["owner"])
+        if arm != candidate:
+            delta = changes[arm] = flow.matched(data[arm], data[candidate])
             checks[arm + "_retained"] = (delta["observed"] == totals["observed"]
                                            and not delta["changes"]["losses"])
     checks["exposure"] = not any(revised["counts"][key] for key in
@@ -85,7 +85,7 @@ def compare(panel, data):
             before = summary["linked"]["languages"][lang]
             checks[lang + "_gain"] = (after["clean"] > before["clean"] and
                 after["ownership"]["counts"]["missing_deliveries"] < before["ownership"]["counts"]["missing_deliveries"])
-    return dict(summary=summary, changes=changes, checks=checks, failed_paths=invalid(data["owner"]))
+    return dict(summary=summary, changes=changes, checks=checks, failed_paths=invalid(data[candidate]))
 
 
 def panel_score(directory, panel):
