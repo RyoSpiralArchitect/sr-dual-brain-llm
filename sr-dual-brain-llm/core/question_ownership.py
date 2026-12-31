@@ -50,7 +50,7 @@ def _english(subject, possessor, obj, independent):
     return re.compile(
         rf"(?:(?:here is|here's|now for|next up is|this is|there's|there is) )?{noun}"
         r"(?: (?:is|now is|remains|is next|is this))?|"
-        rf"{request} {noun}(?: (?:next|now|please|to you))?|"
+        rf"{request} {noun}(?: (?:next|now|to you))?(?:,? please)?|"
         rf"{subject}(?:'d| would) (?:appreciate|like) (?:some|your) help with {noun}|"
         rf"{subject}{_WANT}|"
         rf"(?:(?:here is|here's) )?what {subject}(?:{_WANT}|{_CURIOUS})(?: is (?:this|the following))?|"
@@ -149,6 +149,31 @@ def _event(text: str) -> str | None:
     return text if frame and frame.actor else None
 
 
+def _lead(intro: str, language: str) -> str:
+    lead = intro[:-1].strip() if intro[-1] in "。.:、,?" else intro
+    if lead.isascii() != (language == "en"):
+        return ""
+    if intro.endswith("?") and not _PERMISSION.search(lead):
+        return ""
+    if language == "ja":
+        lead = re.sub(r"^(?:では|それでは|すみません|次は|今度は|最後に)[、,]?\s*", "", lead, count=1)
+    return lead
+
+
+def _owner(lead: str, personal: re.Pattern, third: re.Pattern) -> Owner | None:
+    if personal.fullmatch(lead):
+        return "self"
+    if third.fullmatch(lead):
+        return "other"
+    return None
+
+
+def _relay(lead: str, *, explicit: bool) -> bool:
+    if _FORWARDED.search(lead):
+        return True
+    return bool(_RELAY.search(lead) and (explicit or _OTHER.search(lead) and _INQUIRY.search(lead)))
+
+
 def question_frame(masked: str) -> QuestionFrame | None:
     """Distinguish a lead, a lead plus a question, and a dependent question."""
     text = re.sub(r"\s+", " ", masked).strip()
@@ -161,26 +186,25 @@ def question_frame(masked: str) -> QuestionFrame | None:
         outside = _outside(text, report)
         if not outside:
             continue
+        # A permission question can itself include a comma. Try the
+        # complete lead before interpreting a pause as a clause break.
+        # Only a full owner match can open a handoff here. An extra
+        # question mark or a subsequent report cannot extend its life.
         match = shape.fullmatch(outside)
+        if match and outside.count("?") == 1:
+            owner = _owner(_lead(outside, lang), personal, third)
+            if owner:
+                return QuestionFrame(owner, lang, opens=text.endswith(outside))
         intro = match[1] if match else outside
-        lead = intro[:-1].strip() if intro[-1] in "。.:、,?" else intro
-        if lead.isascii() != (lang == "en"):
+        lead = _lead(intro, lang)
+        if not lead:
             continue
-        if intro.endswith("?") and not _PERMISSION.search(lead):
-            continue
-        if lang == "ja":
-            lead = re.sub(r"^(?:では|それでは|すみません|次は|今度は|最後に)[、,]?\s*", "", lead, count=1)
-        if personal.fullmatch(lead):
-            owner = "self"
-        elif third.fullmatch(lead):
-            owner = "other"
-        elif dependent.fullmatch(lead):
+        owner = _owner(lead, personal, third)
+        if not owner and dependent.fullmatch(lead):
             owner = "dependent"
-        elif _FORWARDED.search(lead) or (
-            _RELAY.search(lead) and (match or intro.endswith(":") or _OTHER.search(lead) and _INQUIRY.search(lead))
-        ):
+        if not owner and _relay(lead, explicit=bool(match) or intro.endswith(":")):
             owner = "other"
-        else:
+        if not owner:
             continue
         event = _event(match[2]) if match else None
         # A report after the lead interrupts its handoff to the next turn.

@@ -11,6 +11,8 @@ import benchmark_question_owner as previous
 cases = previous.cases
 SOURCE = "37f9bbe533a5633c5ab42ac480bd5d52990cd18d0f4aca098e3ddb8e8be712b2"
 ENGINES = dict(previous.ENGINES)
+ENGINES["clause"] = "a0623d87a29e431e26500c62ede0abfbb152a95b8a2d96cc42b3f7970fefa098"
+ENGINES["isolated"] = "214c7c14ea86b49331b7957b1ac1c563cf667e941bf8d0055dfb63809ddee08b"
 EXTRA = {
     "courtesy": "9d4500e8a5ce6338aada1460b8841752a3e06b0bce38acd6672426614068a247",
     "unmarked": "1974d47d04ad2114389f0c730ff3e3c166ccfbd3f889dd29b25b3227b8fab22a",
