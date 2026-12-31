@@ -94,3 +94,70 @@ def test_tentative_cue_never_refreshes_and_a_reference_alone_cannot_confirm_it()
         assert result.question_only == (i < MAX_PAUSE_TURNS)
         if after:
             assert after.gap == i + 1
+
+
+@pytest.mark.parametrize("cut", ["quote", "withdraw", "new", "scope", "skipped", "failed", "guest"])
+def test_a_dormant_turn_cannot_survive_a_boundary(cut):
+    f, _ = sources(A, B)
+    assert not recalled(f, OWN)
+    assert not recalled(f, "A robin flew across the lawn.")
+    assert f._question_link.stage == "dormant"
+    if cut == "failed":
+        with pytest.raises(RuntimeError):
+            with f.question_turn(scoped=False):
+                assert not recalled(f, "Thanks!")
+                raise RuntimeError("no response")
+    elif cut in ("scope", "skipped"):
+        with f.question_turn(scoped=cut == "scope"):
+            if cut == "scope":
+                assert not recalled(f, "Thanks!")
+    else:
+        text = dict(quote="She said “Hi.”", withdraw="Never mind.", new="Is this a new topic?", guest=OTHER)
+        assert not recalled(f, text[cut])
+    for q in ("Thanks!", RETURN, RETURN):
+        assert not recalled(f, q)
+
+
+def test_an_emerged_memory_clears_a_tentative_speaker_even_after_a_normal_plan(monkeypatch):
+    f, _ = sources(A, B)
+    assert not recalled(f, OWN)
+    note = "Our cat curled up on the chair."
+    assert f.resolve_intent(note).next_question.stage == "dormant"
+    # A successful competing lookup at the harvest boundary is decisive.
+    monkeypatch.setattr(f, "_harvest_emergent", lambda *a, **k: [object()])
+    f.analyse(question=note)
+    assert f._question_link is None
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "The manager wants to hear from you.",
+        "My colleague sent a request.",
+        "Her turn to ask.",
+        "The project has changed topic.",
+        "A guest asked for assistance.",
+        "I’m still deciding.",
+        "My colleague said “How about this?”",
+        "Forget the request.",
+        "Another topic please.",
+        "同僚が確認したいことがある。",
+        "話を変えよう。",
+        "彼女が伝言を頼んできた。",
+        "彼が「どうも」と言った。",
+    ],
+)
+def test_a_report_change_or_transfer_cannot_be_a_dormant_personal_cue(line):
+    lead, back = (PERSONAL, JRETURN) if "。" in line else (OWN, RETURN)
+    link = parse_intent(lead).next_question
+    for text in (line, "🙂"):
+        link = parse_intent(text, previous=link).next_question
+    assert parse_intent(back, previous=link).blocked
+
+
+def test_a_guest_cannot_supply_a_bare_question_through_unfamiliar_fragments():
+    f, _ = sources(A, B)
+    for q in (OTHER, "Oh wow!", "Rain again.", "👍", X, X):
+        assert not recalled(f, q)
+    assert not recalled(f, OWN)
+    assert recalled(f, X)
