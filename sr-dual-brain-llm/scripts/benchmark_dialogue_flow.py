@@ -11,7 +11,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dialogue_flow_cases as cases
 
 worker = cases.worker
-ENGINES = {"voice": worker.ENGINES["voice"]}
+ENGINES = {
+    "voice": worker.ENGINES["voice"],
+    "noun": "798f026c9169b64b44eec69d9a24c9c3a25831f75ef301eb8be8bb21e43ad187",
+}
 SCHEDULES = {
     "corrected": "159c313876eb728da28e8fc9356f062d21d8adb7b8c04b9ec503a8cc3c110d03",
     "flow": "8076cf557c1ebda26a68b0cdfb3e3268c99ba9a879c3f020bbf5c0c921d2d115",
@@ -53,6 +56,8 @@ def main():
         parser.error("The archive supplies the corrected panel only")
     if args.panel in cases.PROTECTED and args.arm == "local":
         parser.error("Protection compares voice and linked")
+    if args.arm == "noun" and args.panel != "flow":
+        parser.error("The isolated noun control applies only to the development inventory")
     rows = scheduled(args.panel, args.archive)
     args.rows = args.directory / f"{args.panel}{args.arm}{seed}.json"
     worker.run_worker(args, {ENGINES[args.arm]}, fixture(args.panel), inventory=rows)

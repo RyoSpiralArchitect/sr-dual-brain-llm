@@ -40,7 +40,8 @@ _UNCERTAIN = re.compile(
     r"can't decide|cannot decide|for example|hypothetically|suppose|translate|translation)\b"
     r"|\b(?:still deciding|haven't (?:yet )?decided|can't (?:choose|tell)|not clear|up in the air)\b"
     r"|どちら|どっち|迷って|決めかね|決めていな|決められな|決めてな|判断がつか|かどうか|未定|未決|保留"
-    r"|かもしれ|例えば|たとえば|翻訳|訳して"
+    # A translator marked as actor or patient is not a request to translate.
+    r"|かもしれ|例えば|たとえば|翻訳(?![者家][がを])|訳して"
 )
 _CHANGE = re.compile(
     r"\b(?:(?:switch|change) (?:the )?(?:topics?|subjects?|focus)|(?:new|different|another) topic|"

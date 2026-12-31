@@ -45,6 +45,8 @@ async def test_an_actor_report_does_not_consume_or_reinforce_a_previous_qa():
     ("商店街は催事の企画を進めます。やめて。", "withdraw"),
     ("『商店街は催事の企画を進めます』と聞いた。", "ambiguous"),
     ("翻訳してくれる？", "ambiguous"),
+    ("翻訳家が依頼した内容を翻訳してください。", "ambiguous"),
+    ("翻訳者を紹介するかどうかは未定。", "ambiguous"),
     ("注文を翻訳しますか？", "ambiguous"),
     ("翻訳を注文してください。", "ambiguous"),
     ("翻訳をお願いします。", "ambiguous"),
@@ -59,6 +61,8 @@ async def test_an_actor_report_does_not_consume_or_reinforce_a_previous_qa():
     ("Stop the clock.", "withdraw"),
     ("筆者は出版社に翻訳を任せます。", "neutral"),
     ("翻訳を注文しますか？", "neutral"),
+    ("翻訳家が作家を取材する？", "neutral"),
+    ("翻訳者を編集者が推薦できますか？", "neutral"),
 ])
 def test_guards_still_apply_to_speakers_quotations_and_ambiguous_decisions(line, expected):
     intent = parse_intent(line)
