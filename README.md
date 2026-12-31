@@ -260,8 +260,11 @@ The [conversation role study](docs/benchmarks/unconscious-cue-roles.md)
 recovered those cases and tests who asked about which event when the
 words are identical. In additional local worker conversations, clean
 paths rose from 80 to 116 of 128 after correcting one contradictory
-control. Twelve misses remain. These offline tests score delivery of
-saved evidence to the consult. The feature remains off by default.
+control. The [speaker handoff study](docs/benchmarks/unconscious-dialogue-flow.md)
+recovered the remaining 12 paths. On 64 additional pairs with identical
+last questions, remembering who introduced the question raised complete
+pairs from 0 to 64. These offline tests score delivery of saved evidence
+to the consult. The feature remains off by default.
 To turn any benchmark JSON report into a Markdown brief with summary metrics,
 count breakdowns, tag coverage, and per-case detail rows:
 `python3 sr-dual-brain-llm/scripts/summarize_benchmark_report.py path/to/report.json --output path/to/report.md --top 8`.

@@ -1,4 +1,5 @@
 """The punctuation ablation must keep all roles and both delivery orders aligned."""
+from collections import Counter
 from copy import deepcopy
 import json
 
@@ -49,3 +50,14 @@ def test_reproduction_reuses_identical_workers_and_keeps_the_failed_gates():
         "first": False, "second": False, "third": True}
     for panel, arm, *_ in receipt["observations"]:
         assert (panel, arm) in planned
+
+
+def test_quoted_owner_changes_position_without_changing_words_or_evidence():
+    rows = replay.quoted.scheduled("quote")
+    assert len(rows) == 384
+    for personal, other in zip(rows[::2], rows[1::2], strict=True):
+        assert personal[2:5] == other[2:5]
+        assert personal[5][0] != other[5][0]
+        assert Counter(personal[5][0]) == Counter(other[5][0])
+        assert personal[5][1] == other[5][1]
+        assert set(personal[6]) == {2} and not other[6]

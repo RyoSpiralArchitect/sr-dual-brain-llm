@@ -21,6 +21,10 @@ test failed containment. Keep `DUALBRAIN_UNCONSCIOUS_INTENT_ECHO` **off
 by default**. These measurements concern which QA reaches a consult.
 There were no provider calls, generated-answer grades or speed estimates.
 
+The [next study](unconscious-dialogue-flow.md) replays these 12 misses
+and separates within-turn attribution from a one-turn speaker handoff.
+Its results are kept separate from this original comparison.
+
 ## What was held constant
 
 * A clean path requires the exact source on every required turn and

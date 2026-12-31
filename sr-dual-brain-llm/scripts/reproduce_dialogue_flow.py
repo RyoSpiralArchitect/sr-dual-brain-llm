@@ -13,11 +13,12 @@ import subprocess
 import sys
 import tempfile
 
-SCRIPTS = Path(__file__).resolve().parent
-sys.path.insert(0, str(SCRIPTS))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_dialogue_reset as reset
+import benchmark_quoted_owner as quoted
 import score_question_boundary as final
 
+SCRIPTS = Path(__file__).resolve().parent
 study, prior, flow = final.study, final.prior, final.flow
 REVISIONS = {
     "voice": "d8495d7e0e8fbc2203547816157a6535c7305692",
@@ -150,7 +151,9 @@ def receipt(folder):
 
 def verify(folder):
     """A first-run failure must recur for the same reasons, never via an exception."""
-    if receipt(folder) != json.loads(RECEIPT.read_bytes()):
+    main = json.loads(RECEIPT.read_bytes())
+    del main["quote"]
+    if receipt(folder) != main:
         raise ValueError("Different report or observations")
     print("All frozen scores reproduced, including both failed gates.")
 
@@ -158,33 +161,40 @@ def verify(folder):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, help="Extracted field-roles-v1 or the matching source subset")
-    parser.add_argument("--all", action="store_true", help="Include every control and the failed freezes")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--all", action="store_true", help="Include the three predeclared studies and their controls")
+    mode.add_argument("--quote-swap", action="store_true", help="Separate diagnostic with matched vocabulary")
     parser.add_argument("--jobs", type=int, default=1, help="Independent sessions per worker, 1..32")
     parser.add_argument("--processes", type=int, default=1, help="Independent worker processes, 1..8")
     args = parser.parse_args()
     if not 1 <= args.jobs <= 32 or not 1 <= args.processes <= 8:
         parser.error("--jobs must be 1..32, --processes 1..8")
+    if args.archive and args.quote_swap:
+        parser.error("--archive only supplies earlier replays")
     if args.archive:
         study.cases.archived(args.archive)
     folder = Path(tempfile.mkdtemp(prefix="sr-dialogue-"))
     print(f"Writing observations to {folder}", flush=True)
     rows = folder / "rows"
     rows.mkdir()
-    tasks = plans(args.all)
+    tasks = [("quote", a) for a in quoted.ARMS] if args.quote_swap else plans(args.all)
     engines = {a: extract(folder, a) for a in sorted({a for _, a in tasks}) if a in REVISIONS}
-    if args.all:
-        for original, arm in (("linked", "reset"), ("clause", "isolated")):
+    for original, arm in (("linked", "reset"), ("clause", "isolated")):
+        if any(a == arm for _, a in tasks):
             engines[arm] = folder / arm / SCRIPTS.parent.name
             reset.build(engines[original], engines[arm], clause=original == "clause")
-        if not args.archive:
-            source = extract(folder, "original")
-            python("0", source / "scripts/benchmark_unconscious_intent_echo.py", "--native", "--transfer",
-                   "--rows", folder / "old.rows.json", output=folder / "old.json", expected=1)
-            json.loads((folder / "old.json").read_bytes())
+    if args.all and not args.archive:
+        source = extract(folder, "original")
+        python("0", source / "scripts/benchmark_unconscious_intent_echo.py", "--native", "--transfer",
+               "--rows", folder / "old.rows.json", output=folder / "old.json", expected=1)
+        if json.loads((folder / "old.json").read_bytes())["passed"] is not False:
+            raise ValueError("Unexpected original result")
 
     def worker(item):
         panel, arm = item
         script = study if arm in study.ENGINES else flow.study
+        if panel == "quote":
+            script = quoted
         extra = ["--archive", args.archive] if args.archive and panel == "corrected" else []
         for seed in SEEDS:
             python(seed, script.__file__, panel, arm, "--engine-root", engines[arm], "--directory", rows,
@@ -200,6 +210,11 @@ def main():
         finally:
             for task in pending:
                 task.cancel()
+        if args.quote_swap:
+            report(folder, "quote", quoted.score(rows))
+            if sha256((folder / "quote.json").read_bytes()).hexdigest() != json.loads(RECEIPT.read_bytes())["quote"]:
+                raise ValueError("Different quote swap observations")
+            return
         report(folder, "replay", replay(args.archive, rows))
         if not args.all:
             return
